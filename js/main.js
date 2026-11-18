@@ -111,9 +111,9 @@
       desc: 'Calm + Stress to stay composed, Sleep to recover fully. Wind down and come back stronger.',
       pills: ['Calm + Stress', 'Sleep', 'Save $15'], benefits: ['Composure by day, recovery by night', 'Two formulas, one simple routine', 'Save $15 vs. buying separately'],
       inside: 'One box of Calm + Stress (lemon) and one box of Sleep (cranberry).', gallery: ['assets/box-calm-sleep-sky.jpg', 'assets/box-calm-lemons.jpg', 'assets/box-sleep-sky-2.jpg'] },
-    stack: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], name: 'The Variety Pack', eyebrow: 'Best value', tag: 'All four formulas. Every part of your day.', strips: 120, price: 79.99, sub: 71.99, color: '#17130d', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
-      desc: 'The fastest way to find your favorites and cover every part of your day — energy, focus, calm and sleep.',
-      pills: ['4 formulas', 'Save 33%', '120 strips'], benefits: ['All four formulas in one box', 'Save 33% vs. buying separately', 'One box of each formula'],
+     stack: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], name: 'The Variety Pack', eyebrow: 'Best value', tag: 'All four formulas. Every part of your day.', strips: 120, price: 79.99, sub: 71.99, color: '#17130d', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
+       desc: 'The fastest way to find your favorites and cover every part of your day — energy, calm, sleep and daily nutrients.',
+       pills: ['4 formulas', 'Save 33%', '4 boxes · 120 strips'], benefits: ['Four full-size boxes, one of each formula', 'Save 33% vs. buying separately', '4 boxes · 120 strips'],
       inside: 'One box each of Multivitamin, Sports Energy, Calm + Stress and Sleep.', gallery: ['assets/box-grass-four.jpg', 'assets/box-calm-sleep-sky.jpg', 'assets/box-sport-berries.jpg'] },
     sample: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], name: 'Sample Pack', eyebrow: 'Try DOCO', tag: 'Start small. Find your favorites.', strips: 4, price: 11.99, color: '#ef8120', img: 'assets/pouch-stack.webp', pouch: 'assets/pouch-stack.webp',
       desc: 'Try DOCO with a 4-strip Sample Pack for $11.99. A simple way to explore the collection before choosing a full-size pack.',
@@ -282,13 +282,13 @@
   }
 
   /* ---------- product grid + tabs ---------- */
-  function cardHTML(sku) {
+   function cardHTML(sku, tagline) {
     var p = P[sku], media = (p.pouch ? '<img class="pcard__pouch" src="' + p.pouch + '" alt="' + esc(p.name) + '" loading="lazy">' : '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy">') + (p.gallery && p.gallery[0] ? '<img class="pcard__photo" src="' + p.gallery[0] + '" alt="" loading="lazy">' : '');
     var panelLinks = p.kind === 'bundle' && $('#shopIngredients') ? '<div class="pcard__contents"><span>' + (sku === 'sample' ? 'Explore formula ingredient panels' : 'Formula ingredient panels') + '</span><div>' + p.includes.map(function (s) { return '<a href="#ingredients-' + s + '">' + esc(P[s].name) + '</a>'; }).join('') + '</div></div>' : '';
     return '<article class="pcard pcard--' + p.kind + '" data-kind="' + p.kind + '" style="--c:' + p.color + '">' +
       '<a class="pcard__media" href="/product?sku=' + sku + '">' + media + '<span class="pcard__tag">' + esc(p.eyebrow) + '</span></a>' +
       '<div class="pcard__body"><div class="pcard__top"><h3><a href="/product?sku=' + sku + '">' + esc(p.name) + '</a></h3><span class="pcard__price">' + money(p.price) + '</span></div>' +
-      '<p class="pcard__tagline">' + esc(p.tag) + '</p>' + panelLinks +
+      '<p class="pcard__tagline">' + esc(typeof tagline === 'string' && tagline ? tagline : p.tag) + '</p>' + panelLinks +
       '<div class="pcard__foot"><span class="pcard__sub">' + (COMMERCE_ENABLED ? (p.sub == null ? 'One-time purchase' : 'One-time or ' + money(p.sub) + '/month') : 'Checkout unavailable') + '</span><span class="pcard__acts">' + (COMMERCE_ENABLED ? '<button type="button" class="pcard__add" data-add="' + sku + '" data-mode="once">Add to bag</button>' : '') + '<a class="pcard__link" href="/product?sku=' + sku + '">View &rarr;</a></span></div></div></article>';
   }
   $$('[data-product-grid]').forEach(function (g) {
@@ -377,21 +377,26 @@
     var sku = (new URLSearchParams(location.search).get('sku') || 'multi'); if (ORDER.indexOf(sku) < 0) sku = 'multi';
     var p = P[sku], isB = p.kind === 'bundle', isSample = sku === 'sample'; document.title = 'DOCO ' + p.name + ' Strips — ' + money(p.price) + ' · ' + p.strips + ' strips'; seoProduct(sku, p);
     if (window.docoMeta) window.docoMeta('ViewContent', { content_ids: [sku], content_type: 'product', value: p.price, currency: 'USD' });
-    pdp.style.setProperty('--c', p.color); pdp.dataset.sku = sku; pdp.classList.toggle('pdp--sample', isSample);
+     pdp.style.setProperty('--c', p.color); pdp.dataset.sku = sku; pdp.classList.toggle('pdp--sample', isSample); pdp.classList.toggle('pdp--buy-first', !isSample);
     var keys = isSample ? [] : isB ? [{ a: p.includes.length, n: 'formulas' }, { a: p.strips, n: 'strips' }, { a: 'Save ' + money(p.includes.length * P.multi.price - p.price), n: 'vs. singles' }] : p.ingredients.slice(0, 3).map(function (r) { return { a: r[1], n: r[0] }; });
-    var first = isB ? P[p.includes[0]] : p, timing = TIMING[isB ? p.includes[0] : sku];
+     var first = isB ? P[p.includes[0]] : p, timing = TIMING[isB ? p.includes[0] : sku];
+     var useBoxPhoto = !isSample && sku !== 'duo-domore';
+     var galleryMarkup = '<div class="pdp__gallery"><div class="pdp__main"><div class="pstage' + (isB ? ' pstage--bundle' : '') + '" id="pdpStage"' + (useBoxPhoto ? ' hidden' : '') + '><div class="pstage__pattern"></div><img class="pstage__pouch" src="' + p.pouch + '" alt="' + esc(p.name) + '">' + (p.strip ? '<img class="pstage__strip" src="' + p.strip + '" alt="">' : '') +
+       keys.map(function (k, i) { return '<span class="pstage__key pstage__key--' + (i + 1) + '"><b>' + esc(k.a) + '</b><span>' + esc(k.n) + '</span></span>'; }).join('') + '</div><img class="pdp__blur" id="pdpBlur" src="' + p.gallery[0] + '" alt="" hidden><img id="pdpMain" src="' + p.gallery[0] + '" alt="' + esc(isSample ? p.name : p.name + ' retail box') + '"' + (useBoxPhoto ? '' : ' hidden') + '></div>' +
+       '<div class="pdp__thumbs">' + (useBoxPhoto
+         ? p.gallery.map(function (g, i) { return '<button type="button" class="' + (i === 0 ? 'is-on ' : '') + '" data-thumb="' + g + '" aria-label="Image ' + (i + 1) + '"><img src="' + g + '" alt=""></button>'; }).join('') + '<button type="button" data-thumb="stage" aria-label="Product render"><img src="' + p.pouch + '" alt=""></button>'
+         : '<button type="button" class="is-on is-stage" data-thumb="stage" aria-label="Product"><img src="' + p.pouch + '" alt=""></button>' + p.gallery.map(function (g, i) { return '<button type="button" data-thumb="' + g + '" aria-label="Image ' + (i + 2) + '"><img src="' + g + '" alt=""></button>'; }).join('')) +
+       '</div></div>';
+     var subscriptionLink = commerce.portalUrl && /^https:\/\/billing\.stripe\.com\//.test(commerce.portalUrl)
+       ? '<a href="' + String(commerce.portalUrl).replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">Manage subscriptions</a>'
+       : 'Manage subscriptions';
     var html =
       '<div class="pdp__hero"><div class="container pdp__crumbs"><a href="/">Home</a> / <a href="/shop">Shop</a> / <span>' + esc(p.name) + '</span></div>' +
-      '<div class="container pdp__grid"><div class="pdp__gallery"><div class="pdp__main"><div class="pstage' + (isB ? ' pstage--bundle' : '') + '" id="pdpStage"><div class="pstage__pattern"></div><img class="pstage__pouch" src="' + p.pouch + '" alt="' + esc(p.name) + '">' + (p.strip ? '<img class="pstage__strip" src="' + p.strip + '" alt="">' : '') +
-      keys.map(function (k, i) { return '<span class="pstage__key pstage__key--' + (i + 1) + '"><b>' + esc(k.a) + '</b><span>' + esc(k.n) + '</span></span>'; }).join('') + '</div><img class="pdp__blur" id="pdpBlur" src="' + p.gallery[0] + '" alt="" hidden><img id="pdpMain" src="' + p.gallery[0] + '" alt="' + esc(p.name) + '" hidden></div>' +
-      '<div class="pdp__thumbs"><button type="button" class="is-on is-stage" data-thumb="stage" aria-label="Product"><img src="' + p.pouch + '" alt=""></button>' + p.gallery.map(function (g, i) { return '<button type="button" data-thumb="' + g + '" aria-label="Image ' + (i + 2) + '"><img src="' + g + '" alt=""></button>'; }).join('') + '</div></div>' +
+      '<div class="container pdp__grid">' + galleryMarkup +
        '<div class="pdp__info"><p class="eyebrow">' + esc(p.eyebrow) + '</p><h1 class="display">' + esc(p.name) + '</h1>' + (isSample ? '' : '<p class="serif-accent">' + esc(p.tag) + '</p>') +
-       (isSample ? '<p class="pdp__desc sample-price"><b>$11.99</b> · free shipping</p><p class="sample-inventory">1 strip of each: Multivitamin, Sports Energy, Calm + Stress, Sleep</p>' : '<ul class="pdp__chips">' + chips(p).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p class="pdp__desc"><b>' + money(p.price) + '</b> USD · US shipping only</p><p class="pdp__desc">' + p.desc + '</p>') +
-       (isSample ? '' : '<div class="pdp__keys">' + keys.map(function (k) { return '<div class="pdp__key"><b>' + esc(k.a) + '</b><span>' + esc(k.n) + '</span></div>'; }).join('') + '</div><a class="pdp__more" href="#inside">See the full panel ↓</a>') +
-       (isSample ? '' : '<div class="mode mode--light" role="radiogroup" aria-label="Purchase option" style="margin-top:18px"><button type="button" class="mode__opt is-on" data-mode="once" role="radio">One-time <b>' + money(p.price) + '</b></button>' + (p.sub == null ? '' : '<button type="button" class="mode__opt" data-mode="sub" role="radio">Subscribe &amp; save <b>' + money(p.sub) + '/mo</b></button>') + '</div>') +
-       '<div class="pdp__buy">' + (isSample ? '' : '<div class="qty qty--lg"><button type="button" data-qty-step="-1" aria-label="Decrease">−</button><span data-qty-val>1</span><button type="button" data-qty-step="1" aria-label="Increase">+</button></div>') +
-       '<button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">' + (isSample ? 'ADD TO BAG' : 'Add to bag — <span data-price></span>') + '</button></div>' +
-       (isSample ? '<ul class="sample-trust"><li>Ships in 1 business day from Fort Myers, FL</li><li>Questions? Call or text 401-217-9740</li><li>Not for you? Email us within 30 days for a refund.</li></ul>' : '<ul class="pdp__perks"><li>Dissolves in ~15 seconds</li><li>No water needed</li><li>' + p.strips + ' strips per box</li></ul>') + '</div></div></div>';
+       (isSample ? '<p class="pdp__desc sample-price"><b>$11.99</b> · free shipping</p><p class="sample-inventory">1 strip of each: Multivitamin, Sports Energy, Calm + Stress, Sleep</p>' : '<div class="pdp__purchase-first"><p class="pdp__selected-price"><span data-price></span><small>USD</small></p><div class="mode mode--light" role="radiogroup" aria-label="Purchase option"><button type="button" class="mode__opt is-on" data-mode="once" role="radio">One-time <b>' + money(p.price) + '</b></button>' + (p.sub == null ? '' : '<button type="button" class="mode__opt" data-mode="sub" role="radio">Subscribe &amp; save <b>' + money(p.sub) + '/mo</b></button>') + '</div>' + (p.sub == null ? '' : '<p class="pdp__renewal">Renews monthly until canceled · cancel anytime from ' + subscriptionLink + '.</p>') + '<p class="pdp__shipping" aria-live="polite"></p><p class="pdp__monthly-ship" aria-live="polite" hidden></p><div class="pdp__buy"><div class="qty qty--lg"><button type="button" data-qty-step="-1" aria-label="Decrease">−</button><span data-qty-val>1</span><button type="button" data-qty-step="1" aria-label="Increase">+</button></div><button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">ADD TO BAG</button></div><ul class="sample-trust"><li>Ships in 1 business day from Fort Myers, FL</li><li>Questions? Call or text 401-217-9740</li><li>Not for you? Email us within 30 days for a refund.</li></ul></div>') +
+       (isSample ? '' : '<div class="pdp__details"><ul class="pdp__chips">' + chips(p).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p class="pdp__desc">' + p.desc + '</p><div class="pdp__keys">' + keys.map(function (k) { return '<div class="pdp__key"><b>' + esc(k.a) + '</b><span>' + esc(k.n) + '</span></div>'; }).join('') + '</div><a class="pdp__more" href="#inside">See the full panel ↓</a></div>') +
+       (isSample ? '<div class="pdp__buy"><button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">ADD TO BAG</button></div><ul class="sample-trust"><li>Ships in 1 business day from Fort Myers, FL</li><li>Questions? Call or text 401-217-9740</li><li>Not for you? Email us within 30 days for a refund.</li></ul>' : '<ul class="pdp__perks"><li>Dissolves in ~15 seconds</li><li>No water needed</li><li>' + (sku === 'stack' ? '4 boxes · 120 strips' : p.strips + ' strips per box') + '</li></ul>') + '</div></div></div>';
     /* inside your strip */
     if (!isB) {
       html += '<section class="psec psec--tint" id="inside"><div class="container"><div class="psec__head"><div><p class="eyebrow">Inside your strip</p><h2 class="display">What’s in ' + esc(p.name) + '</h2></div><p>' + esc(p.inside) + '</p></div>' +
@@ -401,7 +406,7 @@
         '<div class="facts-note"><h3>Read the label with us</h3><p>Every amount above is printed on the box. We list actives in plain numbers so you know exactly what you are choosing — nothing hidden in a blend.</p><ul>' + p.benefits.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div></div></section>';
       html += '<section class="psec psec--tint"><div class="container"><div class="psec__head"><div><p class="eyebrow">The rest of the strip</p><h2 class="display">Other ingredients, explained</h2></div><p>The supporting ingredients that form, sweeten, flavor and stabilize a strip — and why each one is there.</p></div><ul class="oth">' + otherHTML(p) + '</ul></div></section>';
     } else {
-      html += '<section class="psec psec--tint" id="inside"><div class="container"><div class="psec__head"><div><p class="eyebrow">' + (isSample ? 'Sample size' : 'What’s in the box') + '</p><h2 class="display">' + (isSample ? '4 strips to try DOCO' : p.includes.length + ' formulas, one box') + '</h2></div><p>' + esc(p.inside) + (isSample ? '' : ' Bundles are shopping options, not directions to use products together.') + '</p></div>' +
+       html += '<section class="psec psec--tint" id="inside"><div class="container"><div class="psec__head"><div><p class="eyebrow">' + (isSample ? 'Sample size' : 'What’s in the box') + '</p><h2 class="display">' + (isSample ? '4 strips to try DOCO' : sku === 'stack' ? '4 formulas, 4 boxes' : p.includes.length + ' formulas, one box') + '</h2></div><p>' + esc(p.inside) + '</p></div>' +
         '<div class="bundle-inc">' + p.includes.map(function (s) { var q = P[s]; return '<div class="inc" style="--c:' + q.color + '"><img src="' + q.pouch + '" alt="" loading="lazy"><div><b>' + esc(q.name) + '</b><span>' + q.ingredients.slice(0, 3).map(function (r) { return r[0] + ' ' + r[1]; }).join(' · ') + '</span><a href="/product?sku=' + s + '">Full panel →</a></div></div>'; }).join('') + '</div></div></section>';
       html += '<section class="psec"><div class="container"><div class="psec__head"><div><p class="eyebrow">Supplement facts</p><h2 class="display">Every panel, side by side</h2></div><p>Each formula’s full label, exactly as printed on its box.</p></div>' + (isSample ? '<details class="sample-facts"><summary>See full ingredient panels</summary>' : '') + '<div class="facts-grid">' + p.includes.map(function (s) { return '<div style="--c:' + P[s].color + '"><p class="eyebrow" style="margin-bottom:8px">' + esc(P[s].name) + '</p>' + factsHTML(P[s]) + '</div>'; }).join('') + '</div>' + (isSample ? '</details>' : '') + '</div></section>';
     }
@@ -410,10 +415,10 @@
     /* why a strip */
     html += '<section class="psec psec--dark"><div class="container"><div class="psec__head"><div><p class="eyebrow eyebrow--light">Why a strip</p><h2 class="display display--light">Built to actually get taken</h2></div><p>The best formula is the one you keep using. A strip removes every excuse.</p></div><ul class="whystrip"><li><b>~15s</b><span>Dissolves on the tongue in seconds — no glass of water, nothing to swallow.</span></li><li><b>30 strips</b><span>A whole box fits a pocket, a gym bag, a carry-on. No bottles rattling around.</span></li><li><b>1 strip</b><span>One labeled dose per strip. No scoops, no guessing.</span></li></ul></div></section>';
     /* pair it & save */
-    function chips(p) { var out = [], seen = {}; function add(c) { var k = String(c).toLowerCase().replace(/\s*flavor$/, ''); if (!c || seen[k]) return; seen[k] = 1; out.push(c); } if (p.flavor) add(p.flavor + ' flavor'); add(p.strips + ' strips'); p.pills.forEach(function (x) { if (!/^\d+ strips$/i.test(x)) add(x); }); return out; }
+     function chips(p) { var out = [], seen = {}; function add(c) { var k = String(c).toLowerCase().replace(/\s*flavor$/, ''); if (!c || seen[k]) return; seen[k] = 1; out.push(c); } if (p.flavor) add(p === P.sport ? 'Strawberry + Mint' : p.flavor + ' flavor'); add(p.strips + ' strips'); p.pills.forEach(function (x) { if (!/^\d+ strips$/i.test(x) && !(p === P.sport && x === 'Strawberry-mint')) add(x); }); return out; }
     function dealHTML(s, k) { var d = P[s], full = d.includes.length * P.multi.price; return '<a class="deal" href="/product?sku=' + s + '" style="--c:' + d.color + '"><span class="deal__save">Save ' + money(full - d.price) + '</span><div class="deal__media"><img src="' + d.pouch + '" alt="" loading="lazy"></div><div><p class="deal__k">' + esc(k) + '</p><h3>' + esc(d.name) + '</h3><p class="deal__inc">' + d.includes.map(function (x) { return P[x].name; }).join(' + ') + ' · ' + d.strips + ' strips</p><div class="deal__price"><b>' + money(d.price) + '</b><s>' + money(full) + '</s><small>or ' + money(d.sub) + '/mo subscribed</small></div><span class="btn btn--chip">View the deal →</span></div></a>'; }
     var dealList = sku === 'stack' ? [['duo-domore', 'Prefer a pair?'], ['duo-relax', 'Prefer a pair?']] : isB ? [[sku === 'duo-domore' ? 'duo-relax' : 'duo-domore', 'The other pair'], ['stack', 'Go all in']] : [[(sku === 'multi' || sku === 'sport') ? 'duo-domore' : 'duo-relax', 'Pairs with ' + esc(p.name)], ['stack', 'Best value']];
-     if (!isSample) html += '<section class="psec"><div class="container"><div class="psec__head"><div><p class="eyebrow">Combo deals</p><h2 class="display">Pair it &amp; save</h2></div><p>Matched pairs come at a duo price. All four together is the Variety Pack — the best value in the lineup. Bundles are shopping options, not directions to use products together.</p></div><div class="deals">' + dealList.map(function (d) { return dealHTML(d[0], d[1]); }).join('') + '</div></div></section>';
+     if (!isSample) html += '<section class="psec"><div class="container"><div class="psec__head"><div><p class="eyebrow">Combo deals</p><h2 class="display">Pair it &amp; save</h2></div><p>Matched pairs come at a duo price. All four together is the Variety Pack — the best value in the lineup.</p></div><div class="deals">' + dealList.map(function (d) { return dealHTML(d[0], d[1]); }).join('') + '</div></div></section>';
     /* compare the four */
     var F = ['multi', 'sport', 'calm', 'sleep'], cur = isB ? p.includes : [sku];
     function cell(s, v) { return '<td' + (cur.indexOf(s) > -1 ? ' class="is-cur"' : '') + '>' + v + '</td>'; }
@@ -426,19 +431,63 @@
       '<tr><td>Price</td>' + F.map(function (s) { return cell(s, '<b>' + money(P[s].price) + '</b> · ' + P[s].strips + ' strips<br><a href="/product?sku=' + s + '">' + (cur.indexOf(s) > -1 && !isB ? 'This page' : 'View') + ' →</a>'); }).join('') + '</tr></tbody></table></div></div></section>';
     /* good to know */
     var faqs = isB ? [].concat.apply([], p.includes.map(function (s) { return PFAQ[s].slice(0, 1); })) : PFAQ[sku];
-     html += '<section class="psec psec--tint"><div class="container pfaq"><div><p class="eyebrow">Good to know</p><h2 class="display" style="font-size:clamp(1.9rem,3.6vw,3rem)">Questions about ' + esc(p.name) + '</h2></div><div class="faq__list">' + faqs.map(function (f) { return '<details class="qa"><summary>' + f[0] + '<span class="qa__ic"></span></summary><p>' + f[1] + '</p></details>'; }).join('') + '<details class="qa"><summary>Can I combine it with other DOCO formulas?<span class="qa__ic"></span></summary><p>Check each label and ask a health professional before combining supplements or medications.</p></details></div></div></section>';
+      html += '<section class="psec psec--tint"><div class="container pfaq"><div><p class="eyebrow">Good to know</p><h2 class="display" style="font-size:clamp(1.9rem,3.6vw,3rem)">Questions about ' + esc(p.name) + '</h2></div><div class="faq__list">' + faqs.map(function (f) { return '<details class="qa"><summary>' + f[0] + '<span class="qa__ic"></span></summary><p>' + f[1] + '</p></details>'; }).join('') + '<details class="qa"><summary>Can I combine it with other DOCO formulas?<span class="qa__ic"></span></summary><p>Check each label and ask a health professional before combining supplements or medications.</p></details></div></div></section>';
+     if (sku === 'sport') html += '<section class="pdp-creator"><div class="container"><p class="eyebrow">From our creators</p><figure class="pdp-creator__card"><blockquote>Gotten me through my day a thousand percent.</blockquote><figcaption>DOCO creator partner</figcaption></figure><p class="pdp-creator__disclaimer">Creators received DOCO product. Individual experiences vary.</p></div></section>';
     pdp.innerHTML = html;
+    if (!isSample) {
+      var supporting = document.createElement('div');
+      supporting.className = 'container pdp__supporting';
+      var details = $('.pdp__details', pdp), perks = $('.pdp__perks', pdp);
+      if (details) supporting.appendChild(details);
+      if (perks) supporting.appendChild(perks);
+      $('.pdp__hero', pdp).appendChild(supporting);
+    }
     initModes(pdp);
-     var bar = document.createElement('div'); bar.className = 'pdp__sticky' + (isSample ? ' pdp__sticky--sample is-on' : ''); bar.innerHTML = '<img src="' + p.pouch + '" alt=""><div><b>' + esc(p.name) + '</b><small>' + (isSample ? '$11.99 · free shipping' : money(p.price) + ' · ' + p.strips + ' strips') + '</small></div><button type="button" class="btn btn--solid btn--sm" data-add="' + sku + '">' + (isSample ? 'ADD TO BAG' : 'Add to bag') + '</button>'; document.body.appendChild(bar);
+      var bar = document.createElement('div'); bar.className = 'pdp__sticky' + (isSample ? ' pdp__sticky--sample is-on' : ' pdp__sticky--purchase'); bar.innerHTML = '<img src="' + p.pouch + '" alt=""><div><b>' + esc(p.name) + '</b>' + (isSample ? '<small>$11.99 · free shipping</small>' : '<small class="pdp__sticky-price">' + money(p.price) + ' · ' + p.strips + ' strips</small>') + '</div><button type="button" class="btn btn--solid btn--sm" data-add="' + sku + '"' + (isSample ? '' : ' data-mode="once" data-qty="1"') + '>' + (isSample ? 'ADD TO BAG' : 'ADD TO BAG') + '</button>'; document.body.appendChild(bar);
+     function updatePdpPurchase() {
+       if (isSample) return;
+       var mode = pdp.dataset.mode || 'once', qty = Math.max(1, +(pdp.dataset.qty || 1));
+       var unit = mode === 'sub' ? p.sub : p.price;
+       var current = Math.round(unit * 100) * qty;
+       var cartInitial = shippingSubtotal(), cartRecurring = cart.reduce(function (sum, line) { return sum + (line.mode === 'sub' && line.sku !== 'sample' ? Math.round(linePrice(line) * 100) * line.qty : 0); }, 0);
+       var checkoutEligible = cartInitial + current;
+       var recurringEligible = cartRecurring + (mode === 'sub' ? current : 0);
+       var threshold = FREE_SHIP * 100;
+       var shippingEl = $('.pdp__shipping', pdp), monthlyEl = $('.pdp__monthly-ship', pdp);
+       if (checkoutEligible > threshold) shippingEl.textContent = 'Free US shipping';
+       else if (p.kind === 'formula' && qty === 1 && !(cartInitial > 0)) shippingEl.textContent = '$5.99 shipping · add a second box for free shipping';
+       else shippingEl.textContent = '$5.99 shipping · free on orders over $45';
+       if (mode === 'sub') {
+         monthlyEl.hidden = false;
+         monthlyEl.textContent = recurringEligible > threshold
+           ? 'Monthly shipment qualifies for free US shipping.'
+           : 'Monthly shipment shipping: $5.99 unless its non-sample product subtotal is over $45.';
+       } else monthlyEl.hidden = true;
+       var sticky = $('.pdp__sticky-price', bar), stickyButton = $('[data-add]', bar);
+       var boxCount = qty * (isB ? p.includes.length : 1);
+       sticky.textContent = money(unit * qty) + (mode === 'sub' ? '/mo' : '') + ' · ' + boxCount + (boxCount === 1 ? ' box' : ' boxes');
+       stickyButton.dataset.mode = mode; stickyButton.dataset.qty = String(qty);
+     }
+     if (!isSample) {
+       updatePdpPurchase();
+       pdp.addEventListener('click', function (event) {
+         if (event.target.closest('.mode__opt') || event.target.closest('[data-qty-step]')) updatePdpPurchase();
+       });
+       document.addEventListener('click', function (event) {
+         if (event.target.closest('[data-add], [data-line-qty], [data-rm]')) {
+           setTimeout(updatePdpPurchase, 0);
+         }
+       });
+     }
     var buyBox = $('.pdp__buy', pdp); if (!isSample && buyBox && 'IntersectionObserver' in window) { new IntersectionObserver(function (es) { bar.classList.toggle('is-on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(buyBox); }
     pdp.addEventListener('click', function (e) { var t = e.target.closest('[data-thumb]'); if (!t) return; var st = t.dataset.thumb === 'stage', m = $('#pdpMain'), bl = $('#pdpBlur'); $('#pdpStage').hidden = !st; m.hidden = st; bl.hidden = st; if (!st) { m.src = t.dataset.thumb; bl.src = t.dataset.thumb; } $$('[data-thumb]', pdp).forEach(function (x) { x.classList.toggle('is-on', x === t); }); });
-    var rel = $('[data-related]'); if (rel) { var list = ORDER.filter(function (s) { return s !== sku; }); if (p.kind === 'bundle') list = p.includes.concat(list.filter(function (s) { return p.includes.indexOf(s) < 0; })); rel.innerHTML = list.slice(0, 3).map(cardHTML).join(''); }
+     var rel = $('[data-related]'); if (rel) { var list = sku === 'stack' ? ['sample'] : ORDER.filter(function (s) { return s !== sku; }); if (p.kind === 'bundle' && sku !== 'stack') list = p.includes.concat(list.filter(function (s) { return p.includes.indexOf(s) < 0; })); rel.innerHTML = list.slice(0, sku === 'stack' ? 1 : 3).map(function (item) { return cardHTML(item, sku === 'stack' ? 'Gift one to a friend' : ''); }).join(''); if (sku === 'stack') { var relatedGrid = rel.closest('.pdp__related'); if (relatedGrid) { var title = $('.lineup__head .display', relatedGrid); if (title) title.innerHTML = 'A little something <span class="accent">extra.</span>'; var allLink = $('.lineup__head .btn', relatedGrid); if (allLink) allLink.hidden = true; } rel.classList.add('pgrid--gift'); } }
   }
 
   /* ---------- global clicks ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-add]');
-    if (t) { e.preventDefault(); var card = t.closest('[data-sku]') || (t.closest('.pdp__sticky') && $('#pdp')); addToCart(t.dataset.add, t.dataset.mode || (card && card.dataset.mode) || 'once', +((card && card.dataset.qty) || 1));
+    if (t) { e.preventDefault(); var card = t.closest('[data-sku]') || (t.closest('.pdp__sticky') && $('#pdp')); addToCart(t.dataset.add, t.dataset.mode || (card && card.dataset.mode) || 'once', +(t.dataset.qty || (card && card.dataset.qty) || 1));
       t.classList.add('is-added'); var orig = t.innerHTML; t.innerHTML = 'Added ✓'; setTimeout(function () { t.innerHTML = orig; t.classList.remove('is-added'); }, 1400); return; }
     if (e.target.closest('[data-bag-open]')) { e.preventDefault(); closeDrawer(); openBag(); return; }
     if (e.target.closest('[data-bag-close]')) { e.preventDefault(); closeBag(); return; }
