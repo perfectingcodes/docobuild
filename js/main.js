@@ -8,6 +8,8 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var money = function (n) { return '$' + n.toFixed(2); };
+  // The footer must work even while checkout readiness is still loading.
+  bindNewsletter();
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CFG = window.DOCO_COMMERCE || {};
   var commerce = { enabled: false, testMode: false };
@@ -22,9 +24,12 @@
     notice = document.createElement('p'); notice.className = 'launch-notice';
     document.body.prepend(notice);
   }
-  notice.textContent = COMMERCE_ENABLED
-    ? (commerce.testMode ? 'Test store — no real payments. Use Stripe test cards only.' : 'US shipping $5.99 · Free on orders over $45 · Secure Stripe checkout')
-    : 'Checkout is currently unavailable. Browse the collection or contact us.';
+  var currentSku = new URLSearchParams(location.search).get('sku');
+  notice.textContent = currentSku === 'sample'
+    ? 'Free US shipping on Sample Packs · $5.99 on other orders under $45'
+    : COMMERCE_ENABLED
+      ? (commerce.testMode ? 'Test store — no real payments. Use Stripe test cards only.' : 'US shipping $5.99 · Free on orders over $45 · Secure Stripe checkout')
+      : 'Checkout is currently unavailable. Browse the collection or contact us.';
   if (COMMERCE_ENABLED) {
     var actions = $('.site-header__actions');
     if ($('#cartBtn')) $('#cartBtn').hidden = false;
@@ -370,26 +375,23 @@
   var pdp = $('#pdp');
   if (pdp) {
     var sku = (new URLSearchParams(location.search).get('sku') || 'multi'); if (ORDER.indexOf(sku) < 0) sku = 'multi';
-    var p = P[sku], isB = p.kind === 'bundle'; document.title = 'DOCO ' + p.name + ' Strips — ' + money(p.price) + ' · ' + p.strips + ' strips'; seoProduct(sku, p);
+    var p = P[sku], isB = p.kind === 'bundle', isSample = sku === 'sample'; document.title = 'DOCO ' + p.name + ' Strips — ' + money(p.price) + ' · ' + p.strips + ' strips'; seoProduct(sku, p);
     if (window.docoMeta) window.docoMeta('ViewContent', { content_ids: [sku], content_type: 'product', value: p.price, currency: 'USD' });
-    pdp.style.setProperty('--c', p.color); pdp.dataset.sku = sku;
-    var keys = sku === 'sample' ? [{ a: 4, n: 'strips' }, { a: '$11.99', n: 'per pack' }, { a: 'One-time', n: 'purchase' }] : isB ? [{ a: p.includes.length, n: 'formulas' }, { a: p.strips, n: 'strips' }, { a: 'Save ' + money(p.includes.length * P.multi.price - p.price), n: 'vs. singles' }] : p.ingredients.slice(0, 3).map(function (r) { return { a: r[1], n: r[0] }; });
+    pdp.style.setProperty('--c', p.color); pdp.dataset.sku = sku; pdp.classList.toggle('pdp--sample', isSample);
+    var keys = isSample ? [] : isB ? [{ a: p.includes.length, n: 'formulas' }, { a: p.strips, n: 'strips' }, { a: 'Save ' + money(p.includes.length * P.multi.price - p.price), n: 'vs. singles' }] : p.ingredients.slice(0, 3).map(function (r) { return { a: r[1], n: r[0] }; });
     var first = isB ? P[p.includes[0]] : p, timing = TIMING[isB ? p.includes[0] : sku];
     var html =
       '<div class="pdp__hero"><div class="container pdp__crumbs"><a href="/">Home</a> / <a href="/shop">Shop</a> / <span>' + esc(p.name) + '</span></div>' +
       '<div class="container pdp__grid"><div class="pdp__gallery"><div class="pdp__main"><div class="pstage' + (isB ? ' pstage--bundle' : '') + '" id="pdpStage"><div class="pstage__pattern"></div><img class="pstage__pouch" src="' + p.pouch + '" alt="' + esc(p.name) + '">' + (p.strip ? '<img class="pstage__strip" src="' + p.strip + '" alt="">' : '') +
       keys.map(function (k, i) { return '<span class="pstage__key pstage__key--' + (i + 1) + '"><b>' + esc(k.a) + '</b><span>' + esc(k.n) + '</span></span>'; }).join('') + '</div><img class="pdp__blur" id="pdpBlur" src="' + p.gallery[0] + '" alt="" hidden><img id="pdpMain" src="' + p.gallery[0] + '" alt="' + esc(p.name) + '" hidden></div>' +
       '<div class="pdp__thumbs"><button type="button" class="is-on is-stage" data-thumb="stage" aria-label="Product"><img src="' + p.pouch + '" alt=""></button>' + p.gallery.map(function (g, i) { return '<button type="button" data-thumb="' + g + '" aria-label="Image ' + (i + 2) + '"><img src="' + g + '" alt=""></button>'; }).join('') + '</div></div>' +
-      '<div class="pdp__info"><p class="eyebrow">' + esc(p.eyebrow) + '</p><h1 class="display">' + esc(p.name) + '</h1><p class="serif-accent">' + esc(p.tag) + '</p>' +
-      '<ul class="pdp__chips">' + chips(p).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-      '<p class="pdp__desc"><b>' + money(p.price) + '</b>' + (sku === 'sample' ? ' - Free US shipping' : ' USD · US shipping only') + '</p>' +
-      '<p class="pdp__desc">' + p.desc + '</p>' +
-      '<div class="pdp__keys">' + keys.map(function (k) { return '<div class="pdp__key"><b>' + esc(k.a) + '</b><span>' + esc(k.n) + '</span></div>'; }).join('') + '</div>' +
-      '<a class="pdp__more" href="#inside">See the full panel ↓</a>' +
-      '<div class="mode mode--light" role="radiogroup" aria-label="Purchase option" style="margin-top:18px"><button type="button" class="mode__opt is-on" data-mode="once" role="radio">One-time <b>' + money(p.price) + '</b></button>' + (p.sub == null ? '' : '<button type="button" class="mode__opt" data-mode="sub" role="radio">Subscribe &amp; save <b>' + money(p.sub) + '/mo</b></button>') + '</div>' +
-      '<div class="pdp__buy"><div class="qty qty--lg"><button type="button" data-qty-step="-1" aria-label="Decrease">−</button><span data-qty-val>1</span><button type="button" data-qty-step="1" aria-label="Increase">+</button></div>' +
-      '<button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">Add to bag — <span data-price></span></button></div>' +
-      '<ul class="pdp__perks"><li>Dissolves in ~15 seconds</li><li>No water needed</li><li>' + p.strips + ' strips per box</li></ul></div></div></div>';
+       '<div class="pdp__info"><p class="eyebrow">' + esc(p.eyebrow) + '</p><h1 class="display">' + esc(p.name) + '</h1>' + (isSample ? '' : '<p class="serif-accent">' + esc(p.tag) + '</p>') +
+       (isSample ? '<p class="pdp__desc sample-price"><b>$11.99</b> · free shipping</p><p class="sample-inventory">1 strip of each: Multivitamin, Sports Energy, Calm + Stress, Sleep</p>' : '<ul class="pdp__chips">' + chips(p).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p class="pdp__desc"><b>' + money(p.price) + '</b> USD · US shipping only</p><p class="pdp__desc">' + p.desc + '</p>') +
+       (isSample ? '' : '<div class="pdp__keys">' + keys.map(function (k) { return '<div class="pdp__key"><b>' + esc(k.a) + '</b><span>' + esc(k.n) + '</span></div>'; }).join('') + '</div><a class="pdp__more" href="#inside">See the full panel ↓</a>') +
+       (isSample ? '' : '<div class="mode mode--light" role="radiogroup" aria-label="Purchase option" style="margin-top:18px"><button type="button" class="mode__opt is-on" data-mode="once" role="radio">One-time <b>' + money(p.price) + '</b></button>' + (p.sub == null ? '' : '<button type="button" class="mode__opt" data-mode="sub" role="radio">Subscribe &amp; save <b>' + money(p.sub) + '/mo</b></button>') + '</div>') +
+       '<div class="pdp__buy">' + (isSample ? '' : '<div class="qty qty--lg"><button type="button" data-qty-step="-1" aria-label="Decrease">−</button><span data-qty-val>1</span><button type="button" data-qty-step="1" aria-label="Increase">+</button></div>') +
+       '<button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">' + (isSample ? 'ADD TO BAG' : 'Add to bag — <span data-price></span>') + '</button></div>' +
+       (isSample ? '<ul class="sample-trust"><li>Ships in 1 business day from Fort Myers, FL</li><li>Questions? Call or text 401-217-9740</li><li>Not for you? Email us within 30 days for a refund.</li></ul>' : '<ul class="pdp__perks"><li>Dissolves in ~15 seconds</li><li>No water needed</li><li>' + p.strips + ' strips per box</li></ul>') + '</div></div></div>';
     /* inside your strip */
     if (!isB) {
       html += '<section class="psec psec--tint" id="inside"><div class="container"><div class="psec__head"><div><p class="eyebrow">Inside your strip</p><h2 class="display">What’s in ' + esc(p.name) + '</h2></div><p>' + esc(p.inside) + '</p></div>' +
@@ -399,9 +401,9 @@
         '<div class="facts-note"><h3>Read the label with us</h3><p>Every amount above is printed on the box. We list actives in plain numbers so you know exactly what you are choosing — nothing hidden in a blend.</p><ul>' + p.benefits.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div></div></section>';
       html += '<section class="psec psec--tint"><div class="container"><div class="psec__head"><div><p class="eyebrow">The rest of the strip</p><h2 class="display">Other ingredients, explained</h2></div><p>The supporting ingredients that form, sweeten, flavor and stabilize a strip — and why each one is there.</p></div><ul class="oth">' + otherHTML(p) + '</ul></div></section>';
     } else {
-      html += '<section class="psec psec--tint" id="inside"><div class="container"><div class="psec__head"><div><p class="eyebrow">' + (sku === 'sample' ? 'Sample size' : 'What’s in the box') + '</p><h2 class="display">' + (sku === 'sample' ? '4 strips to try DOCO' : p.includes.length + ' formulas, one box') + '</h2></div><p>' + esc(p.inside) + ' Bundles are shopping options, not directions to use products together.</p></div>' +
+      html += '<section class="psec psec--tint" id="inside"><div class="container"><div class="psec__head"><div><p class="eyebrow">' + (isSample ? 'Sample size' : 'What’s in the box') + '</p><h2 class="display">' + (isSample ? '4 strips to try DOCO' : p.includes.length + ' formulas, one box') + '</h2></div><p>' + esc(p.inside) + (isSample ? '' : ' Bundles are shopping options, not directions to use products together.') + '</p></div>' +
         '<div class="bundle-inc">' + p.includes.map(function (s) { var q = P[s]; return '<div class="inc" style="--c:' + q.color + '"><img src="' + q.pouch + '" alt="" loading="lazy"><div><b>' + esc(q.name) + '</b><span>' + q.ingredients.slice(0, 3).map(function (r) { return r[0] + ' ' + r[1]; }).join(' · ') + '</span><a href="/product?sku=' + s + '">Full panel →</a></div></div>'; }).join('') + '</div></div></section>';
-      html += '<section class="psec"><div class="container"><div class="psec__head"><div><p class="eyebrow">Supplement facts</p><h2 class="display">Every panel, side by side</h2></div><p>Each formula’s full label, exactly as printed on its box.</p></div><div class="facts-grid">' + p.includes.map(function (s) { return '<div style="--c:' + P[s].color + '"><p class="eyebrow" style="margin-bottom:8px">' + esc(P[s].name) + '</p>' + factsHTML(P[s]) + '</div>'; }).join('') + '</div></div></section>';
+      html += '<section class="psec"><div class="container"><div class="psec__head"><div><p class="eyebrow">Supplement facts</p><h2 class="display">Every panel, side by side</h2></div><p>Each formula’s full label, exactly as printed on its box.</p></div>' + (isSample ? '<details class="sample-facts"><summary>See full ingredient panels</summary>' : '') + '<div class="facts-grid">' + p.includes.map(function (s) { return '<div style="--c:' + P[s].color + '"><p class="eyebrow" style="margin-bottom:8px">' + esc(P[s].name) + '</p>' + factsHTML(P[s]) + '</div>'; }).join('') + '</div>' + (isSample ? '</details>' : '') + '</div></section>';
     }
     /* when & how */
     html += '<section class="psec"><div class="container when"><div class="when__tile"><p class="eyebrow">When to take it</p><h3>' + esc(timing.when) + '</h3><p>' + timing.how + '</p><p class="ingr__meta">Ask a health professional before starting a supplement if pregnant, nursing, taking medication, or managing a health condition. Use only as directed on the box.</p></div><div><div class="psec__head" style="margin-bottom:18px"><div><p class="eyebrow">How to take it</p><h2 class="display">Peel. Place. Go.</h2></div></div>' + howHTML() + '</div></div></section>';
@@ -411,7 +413,7 @@
     function chips(p) { var out = [], seen = {}; function add(c) { var k = String(c).toLowerCase().replace(/\s*flavor$/, ''); if (!c || seen[k]) return; seen[k] = 1; out.push(c); } if (p.flavor) add(p.flavor + ' flavor'); add(p.strips + ' strips'); p.pills.forEach(function (x) { if (!/^\d+ strips$/i.test(x)) add(x); }); return out; }
     function dealHTML(s, k) { var d = P[s], full = d.includes.length * P.multi.price; return '<a class="deal" href="/product?sku=' + s + '" style="--c:' + d.color + '"><span class="deal__save">Save ' + money(full - d.price) + '</span><div class="deal__media"><img src="' + d.pouch + '" alt="" loading="lazy"></div><div><p class="deal__k">' + esc(k) + '</p><h3>' + esc(d.name) + '</h3><p class="deal__inc">' + d.includes.map(function (x) { return P[x].name; }).join(' + ') + ' · ' + d.strips + ' strips</p><div class="deal__price"><b>' + money(d.price) + '</b><s>' + money(full) + '</s><small>or ' + money(d.sub) + '/mo subscribed</small></div><span class="btn btn--chip">View the deal →</span></div></a>'; }
     var dealList = sku === 'stack' ? [['duo-domore', 'Prefer a pair?'], ['duo-relax', 'Prefer a pair?']] : isB ? [[sku === 'duo-domore' ? 'duo-relax' : 'duo-domore', 'The other pair'], ['stack', 'Go all in']] : [[(sku === 'multi' || sku === 'sport') ? 'duo-domore' : 'duo-relax', 'Pairs with ' + esc(p.name)], ['stack', 'Best value']];
-    html += '<section class="psec"><div class="container"><div class="psec__head"><div><p class="eyebrow">Combo deals</p><h2 class="display">Pair it &amp; save</h2></div><p>Matched pairs come at a duo price. All four together is the Variety Pack — the best value in the lineup. Bundles are shopping options, not directions to use products together.</p></div><div class="deals">' + dealList.map(function (d) { return dealHTML(d[0], d[1]); }).join('') + '</div></div></section>';
+     if (!isSample) html += '<section class="psec"><div class="container"><div class="psec__head"><div><p class="eyebrow">Combo deals</p><h2 class="display">Pair it &amp; save</h2></div><p>Matched pairs come at a duo price. All four together is the Variety Pack — the best value in the lineup. Bundles are shopping options, not directions to use products together.</p></div><div class="deals">' + dealList.map(function (d) { return dealHTML(d[0], d[1]); }).join('') + '</div></div></section>';
     /* compare the four */
     var F = ['multi', 'sport', 'calm', 'sleep'], cur = isB ? p.includes : [sku];
     function cell(s, v) { return '<td' + (cur.indexOf(s) > -1 ? ' class="is-cur"' : '') + '>' + v + '</td>'; }
@@ -424,11 +426,11 @@
       '<tr><td>Price</td>' + F.map(function (s) { return cell(s, '<b>' + money(P[s].price) + '</b> · ' + P[s].strips + ' strips<br><a href="/product?sku=' + s + '">' + (cur.indexOf(s) > -1 && !isB ? 'This page' : 'View') + ' →</a>'); }).join('') + '</tr></tbody></table></div></div></section>';
     /* good to know */
     var faqs = isB ? [].concat.apply([], p.includes.map(function (s) { return PFAQ[s].slice(0, 1); })) : PFAQ[sku];
-    html += '<section class="psec psec--tint"><div class="container pfaq"><div><p class="eyebrow">Good to know</p><h2 class="display" style="font-size:clamp(1.9rem,3.6vw,3rem)">Questions about ' + esc(p.name) + '</h2></div><div class="faq__list">' + faqs.map(function (f) { return '<details class="qa"><summary>' + f[0] + '<span class="qa__ic"></span></summary><p>' + f[1] + '</p></details>'; }).join('') + '<details class="qa"><summary>Can I combine it with other DOCO formulas?<span class="qa__ic"></span></summary><p>Check each label and ask a health professional before combining supplements or medications. Our bundles are shopping options, not directions to use products together.</p></details></div></div></section>';
+     html += '<section class="psec psec--tint"><div class="container pfaq"><div><p class="eyebrow">Good to know</p><h2 class="display" style="font-size:clamp(1.9rem,3.6vw,3rem)">Questions about ' + esc(p.name) + '</h2></div><div class="faq__list">' + faqs.map(function (f) { return '<details class="qa"><summary>' + f[0] + '<span class="qa__ic"></span></summary><p>' + f[1] + '</p></details>'; }).join('') + '<details class="qa"><summary>Can I combine it with other DOCO formulas?<span class="qa__ic"></span></summary><p>Check each label and ask a health professional before combining supplements or medications.</p></details></div></div></section>';
     pdp.innerHTML = html;
     initModes(pdp);
-    var bar = document.createElement('div'); bar.className = 'pdp__sticky'; bar.innerHTML = '<img src="' + p.pouch + '" alt=""><div><b>' + esc(p.name) + '</b><small>' + money(p.price) + ' · ' + p.strips + ' strips</small></div><button type="button" class="btn btn--solid btn--sm" data-add="' + sku + '">Add to bag</button>'; document.body.appendChild(bar);
-    var buyBox = $('.pdp__buy', pdp); if (buyBox && 'IntersectionObserver' in window) { new IntersectionObserver(function (es) { bar.classList.toggle('is-on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(buyBox); }
+     var bar = document.createElement('div'); bar.className = 'pdp__sticky' + (isSample ? ' pdp__sticky--sample is-on' : ''); bar.innerHTML = '<img src="' + p.pouch + '" alt=""><div><b>' + esc(p.name) + '</b><small>' + (isSample ? '$11.99 · free shipping' : money(p.price) + ' · ' + p.strips + ' strips') + '</small></div><button type="button" class="btn btn--solid btn--sm" data-add="' + sku + '">' + (isSample ? 'ADD TO BAG' : 'Add to bag') + '</button>'; document.body.appendChild(bar);
+    var buyBox = $('.pdp__buy', pdp); if (!isSample && buyBox && 'IntersectionObserver' in window) { new IntersectionObserver(function (es) { bar.classList.toggle('is-on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(buyBox); }
     pdp.addEventListener('click', function (e) { var t = e.target.closest('[data-thumb]'); if (!t) return; var st = t.dataset.thumb === 'stage', m = $('#pdpMain'), bl = $('#pdpBlur'); $('#pdpStage').hidden = !st; m.hidden = st; bl.hidden = st; if (!st) { m.src = t.dataset.thumb; bl.src = t.dataset.thumb; } $$('[data-thumb]', pdp).forEach(function (x) { x.classList.toggle('is-on', x === t); }); });
     var rel = $('[data-related]'); if (rel) { var list = ORDER.filter(function (s) { return s !== sku; }); if (p.kind === 'bundle') list = p.includes.concat(list.filter(function (s) { return p.includes.indexOf(s) < 0; })); rel.innerHTML = list.slice(0, 3).map(cardHTML).join(''); }
   }
@@ -637,6 +639,46 @@
     });
   })();
 
+  /* ---------- footer newsletter signup ---------- */
+  function bindNewsletter() {
+  $$('.signup__form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = $('input[type="email"]', form), status = $('.signup__status', form), button = $('button[type="submit"]', form), email = input.value.trim();
+      status.textContent = '';
+      status.classList.remove('is-error');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        status.textContent = 'Please enter a valid email address.';
+        status.classList.add('is-error');
+        input.focus();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'Submitting…';
+      fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (data) {
+            if (!r.ok || data.ok !== true) throw new Error(data.message || data.error || 'We couldn’t add you right now. Please try again.');
+            return data;
+          });
+        })
+        .then(function (data) {
+          status.textContent = data.message || 'Thanks for signing up.';
+          form.reset();
+          if (SID) track('email_signup', { source: 'footer' });
+        })
+        .catch(function (err) {
+          status.textContent = err.message || 'We couldn’t add you right now. Please try again.';
+          status.classList.add('is-error');
+        })
+        .finally(function () {
+          button.disabled = false;
+          button.textContent = 'Join the list';
+        });
+    });
+  });
+  }
+
   /* ---------- home: sticky conversion bar on phones ---------- */
   (function () {
     var hero = $('.hero'); if (!hero || !window.matchMedia('(max-width:700px)').matches) return;
@@ -685,15 +727,15 @@
   if ('IntersectionObserver' in window && reveals.length && !reduced) { var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }); reveals.forEach(function (el) { io.observe(el); }); }
   else reveals.forEach(function (el) { el.classList.add('in'); });
 
-  /* This launch is a product catalog, not a working store. Keep purchase
-     controls inaccessible until a real checkout and fulfillment flow exists. */
+  /* Keep purchase controls unavailable until checkout is ready. */
   function applyCatalogMode(root) {
     if (COMMERCE_ENABLED) return;
     $$('[data-add]', root).forEach(function (el) {
+      var sku = el.dataset.add;
       el.removeAttribute('data-add');
       el.disabled = true;
-      el.textContent = 'Launching soon';
-      el.setAttribute('aria-label', 'Orders are not open yet');
+      el.textContent = sku === 'sample' || el.closest('.pdp--sample') ? 'ADD TO BAG' : 'Temporarily unavailable';
+      el.setAttribute('aria-label', sku === 'sample' ? 'Add to bag; checkout is currently unavailable' : 'Temporarily unavailable');
     });
     $$('.mode, .qty, [data-bag-open], #bag, #bagScrim, #checkout', root).forEach(function (el) { el.remove(); });
   }

@@ -171,8 +171,12 @@
     <div class="footer__cta reveal">
       <div class="footer__bigwrap"><h2 class="footer__big">Do more.<br>Be more.</h2></div>
       <div class="signup">
-        <p class="signup__label">Questions about partnering? Email us.</p>
-        <div class="signup__row"><a class="btn btn--solid" href="mailto:joyce@docostrips.com?subject=Creator%20partnership">Email the team &rarr;</a></div>
+        <label class="signup__label" for="footer-email">Get 10% off your first box</label>
+        <form class="signup__form" novalidate>
+          <div class="signup__row"><input id="footer-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email" inputmode="email"><button type="submit" class="btn btn--solid">Join the list</button></div>
+          <p class="signup__status" aria-live="polite" role="status"></p>
+        </form>
+        <p><a href="mailto:joyce@docostrips.com?subject=Creator%20partnership">Questions about partnering? Email the team.</a></p>
       </div>
     </div>
     <div class="footer__links">

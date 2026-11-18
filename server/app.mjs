@@ -13,6 +13,7 @@ import { registerAdmin } from './admin.mjs';
 import { checkoutOrigin } from './checkout-origin.mjs';
 import { cleanUrls } from './clean-urls.mjs';
 import { createStudio } from './studio.mjs';
+import { registerNewsletter } from './newsletter.mjs';
 
 export const studio = createStudio({ pool, stripe });
 
@@ -132,6 +133,7 @@ app.get('/api/checkout-status', async (req, res, next) => {
       ...(paid ? { sessionId: session.id, amount_total: session.amount_total, currency: session.currency, content_ids: contentIds } : {}) });
   } catch (error) { next(error); }
 });
+registerNewsletter(app, { pool });
 registerAdmin(app, { pool, stripe, notify: studio.notify });
 studio.register(app);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));

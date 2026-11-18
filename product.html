@@ -36,8 +36,8 @@
 <!-- ===== TOP TICKER ===== -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker__track">
-    <span>Launching soon</span><i>✦</i><span>Absorbs in seconds</span><i>✦</i><span>Dissolves fast — no water</span><i>✦</i><span>Four clean formulas</span><i>✦</i><span>Do more. Be more.</span><i>✦</i>
-    <span>Launching soon</span><i>✦</i><span>Absorbs in seconds</span><i>✦</i><span>Dissolves fast — no water</span><i>✦</i><span>Four clean formulas</span><i>✦</i><span>Do more. Be more.</span><i>✦</i>
+    <span>Try the Sample Pack</span><i>✦</i><span>Absorbs in seconds</span><i>✦</i><span>Dissolves fast — no water</span><i>✦</i><span>Four clean formulas</span><i>✦</i><span>Do more. Be more.</span><i>✦</i>
+    <span>Try the Sample Pack</span><i>✦</i><span>Absorbs in seconds</span><i>✦</i><span>Dissolves fast — no water</span><i>✦</i><span>Four clean formulas</span><i>✦</i><span>Do more. Be more.</span><i>✦</i>
   </div>
 </div>
 
@@ -95,8 +95,11 @@
     <div class="footer__cta reveal">
       <h2 class="footer__big">Do more.<br>Be more.</h2>
       <div class="signup">
-        <p class="signup__label">Want launch updates? Email us and we&rsquo;ll keep you posted.</p>
-        <div class="signup__row"><a class="btn btn--solid" href="mailto:joyce@docostrips.com?subject=DOCO%20launch%20updates">Email for launch updates →</a></div>
+        <label class="signup__label" for="footer-email">Get 10% off your first box</label>
+        <form class="signup__form" novalidate>
+          <div class="signup__row"><input id="footer-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email" inputmode="email"><button type="submit" class="btn btn--solid">Join the list</button></div>
+          <p class="signup__status" aria-live="polite" role="status"></p>
+        </form>
       </div>
     </div>
     <div class="footer__links">
