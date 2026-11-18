@@ -29,7 +29,7 @@ try {
     }
     await expect(page.locator('.pdp__sticky--purchase')).toBeInViewport();
     await expect(page.locator('.pdp__sticky-price')).toContainText(sku === 'stack' ? '4 boxes' : sku.startsWith('duo') ? '2 boxes' : '1 box');
-    await expect(page.locator('.pdp__shipping')).toHaveText(sku === 'stack' ? 'Free US shipping' : sku.startsWith('duo') ? '$5.99 shipping · free on orders over $45' : '$5.99 shipping · add a second box for free shipping');
+    await expect(page.locator('.pdp__shipping')).toHaveText(sku === 'stack' || sku.startsWith('duo') ? 'Free US shipping' : '$5.99 shipping · add a second box for free shipping');
     await expect(page.locator('.pdp__renewal')).toHaveText('Renews monthly until canceled · cancel anytime from Manage subscriptions.');
     await expect(page.locator('.pdp__renewal a')).toHaveAttribute('href', /^https:\/\/billing\.stripe\.com\//);
     await expect(page.locator('.pdp__info .sample-trust li')).toHaveText([
@@ -63,6 +63,11 @@ try {
       await expect(page.locator('.pdp-creator')).toContainText('From our creators');
       await expect(page.locator('.pdp-creator blockquote')).toHaveText('Gotten me through my day a thousand percent.');
       await expect(page.locator('.pdp-creator figcaption')).toHaveText('DOCO creator partner');
+      await expect(page.locator('.pdp-creator__disclaimer')).toHaveText('Creators received DOCO product. Individual experiences vary.');
+    } else if (sku === 'sleep') {
+      await expect(page.locator('.pdp-creator')).toContainText('From our creators');
+      await expect(page.locator('.pdp-creator blockquote')).toHaveText('Woke up without feeling groggy.');
+      await expect(page.locator('.pdp-creator figcaption')).toHaveText('Jessica, DOCO creator partner');
       await expect(page.locator('.pdp-creator__disclaimer')).toHaveText('Creators received DOCO product. Individual experiences vary.');
     } else await expect(page.locator('.pdp-creator')).toHaveCount(0);
     await page.locator('.pdp__info [data-mode="sub"]').click();

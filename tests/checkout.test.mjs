@@ -20,12 +20,17 @@ test('combines duplicate lines and ignores browser pricing', () => {
     { sku: 'multi', mode: 'once', qty: 2 },
   ]), [{ sku: 'multi', mode: 'once', qty: 3 }]);
 });
-test('shipping is strictly free only over $45', () => {
-  assert.equal(shippingForSubtotal(4499), 599);
-  assert.equal(shippingForSubtotal(4500), 599);
+test('shipping is free at $44.99 and up, with paid shipping below', () => {
+  assert.equal(shippingForSubtotal(4498), 599);
+  assert.equal(shippingForSubtotal(4499), 0);
+  assert.equal(shippingForSubtotal(4500), 0);
   assert.equal(shippingForSubtotal(4501), 0);
   assert.equal(cartTotals([{ sku: 'multi', mode: 'once', qty: 1 }]).firstShipping, 599);
-  assert.equal(cartTotals([{ sku: 'duo-domore', mode: 'once', qty: 1 }]).firstShipping, 599);
+  for (const sku of ['duo-domore', 'duo-relax']) {
+    assert.equal(cartTotals([{ sku, mode: 'once', qty: 1 }]).firstShipping, 0);
+    assert.equal(buildCheckout([{ sku, mode: 'once', qty: 1 }], prices, urls).line_items.length, 1);
+    assert.equal(cartTotals([{ sku, mode: 'sub', qty: 1 }]).monthlyShipping, 599);
+  }
   assert.equal(cartTotals([{ sku: 'multi', mode: 'once', qty: 2 }]).firstShipping, 0);
 });
 test('one-time checkout collects US address and uses approved Stripe Price IDs', () => {
@@ -56,7 +61,7 @@ test('Sample Packs never affect other products shipping thresholds or recurring 
   const sample = { sku: 'sample', mode: 'once', qty: 4 };
   assert.equal(cartTotals([sample]).firstShipping, 0);
   for (const [sku, mode, qty, shipping] of [
-    ['multi', 'once', 1, 599], ['duo-domore', 'once', 1, 599],
+    ['multi', 'once', 1, 599], ['duo-domore', 'once', 1, 0],
     ['multi', 'once', 2, 0], ['multi', 'sub', 1, 599], ['multi', 'sub', 2, 0],
   ]) {
     const other = { sku, mode, qty };

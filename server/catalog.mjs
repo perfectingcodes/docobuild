@@ -31,7 +31,7 @@ export function normalizeCart(items) {
     `${a.sku}:${a.mode}`.localeCompare(`${b.sku}:${b.mode}`));
 }
 export function shippingForSubtotal(subtotal) {
-  return subtotal > 4500 ? 0 : 599;
+  return subtotal >= 4499 ? 0 : 599;
 }
 export function cartTotals(items) {
   let first = 0, monthly = 0, shippingSubtotal = 0;

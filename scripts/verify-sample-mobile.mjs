@@ -28,7 +28,7 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(`${base}/product?sku=sample`);
-  await expect(page.locator('.launch-notice')).toHaveText('Free US shipping on Sample Packs · $5.99 on other orders under $45');
+  await expect(page.locator('.launch-notice')).toHaveText('Free US shipping on Sample Packs · $5.99 on other orders under $44.99');
   await expect(page.locator('.sample-price')).toHaveText('$11.99 · free shipping');
   await expect(page.locator('.sample-inventory')).toHaveText('1 strip of each: Multivitamin, Sports Energy, Calm + Stress, Sleep');
   for (const selector of ['.pdp__info h1', '.sample-price', '.sample-inventory', '.pdp__buy [data-add]']) {

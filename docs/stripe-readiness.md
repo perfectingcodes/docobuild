@@ -16,7 +16,7 @@ All listed products have active matching USD prices in both sandbox and live Str
 | The Relaxation Duo | $44.99 | $38.24 | Both passed | Both verified |
 | The Variety Pack | $79.99 | $71.99 | Both passed | Both verified |
 
-Shipping is $5.99 per shipment, free when that shipment's product subtotal is strictly greater than $45. The $45 boundary, free monthly shipping, and mixed-cart first-shipment shipping waiver were checked.
+Shipping is $5.99 per shipment, free when that shipment's non-Sample product subtotal is $44.99 or more. Sample Packs always ship free and do not count toward other products' threshold. The current threshold is inclusive; the earlier shipping checks in this historical report predate that policy change.
 
 ## Completed payment tests
 

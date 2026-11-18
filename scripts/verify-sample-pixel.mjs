@@ -11,7 +11,7 @@ try {
   for (const [name, items, amount, shipping] of [
     ['sample alone', [{ sku: 'sample', mode: 'once', qty: 1 }], 1199, 0],
     ['sample + multivitamin', [{ sku: 'sample', mode: 'once', qty: 1 }, { sku: 'multi', mode: 'once', qty: 1 }], 4797, 599],
-    ['samples do not unlock shipping', [{ sku: 'sample', mode: 'once', qty: 4 }, { sku: 'duo-domore', mode: 'once', qty: 1 }], 9894, 599],
+    ['duo qualifies without samples', [{ sku: 'sample', mode: 'once', qty: 4 }, { sku: 'duo-domore', mode: 'once', qty: 1 }], 9295, 0],
     ['other items qualify normally', [{ sku: 'sample', mode: 'once', qty: 1 }, { sku: 'multi', mode: 'once', qty: 2 }], 7197, 0],
   ]) {
     const res = await fetch(`${base}/api/create-checkout-session`, {

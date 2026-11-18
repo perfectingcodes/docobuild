@@ -1,2 +1,2 @@
-- [Launch scope](launch-scope.md) — Real Stripe sales now approved: one-time and monthly subscriptions; US-only, $5.99 shipping, free over $45.
+- [Launch scope](launch-scope.md) — Real Stripe sales approved: one-time and monthly subscriptions; US-only, $5.99 shipping, free at $44.99+; Sample Packs always free.
 - [Stripe environment constraints](stripe-environments.md) — Agent live-account access is separate from website sandbox authentication; verify live setup before publishing.

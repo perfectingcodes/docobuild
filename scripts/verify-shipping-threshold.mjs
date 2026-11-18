@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { stripe, pool } from '../server/stripe.mjs';
+
+const base = `https://${process.env.REPLIT_DEV_DOMAIN}`;
+const item = (sku, qty = 1, mode = 'once') => ({ sku, qty, mode });
+try {
+  const state = await (await fetch(`${base}/api/commerce`)).json();
+  assert.equal(state.enabled, true, 'Stripe checkout must be connected');
+  assert.equal(state.testMode, true, 'Shipping checks must only run in sandbox');
+  for (const [label, items, total, shipping] of [
+    ['one single box', [item('multi')], 3598, 599],
+    ['Do More Duo', [item('duo-domore')], 4499, 0],
+    ['Relaxation Duo', [item('duo-relax')], 4499, 0],
+    ['two single boxes', [item('multi', 2)], 5998, 0],
+    ['Sample Pack alone', [item('sample')], 1199, 0],
+    ['Sample Pack + one single', [item('sample'), item('multi')], 4797, 599],
+    ['Sample Pack + Duo', [item('sample'), item('duo-domore')], 5698, 0],
+    ['monthly Duo below threshold', [item('duo-domore', 1, 'sub')], 4423, 599],
+  ]) {
+    const response = await fetch(`${base}/api/create-checkout-session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: base, 'Idempotency-Key': randomUUID() },
+      body: JSON.stringify({ items }),
+    });
+    assert.equal(response.status, 200, `${label} checkout creation`);
+    const checkout = await response.json();
+    const id = checkout.url.match(/cs_test_[a-zA-Z0-9]+/)?.[0];
+    assert.ok(id, 'Must be a sandbox session');
+    try {
+      const session = await stripe.checkout.sessions.retrieve(id);
+      assert.equal(session.livemode, false);
+      assert.equal(session.amount_total, total, `${label} total`);
+      assert.equal(checkout.total, total / 100);
+      const lines = await stripe.checkout.sessions.listLineItems(id, { expand: ['data.price.product'] });
+      const shippingTotal = lines.data
+        .filter(line => line.price.product.metadata?.doco_sku === '_shipping')
+        .reduce((sum, line) => sum + line.amount_total, 0);
+      assert.equal(shippingTotal, shipping, `${label} shipping`);
+      console.log(`PASS Stripe sandbox: ${label}: shipping $${(shipping / 100).toFixed(2)}, total $${(total / 100).toFixed(2)}`);
+    } finally {
+      await stripe.checkout.sessions.expire(id);
+    }
+  }
+} finally {
+  await pool.end();
+}

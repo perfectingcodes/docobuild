@@ -26,9 +26,9 @@
   }
   var currentSku = new URLSearchParams(location.search).get('sku');
   notice.textContent = currentSku === 'sample'
-    ? 'Free US shipping on Sample Packs · $5.99 on other orders under $45'
+    ? 'Free US shipping on Sample Packs · $5.99 on other orders under $44.99'
     : COMMERCE_ENABLED
-      ? (commerce.testMode ? 'Test store — no real payments. Use Stripe test cards only.' : 'US shipping $5.99 · Free on orders over $45 · Secure Stripe checkout')
+      ? 'US shipping $5.99 · Free on orders $44.99+'
       : 'Checkout is currently unavailable. Browse the collection or contact us.';
   if (COMMERCE_ENABLED) {
     var actions = $('.site-header__actions');
@@ -40,7 +40,7 @@
       if (button) { button.disabled = false; button.dataset.add = slide.dataset.sku; button.textContent = 'Add to bag →'; }
     });
     $$('.builder__launch').forEach(function (el) { el.textContent = 'One-time or monthly · US shipping'; });
-    $$('.shophero .serif-accent').forEach(function (el) { el.textContent = 'Pick your edge. Free US shipping over $45.'; });
+    $$('.shophero .serif-accent').forEach(function (el) { el.textContent = 'Pick your edge. Free US shipping on orders $44.99+.'; });
     if (commerce.portalUrl && /^https:\/\/billing\.stripe\.com\//.test(commerce.portalUrl)) {
       $$('.footer__col').filter(function (el) { return $('h5', el)?.textContent === 'Support'; }).forEach(function (el) {
         var link = document.createElement('a'); link.href = commerce.portalUrl; link.textContent = 'Manage subscriptions'; el.appendChild(link);
@@ -121,7 +121,7 @@
       inside: '4 sample strips. This is a sample-size pack, not four full-size boxes.', gallery: ['assets/pouch-stack.webp'] }
   };
   var ORDER = ['multi', 'sport', 'calm', 'sleep', 'duo-domore', 'duo-relax', 'stack', 'sample'];
-  var FREE_SHIP = (CFG.freeShippingOver || 45), SHIP_FEE = (CFG.shippingFee || 5.99);
+  var FREE_SHIP = (CFG.freeShippingOver || 44.99), SHIP_FEE = (CFG.shippingFee || 5.99);
 
   /* ---------- overlays (injected so every page has them) ---------- */
   document.body.insertAdjacentHTML('beforeend',
@@ -189,12 +189,12 @@
     var c = count(), sub = subtotal();
     if (headCount) { headCount.textContent = c; headCount.classList.toggle('has', c > 0); }
     bagCount.textContent = c; bagSub.textContent = money(sub);
-    var eligible = shippingSubtotal(), freeShipping = eligible === 0 || eligible > FREE_SHIP * 100;
+    var eligible = shippingSubtotal(), freeShipping = eligible === 0 || eligible >= Math.round(FREE_SHIP * 100);
     shipBar.style.width = (freeShipping ? 100 : Math.min(100, eligible / (FREE_SHIP * 100) * 100)) + '%';
-    shipMsg.innerHTML = freeShipping ? '<b>You’ve unlocked free US shipping on this shipment.</b>' : cart.some(function (l) { return l.sku === 'sample'; }) ? 'Sample Packs ship free. Other items: US shipping is $5.99, free over <b>$45</b> excluding Sample Packs.' : 'US shipping is $5.99. Free on orders over <b>$45</b>.';
+    shipMsg.innerHTML = freeShipping ? '<b>You’ve unlocked free US shipping on this shipment.</b>' : cart.some(function (l) { return l.sku === 'sample'; }) ? 'Sample Packs ship free. Other items: US shipping is $5.99, free on orders <b>$44.99+</b> excluding Sample Packs.' : 'US shipping is $5.99. Free on orders <b>$44.99+</b>.';
     var recurring = cart.reduce(function (sum, l) { return sum + (l.mode === 'sub' ? Math.round(linePrice(l) * 100) * l.qty : 0); }, 0);
     $('.bag__note').textContent = recurring
-      ? 'Initial shipping: ' + (freeShipping ? 'free' : '$5.99') + '. Then ' + money(recurring / 100) + '/month + ' + (recurring > 4500 ? 'free US shipping' : '$5.99 US shipping') + '. Renews monthly until canceled. Manage or cancel via the footer link.'
+      ? 'Initial shipping: ' + (freeShipping ? 'free' : '$5.99') + '. Then ' + money(recurring / 100) + '/month + ' + (recurring >= Math.round(FREE_SHIP * 100) ? 'free US shipping' : '$5.99 US shipping') + '. Renews monthly until canceled. Manage or cancel via the footer link.'
       : 'US only. Shipping: ' + (freeShipping ? 'free' : '$5.99') + '. Final total shown in Stripe checkout.';
     checkoutBtn.disabled = c === 0;
     if (!cart.length) { bagItems.innerHTML = '<div class="bag__empty"><img src="assets/mark-orange.png" alt=""><h4>Your bag is empty</h4><p>Pick a formula and start doing more.</p><a class="btn btn--solid btn--sm" href="/shop">Shop the formulas →</a></div>'; return; }
@@ -223,7 +223,7 @@
   function stripeCheckout() {
     track('checkout_start', { items: cart.map(function (l) { return { sku: l.sku, mode: l.mode, qty: l.qty }; }) });
     var items = cart.map(function (l) { return { sku: l.sku, mode: l.mode, qty: l.qty }; });
-    var requestKey = 'doco_checkout_request', body = JSON.stringify({ items: items, samplePrice: P.sample.price, sampleShipping: 'free-excluded-from-threshold' }), pending;
+    var requestKey = 'doco_checkout_request', body = JSON.stringify({ items: items, samplePrice: P.sample.price, sampleShipping: 'free-excluded-from-threshold', freeShippingMinimum: 4499 }), pending;
     try { pending = JSON.parse(sessionStorage.getItem(requestKey) || 'null'); } catch (_) {}
     if (!pending || pending.body !== body) pending = { body: body, key: crypto.randomUUID() };
     try { sessionStorage.setItem(requestKey, JSON.stringify(pending)); } catch (_) {}
@@ -433,6 +433,7 @@
     var faqs = isB ? [].concat.apply([], p.includes.map(function (s) { return PFAQ[s].slice(0, 1); })) : PFAQ[sku];
       html += '<section class="psec psec--tint"><div class="container pfaq"><div><p class="eyebrow">Good to know</p><h2 class="display" style="font-size:clamp(1.9rem,3.6vw,3rem)">Questions about ' + esc(p.name) + '</h2></div><div class="faq__list">' + faqs.map(function (f) { return '<details class="qa"><summary>' + f[0] + '<span class="qa__ic"></span></summary><p>' + f[1] + '</p></details>'; }).join('') + '<details class="qa"><summary>Can I combine it with other DOCO formulas?<span class="qa__ic"></span></summary><p>Check each label and ask a health professional before combining supplements or medications.</p></details></div></div></section>';
      if (sku === 'sport') html += '<section class="pdp-creator"><div class="container"><p class="eyebrow">From our creators</p><figure class="pdp-creator__card"><blockquote>Gotten me through my day a thousand percent.</blockquote><figcaption>DOCO creator partner</figcaption></figure><p class="pdp-creator__disclaimer">Creators received DOCO product. Individual experiences vary.</p></div></section>';
+     if (sku === 'sleep') html += '<section class="pdp-creator"><div class="container"><p class="eyebrow">From our creators</p><figure class="pdp-creator__card"><blockquote>Woke up without feeling groggy.</blockquote><figcaption>Jessica, DOCO creator partner</figcaption></figure><p class="pdp-creator__disclaimer">Creators received DOCO product. Individual experiences vary.</p></div></section>';
     pdp.innerHTML = html;
     if (!isSample) {
       var supporting = document.createElement('div');
@@ -452,16 +453,16 @@
        var cartInitial = shippingSubtotal(), cartRecurring = cart.reduce(function (sum, line) { return sum + (line.mode === 'sub' && line.sku !== 'sample' ? Math.round(linePrice(line) * 100) * line.qty : 0); }, 0);
        var checkoutEligible = cartInitial + current;
        var recurringEligible = cartRecurring + (mode === 'sub' ? current : 0);
-       var threshold = FREE_SHIP * 100;
+       var threshold = Math.round(FREE_SHIP * 100);
        var shippingEl = $('.pdp__shipping', pdp), monthlyEl = $('.pdp__monthly-ship', pdp);
-       if (checkoutEligible > threshold) shippingEl.textContent = 'Free US shipping';
+       if (checkoutEligible >= threshold) shippingEl.textContent = 'Free US shipping';
        else if (p.kind === 'formula' && qty === 1 && !(cartInitial > 0)) shippingEl.textContent = '$5.99 shipping · add a second box for free shipping';
-       else shippingEl.textContent = '$5.99 shipping · free on orders over $45';
+       else shippingEl.textContent = '$5.99 shipping · free on orders $44.99+';
        if (mode === 'sub') {
          monthlyEl.hidden = false;
-         monthlyEl.textContent = recurringEligible > threshold
+         monthlyEl.textContent = recurringEligible >= threshold
            ? 'Monthly shipment qualifies for free US shipping.'
-           : 'Monthly shipment shipping: $5.99 unless its non-sample product subtotal is over $45.';
+           : 'Monthly shipment shipping: $5.99 unless its non-sample product subtotal is $44.99 or more.';
        } else monthlyEl.hidden = true;
        var sticky = $('.pdp__sticky-price', bar), stickyButton = $('[data-add]', bar);
        var boxCount = qty * (isB ? p.includes.length : 1);

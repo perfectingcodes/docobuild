@@ -21,7 +21,7 @@ window.DOCO_COMMERCE = {
   successUrl: '/thanks?session_id={CHECKOUT_SESSION_ID}',
   cancelUrl: '/shop?checkout=canceled',
   currency: 'usd',
-  freeShippingOver: 45,
+  freeShippingOver: 44.99,
   shippingFee: 5.99,
   /* Retained for compatibility only. Checkout resolves approved Stripe Prices
      server-side; never trusts IDs or amounts from the browser. */
