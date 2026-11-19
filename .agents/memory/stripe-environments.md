@@ -50,3 +50,9 @@ A successful API attachment of a promotion by its ID does not prove that enterin
 **Why:** An active live promotion could be attached successfully through the Stripe API while hosted Checkout rejected the same typed code. Checking activation or a direct API discount alone would have overstated verification.
 
 **How to apply:** Test the customer-facing promotion field separately, report its actual result, and never alter an existing promotion's eligibility or duration just to make a test pass.
+
+Stripe Checkout dropdown choices are not available when a session is created; fulfill gifts from the completed session's custom fields, then persist the validated choice before sending packing emails.
+
+**Why:** A buyer makes the selection on Stripe's hosted page, after the website has already created its initial session metadata.
+
+**How to apply:** Never assume a placeholder in creation-time metadata is a buyer selection. Validate against the approved choices, preserve the chosen label and pack quantities in both customer and owner confirmations, and keep sandbox preview overrides unavailable in production.

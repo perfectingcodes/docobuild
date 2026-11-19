@@ -17,8 +17,9 @@ window.docoMetaPurchase = function (status) {
   if (!status.paid || !status.sessionId || !Number.isInteger(status.amount_total) ||
       status.currency !== 'usd') return;
   var key = 'doco_meta_purchase_' + status.sessionId;
-  // Persistent per-browser deduplication, plus Meta's stable event ID.
+  // Session ID in both storage scopes, plus Meta's stable event ID.
   if (window.__docoPurchases && window.__docoPurchases[key]) return;
+  try { if (sessionStorage.getItem(key)) return; } catch (_) {}
   try { if (localStorage.getItem(key)) return; } catch (_) {}
   window.docoMeta('Purchase', {
     value: status.amount_total / 100, currency: 'USD',
@@ -26,5 +27,6 @@ window.docoMetaPurchase = function (status) {
   }, { eventID: status.sessionId });
   window.__docoPurchases = window.__docoPurchases || {};
   window.__docoPurchases[key] = true;
+  try { sessionStorage.setItem(key, '1'); } catch (_) {}
   try { localStorage.setItem(key, '1'); } catch (_) {}
 };

@@ -33,6 +33,7 @@ function fixture({ customerFails = false, ownerFails = false, connected = true, 
     pool, mailConnected: () => connected,
     stripe: { checkout: { sessions: {
       retrieve: async () => { retrievals++; return structuredClone(session); },
+      update: async (_id, data) => { Object.assign(session.metadata, data.metadata); return session; },
       listLineItems: () => ({ autoPagingToArray: async () => session.line_items.data }),
     } } },
     sendEmail: async mail => {
@@ -110,4 +111,21 @@ test('a disconnected email provider sends nothing', async () => {
   const f = fixture({ connected: false });
   await f.studio.onStripeEvent(f.event());
   assert.equal(f.sent.length, 0);
+});
+
+test('BF26 choice is saved to Stripe metadata and both emails include required packing line', async () => {
+  const f = fixture({ overrides: {
+    metadata: { doco_checkout: 'true', promo: 'bf26', promo_qty: '2', free_box: 'pending_selection', bonus: 'sample_pack' },
+    custom_fields: [{ key: 'free_box', dropdown: { value: 'sleep' } }],
+  } });
+  await f.studio.onStripeEvent(f.event());
+  assert.equal(f.session.metadata.free_box, 'sleep');
+  assert.equal(f.sent.length, 2);
+  for (const mail of f.sent) {
+    assert.match(mail.text, /BF26: \+ 1 free Sleep \+ 1 Sample Pack/);
+    assert.match(mail.text, /2 free Sleep boxes \+ 2 Sample Packs total/);
+    assert.match(mail.html, /BF26:/);
+  }
+  await f.studio.onStripeEvent(f.event());
+  assert.equal(f.sent.length, 2);
 });

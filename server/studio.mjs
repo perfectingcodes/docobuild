@@ -4,6 +4,7 @@ import { randomUUID, createHash } from 'node:crypto';
 import { ADMIN_COOKIE, verifyToken, parseCookies } from './admin-auth.mjs';
 import { sessionToOrder } from './analytics-aggregate.mjs';
 import { resendConnected, resendSend } from './mailer.mjs';
+import { bf26Choice, bf26PackingLine } from './bf26.mjs';
 import { EMAIL_KINDS, DEFAULT_TEMPLATES, DEFAULT_SETTINGS, SAMPLE_VARS, PLATFORMS, POST_STATUSES, renderEmail, orderVars, ownerOrderVars, money, validateTemplate, validateSocialPost, validateSettings, validEmail, INF_STATUSES, validateInfluencer } from './studio-lib.mjs';
 
 export async function ensureStudioTables(pool) {
@@ -64,7 +65,11 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
       const from = kind === 'welcome' ? 'DOCO <joyce@docostrips.com>' : senderFrom(settings);
       if (!mailConnected() || !from) { await log({ kind, to, status: 'skipped', ref, error: mailConnected() ? 'No sender address set' : 'Resend not connected' }); return 'not-connected'; }
       if (ref) { const dup = (await pool.query("SELECT 1 FROM public.email_log WHERE kind=$1 AND ref=$2 AND status='sent' LIMIT 1", [kind, ref])).rows[0]; if (dup) return 'duplicate'; }
-      const mail = renderEmail(tpl, kind === 'welcome' ? { code: 'LETSGO10' } : vars);
+      let mail = renderEmail(tpl, kind === 'welcome' ? { code: 'LETSGO10' } : vars);
+      // Packing details must survive customized order templates too.
+      if (['owner_order', 'order_confirmation'].includes(kind) && vars.bf26 && !mail.text.includes(vars.bf26)) {
+        mail = renderEmail({ ...tpl, body: tpl.body + '\n\n' + vars.bf26 }, vars);
+      }
       const providerId = await sendEmail({ from, to, subject: mail.subject, html: mail.html, text: mail.text,
         replyTo: kind === 'welcome' ? 'joyce@docostrips.com' : settings.email.replyTo || undefined,
         ...(kind === 'owner_order' && ref ? { idempotencyKey: `doco-owner-order-${ref}` } : {}),
@@ -90,9 +95,13 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
       if (session.line_items?.has_more) {
         session.line_items = { data: await stripe.checkout.sessions.listLineItems(session.id, { limit: 100 }).autoPagingToArray({ limit: 100 }) };
       }
+      const packingLine = bf26PackingLine(session);
+      if (packingLine) {
+        await stripe.checkout.sessions.update(session.id, { metadata: { free_box: bf26Choice(session) } });
+      }
       const order = sessionToOrder(session);
-      await notify('order_confirmation', orderVars(order), { to: order.email, ref: session.id });
-      await notify('owner_order', ownerOrderVars(session, order), { to: 'joyce@docostrips.com', ref: session.id });
+      await notify('order_confirmation', { ...orderVars(order), bf26: packingLine }, { to: order.email, ref: session.id });
+      await notify('owner_order', { ...ownerOrderVars(session, order), bf26: packingLine }, { to: 'joyce@docostrips.com', ref: session.id });
     } catch (error) { console.error('order email hook failed:', error.message); }
   }
 

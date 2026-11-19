@@ -1,7 +1,9 @@
 import { CATALOG, normalizeCart, cartTotals } from './catalog.mjs';
+import { bf26Checkout, bf26Fields, checkoutAttribution } from './bf26.mjs';
 
-export function buildCheckout(items, prices, { successUrl, cancelUrl, requestId }) {
+export function buildCheckout(items, prices, { successUrl, cancelUrl, requestId, promoOptions, attribution }) {
   const cart = normalizeCart(items);
+  const promo = bf26Checkout(cart, promoOptions);
   const totals = cartTotals(cart);
   const line_items = cart.map(item => {
     const price = prices.find(p => p.sku === item.sku && p.mode === item.mode &&
@@ -23,7 +25,11 @@ export function buildCheckout(items, prices, { successUrl, cancelUrl, requestId 
     billing_address_collection: 'required',
     phone_number_collection: { enabled: true },
     success_url: successUrl, cancel_url: cancelUrl,
-    metadata: { doco_checkout: 'true', checkout_request_id: requestId, content_ids: JSON.stringify([...new Set(cart.map(item => item.sku))]) },
+    metadata: { doco_checkout: 'true', checkout_request_id: requestId, content_ids: JSON.stringify([...new Set(cart.map(item => item.sku))]),
+      ...checkoutAttribution(attribution),
+      ...(promo ? { promo: 'bf26', free_box: 'pending_selection', bonus: 'sample_pack', promo_qty: String(promo.quantity) } : {}),
+    },
+    ...(promo ? { custom_fields: bf26Fields() } : {}),
     ...(totals.monthly ? {
       subscription_data: { metadata: { doco_subscription: 'true', shipping_country: 'US' } },
     } : { customer_creation: 'always' }),

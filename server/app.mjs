@@ -14,6 +14,7 @@ import { checkoutOrigin } from './checkout-origin.mjs';
 import { cleanUrls } from './clean-urls.mjs';
 import { createStudio } from './studio.mjs';
 import { registerNewsletter } from './newsletter.mjs';
+import { bf26State, bf26Checkout, checkoutAttribution, bf26Choice } from './bf26.mjs';
 
 export const studio = createStudio({ pool, stripe });
 
@@ -74,11 +75,17 @@ app.get('/api/commerce', async (_req, res, next) => {
     });
   } catch (error) { next(error); }
 });
+app.get('/api/promo/bf26', (req, res) => {
+  res.json(bf26State({ preview: req.query.preview, production: process.env.NODE_ENV === 'production' }));
+});
 app.post('/api/create-checkout-session', async (req, res, next) => {
   const origin = approvedOrigin(req);
   if (!origin) return res.status(403).json({ error: 'Unrecognized checkout origin.' });
   let cart;
-  try { cart = normalizeCart(req.body?.items); }
+  const promoOptions = { preview: req.body?.preview, production: process.env.NODE_ENV === 'production' };
+  const attribution = checkoutAttribution(req.body?.attribution);
+  let promotion;
+  try { cart = normalizeCart(req.body?.items); promotion = bf26Checkout(cart, promoOptions); }
   catch (e) { return res.status(400).json({ error: e.message }); }
   const requestId = req.get('Idempotency-Key') || randomUUID();
   if (!/^[a-zA-Z0-9-]{16,80}$/.test(requestId)) return res.status(400).json({ error: 'Invalid checkout request.' });
@@ -87,7 +94,7 @@ app.post('/api/create-checkout-session', async (req, res, next) => {
     if (!catalogReadiness(prices, { production: process.env.NODE_ENV === 'production' }).ready) {
       return res.status(503).json({ error: 'The payment catalog is not ready. Please contact DOCO.' });
     }
-    const cartHash = createHash('sha256').update(JSON.stringify({ origin, cart })).digest('hex');
+    const cartHash = createHash('sha256').update(JSON.stringify({ origin, cart, promo: promotion ? 'bf26' : null, attribution })).digest('hex');
     await pool.query(
       'INSERT INTO public.checkout_requests(id,cart_hash) VALUES($1,$2) ON CONFLICT(id) DO NOTHING',
       [requestId, cartHash]);
@@ -99,10 +106,11 @@ app.post('/api/create-checkout-session', async (req, res, next) => {
       if (old.status === 'open' && old.url) return res.json({ url: old.url, total: old.amount_total / 100 });
       return res.status(409).json({ error: 'That checkout has finished or expired. Start a new checkout.' });
     }
+    const utmQuery = new URLSearchParams(attribution).toString();
     const params = buildCheckout(cart, prices, {
-      successUrl: `${process.env.NODE_ENV === 'production' ? 'https://docostrips.com' : origin}/thanks.html?session_id={CHECKOUT_SESSION_ID}&proof=${proof(requestId)}`,
-      cancelUrl: `${origin}/shop.html?checkout=canceled`,
-      requestId,
+      successUrl: `${process.env.NODE_ENV === 'production' ? 'https://docostrips.com' : origin}/thanks.html?session_id={CHECKOUT_SESSION_ID}&proof=${proof(requestId)}${utmQuery ? '&' + utmQuery : ''}`,
+      cancelUrl: `${origin}/${promotion ? 'black-friday' : 'shop.html'}?checkout=canceled${promotion?.preview ? '&preview=bf26' : ''}${utmQuery ? '&' + utmQuery : ''}`,
+      requestId, promoOptions, attribution,
     });
     const session = await stripe.checkout.sessions.create(params, { idempotencyKey: `doco-${requestId}` });
     await pool.query('UPDATE public.checkout_requests SET session_id=$1 WHERE id=$2', [session.id, requestId]);
@@ -123,6 +131,10 @@ app.get('/api/checkout-status', async (req, res, next) => {
       return res.status(404).json({ error: 'Checkout confirmation not found.' });
     }
     const paid = session.status === 'complete' && session.payment_status === 'paid';
+    if (paid && session.metadata?.promo === 'bf26') {
+      const choice = bf26Choice(session);
+      if (session.metadata.free_box !== choice) await stripe.checkout.sessions.update(id, { metadata: { free_box: choice } });
+    }
     let contentIds = [];
     if (paid) {
       const lines = await stripe.checkout.sessions.listLineItems(id, { limit: 100, expand: ['data.price.product'] });

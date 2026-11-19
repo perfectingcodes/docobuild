@@ -1,3 +1,6 @@
+/* Temporary BF26 promotion; hidden elements take up no space outside its window. */
+.bf26-badge{display:table;padding:6px 10px;border-radius:5px;background:#f7941d;color:#101010;font-size:12px;font-weight:800;line-height:1.3;margin:0 0 10px}
+.bf26-badge[hidden]{display:none!important}
 /* =====================================================================
    DOCO — The Do Company
    Bright, playful performance-wellness (NuStrips-inspired)
