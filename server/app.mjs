@@ -133,7 +133,7 @@ app.get('/api/checkout-status', async (req, res, next) => {
       ...(paid ? { sessionId: session.id, amount_total: session.amount_total, currency: session.currency, content_ids: contentIds } : {}) });
   } catch (error) { next(error); }
 });
-registerNewsletter(app, { pool });
+registerNewsletter(app, { pool, notify: studio.notify });
 registerAdmin(app, { pool, stripe, notify: studio.notify });
 studio.register(app);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));

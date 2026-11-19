@@ -20,7 +20,7 @@ export const DEFAULT_TEMPLATES = {
   order_confirmation: { enabled: true, subject: 'Your DOCO order is in — #{{reference}}',
     body: 'Hi {{name}},\n\nThanks for doing more with us. Your order is confirmed and we are getting it ready.\n\n**Order #{{reference}}**\n{{items}}\nTotal: {{total}}\n\nShipping to:\n{{ship_to}}\n\nYou will get another note when it ships. Questions? Just reply to this email.\n\nDo more. Be more.\nThe DOCO team' },
   welcome: { enabled: true, subject: 'Your 10% off code is inside',
-    body: 'Welcome to DOCO.\n\nHere is your code for 10% off your first order:\n\n**{{code}}**\n\nEnter it at checkout. Four clean formulas, dissolves on your tongue in seconds, no water needed.\n\nShop the formulas: ' + SITE + '/shop\n\nDo more. Be more.' },
+    body: 'Welcome to DOCO.\n\nHere is your code for 10% off your first order:\n\n**{{code}}**\n\nEnter it at checkout. Four clean formulas, dissolves on your tongue in seconds, no water needed.\n\nShop the formulas: ' + SITE + '/shop\n\nDo more. Be more.\n\nTo unsubscribe, reply to this email with “unsubscribe”.' },
   creator_received: { enabled: true, subject: 'We got your DOCO creator application',
     body: 'Hi {{name}},\n\nThanks for applying to partner with DOCO. We read every application and reply within a few days.\n\nIn the meantime, find your formula: ' + SITE + '/\n\nTalk soon,\nThe DOCO team' },
   creator_approved: { enabled: true, subject: 'You are in — welcome to the DOCO creator program',

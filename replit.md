@@ -66,8 +66,8 @@ Google Fonts requires an internet connection.
 
 ## Welcome offer popup
 - First visit to the home page shows a 10%-off email popup (`js/main.js`, after 6 s or 35% scroll; remembered in localStorage). Emails post to `POST /api/subscribe` and are stored in `public.email_signups` (unique by email); they appear under Admin → Emails with CSV export.
-- The code shown is `WELCOME_CODE` (default `LETSGO10`). **Create a matching promotion code in the Stripe dashboard** (10% off, limit to first-time customers, optionally one use per customer). Checkout sessions now set `allow_promotion_codes: true` except for mixed carts that already carry the first-shipment coupon (Stripe does not allow both).
-- No automated welcome email is sent yet; the popup shows the code on screen. Wire an email provider later if you want the code delivered by email.
+- The welcome code is `LETSGO10`. Checkout sessions set `allow_promotion_codes: true` except for mixed carts that already carry the first-shipment coupon (Stripe does not allow both).
+- New footer and popup signups share one welcome-email flow. Save the signup first; send once per normalized email, even across concurrent form submissions. Email failure must not undo the signup. Welcome emails use `joyce@docostrips.com`, the subject "Your 10% off code is inside", `LETSGO10`, and a reply-to-unsubscribe line. Other email automations keep their saved settings/templates.
 
 ## SEO / GEO (Oct 28, 2026)
 - Every page has a canonical link, Open Graph + Twitter meta (`assets/og.jpg`, 1200x630) and JSON-LD: Organization + WebSite + FAQPage + product ItemList on the home page, CollectionPage + ItemList on `/shop`, WebPage on `/creators`. Product pages fill `#pdpLd` (Product + Offer + BreadcrumbList), the title, description, canonical and OG tags from the catalog in `js/main.js` (`seoProduct`).

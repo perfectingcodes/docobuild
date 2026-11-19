@@ -17,7 +17,8 @@ export async function ensureAdminTables(pool) {
   await pool.query(`CREATE TABLE IF NOT EXISTS public.email_signups (
     id uuid PRIMARY KEY, ts timestamptz NOT NULL DEFAULT now(), email text NOT NULL UNIQUE, source text, code text)`);
 }
-export const WELCOME_CODE = process.env.WELCOME_CODE || 'LETSGO10';
+export { WELCOME_CODE } from './newsletter.mjs';
+import { WELCOME_CODE } from './newsletter.mjs';
 
 function production() { return process.env.NODE_ENV === 'production'; }
 function isAdmin(req) { return verifyToken(parseCookies(req.headers.cookie)[ADMIN_COOKIE]); }
@@ -59,17 +60,6 @@ export function registerAdmin(app, { pool, stripe, notify }) {
       await pool.query('INSERT INTO public.creator_applications(id,name,email,handle,platform,audience,website,message) VALUES($1,$2,$3,$4,$5,$6,$7,$8)', [id, name, email, handle, platform, audience, website, message]);
       res.json({ ok: true, id });
       send('creator_received', { name: name.split(' ')[0] }, { to: email, ref: id });
-    } catch (error) { next(error); }
-  });
-
-  /* ---- public: email signups (welcome offer) ---- */
-  app.post('/api/subscribe', rateLimit({ windowMs: 3600000, limit: 12, standardHeaders: 'draft-8', legacyHeaders: false }), async (req, res, next) => {
-    const email = String(req.body?.email || '').trim().toLowerCase().slice(0, 120), source = String(req.body?.source || 'popup').slice(0, 40);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email.' });
-    try {
-      const inserted = await pool.query('INSERT INTO public.email_signups(id,email,source,code) VALUES($1,$2,$3,$4) ON CONFLICT(email) DO NOTHING', [randomUUID(), email, source, WELCOME_CODE]);
-      res.json({ ok: true, code: WELCOME_CODE });
-      if (inserted.rowCount) send('welcome', { code: WELCOME_CODE }, { to: email, ref: email });
     } catch (error) { next(error); }
   });
 

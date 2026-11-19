@@ -1,6 +1,6 @@
 // Admin studio: design links, social schedule, email automations (Resend). Additive only — no checkout code is touched.
 import express from 'express';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, createHash } from 'node:crypto';
 import { ADMIN_COOKIE, verifyToken, parseCookies } from './admin-auth.mjs';
 import { sessionToOrder } from './analytics-aggregate.mjs';
 import { resendConnected, resendSend } from './mailer.mjs';
@@ -57,13 +57,18 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
     try {
       if (!EMAIL_KINDS[kind] || !validEmail(to)) return 'skipped';
       const [settings, templates] = await Promise.all([getSettings(), getTemplates()]);
-      const tpl = templates[kind];
+      // Welcome offers have a fixed, approved subject/code/sender, independent
+      // of saved test/custom templates. Other automations retain their settings.
+      const tpl = kind === 'welcome' ? DEFAULT_TEMPLATES.welcome : templates[kind];
       if (!tpl.enabled) return 'disabled';
-      if (!mailConnected() || !senderFrom(settings)) { await log({ kind, to, status: 'skipped', ref, error: mailConnected() ? 'No sender address set' : 'Resend not connected' }); return 'not-connected'; }
+      const from = kind === 'welcome' ? 'DOCO <joyce@docostrips.com>' : senderFrom(settings);
+      if (!mailConnected() || !from) { await log({ kind, to, status: 'skipped', ref, error: mailConnected() ? 'No sender address set' : 'Resend not connected' }); return 'not-connected'; }
       if (ref) { const dup = (await pool.query("SELECT 1 FROM public.email_log WHERE kind=$1 AND ref=$2 AND status='sent' LIMIT 1", [kind, ref])).rows[0]; if (dup) return 'duplicate'; }
-      const mail = renderEmail(tpl, vars);
-      const providerId = await sendEmail({ from: senderFrom(settings), to, subject: mail.subject, html: mail.html, text: mail.text, replyTo: settings.email.replyTo || undefined,
-        ...(kind === 'owner_order' && ref ? { idempotencyKey: `doco-owner-order-${ref}` } : {}) });
+      const mail = renderEmail(tpl, kind === 'welcome' ? { code: 'LETSGO10' } : vars);
+      const providerId = await sendEmail({ from, to, subject: mail.subject, html: mail.html, text: mail.text,
+        replyTo: kind === 'welcome' ? 'joyce@docostrips.com' : settings.email.replyTo || undefined,
+        ...(kind === 'owner_order' && ref ? { idempotencyKey: `doco-owner-order-${ref}` } : {}),
+        ...(kind === 'welcome' && ref ? { idempotencyKey: `doco-welcome-${createHash('sha256').update(to.toLowerCase()).digest('hex')}` } : {}) });
       await log({ kind, to, subject: mail.subject, status: 'sent', ref, providerId });
       return 'sent';
     } catch (error) {

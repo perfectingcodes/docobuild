@@ -44,3 +44,9 @@ Hosted Stripe Checkout can change its form structure independently of this app, 
 **Why:** A previously working browser payment test could not find any fields even though Checkout visibly rendered and accepted sandbox payments. The failure was an obsolete test assumption, not a broken checkout.
 
 **How to apply:** Inspect the current hosted page's frames and accessible fields before diagnosing missing selectors as a payment failure. Do not change storefront payment behavior to accommodate outdated test selectors.
+
+A successful API attachment of a promotion by its ID does not prove that entering its public code works in hosted Checkout.
+
+**Why:** An active live promotion could be attached successfully through the Stripe API while hosted Checkout rejected the same typed code. Checking activation or a direct API discount alone would have overstated verification.
+
+**How to apply:** Test the customer-facing promotion field separately, report its actual result, and never alter an existing promotion's eligibility or duration just to make a test pass.
