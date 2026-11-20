@@ -1,0 +1,8 @@
+.bf26-site-countdown{position:fixed;inset:0 0 auto;z-index:220;height:var(--ticker-h,42px);display:flex;align-items:center;justify-content:center;padding:3px 8px;background:#071d49;color:#fff;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:1.3;font-weight:800;text-align:center;text-decoration:none;border-bottom:2px solid #111;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.bf26-site-countdown:hover,.bf26-site-countdown:focus-visible{background:#123c92;color:#7cf6ed}
+.bf26-site-countdown[hidden]{display:none!important}
+.bf26-countdown-visible .launch-notice{visibility:hidden}
+.bf26-countdown-visible .bf26-no-header{padding-top:var(--ticker-h,42px)}
+.bf26-product-banner{margin-bottom:14px;font-size:13px;font-weight:800}
+.bf26-product-banner a{display:block;background:#071d49;color:#80f3e6;padding:9px 14px;border-radius:8px;text-decoration:none}
+@media(max-width:700px){.bf26-site-countdown{font-size:10px;letter-spacing:0}.bf26-product-banner{font-size:11px}}

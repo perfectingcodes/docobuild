@@ -6,20 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f7941d">
   <meta name="robots" content="noindex,follow">
-  <title>Black Friday — Get a 5th Box FREE | DOCO</title>
-  <meta name="description" content="The DOCO Variety Pack + a bonus box of your choice + a free Sample Pack. $79.99, free shipping. Ends Monday, Nov 30.">
+  <title>Black Friday — DOCO Daily Wellness Strips</title>
+  <meta name="description" content="Choose your DOCO Black Friday offer: mix and match daily wellness strips for energy, calm, sleep and more.">
   <link rel="canonical" href="https://docostrips.com/black-friday">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DOCO — The Do Company">
-  <meta property="og:title" content="Black Friday: Get a 5th Box FREE | DOCO">
-  <meta property="og:description" content="The DOCO Variety Pack + a bonus box of your choice + a free Sample Pack. $79.99, free shipping. Ends Monday, Nov 30.">
+  <meta property="og:title" content="Black Friday — DOCO Daily Wellness Strips">
+  <meta property="og:description" content="Choose your DOCO Black Friday offer: mix and match daily wellness strips for energy, calm, sleep and more.">
   <meta property="og:url" content="https://docostrips.com/black-friday">
   <meta property="og:image" content="https://docostrips.com/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Black Friday: Get a 5th Box FREE | DOCO">
-  <meta name="twitter:description" content="The DOCO Variety Pack + a bonus box of your choice + a free Sample Pack. $79.99, free shipping. Ends Monday, Nov 30.">
+  <meta name="twitter:description" content="Choose your DOCO Black Friday offer: mix and match daily wellness strips for energy, calm, sleep and more.">
   <meta name="twitter:image" content="https://docostrips.com/assets/og.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,15 +75,13 @@
         <div class="bf-hero__copy">
           <p class="bf-kicker"><span class="bf-kicker__dot"></span> DOCO BLACK FRIDAY / 2026</p>
           <h1 id="bfTitle">Black Friday:<br><span>Get a 5th Box</span><br><em>FREE</em></h1>
-          <p class="bf-hero__sub">The DOCO Variety Pack + a bonus box of your choice + a free Sample Pack. <strong>$79.99, free shipping.</strong> Ends Monday, Nov 30.</p>
+          <p class="bf-hero__sub">Daily nutrients, energy, calm and sleep—without water. <strong>Choose your Black Friday lineup below.</strong></p>
           <div class="bf-state" id="promoState" data-phase="loading" role="status" aria-live="polite">
             <span class="bf-state__mark" aria-hidden="true"></span><span class="bf-state__text">Checking offer availability…</span>
           </div>
-          <button type="button" class="btn bf-buy" id="promoCheckout" disabled aria-describedby="checkoutMessage">
-            <span class="bf-buy__label">Get the Variety Pack</span><span class="bf-buy__arrow" aria-hidden="true">→</span>
+          <button type="button" class="btn bf-buy" id="promoCheckout" disabled>
+            <span class="bf-buy__label">Find your offer</span><span class="bf-buy__arrow" aria-hidden="true">→</span>
           </button>
-          <p class="bf-checkout-message" id="checkoutMessage" aria-live="polite"></p>
-          <p class="bf-hero__fine">One bonus box + one Sample Pack per one-time Variety Pack. Limit 3 per checkout. Your chosen formula applies to every bonus box.</p>
         </div>
         <div class="bf-box-stage" aria-label="Five DOCO retail boxes: all four formulas plus one bonus box">
           <div class="bf-box-stage__halo" aria-hidden="true"></div>
@@ -93,52 +91,70 @@
           <figure class="bf-box bf-box--three"><img src="assets/box-calm-lemons.jpg" alt="DOCO Calm + Stress retail box"></figure>
           <figure class="bf-box bf-box--four"><img src="assets/box-sleep-sky.jpg" alt="DOCO Sleep retail box"></figure>
           <figure class="bf-box bf-box--five"><img src="assets/box-calm-flowers.jpg" alt="A bonus DOCO retail box of your choice"></figure>
-          <div class="bf-box-stage__caption"><b>THE VARIETY PACK</b><span>+ one bonus box of your choice</span></div>
+          <div class="bf-box-stage__caption"><b>FOUR FORMULAS</b><span>one easy daily ritual</span></div>
         </div>
       </div>
-      <div class="bf-edge" aria-hidden="true"><span>YOUR DAILY LINEUP</span><span>FOUR FORMULAS + ONE BONUS</span><span>DOCO WELLNESS STRIPS</span></div>
+      <div class="bf-edge" aria-hidden="true"><span>YOUR DAILY LINEUP</span><span>FOUR FORMULAS · ONE STRIP</span><span>DOCO WELLNESS STRIPS</span></div>
     </section>
-
-    <section class="bf-lineup" aria-labelledby="lineupTitle">
+    <div class="bf-countdown-wrap" id="bfCountdownWrap" hidden><div class="container"><div class="bf-countdown" id="bfCountdown" role="timer" aria-live="off"><span class="bf-countdown__label">Goes live in…</span><strong id="bfClock">--:--:--:--</strong><span class="bf-countdown__note">A better daily ritual is almost here</span></div></div></div>
+    <section class="bf-deals" id="bfOffers" aria-labelledby="lineupTitle" hidden>
       <div class="container">
-        <div class="bf-lineup__head">
-          <div><p class="eyebrow">Four formulas. Your call.</p><h2 class="display" id="lineupTitle">Pick your <span class="accent">extra.</span></h2></div>
-          <p>All four formulas come in the Variety Pack. Choose any one as your bonus box.</p>
+        <header class="bf-deals__head"><div><p class="bf-eyebrow">No water. No fuss. Just your lineup.</p><h2 id="lineupTitle">Pick your <span>everyday.</span></h2></div><p>One-time purchases only. Build your mix, then check out when it feels right.</p></header>
+        <p class="bf-reveal-note" id="bfRevealNote" hidden>Deals revealed Tuesday</p>
+        <div class="bf-offers" id="bfOfferCards">
+          <article class="bf-offer bf-offer--best" data-offer="mix5">
+            <div class="bf-offer__flag">BEST VALUE</div>
+            <div class="bf-offer__image"><img src="assets/box-grass-four.jpg" alt="All four DOCO formula boxes together" loading="lazy"><span>THE FULL LINEUP</span></div>
+            <div class="bf-offer__body"><p class="bf-offer__eyebrow">MIX &amp; MATCH 5</p><div class="bf-offer__price">$79.99</div><p class="bf-offer__unit">$16 / box · FREE Sample Pack + free shipping</p>
+              <div class="bf-picker" data-picker="mix5" data-total="5"><p>Choose exactly 5 boxes</p>
+                <div class="bf-formula" data-formula="sleep"><span>Sleep</span><div><button type="button" data-step="-1" aria-label="Remove Sleep">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sleep">+</button></div></div>
+                <div class="bf-formula" data-formula="sport"><span>Sports Energy</span><div><button type="button" data-step="-1" aria-label="Remove Sports Energy">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sports Energy">+</button></div></div>
+                <div class="bf-formula" data-formula="calm"><span>Calm + Stress</span><div><button type="button" data-step="-1" aria-label="Remove Calm + Stress">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Calm + Stress">+</button></div></div>
+                <div class="bf-formula" data-formula="multi"><span>Multivitamin</span><div><button type="button" data-step="-1" aria-label="Remove Multivitamin">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Multivitamin">+</button></div></div>
+              </div><button class="bf-add bf-add-offer" type="button" data-add-offer="mix5" disabled>Add offer to bag</button>
+            </div>
+          </article>
+          <article class="bf-offer bf-offer--purple" data-offer="buy2get1">
+            <div class="bf-offer__flag">3 BOXES / 1 FREE</div>
+            <div class="bf-offer__image"><img src="assets/box-sport-berries.jpg" alt="DOCO Sports Energy retail box" loading="lazy"><span>MORE OF YOUR FAVORITES</span></div>
+            <div class="bf-offer__body"><p class="bf-offer__eyebrow">BUY 2, GET 1 FREE</p><div class="bf-offer__price">$59.98</div><p class="bf-offer__unit">$20 / box · free shipping</p>
+              <div class="bf-picker" data-picker="buy2get1" data-total="3"><p>Choose exactly 3 boxes</p>
+                <div class="bf-formula" data-formula="sleep"><span>Sleep</span><div><button type="button" data-step="-1" aria-label="Remove Sleep">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sleep">+</button></div></div>
+                <div class="bf-formula" data-formula="sport"><span>Sports Energy</span><div><button type="button" data-step="-1" aria-label="Remove Sports Energy">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sports Energy">+</button></div></div>
+                <div class="bf-formula" data-formula="calm"><span>Calm + Stress</span><div><button type="button" data-step="-1" aria-label="Remove Calm + Stress">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Calm + Stress">+</button></div></div>
+                <div class="bf-formula" data-formula="multi"><span>Multivitamin</span><div><button type="button" data-step="-1" aria-label="Remove Multivitamin">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Multivitamin">+</button></div></div>
+              </div><button class="bf-add bf-add-offer" type="button" data-add-offer="buy2get1" disabled>Add offer to bag</button>
+            </div>
+          </article>
+          <article class="bf-offer bf-offer--cyan" data-offer="single20">
+            <div class="bf-offer__flag">START WITH ONE</div>
+            <div class="bf-offer__image"><img src="assets/box-sleep-sky.jpg" alt="DOCO Sleep retail box" loading="lazy"><span>YOUR DAILY STRIP</span></div>
+            <div class="bf-offer__body"><p class="bf-offer__eyebrow">20% OFF ONE BOX</p><div class="bf-offer__price">$23.99</div><p class="bf-offer__unit">+$5.99 shipping</p>
+              <div class="bf-picker" data-picker="single20" data-total="1"><p>Choose exactly 1 formula</p>
+                <div class="bf-formula" data-formula="sleep"><span>Sleep</span><div><button type="button" data-step="-1" aria-label="Remove Sleep">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sleep">+</button></div></div>
+                <div class="bf-formula" data-formula="sport"><span>Sports Energy</span><div><button type="button" data-step="-1" aria-label="Remove Sports Energy">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sports Energy">+</button></div></div>
+                <div class="bf-formula" data-formula="calm"><span>Calm + Stress</span><div><button type="button" data-step="-1" aria-label="Remove Calm + Stress">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Calm + Stress">+</button></div></div>
+                <div class="bf-formula" data-formula="multi"><span>Multivitamin</span><div><button type="button" data-step="-1" aria-label="Remove Multivitamin">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Multivitamin">+</button></div></div>
+              </div><button class="bf-add bf-add-offer" type="button" data-add-offer="single20" disabled>Add offer to bag</button>
+            </div>
+          </article>
         </div>
-        <div class="bf-products">
-          <a class="bf-product bf-product--sleep" data-preserve-preview href="/product?sku=sleep">
-            <div class="bf-product__image"><img src="assets/box-sleep-sky.jpg" alt="DOCO Sleep retail box" loading="lazy"><span>01 / SLEEP</span></div>
-            <div class="bf-product__body"><h3>Sleep</h3><p>Wind down for the night.</p><span class="bf-product__link">Meet Sleep <b aria-hidden="true">↗</b></span></div>
-          </a>
-          <a class="bf-product bf-product--sport" data-preserve-preview href="/product?sku=sport">
-            <div class="bf-product__image"><img src="assets/box-sport-berries.jpg" alt="DOCO Sports Energy retail box" loading="lazy"><span>02 / ENERGY</span></div>
-            <div class="bf-product__body"><h3>Sports Energy</h3><p>80 mg caffeine + L-theanine</p><span class="bf-product__link">Meet Sports Energy <b aria-hidden="true">↗</b></span></div>
-          </a>
-          <a class="bf-product bf-product--calm" data-preserve-preview href="/product?sku=calm">
-            <div class="bf-product__image"><img src="assets/box-calm-lemons.jpg" alt="DOCO Calm + Stress retail box" loading="lazy"><span>03 / CALM</span></div>
-            <div class="bf-product__body"><h3>Calm + Stress</h3><p>L-theanine + botanicals</p><span class="bf-product__link">Meet Calm + Stress <b aria-hidden="true">↗</b></span></div>
-          </a>
-          <a class="bf-product bf-product--multi" data-preserve-preview href="/product?sku=multi">
-            <div class="bf-product__image"><img src="assets/box-multi-sky.jpg" alt="DOCO Multivitamin retail box" loading="lazy"><span>04 / DAILY</span></div>
-            <div class="bf-product__body"><h3>Multivitamin</h3><p>10 vitamins &amp; minerals</p><span class="bf-product__link">Meet Multivitamin <b aria-hidden="true">↗</b></span></div>
-          </a>
-        </div>
+        <section class="bf-lineup-strip" aria-labelledby="bfLineupTitle">
+          <div class="bf-lineup-strip__head"><p class="bf-eyebrow">Four formulas. One easy ritual.</p><h3 id="bfLineupTitle">Meet the lineup.</h3></div>
+          <div class="bf-lineup-strip__grid">
+            <figure class="bf-lineup-tile"><div class="bf-lineup-tile__frame"><img src="assets/box-sleep-sky.jpg" alt="DOCO Sleep box" loading="lazy"></div><figcaption>Sleep</figcaption></figure>
+            <figure class="bf-lineup-tile"><div class="bf-lineup-tile__frame"><img src="assets/box-sport-berries.jpg" alt="DOCO Sports Energy box" loading="lazy"></div><figcaption>Sports Energy</figcaption></figure>
+            <figure class="bf-lineup-tile"><div class="bf-lineup-tile__frame"><img src="assets/box-calm-lemons.jpg" alt="DOCO Calm + Stress box" loading="lazy"></div><figcaption>Calm + Stress</figcaption></figure>
+            <figure class="bf-lineup-tile"><div class="bf-lineup-tile__frame"><img src="assets/box-multi-sky.jpg" alt="DOCO Multivitamin box" loading="lazy"></div><figcaption>Multivitamin</figcaption></figure>
+            <figure class="bf-lineup-tile bf-lineup-tile--sample"><div class="bf-lineup-tile__frame"><img src="assets/pouch-stack.webp" alt="DOCO formula strip pouches in the Sample Pack" loading="lazy"><span>OFFER 1 ONLY</span></div><figcaption>FREE Sample Pack</figcaption></figure>
+          </div>
+        </section>
+        <p class="bf-terms">One-time purchases only. Ends Mon Nov 30, 11:59 PM ET.</p>
+        <aside class="bf-bag" id="bfBag" aria-label="Selected Black Friday deals"><div class="bf-bag__head"><div><p class="bf-eyebrow">Your selected deals</p><h3>Bag <span id="bfBagCount">0</span></h3></div><p>Up to 3 of each offer</p></div><div id="bfBagItems" class="bf-bag__items"><p class="bf-bag__empty">Choose an offer and build your box mix.</p></div><div class="bf-bag__checkout"><p id="bfBagTotal">Estimated total — · Shipping —</p><button type="button" id="bfCheckout" disabled>Checkout <span aria-hidden="true">→</span></button></div><p class="bf-checkout-message" id="checkoutMessage" aria-live="polite"></p></aside>
       </div>
     </section>
-
-    <section class="bf-bottom-cta" aria-labelledby="bottomTitle">
-      <div class="container bf-bottom-cta__inner">
-        <p class="eyebrow eyebrow--onorange">A little more DOCO in your day</p>
-        <h2 class="display" id="bottomTitle">One pack.<br><span>Five boxes.</span></h2>
-        <p>$79.99 with free shipping. Black Friday ends Monday, Nov 30.</p>
-        <button type="button" class="btn bf-buy bf-buy--dark" data-checkout-trigger disabled>
-          <span class="bf-buy__label">Get the Variety Pack</span><span class="bf-buy__arrow" aria-hidden="true">→</span>
-        </button>
-        <p class="bf-checkout-message" data-checkout-message aria-live="polite"></p>
-        <a class="bf-after-link" data-after-link data-preserve-preview href="/product?sku=stack" hidden>Explore the Variety Pack <span aria-hidden="true">→</span></a>
-      </div>
-      <span class="bf-bottom-cta__index" aria-hidden="true">DOCO / BF26</span>
-    </section>
+    <section class="bf-phase-message" id="bfPreMessage" hidden><div class="container"><p>Deals revealed Tuesday</p></div></section>
+    <section class="bf-ended" id="bfEnded" hidden><div class="container"><p class="bf-eyebrow">That’s a wrap</p><h2>Black Friday<br>has ended.</h2><a data-preserve-preview href="/product?sku=stack">Explore the DOCO stack <span aria-hidden="true">→</span></a></div></section>
   </main>
 
   <footer class="footer">
@@ -169,6 +185,6 @@
   </footer>
   <script src="js/commerce-config.js?v=66"></script>
   <script src="js/main.js?v=67"></script>
-  <script src="js/black-friday.js?v=1" defer></script>
+  <script src="js/black-friday.js?v=2" defer></script>
 </body>
 </html>

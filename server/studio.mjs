@@ -4,7 +4,8 @@ import { randomUUID, createHash } from 'node:crypto';
 import { ADMIN_COOKIE, verifyToken, parseCookies } from './admin-auth.mjs';
 import { sessionToOrder } from './analytics-aggregate.mjs';
 import { resendConnected, resendSend } from './mailer.mjs';
-import { bf26Choice, bf26PackingLine } from './bf26.mjs';
+import { bf26Choice } from './bf26.mjs';
+import { offerPackingDetails } from './bf26-checkout.mjs';
 import { EMAIL_KINDS, DEFAULT_TEMPLATES, DEFAULT_SETTINGS, SAMPLE_VARS, PLATFORMS, POST_STATUSES, renderEmail, orderVars, ownerOrderVars, money, validateTemplate, validateSocialPost, validateSettings, validEmail, INF_STATUSES, validateInfluencer } from './studio-lib.mjs';
 
 export async function ensureStudioTables(pool) {
@@ -95,8 +96,8 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
       if (session.line_items?.has_more) {
         session.line_items = { data: await stripe.checkout.sessions.listLineItems(session.id, { limit: 100 }).autoPagingToArray({ limit: 100 }) };
       }
-      const packingLine = bf26PackingLine(session);
-      if (packingLine) {
+      const packingLine = offerPackingDetails(session);
+      if (packingLine && session.metadata.bf26_version !== '2') {
         await stripe.checkout.sessions.update(session.id, { metadata: { free_box: bf26Choice(session) } });
       }
       const order = sessionToOrder(session);

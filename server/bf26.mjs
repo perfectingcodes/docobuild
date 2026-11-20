@@ -1,34 +1,26 @@
 // Midnight EST Nov 25 through the end of Nov 30, America/New_York.
 export const BF26_START = Date.parse('2026-11-25T00:00:00-05:00');
 export const BF26_END = Date.parse('2026-12-01T00:00:00-05:00');
+export const BF26_REVEAL = Date.parse('2026-11-24T08:00:00-05:00');
 export const BF26_CHOICES = {
   sleep: 'Sleep', sport: 'Sports Energy', calm: 'Calm + Stress', multi: 'Multivitamin',
 };
 
 export function bf26State({ now = Date.now(), preview, production = false } = {}) {
-  const phase = now < BF26_START ? 'before' : now >= BF26_END ? 'after' : 'active';
-  const isPreview = !production && preview === 'bf26';
-  return { phase, active: phase === 'active' || isPreview, preview: isPreview, endsAt: new Date(BF26_END).toISOString() };
-}
-
-export function bf26Checkout(cart, options = {}) {
-  const state = bf26State(options);
-  const quantity = cart.filter(i => i.sku === 'stack' && i.mode === 'once').reduce((n, i) => n + i.qty, 0);
-  if (!state.active || !quantity) return null;
-  if (quantity > 3) throw new Error('Black Friday Variety Packs are limited to 3 per checkout.');
-  return { ...state, quantity };
-}
-
-export function bf26Fields() {
-  return [{
-    key: 'free_box', type: 'dropdown', optional: false,
-    label: { type: 'custom', custom: 'Choose your FREE 5th box' },
-    dropdown: { options: Object.entries(BF26_CHOICES).map(([value, label]) => ({ value, label })) },
-  }];
+  const selectedPreview = !production && ['bf26', 'bf26-pre', 'bf26-reveal'].includes(preview) ? preview : false;
+  // A preview uses a server-selected simulated instant, never the device clock.
+  const serverNow = selectedPreview === 'bf26' ? BF26_START + 12 * 3600000
+    : selectedPreview === 'bf26-pre' ? BF26_REVEAL - 24 * 3600000
+    : selectedPreview === 'bf26-reveal' ? BF26_REVEAL + 3600000 : now;
+  const phase = serverNow < BF26_REVEAL ? 'pre' : serverNow < BF26_START ? 'reveal'
+    : serverNow < BF26_END ? 'active' : 'after';
+  return { phase, active: phase === 'active', preview: selectedPreview, serverNow,
+    startsAt: new Date(BF26_START).toISOString(), endsAt: new Date(BF26_END).toISOString(),
+    revealsAt: new Date(BF26_REVEAL).toISOString() };
 }
 
 export function bf26Choice(session) {
-  if (session.metadata?.promo !== 'bf26') return null;
+  if (session.metadata?.promo !== 'bf26' || session.metadata?.bf26_version === '2') return null;
   const choice = session.custom_fields?.find(f => f.key === 'free_box')?.dropdown?.value;
   if (!Object.hasOwn(BF26_CHOICES, choice || '')) throw new Error('BF26 order is missing its required free-box selection.');
   return choice;

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createStudio } from '../server/studio.mjs';
 import { DEFAULT_SETTINGS } from '../server/studio-lib.mjs';
+import { buildOfferCheckout } from '../server/bf26-checkout.mjs';
 
 function fixture({ customerFails = false, ownerFails = false, connected = true, overrides = {} } = {}) {
   const sent = [], logs = [];
@@ -128,4 +129,22 @@ test('BF26 choice is saved to Stripe metadata and both emails include required p
   }
   await f.studio.onStripeEvent(f.event());
   assert.equal(f.sent.length, 2);
+});
+
+test('all three BF26 offers list exact formulas, quantities and the correct Sample Pack gift in both emails', async () => {
+  for (const [offer, formulas, text, sample] of [
+    ['mix5', { sleep: 2, sport: 1, calm: 1, multi: 1 }, '2 × Sleep, 1 × Sports Energy, 1 × Calm + Stress, 1 × Multivitamin', true],
+    ['buy2get1', { calm: 3 }, '3 × Calm + Stress', false],
+    ['single20', { multi: 1 }, '1 × Multivitamin', false],
+  ]) {
+    const checkout = buildOfferCheckout([{ offer, formulas, quantity: 1 }], { requestId: 'test', promoOptions: { preview: 'bf26' } });
+    const f = fixture({ overrides: { metadata: checkout.metadata } });
+    await f.studio.onStripeEvent(f.event());
+    assert.equal(f.sent.length, 2);
+    for (const mail of f.sent) {
+      assert.ok(mail.text.includes(text));
+      assert.equal(mail.text.includes('FREE Sample Pack'), sample);
+      assert.ok(mail.text.includes('BF26 packing details'));
+    }
+  }
 });

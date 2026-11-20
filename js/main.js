@@ -13,24 +13,18 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CFG = window.DOCO_COMMERCE || {};
   var promoQuery = new URLSearchParams(location.search);
-  var promoPreview = promoQuery.get('preview') === 'bf26';
   var attribution = {};
   try { attribution = JSON.parse(sessionStorage.getItem('doco_attribution') || '{}') || {}; } catch (_) {}
   promoQuery.forEach(function (value, key) {
     if (/^utm_[a-z0-9_]{1,40}$/.test(key) && value) attribution[key] = value.slice(0, 200);
   });
   try { sessionStorage.setItem('doco_attribution', JSON.stringify(attribution)); } catch (_) {}
-  var bf26 = { active: false, preview: false };
-  var promoReady = fetch('/api/promo/bf26' + (promoPreview ? '?preview=bf26' : ''))
-    .then(function (r) { if (!r.ok) throw new Error('Promo unavailable'); return r.json(); })
-    .then(function (state) { bf26 = state; }).catch(function () {});
   var commerce = { enabled: false, testMode: false };
   try {
     var readiness = await fetch('/api/commerce', { signal: AbortSignal.timeout(12000) });
     if (!readiness.ok) throw new Error('Checkout is unavailable');
     commerce = await readiness.json();
   } catch (_) { /* Fail closed: keep the catalog usable when checkout is down. */ }
-  await promoReady;
   var COMMERCE_ENABLED = !!(CFG.enabled && CFG.checkoutEndpoint && commerce.enabled);
   var notice = $('.launch-notice');
   if (!notice) {
@@ -43,35 +37,6 @@
     : COMMERCE_ENABLED
       ? 'US shipping $5.99 · Free on orders $44.99+'
       : 'Checkout is currently unavailable. Browse the collection or contact us.';
-  var shippingNotice = notice.textContent;
-  function paintPromotion() {
-    notice.textContent = shippingNotice;
-    if (bf26.active) {
-      var promoLink = document.createElement('a');
-      promoLink.href = '/black-friday' + (bf26.preview ? '?preview=bf26' : '');
-      promoLink.textContent = 'Black Friday: 5th box FREE with the Variety Pack →';
-      promoLink.style.color = 'inherit';
-      notice.replaceChildren(promoLink);
-    }
-    $$('[data-bf26-badge]').forEach(function (badge) { badge.hidden = !bf26.active; });
-  }
-  paintPromotion();
-  setInterval(function () {
-    fetch('/api/promo/bf26' + (promoPreview ? '?preview=bf26' : ''))
-      .then(function (r) { if (!r.ok) throw new Error('Promo unavailable'); return r.json(); })
-      .then(function (state) { bf26 = state; paintPromotion(); })
-      .catch(function () { bf26 = { active: false }; paintPromotion(); });
-  }, 60000);
-  // Keep the sandbox preview override while navigating between storefront pages.
-  document.addEventListener('click', function (event) {
-    if (!bf26.preview) return;
-    var link = event.target.closest('a[href]');
-    if (!link || link.getAttribute('href').startsWith('#')) return;
-    var url = new URL(link.href, location.href);
-    if (url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
-    url.searchParams.set('preview', 'bf26');
-    link.href = url.href;
-  }, true);
   if (COMMERCE_ENABLED) {
     var actions = $('.site-header__actions');
     if ($('#cartBtn')) $('#cartBtn').hidden = false;
@@ -207,7 +172,7 @@
         btns.forEach(function (b) { var on = b.dataset.mode === card.dataset.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-checked', on); });
       }
       btns.forEach(function (b) { b.addEventListener('click', function () { card.dataset.mode = b.dataset.mode; paint(); }); });
-      $$('[data-qty-step]', card).forEach(function (b) { b.addEventListener('click', function () { var max = bf26.active && card.dataset.sku === 'stack' && card.dataset.mode !== 'sub' ? 3 : 10; card.dataset.qty = Math.max(1, Math.min(max, (+(card.dataset.qty || 1)) + Number(b.dataset.qtyStep))); var v = $('[data-qty-val]', card); if (v) v.textContent = card.dataset.qty; paint(); }); });
+      $$('[data-qty-step]', card).forEach(function (b) { b.addEventListener('click', function () { card.dataset.qty = Math.max(1, Math.min(10, (+(card.dataset.qty || 1)) + Number(b.dataset.qtyStep))); var v = $('[data-qty-val]', card); if (v) v.textContent = card.dataset.qty; paint(); }); });
       paint();
     });
   }
@@ -246,9 +211,6 @@
     if (!COMMERCE_ENABLED) return;
     if (ORDER.indexOf(sku) < 0 || (mode === 'sub' && P[sku].sub == null)) return; mode = mode === 'sub' ? 'sub' : 'once'; qty = Math.min(20, Math.max(1, qty || 1));
     var i = -1; cart.forEach(function (l, k) { if (l.sku === sku && l.mode === mode) i = k; });
-    if (bf26.active && sku === 'stack' && mode === 'once' && (i > -1 ? cart[i].qty : 0) + qty > 3) {
-      toast('<div><b>Maximum 3 Black Friday Variety Packs per checkout.</b></div>'); return;
-    }
     if (i > -1) cart[i].qty = Math.min(20, cart[i].qty + qty); else cart.push({ sku: sku, mode: mode, qty: qty });
     track('add_to_cart', { sku: sku, mode: mode, qty: qty });
     if (window.docoMeta) window.docoMeta('AddToCart', { content_ids: [sku], content_type: 'product', value: (mode === 'sub' ? P[sku].sub : P[sku].price) * qty, currency: 'USD' });
@@ -268,7 +230,7 @@
   function stripeCheckout() {
     track('checkout_start', { items: cart.map(function (l) { return { sku: l.sku, mode: l.mode, qty: l.qty }; }) });
     var items = cart.map(function (l) { return { sku: l.sku, mode: l.mode, qty: l.qty }; });
-    var checkoutBody = { items: items, preview: bf26.preview ? 'bf26' : undefined, attribution: attribution };
+    var checkoutBody = { items: items, attribution: attribution };
     var requestKey = 'doco_checkout_request', body = JSON.stringify(checkoutBody), pending;
     try { pending = JSON.parse(sessionStorage.getItem(requestKey) || 'null'); } catch (_) {}
     if (!pending || pending.body !== body) pending = { body: body, key: crypto.randomUUID() };
@@ -333,7 +295,7 @@
     var panelLinks = p.kind === 'bundle' && $('#shopIngredients') ? '<div class="pcard__contents"><span>' + (sku === 'sample' ? 'Explore formula ingredient panels' : 'Formula ingredient panels') + '</span><div>' + p.includes.map(function (s) { return '<a href="#ingredients-' + s + '">' + esc(P[s].name) + '</a>'; }).join('') + '</div></div>' : '';
     return '<article class="pcard pcard--' + p.kind + '" data-kind="' + p.kind + '" style="--c:' + p.color + '">' +
       '<a class="pcard__media" href="/product?sku=' + sku + '">' + media + '<span class="pcard__tag">' + esc(p.eyebrow) + '</span></a>' +
-      '<div class="pcard__body">' + (sku === 'stack' ? '<p class="bf26-badge" data-bf26-badge' + (bf26.active ? '' : ' hidden') + '>Black Friday: 5th box free</p>' : '') + '<div class="pcard__top"><h3><a href="/product?sku=' + sku + '">' + esc(p.name) + '</a></h3><span class="pcard__price">' + money(p.price) + '</span></div>' +
+      '<div class="pcard__body"><div class="pcard__top"><h3><a href="/product?sku=' + sku + '">' + esc(p.name) + '</a></h3><span class="pcard__price">' + money(p.price) + '</span></div>' +
       '<p class="pcard__tagline">' + esc(typeof tagline === 'string' && tagline ? tagline : p.tag) + '</p>' + panelLinks +
       '<div class="pcard__foot"><span class="pcard__sub">' + (COMMERCE_ENABLED ? (p.sub == null ? 'One-time purchase' : 'One-time or ' + money(p.sub) + '/month') : 'Checkout unavailable') + '</span><span class="pcard__acts">' + (COMMERCE_ENABLED ? '<button type="button" class="pcard__add" data-add="' + sku + '" data-mode="once">Add to bag</button>' : '') + '<a class="pcard__link" href="/product?sku=' + sku + '">View &rarr;</a></span></div></div></article>';
   }
@@ -439,7 +401,7 @@
     var html =
       '<div class="pdp__hero"><div class="container pdp__crumbs"><a href="/">Home</a> / <a href="/shop">Shop</a> / <span>' + esc(p.name) + '</span></div>' +
       '<div class="container pdp__grid">' + galleryMarkup +
-       '<div class="pdp__info">' + (sku === 'stack' ? '<p class="bf26-badge" data-bf26-badge title="With one-time $79.99 Variety Pack purchases"' + (bf26.active ? '' : ' hidden') + '>Black Friday: 5th box free</p>' : '') + '<p class="eyebrow">' + esc(p.eyebrow) + '</p><h1 class="display">' + esc(p.name) + '</h1>' + (isSample ? '' : '<p class="serif-accent">' + esc(p.tag) + '</p>') +
+       '<div class="pdp__info"><p class="eyebrow">' + esc(p.eyebrow) + '</p><h1 class="display">' + esc(p.name) + '</h1>' + (isSample ? '' : '<p class="serif-accent">' + esc(p.tag) + '</p>') +
        (isSample ? '<p class="pdp__desc sample-price"><b>$11.99</b> · free shipping</p><p class="sample-inventory">1 strip of each: Multivitamin, Sports Energy, Calm + Stress, Sleep</p>' : '<div class="pdp__purchase-first"><p class="pdp__selected-price"><span data-price></span><small>USD</small></p><div class="mode mode--light" role="radiogroup" aria-label="Purchase option"><button type="button" class="mode__opt is-on" data-mode="once" role="radio">One-time <b>' + money(p.price) + '</b></button>' + (p.sub == null ? '' : '<button type="button" class="mode__opt" data-mode="sub" role="radio">Subscribe &amp; save <b>' + money(p.sub) + '/mo</b></button>') + '</div>' + (p.sub == null ? '' : '<p class="pdp__renewal">Renews monthly until canceled · cancel anytime from ' + subscriptionLink + '.</p>') + '<p class="pdp__shipping" aria-live="polite"></p><p class="pdp__monthly-ship" aria-live="polite" hidden></p><div class="pdp__buy"><div class="qty qty--lg"><button type="button" data-qty-step="-1" aria-label="Decrease">−</button><span data-qty-val>1</span><button type="button" data-qty-step="1" aria-label="Increase">+</button></div><button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">ADD TO BAG</button></div><ul class="sample-trust"><li>Ships in 1 business day from Fort Myers, FL</li><li>Questions? Call or text 401-217-9740</li><li>Not for you? Email us within 30 days for a refund.</li></ul></div>') +
        (isSample ? '' : '<div class="pdp__details"><ul class="pdp__chips">' + chips(p).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p class="pdp__desc">' + p.desc + '</p><div class="pdp__keys">' + keys.map(function (k) { return '<div class="pdp__key"><b>' + esc(k.a) + '</b><span>' + esc(k.n) + '</span></div>'; }).join('') + '</div><a class="pdp__more" href="#inside">See the full panel ↓</a></div>') +
        (isSample ? '<div class="pdp__buy"><button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">ADD TO BAG</button></div><ul class="sample-trust"><li>Ships in 1 business day from Fort Myers, FL</li><li>Questions? Call or text 401-217-9740</li><li>Not for you? Email us within 30 days for a refund.</li></ul>' : '<ul class="pdp__perks"><li>Dissolves in ~15 seconds</li><li>No water needed</li><li>' + (sku === 'stack' ? '4 boxes · 120 strips' : p.strips + ' strips per box') + '</li></ul>') + '</div></div></div>';
@@ -538,7 +500,7 @@
       t.classList.add('is-added'); var orig = t.innerHTML; t.innerHTML = 'Added ✓'; setTimeout(function () { t.innerHTML = orig; t.classList.remove('is-added'); }, 1400); return; }
     if (e.target.closest('[data-bag-open]')) { e.preventDefault(); closeDrawer(); openBag(); return; }
     if (e.target.closest('[data-bag-close]')) { e.preventDefault(); closeBag(); return; }
-    var q = e.target.closest('[data-line-qty]'); if (q) { var i = +q.dataset.i; if (!cart[i]) return; var max = bf26.active && cart[i].sku === 'stack' && cart[i].mode === 'once' ? 3 : 20; cart[i].qty = Math.min(max, Math.max(0, cart[i].qty + Number(q.dataset.lineQty))); if (!cart[i].qty) cart.splice(i, 1); save(); renderCart(); return; }
+    var q = e.target.closest('[data-line-qty]'); if (q) { var i = +q.dataset.i; if (!cart[i]) return; cart[i].qty = Math.min(20, Math.max(0, cart[i].qty + Number(q.dataset.lineQty))); if (!cart[i].qty) cart.splice(i, 1); save(); renderCart(); return; }
     var r = e.target.closest('[data-rm]'); if (r) { cart.splice(+r.dataset.rm, 1); save(); renderCart(); return; }
     var mc = e.target.closest('[data-modal-close]'); if (mc) { closeModal(mc.closest('.modal')); var sc = mc.dataset.scroll; if (sc) setTimeout(function () { var el = $(sc); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 300); return; }
   });

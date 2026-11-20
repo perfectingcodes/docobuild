@@ -1,2 +1,3 @@
 - [Launch scope](launch-scope.md) — Real Stripe sales approved: one-time and monthly subscriptions; US-only, $5.99 shipping, free at $44.99+; Sample Packs always free.
 - [Stripe environment constraints](stripe-environments.md) — Agent live-account access is separate from website sandbox authentication; verify live setup before publishing.
+- [Campaign review boundaries](campaign-review.md) — Black Friday stays preview-only until approved; seasonal deals must not alter regular prices, subscriptions or the shipping threshold.
