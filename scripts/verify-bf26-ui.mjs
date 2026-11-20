@@ -8,6 +8,45 @@ try {
   await context.route(/facebook\.com|connect\.facebook\.net/, route => route.abort());
   await context.addInitScript(() => localStorage.setItem('doco_popup', 'done'));
   const page = await context.newPage();
+  async function assertAlignedSelectors() {
+    const positions = await page.locator('.bf-offer__body').evaluateAll(nodes => nodes.map(body => {
+      const top = body.getBoundingClientRect().top;
+      return ['.bf-picker', ...Array.from({ length: 4 }, (_, i) => `.bf-formula:nth-of-type(${i + 1})`), '[data-add-offer]']
+        .map(selector => body.querySelector(selector).getBoundingClientRect().top - top);
+    }));
+    for (const position of positions) for (let i = 0; i < position.length; i++) {
+      assert.ok(Math.abs(position[i] - positions[0][i]) < 1, 'Selectors, each stepper row and Add buttons align');
+    }
+  }
+  async function assertFooterPadding() {
+    const footer = await page.locator('.footer').evaluate(node => {
+      const container = node.querySelector('.container:not(.footer__bottom)');
+      const lower = node.querySelector('.footer__bottom');
+      const expectedLeft = container.getBoundingClientRect().left + parseFloat(getComputedStyle(container).paddingLeft);
+      const expectedRight = container.getBoundingClientRect().right - parseFloat(getComputedStyle(container).paddingRight);
+      return { expectedLeft, expectedRight, paragraphs: [...lower.querySelectorAll('p')].map(p => {
+        const range = document.createRange(); range.selectNodeContents(p);
+        const rects = [...range.getClientRects()];
+        return { left: Math.min(...rects.map(r => r.left)), right: Math.max(...rects.map(r => r.right)) };
+      }) };
+    });
+    for (const p of footer.paragraphs) {
+      assert.ok(p.left >= footer.expectedLeft - 1, 'Footer text shares the main container left padding');
+      assert.ok(p.right <= footer.expectedRight + 1, 'Footer text stays inside the container right padding');
+    }
+  }
+  for (const [preview, subtitle, direction] of [
+    ['bf26-pre', 'Deals revealed Tuesday, Nov 24', 'starts'],
+    ['bf26-reveal', 'Deals unlock Wed, Nov 25 at 12:00 AM ET', 'starts'],
+    ['bf26', 'Sale ends Mon, Nov 30 at 11:59 PM ET', 'ends'],
+  ]) {
+    await page.goto(base + '/black-friday?preview=' + preview);
+    await expect(page.locator('.bf-countdown__note')).toHaveText(subtitle);
+    assert.deepEqual(await page.locator('.bf-countdown__units span').allTextContents(), ['DAYS', 'HRS', 'MIN', 'SEC']);
+    await expect(page.locator('#bf26SiteCountdown')).toHaveText(
+      new RegExp(`^Black Friday ${direction} in \\d+d \\d+h \\d+m \\d+s${direction === 'ends' ? ' — Shop the deals' : ''}$`));
+  }
+  console.log('PASS state-specific subtitles, large countdown unit labels, and readable top-bar time units');
   await page.goto(base + '/black-friday?preview=bf26');
   await expect(page.locator('#bfOffers')).toBeVisible();
   const cards = await page.locator('.bf-offer').evaluateAll(nodes => nodes.map(n => {
@@ -17,6 +56,8 @@ try {
       fit: getComputedStyle(image).objectFit, radius: getComputedStyle(frame).borderRadius, loaded: image.complete && image.naturalWidth > 0 };
   }));
   assert.equal(cards.length, 3);
+  await assertAlignedSelectors();
+  await assertFooterPadding();
   for (const c of cards) {
     assert.ok(Math.abs(c.height - cards[0].height) < 1);
     assert.ok(Math.abs(c.width - cards[0].width) < 1);
@@ -66,9 +107,11 @@ try {
   await expect.poll(() => requests.length).toBe(4);
   assert.deepEqual(requests[3].payload.offers.map(o => o.offer), ['mix5', 'buy2get1', 'single20']);
   console.log('PASS equal desktop cards, rounded 4:5 cover frames, multiple formula mixes, aggregate limits, multi-offer bag and retry safety');
-  for (const width of [768, 390]) {
+  for (const width of [1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 844 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await assertAlignedSelectors();
+    await assertFooterPadding();
     const frames = await page.locator('.bf-offer__image').evaluateAll(nodes => nodes.map(n => {
       const r = n.getBoundingClientRect(); return r.width / r.height;
     }));
@@ -76,7 +119,14 @@ try {
   }
   await page.locator('.bf-offer').first().scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'generated-artifacts/bf26-v2-offer-mobile.jpg' });
-  console.log('PASS mobile and tablet framing, stacking, and no horizontal overflow');
+  await page.locator('#bfCountdownWrap').screenshot({ path: 'generated-artifacts/bf26-countdown-mobile.jpg' });
+  await page.locator('.footer__bottom').screenshot({ path: 'generated-artifacts/bf26-footer-mobile.jpg' });
+  for (const path of ['/shop', '/product?sku=sample']) {
+    await page.goto(base + path);
+    await expect(page.locator('.footer__legal')).toBeAttached();
+    await assertFooterPadding();
+  }
+  console.log('PASS desktop, tablet, 390px and 320px card alignment, footer padding, framing and overflow checks');
   await page.route('**/api/promo/bf26*', route => route.fulfill({ json: {
     phase: 'after', active: false, preview: false, serverNow: Date.parse('2026-12-01T05:00:01Z'),
     startsAt: '2026-11-25T05:00:00Z', endsAt: '2026-12-01T05:00:00Z', revealsAt: '2026-11-24T13:00:00Z',

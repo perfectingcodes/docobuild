@@ -238,6 +238,11 @@
     var clock = document.getElementById("bfClock");
     if (!state || !label || !clock) return;
     label.textContent = state.active ? "Ends in…" : "Goes live in…";
+    document.querySelector(".bf-countdown__note").textContent = state.active
+      ? "Sale ends Mon, Nov 30 at 11:59 PM ET"
+      : state.phase === "reveal"
+        ? "Deals unlock Wed, Nov 25 at 12:00 AM ET"
+        : "Deals revealed Tuesday, Nov 24";
     var timestamp = targetEpoch(state);
     if (typeof window.docoBF26.formatCountdown === "function" && Number.isFinite(timestamp)) {
       clock.textContent = window.docoBF26.formatCountdown(timestamp);

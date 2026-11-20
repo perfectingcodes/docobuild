@@ -35,7 +35,8 @@
     document.documentElement.classList.toggle('bf26-countdown-visible', !bar.hidden);
     bar.href = link();
     bar.textContent = (state.active ? 'Black Friday ends in ' : 'Black Friday starts in ') +
-      formatCountdown(Date.parse(state.active ? state.endsAt : state.startsAt)) +
+      formatCountdown(Date.parse(state.active ? state.endsAt : state.startsAt)).split(':')
+        .map(function (value, index) { return Number(value) + ['d', 'h', 'm', 's'][index]; }).join(' ') +
       (state.active ? ' — Shop the deals' : '');
     updateProductBanner();
   }

@@ -423,6 +423,7 @@ section[id]{scroll-margin-top:calc(var(--ticker-h) + var(--header-h))}
 .footer__col a,.footer__col > span{display:block;color:rgba(255,255,255,.78);font-size:.94rem;padding:5px 0;font-weight:500}
 .footer__col a:hover{color:#fff}
 .footer__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line-light);margin-top:clamp(20px,3vw,36px);padding:26px 0 40px;font-size:.8rem;color:rgba(255,255,255,.5)}
+.footer__bottom.container{padding-inline:clamp(20px,5vw,56px)}
 
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
