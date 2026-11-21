@@ -91,7 +91,12 @@
         </div>
         <div class="bf-box-stage">
           <div class="bf-box-stage__halo" aria-hidden="true"></div>
-          <figure class="bf-box bf-box--hero"><img src="assets/box-grass-four.jpg" alt="The four DOCO retail boxes: Multivitamin, Sports Energy, Calm + Stress and Sleep"></figure>
+          <figure class="bf-box bf-box--hero"><div class="bf-video-frame" data-bf-video data-eager>
+            <img class="bf-video-fallback" src="assets/box-grass-four.jpg" alt="The four DOCO retail boxes: Multivitamin, Sports Energy, Calm + Stress and Sleep">
+            <img class="bf-video-poster" src="/media/bf26/hero.jpg" alt="" aria-hidden="true">
+            <video muted autoplay loop playsinline preload="none" data-src="/media/bf26/hero.mp4" poster="/media/bf26/hero.jpg" aria-label="Jessica, DOCO creator partner, sharing the four DOCO wellness formulas"></video>
+            <span class="bf-video-credit">DOCO creator partner · Jessica</span>
+          </div></figure>
           <div class="bf-box-stage__caption"><b>YOUR DAY, IN STRIDE</b><span>four formulas · one easy ritual</span></div>
         </div>
       </div>
@@ -108,15 +113,29 @@
         </header>
         <div class="bf-value-grid">
           <article class="bf-value-card">
-            <div class="bf-image-frame"><img src="assets/strip-sport.webp" alt="A DOCO fast-dissolving wellness strip" loading="lazy"></div>
+            <div class="bf-image-frame bf-video-frame" data-bf-video>
+              <img class="bf-video-fallback" src="assets/strip-sport.webp" alt="A DOCO fast-dissolving wellness strip" loading="lazy">
+              <img class="bf-video-poster" src="/media/bf26/card-no-pills.jpg" alt="" aria-hidden="true">
+              <video muted autoplay loop playsinline preload="none" data-src="/media/bf26/card-no-pills.mp4" poster="/media/bf26/card-no-pills.jpg" aria-label="DOCO wellness strips in the kitchen"></video>
+            </div>
             <div class="bf-value-card__copy"><span class="bf-card-index">01 / THE FORMAT</span><h3>No pills</h3><p>A slim oral strip, not another handful to swallow. Just place it on your tongue and let it dissolve.</p></div>
           </article>
           <article class="bf-value-card">
-            <div class="bf-image-frame"><img src="assets/lifestyle-desk.jpg" alt="Portable DOCO strips alongside a busy workday" loading="lazy"></div>
+            <div class="bf-image-frame bf-video-frame" data-bf-video>
+              <img class="bf-video-fallback" src="assets/lifestyle-desk.jpg" alt="Portable DOCO strips alongside a busy workday" loading="lazy">
+              <img class="bf-video-poster" src="/media/bf26/card-no-water.jpg" alt="" aria-hidden="true">
+              <video muted autoplay loop playsinline preload="none" data-src="/media/bf26/card-no-water.mp4" poster="/media/bf26/card-no-water.jpg" aria-label="DOCO creator partner sharing a DOCO Sleep strip"></video>
+              <span class="bf-video-credit">DOCO creator partner</span>
+            </div>
             <div class="bf-value-card__copy"><span class="bf-card-index">02 / THE RITUAL</span><h3>No water</h3><p>No shaker, glass or sink required. Your daily formula is ready wherever the day takes you.</p></div>
           </article>
           <article class="bf-value-card">
-            <div class="bf-image-frame"><img src="assets/strip-calm.webp" alt="A DOCO Calm + Stress wellness strip" loading="lazy"></div>
+            <div class="bf-image-frame bf-video-frame" data-bf-video>
+              <img class="bf-video-fallback" src="assets/strip-calm.webp" alt="A DOCO Calm + Stress wellness strip" loading="lazy">
+              <img class="bf-video-poster" src="/media/bf26/card-pocket.jpg" alt="" aria-hidden="true">
+              <video muted autoplay loop playsinline preload="none" data-src="/media/bf26/card-pocket.mp4" poster="/media/bf26/card-pocket.jpg" aria-label="Amelia carrying DOCO wellness strips in her pocket"></video>
+              <span class="bf-video-credit">DOCO creator partner · Amelia</span>
+            </div>
             <div class="bf-value-card__copy"><span class="bf-card-index">03 / THE CARRY</span><h3>Fits in your pocket</h3><p>Keep a box close and choose energy, calm, sleep or daily nutrients when it fits your routine.</p></div>
           </article>
         </div>
@@ -272,5 +291,6 @@
   <script src="js/main.js?v=67"></script>
   <script src="js/black-friday.js?v=2" defer></script>
   <script src="js/bf26-content.js" defer></script>
+  <script src="js/bf26-media.js" defer></script>
 </body>
 </html>
