@@ -18,12 +18,12 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Black Friday: Get a 5th Box FREE | DOCO">
+  <meta name="twitter:title" content="Black Friday from $23.99 | DOCO Daily Wellness Strips">
   <meta name="twitter:description" content="Choose your DOCO Black Friday offer: mix and match daily wellness strips for energy, calm, sleep and more.">
   <meta name="twitter:image" content="https://docostrips.com/assets/og.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="css/style.css?v=67">
   <link rel="stylesheet" href="css/black-friday.css?v=1">
@@ -34,8 +34,8 @@
 
   <div class="ticker bf-ticker" aria-hidden="true">
     <div class="ticker__track">
-      <span>BLACK FRIDAY · FIVE BOXES · ONE PRICE</span><i>✦</i><span>NO WATER. NO FUSS.</span><i>✦</i><span>ENDS MONDAY, NOV 30</span><i>✦</i>
-      <span>BLACK FRIDAY · FIVE BOXES · ONE PRICE</span><i>✦</i><span>NO WATER. NO FUSS.</span><i>✦</i><span>ENDS MONDAY, NOV 30</span><i>✦</i>
+      <span>BLACK FRIDAY · DAILY WELLNESS STRIPS</span><i>✦</i><span>NO WATER. NO FUSS.</span><i>✦</i><span>ENDS MONDAY, NOV 30</span><i>✦</i>
+      <span>BLACK FRIDAY · DAILY WELLNESS STRIPS</span><i>✦</i><span>NO WATER. NO FUSS.</span><i>✦</i><span>ENDS MONDAY, NOV 30</span><i>✦</i>
     </div>
   </div>
   <header class="site-header" id="siteHeader">
@@ -74,30 +74,108 @@
       <div class="container bf-hero__layout">
         <div class="bf-hero__copy">
           <p class="bf-kicker"><span class="bf-kicker__dot"></span> DOCO BLACK FRIDAY / 2026</p>
-          <h1 id="bfTitle">Black Friday:<br><span>Get a 5th Box</span><br><em>FREE</em></h1>
-          <p class="bf-hero__sub">Daily nutrients, energy, calm and sleep—without water. <strong>Choose your Black Friday lineup below.</strong></p>
+          <h1 id="bfTitle">BLACK<br>FRIDAY <em>from $23.99</em></h1>
+          <p class="bf-hero__sub">Daily nutrients, energy, calm and sleep—without pills or water. <strong>Choose your lineup below.</strong></p>
           <div class="bf-state" id="promoState" data-phase="loading" role="status" aria-live="polite">
             <span class="bf-state__mark" aria-hidden="true"></span><span class="bf-state__text">Checking offer availability…</span>
           </div>
           <button type="button" class="btn bf-buy" id="promoCheckout" disabled>
-            <span class="bf-buy__label">Find your offer</span><span class="bf-buy__arrow" aria-hidden="true">→</span>
+            <span class="bf-buy__label">Shop the offers</span><span class="bf-buy__arrow" aria-hidden="true">→</span>
           </button>
+          <p class="bf-hero__fine">Free shipping on $44.99+ · 30-day refund · Ships in 1 business day</p>
+          <ul class="bf-hero__stats" aria-label="DOCO product details">
+            <li><strong>4</strong><span>formulas</span></li>
+            <li><strong>30</strong><span>strips per box</span></li>
+            <li><strong>~15 sec</strong><span>to dissolve</span></li>
+          </ul>
         </div>
-        <div class="bf-box-stage" aria-label="Five DOCO retail boxes: all four formulas plus one bonus box">
+        <div class="bf-box-stage">
           <div class="bf-box-stage__halo" aria-hidden="true"></div>
-          <span class="bf-box-stage__stamp">5<br><small>BOXES</small></span>
-          <figure class="bf-box bf-box--one"><img src="assets/box-multi-sky.jpg" alt="DOCO Multivitamin retail box against the sky"></figure>
-          <figure class="bf-box bf-box--two"><img src="assets/box-sport-berries.jpg" alt="DOCO Sports Energy retail box"></figure>
-          <figure class="bf-box bf-box--three"><img src="assets/box-calm-lemons.jpg" alt="DOCO Calm + Stress retail box"></figure>
-          <figure class="bf-box bf-box--four"><img src="assets/box-sleep-sky.jpg" alt="DOCO Sleep retail box"></figure>
-          <figure class="bf-box bf-box--five"><img src="assets/box-calm-flowers.jpg" alt="A bonus DOCO retail box of your choice"></figure>
-          <div class="bf-box-stage__caption"><b>FOUR FORMULAS</b><span>one easy daily ritual</span></div>
+          <figure class="bf-box bf-box--hero"><img src="assets/box-grass-four.jpg" alt="The four DOCO retail boxes: Multivitamin, Sports Energy, Calm + Stress and Sleep"></figure>
+          <div class="bf-box-stage__caption"><b>YOUR DAY, IN STRIDE</b><span>four formulas · one easy ritual</span></div>
         </div>
       </div>
-      <div class="bf-edge" aria-hidden="true"><span>YOUR DAILY LINEUP</span><span>FOUR FORMULAS · ONE STRIP</span><span>DOCO WELLNESS STRIPS</span></div>
+      <div class="bf-edge" aria-hidden="true"><span>YOUR DAILY LINEUP</span><span>FOUR FORMULAS · NO WATER</span><span>DOCO WELLNESS STRIPS</span></div>
     </section>
     <div class="bf-countdown-wrap" id="bfCountdownWrap" hidden><div class="container"><div class="bf-countdown" id="bfCountdown" role="timer" aria-live="off"><span class="bf-countdown__label">Goes live in…</span><div class="bf-countdown__digits"><strong id="bfClock">--:--:--:--</strong><div class="bf-countdown__units" aria-hidden="true"><span>DAYS</span><span>HRS</span><span>MIN</span><span>SEC</span></div></div><span class="bf-countdown__note"></span></div></div></div>
+    <section class="bf-phase-message" id="bfPreMessage" hidden><div class="container"><p>Deals revealed Tuesday</p></div></section>
+
+    <section class="bf-value" data-bf-revealed hidden aria-labelledby="bfValueTitle">
+      <div class="container">
+        <header class="bf-section-head bf-section-head--center">
+          <p class="bf-eyebrow">A little less to carry</p>
+          <h2 id="bfValueTitle">No pills. No water.<br><em>No excuses.</em></h2>
+        </header>
+        <div class="bf-value-grid">
+          <article class="bf-value-card">
+            <div class="bf-image-frame"><img src="assets/strip-sport.webp" alt="A DOCO fast-dissolving wellness strip" loading="lazy"></div>
+            <div class="bf-value-card__copy"><span class="bf-card-index">01 / THE FORMAT</span><h3>No pills</h3><p>A slim oral strip, not another handful to swallow. Just place it on your tongue and let it dissolve.</p></div>
+          </article>
+          <article class="bf-value-card">
+            <div class="bf-image-frame"><img src="assets/lifestyle-desk.jpg" alt="Portable DOCO strips alongside a busy workday" loading="lazy"></div>
+            <div class="bf-value-card__copy"><span class="bf-card-index">02 / THE RITUAL</span><h3>No water</h3><p>No shaker, glass or sink required. Your daily formula is ready wherever the day takes you.</p></div>
+          </article>
+          <article class="bf-value-card">
+            <div class="bf-image-frame"><img src="assets/strip-calm.webp" alt="A DOCO Calm + Stress wellness strip" loading="lazy"></div>
+            <div class="bf-value-card__copy"><span class="bf-card-index">03 / THE CARRY</span><h3>Fits in your pocket</h3><p>Keep a box close and choose energy, calm, sleep or daily nutrients when it fits your routine.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bf-formula-stats" data-bf-revealed hidden aria-labelledby="bfFormulaTitle">
+      <div class="container">
+        <header class="bf-section-head bf-section-head--split">
+          <div><p class="bf-eyebrow">Four formulas. Clear purpose.</p><h2 id="bfFormulaTitle">Pick your<br><em>moment.</em></h2></div>
+          <p>One fast-dissolving strip for the part of your day you want to support.</p>
+        </header>
+        <div class="bf-stat-grid">
+          <article class="bf-stat bf-stat--sport"><span class="bf-stat__index">01</span><p>SPORTS ENERGY</p><strong>80 mg</strong><span>natural caffeine + 30 mg L-theanine</span></article>
+          <article class="bf-stat bf-stat--calm"><span class="bf-stat__index">02</span><p>CALM + STRESS</p><strong>50 mg</strong><span>SunTheanine® L-theanine + 5 botanicals</span></article>
+          <article class="bf-stat bf-stat--sleep"><span class="bf-stat__index">03</span><p>SLEEP</p><strong>NO ADDED</strong><span>melatonin · tart cherry + saffron</span></article>
+          <article class="bf-stat bf-stat--multi"><span class="bf-stat__index">04</span><p>MULTIVITAMIN</p><strong>10</strong><span>vitamins &amp; minerals</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bf-tested" data-bf-revealed hidden aria-labelledby="bfTestedTitle">
+      <div class="container bf-tested__layout">
+        <header class="bf-section-head">
+          <p class="bf-eyebrow">Confidence, built into every run</p>
+          <h2 id="bfTestedTitle">Tested<br>every batch.</h2>
+          <p>Independent testing and thoughtful manufacturing standards are part of how we make DOCO.</p>
+        </header>
+        <ul class="bf-test-list">
+          <li><span class="bf-test-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a1.3 1.3 0 0 0 1 2h14a1.3 1.3 0 0 0 1-2L14 9V3M7 15h10"/><path d="M9 18h.01M14 17h.01"/></svg></span><span><strong>Heavy metals</strong><small>Tested by Eurofins, every batch</small></span></li>
+          <li><span class="bf-test-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C9 3 3 9 6 16c7 3 13-3 14-12ZM4 20 15 9"/></svg></span><span><strong>Pesticides</strong><small>Tested by Eurofins, every batch</small></span></li>
+          <li><span class="bf-test-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3M10 10h.01M14 13h.01"/></svg></span><span><strong>Microbes</strong><small>Tested by Eurofins, every batch</small></span></li>
+          <li><span class="bf-test-icon bf-test-icon--facility" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 3V8l7 4V3h4v18ZM3 21h17M7 17h1M11 17h1M16 17h1"/></svg></span><span><strong>Made with care</strong><small>Made in an FDA-registered, NSF GMP-certified facility</small></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bf-facts" data-bf-revealed hidden aria-labelledby="bfFactsSectionTitle">
+      <div class="container">
+        <header class="bf-section-head bf-section-head--split">
+          <div><p class="bf-eyebrow">No mystery ingredients</p><h2 id="bfFactsSectionTitle">Read the<br><em>whole label.</em></h2></div>
+          <p>See what’s in each formula. Tap a panel to open the full supplement facts.</p>
+        </header>
+        <div id="shopIngredients" hidden aria-hidden="true"></div>
+        <div class="bf-panel-grid">
+          <button type="button" class="bf-panel-card bf-panel-card--sport" data-bf-panel="sport" aria-label="View Sports Energy supplement facts"><span class="bf-panel-card__name">Sports Energy</span><span class="bf-panel-preview" aria-hidden="true"></span><span class="bf-panel-card__action">View full label <b aria-hidden="true">↗</b></span></button>
+          <button type="button" class="bf-panel-card bf-panel-card--calm" data-bf-panel="calm" aria-label="View Calm + Stress supplement facts"><span class="bf-panel-card__name">Calm + Stress</span><span class="bf-panel-preview" aria-hidden="true"></span><span class="bf-panel-card__action">View full label <b aria-hidden="true">↗</b></span></button>
+          <button type="button" class="bf-panel-card bf-panel-card--sleep" data-bf-panel="sleep" aria-label="View Sleep supplement facts"><span class="bf-panel-card__name">Sleep</span><span class="bf-panel-preview" aria-hidden="true"></span><span class="bf-panel-card__action">View full label <b aria-hidden="true">↗</b></span></button>
+          <button type="button" class="bf-panel-card bf-panel-card--multi" data-bf-panel="multi" aria-label="View Multivitamin supplement facts"><span class="bf-panel-card__name">Multivitamin</span><span class="bf-panel-preview" aria-hidden="true"></span><span class="bf-panel-card__action">View full label <b aria-hidden="true">↗</b></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bf-deadline" data-bf-revealed hidden aria-label="Sale deadline">
+      <div class="container bf-deadline__inner"><p>Ends Mon, Nov 30 at 11:59 PM ET</p><div class="bf-deadline__clock" role="timer" aria-label="Time remaining"><span data-bf-deadline-clock></span></div></div>
+    </section>
+
     <section class="bf-deals" id="bfOffers" aria-labelledby="lineupTitle" hidden>
+      <span class="bf-offers-anchor" id="offers" aria-hidden="true"></span>
       <div class="container">
         <header class="bf-deals__head"><div><p class="bf-eyebrow">No water. No fuss. Just your lineup.</p><h2 id="lineupTitle">Pick your <span>everyday.</span></h2></div><p>One-time purchases only. Build your mix, then check out when it feels right.</p></header>
         <p class="bf-reveal-note" id="bfRevealNote" hidden>Deals revealed Tuesday</p>
@@ -105,7 +183,7 @@
           <article class="bf-offer bf-offer--best" data-offer="mix5">
             <div class="bf-offer__flag">BEST VALUE</div>
             <div class="bf-offer__image"><img src="assets/box-grass-four.jpg" alt="All four DOCO formula boxes together" loading="lazy"><span>THE FULL LINEUP</span></div>
-            <div class="bf-offer__body"><p class="bf-offer__eyebrow">MIX &amp; MATCH 5</p><div class="bf-offer__price">$79.99</div><p class="bf-offer__unit">$16 / box · FREE Sample Pack + free shipping</p>
+            <div class="bf-offer__body"><p class="bf-offer__eyebrow">MIX &amp; MATCH 5</p><div class="bf-offer__price">$79.99</div><p class="bf-offer__unit"><strong>$16.00 per box</strong><span>FREE Sample Pack + free shipping</span></p>
               <div class="bf-picker" data-picker="mix5" data-total="5"><p>Choose exactly 5 boxes</p>
                 <div class="bf-formula" data-formula="sleep"><span>Sleep</span><div><button type="button" data-step="-1" aria-label="Remove Sleep">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sleep">+</button></div></div>
                 <div class="bf-formula" data-formula="sport"><span>Sports Energy</span><div><button type="button" data-step="-1" aria-label="Remove Sports Energy">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sports Energy">+</button></div></div>
@@ -117,7 +195,7 @@
           <article class="bf-offer bf-offer--purple" data-offer="buy2get1">
             <div class="bf-offer__flag">3 BOXES / 1 FREE</div>
             <div class="bf-offer__image"><img src="assets/box-sport-berries.jpg" alt="DOCO Sports Energy retail box" loading="lazy"><span>MORE OF YOUR FAVORITES</span></div>
-            <div class="bf-offer__body"><p class="bf-offer__eyebrow">BUY 2, GET 1 FREE</p><div class="bf-offer__price">$59.98</div><p class="bf-offer__unit">$20 / box · free shipping</p>
+            <div class="bf-offer__body"><p class="bf-offer__eyebrow">BUY 2, GET 1 FREE</p><div class="bf-offer__price">$59.98</div><p class="bf-offer__unit"><strong>$19.99 per box</strong><span>Free shipping</span></p>
               <div class="bf-picker" data-picker="buy2get1" data-total="3"><p>Choose exactly 3 boxes</p>
                 <div class="bf-formula" data-formula="sleep"><span>Sleep</span><div><button type="button" data-step="-1" aria-label="Remove Sleep">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sleep">+</button></div></div>
                 <div class="bf-formula" data-formula="sport"><span>Sports Energy</span><div><button type="button" data-step="-1" aria-label="Remove Sports Energy">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sports Energy">+</button></div></div>
@@ -129,7 +207,7 @@
           <article class="bf-offer bf-offer--cyan" data-offer="single20">
             <div class="bf-offer__flag">START WITH ONE</div>
             <div class="bf-offer__image"><img src="assets/box-sleep-sky.jpg" alt="DOCO Sleep retail box" loading="lazy"><span>YOUR DAILY STRIP</span></div>
-            <div class="bf-offer__body"><p class="bf-offer__eyebrow">20% OFF ONE BOX</p><div class="bf-offer__price">$23.99</div><p class="bf-offer__unit">+$5.99 shipping</p>
+            <div class="bf-offer__body"><p class="bf-offer__eyebrow">20% OFF ONE BOX</p><div class="bf-offer__price">$23.99</div><p class="bf-offer__unit"><strong>$23.99 per box</strong><span>+$5.99 shipping</span></p>
               <div class="bf-picker" data-picker="single20" data-total="1"><p>Choose exactly 1 formula</p>
                 <div class="bf-formula" data-formula="sleep"><span>Sleep</span><div><button type="button" data-step="-1" aria-label="Remove Sleep">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sleep">+</button></div></div>
                 <div class="bf-formula" data-formula="sport"><span>Sports Energy</span><div><button type="button" data-step="-1" aria-label="Remove Sports Energy">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sports Energy">+</button></div></div>
@@ -139,25 +217,32 @@
             </div>
           </article>
         </div>
-        <section class="bf-lineup-strip" aria-labelledby="bfLineupTitle">
-          <div class="bf-lineup-strip__head"><p class="bf-eyebrow">Four formulas. One easy ritual.</p><h3 id="bfLineupTitle">Meet the lineup.</h3></div>
-          <div class="bf-lineup-strip__grid">
-            <figure class="bf-lineup-tile"><div class="bf-lineup-tile__frame"><img src="assets/box-sleep-sky.jpg" alt="DOCO Sleep box" loading="lazy"></div><figcaption>Sleep</figcaption></figure>
-            <figure class="bf-lineup-tile"><div class="bf-lineup-tile__frame"><img src="assets/box-sport-berries.jpg" alt="DOCO Sports Energy box" loading="lazy"></div><figcaption>Sports Energy</figcaption></figure>
-            <figure class="bf-lineup-tile"><div class="bf-lineup-tile__frame"><img src="assets/box-calm-lemons.jpg" alt="DOCO Calm + Stress box" loading="lazy"></div><figcaption>Calm + Stress</figcaption></figure>
-            <figure class="bf-lineup-tile"><div class="bf-lineup-tile__frame"><img src="assets/box-multi-sky.jpg" alt="DOCO Multivitamin box" loading="lazy"></div><figcaption>Multivitamin</figcaption></figure>
-            <figure class="bf-lineup-tile bf-lineup-tile--sample"><div class="bf-lineup-tile__frame"><img src="assets/pouch-stack.webp" alt="DOCO formula strip pouches in the Sample Pack" loading="lazy"><span>OFFER 1 ONLY</span></div><figcaption>FREE Sample Pack</figcaption></figure>
-          </div>
-        </section>
         <p class="bf-terms">One-time purchases only. Ends Mon Nov 30, 11:59 PM ET.</p>
         <aside class="bf-bag" id="bfBag" aria-label="Selected Black Friday deals"><div class="bf-bag__head"><div><p class="bf-eyebrow">Your selected deals</p><h3>Bag <span id="bfBagCount">0</span></h3></div><p>Up to 3 of each offer</p></div><div id="bfBagItems" class="bf-bag__items"><p class="bf-bag__empty">Choose an offer and build your box mix.</p></div><div class="bf-bag__checkout"><p id="bfBagTotal">Estimated total — · Shipping —</p><button type="button" id="bfCheckout" disabled>Checkout <span aria-hidden="true">→</span></button></div><p class="bf-checkout-message" id="checkoutMessage" aria-live="polite"></p></aside>
       </div>
     </section>
-    <section class="bf-phase-message" id="bfPreMessage" hidden><div class="container"><p>Deals revealed Tuesday</p></div></section>
+    <section class="bf-trust" data-bf-revealed hidden aria-label="DOCO order assurances"><div class="container"><p>30-day refund</p><p>Tested every batch</p><p>Ships in 1 business day <span>from Fort Myers</span></p></div></section>
+    <section class="bf-faq" data-bf-revealed hidden aria-labelledby="bfFaqTitle">
+      <div class="container bf-faq__layout">
+        <header class="bf-section-head"><p class="bf-eyebrow">The useful details</p><h2 id="bfFaqTitle">Good to<br><em>know.</em></h2><p>Quick answers for a busy day.</p></header>
+        <div class="bf-faq-list">
+          <details><summary>How do I take it?<span aria-hidden="true"></span></summary><p>Place one strip on your tongue and let it dissolve. No water or pill to swallow. Follow the directions on your product box.</p></details>
+          <details><summary>What’s in each formula?<span aria-hidden="true"></span></summary><p>Sports Energy pairs 80 mg natural caffeine with 30 mg L-theanine. Calm + Stress has 50 mg SunTheanine® L-theanine and five botanicals. Sleep includes tart cherry and saffron, with no added melatonin. Multivitamin has 10 vitamins and minerals. Open any label above for the full panel.</p></details>
+          <details><summary>Is it tested?<span aria-hidden="true"></span></summary><p>Every batch is tested by Eurofins for heavy metals, pesticides and microbes. Made in an FDA-registered, NSF GMP-certified facility.</p></details>
+          <details><summary>Shipping?<span aria-hidden="true"></span></summary><p>Orders ship in one business day from Fort Myers. Free shipping applies to orders of $44.99 or more; the single-box offer has $5.99 shipping.</p></details>
+          <details><summary>Can I subscribe at this price?<span aria-hidden="true"></span></summary><p>Black Friday deals are one-time purchases; subscriptions stay at regular pricing.</p></details>
+          <details><summary>When does the sale end?<span aria-hidden="true"></span></summary><p>Monday, November 30 at 11:59 PM ET.</p></details>
+        </div>
+      </div>
+    </section>
+    <dialog class="bf-facts-dialog" id="bfFactsDialog" aria-labelledby="bfFactsTitle">
+      <div class="bf-facts-dialog__head"><div><p class="bf-eyebrow">Supplement facts</p><h2 id="bfFactsTitle">Formula label</h2></div><button type="button" data-bf-panel-close aria-label="Close supplement facts">Close <span aria-hidden="true">×</span></button></div>
+      <div id="bfFactsBody"></div>
+    </dialog>
     <section class="bf-ended" id="bfEnded" hidden><div class="container"><p class="bf-eyebrow">That’s a wrap</p><h2>Black Friday<br>has ended.</h2><a data-preserve-preview href="/product?sku=stack">Explore the DOCO stack <span aria-hidden="true">→</span></a></div></section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" hidden>
     <div class="container">
       <div class="footer__cta reveal">
         <h2 class="footer__big">Do more.<br>Be more.</h2>
@@ -186,5 +271,6 @@
   <script src="js/commerce-config.js?v=66"></script>
   <script src="js/main.js?v=67"></script>
   <script src="js/black-friday.js?v=2" defer></script>
+  <script src="js/bf26-content.js" defer></script>
 </body>
 </html>

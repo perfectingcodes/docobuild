@@ -42,13 +42,16 @@ try {
   ]) {
     await page.goto(base + '/black-friday?preview=' + preview);
     await expect(page.locator('.bf-countdown__note')).toHaveText(subtitle);
-    assert.deepEqual(await page.locator('.bf-countdown__units span').allTextContents(), ['DAYS', 'HRS', 'MIN', 'SEC']);
+    assert.deepEqual(await page.locator('#bfCountdownWrap .bf-countdown__units span').allTextContents(), ['DAYS', 'HRS', 'MIN', 'SEC']);
     await expect(page.locator('#bf26SiteCountdown')).toHaveText(
       new RegExp(`^Black Friday ${direction} in \\d+d \\d+h \\d+m \\d+s${direction === 'ends' ? ' — Shop the deals' : ''}$`));
   }
   console.log('PASS state-specific subtitles, large countdown unit labels, and readable top-bar time units');
   await page.goto(base + '/black-friday?preview=bf26');
   await expect(page.locator('#bfOffers')).toBeVisible();
+  await page.locator('#bfOfferCards').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll('.bf-offer__image img')]
+    .every(image => image.complete && image.naturalWidth > 0));
   const cards = await page.locator('.bf-offer').evaluateAll(nodes => nodes.map(n => {
     const box = n.getBoundingClientRect(), frame = n.querySelector('.bf-offer__image');
     const image = frame.querySelector('img'), rect = frame.getBoundingClientRect();
