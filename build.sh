@@ -8,4 +8,5 @@ mkdir dist
 cp index.html shop.html product.html thanks.html creators.html admin.html black-friday.html 404.html robots.txt sitemap.xml llms.txt dist/
 cp -R assets css js dist/
 node scripts/build-bf26-pages.mjs
+node scripts/build-content-schema.mjs
 echo "Static site ready in dist/"

@@ -2104,3 +2104,13 @@ section[id]{scroll-margin-top:calc(var(--ticker-h) + var(--header-h))}
 .pop{pointer-events:none}
 .pop.is-on{pointer-events:auto}
 .scrim:not(.show){pointer-events:none}
+/* Keep all homepage ingredient entries available without enlarging the pinned slide. */
+@media(max-width:700px){
+  #showcase .slide__inside{display:block}
+  #showcase .slide__inside ul{max-height:72px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  #showcase .slide__inside li{display:inline-flex;white-space:normal;max-width:100%}
+  #showcase .slide__inside li i{flex-shrink:0;white-space:nowrap}
+}
+@media(max-width:700px) and (max-height:720px){
+  #showcase .slide__inside ul{max-height:48px}
+}

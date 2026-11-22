@@ -1,3 +1,6 @@
 - [Launch scope](launch-scope.md) — Real Stripe sales approved: one-time and monthly subscriptions; US-only, $5.99 shipping, free at $44.99+; Sample Packs always free.
 - [Stripe environment constraints](stripe-environments.md) — Agent live-account access is separate from website sandbox authentication; verify live setup before publishing.
 - [Campaign review boundaries](campaign-review.md) — Black Friday stays preview-only until approved; seasonal deals must not alter regular prices, subscriptions or the shipping threshold.
+- [Ingredient consistency](ingredient-consistency.md) — Homepage ingredient panels and numeric callouts must match each product's full Supplement Facts exactly.
+- [Review integrity](review-integrity.md) — Do not display star ratings or review counts without real customer reviews; retain creator disclosures.
+- [Dissolving claims](dissolving-claims.md) — Describe about 15 seconds to dissolve, never faster absorption, digestion bypass or speed of results.

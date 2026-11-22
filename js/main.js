@@ -81,45 +81,49 @@
   })();
 
   /* ---------- catalog ---------- */
+  $$('.slide__inside ul').forEach(function (list) {
+    list.tabIndex = 0;
+    list.setAttribute('aria-label', 'Active ingredients and amounts; scroll to see the complete list');
+  });
   var P = {
     multi: { kind: 'formula', name: 'Multivitamin', eyebrow: 'The daily foundation', tag: 'From someday to every day.', flavor: 'Cranberry', price: 29.99, sub: 25.49, color: '#ef8120', img: 'assets/multivitamin-tall.jpg', pouch: 'assets/pouch-multi.webp', strip: 'assets/strip-multi.webp',
-      desc: 'Ten nutrients that support everyday body functions in one portable strip. The vitamin habit you can actually keep.',
+      desc: 'Ten vitamins and minerals in one cranberry-flavored strip. 30 strips per full-size box.',
       pills: ['10 nutrients', '30 strips', 'Cranberry'], callouts: ['10 nutrients', 'D3 800 IU', 'B12 1,500 mcg'],
-      benefits: ['B5, B6 and biotin help your body use nutrients from food', 'B12 supports normal nerve function and red blood cell formation', 'D3 and K2 support bone health; vitamin A supports vision and immune function'],
+      benefits: ['Vitamins A, D3 and K2', 'Vitamin B5, vitamin B6, biotin, folate and vitamin B12', 'Iodine and manganese'],
       ingredients: [['Vitamin A', '900 mcg', 'Supports normal vision and immune function'], ['Vitamin D3', '800 IU', 'Helps calcium absorption'], ['Vitamin K2', '120 mcg', 'Supports normal bone health'], ['Vitamin B5', '5 mg', 'Energy metabolism'], ['Vitamin B6', '2 mg', 'Energy metabolism'], ['Biotin', '300 mcg', 'Energy metabolism'], ['Folate', '400 mcg', 'Supports DNA formation'], ['Vitamin B12', '1,500 mcg', 'Nerve function and red blood cell formation'], ['Iodine', '150 mcg', 'Helps make thyroid hormones'], ['Manganese', '2 mg', 'Cellular support']], other: 'Pullulan, cellulose, natural cranberry flavor, lecithin, mannitol, sorbitol syrup, erythritol, steviol glycosides.', chooseIf: 'you want an easy-to-carry vitamin habit with nutrients that support everyday functions.', strips: 30,
       inside: 'A daily blend of essential vitamins and minerals in a fast-dissolving oral strip. Cranberry flavored. The full panel is printed on every box.',
       gallery: ['assets/box-multi-sky.jpg', 'assets/box-grass-four.jpg', 'assets/multivitamin-tall.jpg'] },
-    sport: { kind: 'formula', name: 'Sports Energy', eyebrow: 'Fuel the grind', tag: 'Energy now. No crash later.', flavor: 'Strawberry + mint', price: 29.99, sub: 25.49, color: '#d63a30', img: 'assets/sports-energy.jpg', pouch: 'assets/pouch-sport.webp', strip: 'assets/strip-sport.webp',
+    sport: { kind: 'formula', name: 'Sports Energy', eyebrow: 'Caffeine + L-theanine', tag: '80 mg caffeine + L-theanine. No drink to carry.', flavor: 'Strawberry + mint', price: 29.99, sub: 25.49, color: '#d63a30', img: 'assets/sports-energy.jpg', pouch: 'assets/pouch-sport.webp', strip: 'assets/strip-sport.webp',
       desc: 'A labeled 80 mg of natural caffeine with L-theanine and B12 — a measured option for the gym, the office, the next move. No drink to carry.',
       pills: ['80 mg caffeine', 'L-theanine', 'Strawberry-mint'], callouts: ['80 mg caffeine', 'L-theanine 30 mg', 'Vitamin B12'],
-      benefits: ['A labeled 80 mg of natural caffeine for alertness — you know the amount you’re choosing', 'L-theanine 30 mg included alongside the caffeine', 'Vitamin B12 1,500 mcg supports normal nerves and red blood cells'],
+      benefits: ['Natural caffeine 80 mg per strip', 'L-theanine 30 mg per strip', 'Vitamin B12 1,500 mcg per strip'],
       ingredients: [['Natural caffeine', '80 mg', 'The formula’s stimulant for alertness'], ['L-theanine', '30 mg', 'A tea-associated amino acid included alongside caffeine'], ['Vitamin B12', '1,500 mcg', 'Supports normal nerves and red blood cells — not a stimulant']], other: 'Pullulan, cellulose, mannitol, monk fruit extract, erythritol, natural strawberry flavor, sunflower lecithin, menthol crystals, spearmint flavor, peppermint flavor, steviol glycosides.', chooseIf: 'you want a portable caffeine option for your active-day routine.', strips: 30,
-      inside: 'Caffeine paired with L-Theanine for smooth, focused energy, in a strawberry + mint strip. Take 15–20 minutes before you need it.',
+      inside: '80 mg caffeine paired with 30 mg L-theanine and vitamin B12 in a strawberry + mint strip. Follow the directions and warnings on the box.',
       gallery: ['assets/box-sport-berries.jpg', 'assets/box-sport-berries-2.jpg', 'assets/box-sport-sky.jpg'] },
-    calm: { kind: 'formula', name: 'Calm + Stress', eyebrow: 'Clarity on demand', tag: 'From chaos to calm.', flavor: 'Lemon', price: 29.99, sub: 25.49, color: '#2592c9', img: 'assets/calm-stress.jpg', pouch: 'assets/pouch-calm.webp', strip: 'assets/strip-calm.webp',
-      desc: 'SunTheanine® L-theanine with holy basil, passionflower and lemon balm in a lemon strip — your cue to step away, breathe, and reset.',
-      pills: ['L-theanine 50 mg', '6 botanicals', 'Lemon'], callouts: ['L-theanine 50 mg', 'Holy basil 30 mg', 'Lemon flavor'],
-      benefits: ['SunTheanine® L-theanine 50 mg — an amino acid studied for relaxation', 'Holy basil, passionflower and lemon balm, traditionally used in calming routines', 'Ashwagandha and chamomile — botanicals used in stress and relaxation routines'],
-      ingredients: [['SunTheanine® L-theanine', '50 mg', 'An amino acid studied for relaxation'], ['Holy basil', '30 mg', 'Traditionally used in stress-management routines'], ['Passionflower', '10 mg', 'Traditionally used in relaxation routines'], ['Lemon balm', '10 mg', 'Often included in calming blends'], ['Ashwagandha', '5 mg', 'Used in stress and relaxation routines'], ['Chamomile flower extract (Matricaria chamomilla)', '5 mg', 'Used in stress and relaxation routines']], other: 'Pullulan, cellulose, monk fruit extract, medium-chain triglycerides, pectin, natural lemon flavor, sunflower lecithin, steviol glycosides.', chooseIf: 'you want a portable addition to your pause-and-reset ritual.', strips: 30,
-      inside: 'Ashwagandha and calming botanicals in a lemon-flavored strip. Non-drowsy — built for the middle of a busy day.',
+    calm: { kind: 'formula', name: 'Calm + Stress', eyebrow: 'L-theanine + botanicals', tag: '50 mg L-theanine + 5 botanicals.', flavor: 'Lemon', price: 29.99, sub: 25.49, color: '#2592c9', img: 'assets/calm-stress.jpg', pouch: 'assets/pouch-calm.webp', strip: 'assets/strip-calm.webp',
+      desc: 'A lemon strip with SunTheanine® L-theanine, holy basil, passionflower, lemon balm, ashwagandha and chamomile.',
+      pills: ['L-theanine 50 mg', '5 botanicals', 'Lemon'], callouts: ['L-theanine 50 mg', 'Holy basil 30 mg', 'Lemon flavor'],
+      benefits: ['SunTheanine® L-theanine 50 mg — a tea-associated amino acid', 'Holy basil 30 mg, passionflower 10 mg and lemon balm 10 mg per strip', 'Ashwagandha 5 mg and chamomile flower extract 5 mg per strip'],
+      ingredients: [['SunTheanine® L-theanine', '50 mg', 'A tea-associated amino acid'], ['Holy basil', '30 mg', 'Botanical ingredient in this formula'], ['Passionflower', '10 mg', 'Botanical ingredient in this formula'], ['Lemon balm', '10 mg', 'Botanical ingredient in this formula'], ['Ashwagandha', '5 mg', 'Botanical ingredient in this formula'], ['Chamomile flower extract (Matricaria chamomilla)', '5 mg', 'Botanical ingredient in this formula']], other: 'Pullulan, cellulose, monk fruit extract, medium-chain triglycerides, pectin, natural lemon flavor, sunflower lecithin, steviol glycosides.', chooseIf: 'you want a portable addition to your pause-and-reset ritual.', strips: 30,
+      inside: 'L-theanine and five botanicals in a lemon-flavored strip. Responses vary; follow the directions and warnings on the box.',
       gallery: ['assets/box-calm-lemons.jpg', 'assets/box-calm-flowers.jpg', 'assets/box-calm-sleep-sky.jpg'] },
-    sleep: { kind: 'formula', name: 'Sleep', eyebrow: 'Recover to win', tag: 'From restless to rested.', flavor: 'Cranberry', price: 29.99, sub: 25.49, color: '#6a4fc9', img: 'assets/sleep.jpg', pouch: 'assets/pouch-sleep.webp', strip: 'assets/strip-sleep.webp',
-      desc: 'Tart cherry, saffron and B6 in a cranberry strip — your cue to set the phone aside, lower the lights and begin the wind-down. No added melatonin.',
-      pills: ['Tart cherry', 'Saffron', 'No melatonin'], callouts: ['Tart cherry 50 mg', 'Saffron 14 mg', 'No melatonin'],
-      benefits: ['Tart cherry 50 mg — a source of plant compounds studied in sleep research', 'Saffron 14 mg — studied for sleep quality in standardized extracts', 'Vitamin B6 1.4 mg supports normal nervous system function — no added melatonin'],
-      ingredients: [['Tart cherry', '50 mg', 'A source of plant compounds; studied in sleep research'], ['Saffron', '14 mg', 'Studied for sleep quality in certain standardized extracts'], ['Vitamin B6', '1.4 mg', 'Supports normal nervous system function and neurotransmitter production']], other: 'Pullulan, cellulose, mannitol, sunflower lecithin, pectin, natural cranberry flavor, steviol glycosides.', chooseIf: 'you want to make winding down a more intentional part of your day.', strips: 30, note: 'No added melatonin in the formula.',
-      inside: 'A gentle nighttime blend in a cranberry strip. Take it about 30 minutes before bed — no water needed.',
+    sleep: { kind: 'formula', name: 'Sleep', eyebrow: 'Tart cherry + saffron', tag: 'Tart cherry, saffron and B6. No added melatonin.', flavor: 'Cranberry', price: 29.99, sub: 25.49, color: '#6a4fc9', img: 'assets/sleep.jpg', pouch: 'assets/pouch-sleep.webp', strip: 'assets/strip-sleep.webp',
+      desc: 'Tart cherry 50 mg, saffron 14 mg and vitamin B6 1.4 mg in a cranberry strip. No added melatonin.',
+      pills: ['Tart cherry', 'Saffron', 'No added melatonin'], callouts: ['Tart cherry 50 mg', 'Saffron 14 mg', 'No added melatonin'],
+      benefits: ['Tart cherry 50 mg per strip', 'Saffron 14 mg per strip', 'Vitamin B6 1.4 mg per strip — no added melatonin'],
+      ingredients: [['Tart cherry', '50 mg', 'Botanical ingredient in this formula'], ['Saffron', '14 mg', 'Botanical ingredient in this formula'], ['Vitamin B6', '1.4 mg', 'Supports normal nervous system function and neurotransmitter production']], other: 'Pullulan, cellulose, mannitol, sunflower lecithin, pectin, natural cranberry flavor, steviol glycosides.', chooseIf: 'you want to make winding down a more intentional part of your day.', strips: 30, note: 'No added melatonin in the formula.',
+      inside: 'Tart cherry, saffron and vitamin B6 in a cranberry strip. No added melatonin. Follow the directions and warnings on the box.',
       gallery: ['assets/box-sleep-sky.jpg', 'assets/box-sleep-sky-2.jpg', 'assets/box-calm-sleep-sky.jpg'] },
-    'duo-domore': { kind: 'bundle', includes: ['multi', 'sport'], name: 'The Do More Duo', eyebrow: 'Perfect pair', tag: 'Daily nutrients plus clean energy.', strips: 60, price: 44.99, sub: 38.24, color: '#ef8120', img: 'assets/pair-domore.jpg', pouch: 'assets/pouch-duo-domore.webp',
+    'duo-domore': { kind: 'bundle', includes: ['multi', 'sport'], name: 'The Do More Duo', eyebrow: 'Two formulas', tag: 'Daily nutrients plus caffeine.', strips: 60, price: 44.99, sub: 38.24, color: '#ef8120', img: 'assets/pair-domore.jpg', pouch: 'assets/pouch-duo-domore.webp',
       desc: 'Multivitamin for the baseline, Sports Energy for the push. The combo for getting after it.',
-      pills: ['Multivitamin', 'Sports Energy', 'Save $15'], benefits: ['Your daily foundation plus a clean lift', 'Two formulas, one simple routine', 'Save $15 vs. buying separately'],
+      pills: ['Multivitamin', 'Sports Energy', 'Save $14.99'], benefits: ['Daily nutrients plus a portable caffeine option', 'Two formulas, one simple routine', 'Save $14.99 vs. buying separately'],
       inside: 'One box of Multivitamin (cranberry) and one box of Sports Energy (strawberry + mint).', gallery: ['assets/box-multi-sky.jpg', 'assets/box-sport-sky.jpg', 'assets/box-grass-four.jpg'] },
     'duo-relax': { kind: 'bundle', includes: ['calm', 'sleep'], name: 'The Relaxation Duo', eyebrow: 'Perfect pair', tag: 'Calm for the day, deep rest for the night.', strips: 60, price: 44.99, sub: 38.24, color: '#2592c9', img: 'assets/pair-relax.jpg', pouch: 'assets/pouch-duo-relax.webp',
       desc: 'Calm + Stress to stay composed, Sleep to recover fully. Wind down and come back stronger.',
-      pills: ['Calm + Stress', 'Sleep', 'Save $15'], benefits: ['Composure by day, recovery by night', 'Two formulas, one simple routine', 'Save $15 vs. buying separately'],
+      pills: ['Calm + Stress', 'Sleep', 'Save $14.99'], benefits: ['Two formulas for your pause and evening routines', 'Two formulas, one simple routine', 'Save $14.99 vs. buying separately'],
       inside: 'One box of Calm + Stress (lemon) and one box of Sleep (cranberry).', gallery: ['assets/box-calm-sleep-sky.jpg', 'assets/box-calm-lemons.jpg', 'assets/box-sleep-sky-2.jpg'] },
      stack: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], name: 'The Variety Pack', eyebrow: 'Best value', tag: 'All four formulas. Every part of your day.', strips: 120, price: 79.99, sub: 71.99, color: '#17130d', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
-       desc: 'The fastest way to find your favorites and cover every part of your day — energy, calm, sleep and daily nutrients.',
+       desc: 'Four full-size boxes: one each of Multivitamin, Sports Energy, Calm + Stress and Sleep. 120 strips total.',
        pills: ['4 formulas', 'Save 33%', '4 boxes · 120 strips'], benefits: ['Four full-size boxes, one of each formula', 'Save 33% vs. buying separately', '4 boxes · 120 strips'],
       inside: 'One box each of Multivitamin, Sports Energy, Calm + Stress and Sleep.', gallery: ['assets/box-grass-four.jpg', 'assets/box-calm-sleep-sky.jpg', 'assets/box-sport-berries.jpg'] },
     sample: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], name: 'Sample Pack', eyebrow: 'Try DOCO', tag: 'Start small. Find your favorites.', strips: 4, price: 11.99, color: '#ef8120', img: 'assets/pouch-stack.webp', pouch: 'assets/pouch-stack.webp',
@@ -333,25 +337,25 @@
     ['monk fruit', 'Monk fruit extract', 'Fruit-derived sweetener with no sugar.'],
     ['lecithin', 'Lecithin', 'Helps the ingredients blend evenly through the strip.'],
     ['pectin', 'Pectin', 'Fruit fiber that supports the strip’s texture.'],
-    ['medium-chain', 'Medium-chain triglycerides', 'A coconut-derived carrier oil that helps disperse the botanicals.'],
+    ['medium-chain', 'Medium-chain triglycerides', 'A carrier oil that helps disperse the botanicals.'],
     ['menthol', 'Menthol crystals', 'The cooling note in the mint flavor.'],
-    ['spearmint', 'Spearmint flavor', 'Natural mint flavor.'],
-    ['peppermint', 'Peppermint flavor', 'Natural mint flavor.'],
-    ['cranberry', 'Natural cranberry flavor', 'Natural fruit flavor.'],
-    ['strawberry', 'Natural strawberry flavor', 'Natural fruit flavor.'],
-    ['lemon', 'Natural lemon flavor', 'Natural citrus flavor.']
+    ['spearmint', 'Spearmint flavor', 'Adds spearmint flavor.'],
+    ['peppermint', 'Peppermint flavor', 'Adds peppermint flavor.'],
+    ['cranberry', 'Natural cranberry flavor', 'Adds cranberry flavor.'],
+    ['strawberry', 'Natural strawberry flavor', 'Adds strawberry flavor.'],
+    ['lemon', 'Natural lemon flavor', 'Adds lemon flavor.']
   ];
   var TIMING = {
     multi: { when: 'Any time of day', how: 'Make it part of a routine you already keep — with breakfast, at your desk, or on the way out the door. One strip a day.' },
-    sport: { when: '15–20 minutes before', how: 'Take one strip before training, a long session or an afternoon that needs a push. It carries a labeled 80 mg of natural caffeine, so count it toward your daily caffeine.' },
-    calm: { when: 'When you need a pause', how: 'Before a meeting, after a hard conversation, or whenever the day gets loud. Non-drowsy and built for the middle of a busy day.' },
-    sleep: { when: 'About 30 minutes before bed', how: 'Make it the first step of winding down — phone away, lights lower, strip on the tongue. No added melatonin.' }
+    sport: { when: 'Your active-day routine', how: 'Follow the directions and warnings on the box. Each strip contains 80 mg caffeine; include it in your daily caffeine total and consider your sensitivity.' },
+    calm: { when: 'Your pause-and-reset routine', how: 'Follow the directions and warnings on the box. Drowsiness and other responses can vary; do not assume this formula will not make you sleepy.' },
+    sleep: { when: 'Your evening routine', how: 'Follow the directions and warnings on the box. Make space to wind down — phone away, lights lower. No added melatonin.' }
   };
   var PFAQ = {
     multi: [['Can I take it with food?', 'Yes. Take it whenever it fits your routine; a consistent time each day is what makes the habit stick.'], ['Is it a replacement for a balanced diet?', 'No. It is a convenient daily addition that supports everyday functions alongside the food you eat.']],
     sport: [['How much caffeine is in one strip?', 'A labeled 80 mg of natural caffeine per strip — roughly a small cup of coffee. Count it toward your daily caffeine, and skip it late in the day if you are sensitive.'], ['Why L-theanine?', 'L-theanine is a tea-associated amino acid included alongside caffeine in many focus formulas. It is not a stimulant.']],
-    calm: [['Will it make me drowsy?', 'It is designed as a non-drowsy daytime option. Everyone responds differently, so try it first when you have a quiet moment.'], ['What is SunTheanine®?', 'A branded, pure form of L-theanine produced by fermentation and studied for relaxation.']],
-    sleep: [['Does it contain melatonin?', 'No. There is no added melatonin in the formula — it relies on tart cherry, saffron and vitamin B6.'], ['Can I take it every night?', 'It is designed for nightly routines. As with any supplement, read the box directions and ask a health professional if you take medication.']]
+    calm: [['Will it make me drowsy?', 'It may. Responses vary, so do not assume it is non-sedating. Follow the box warnings and ask a health professional about medications or activities that require alertness.'], ['What is SunTheanine®?', 'The branded L-theanine ingredient in this formula, at 50 mg per strip. Research on an ingredient does not establish the effects of this finished product.']],
+    sleep: [['Does it contain melatonin?', 'No melatonin is added to the formula. It contains tart cherry, saffron and vitamin B6; no added melatonin is not a claim that naturally occurring melatonin is absent.'], ['Can I take it every night?', 'Follow the directions and warnings on your box. Ask a health professional about suitability, particularly if you take medication or have persistent sleep concerns.']]
   };
   function factsHTML(p) {
     return '<div class="facts"><div class="facts__h">Supplement Facts</div><div class="facts__serv"><span>Serving size: 1 strip</span><span>Servings per box: ' + p.strips + '</span></div>' +
@@ -421,7 +425,7 @@
     /* when & how */
     html += '<section class="psec"><div class="container when"><div class="when__tile"><p class="eyebrow">When to take it</p><h3>' + esc(timing.when) + '</h3><p>' + timing.how + '</p><p class="ingr__meta">Ask a health professional before starting a supplement if pregnant, nursing, taking medication, or managing a health condition. Use only as directed on the box.</p></div><div><div class="psec__head" style="margin-bottom:18px"><div><p class="eyebrow">How to take it</p><h2 class="display">Peel. Place. Go.</h2></div></div>' + howHTML() + '</div></div></section>';
     /* why a strip */
-    html += '<section class="psec psec--dark"><div class="container"><div class="psec__head"><div><p class="eyebrow eyebrow--light">Why a strip</p><h2 class="display display--light">Built to actually get taken</h2></div><p>The best formula is the one you keep using. A strip removes every excuse.</p></div><ul class="whystrip"><li><b>~15s</b><span>Dissolves on the tongue in seconds — no glass of water, nothing to swallow.</span></li><li><b>30 strips</b><span>A whole box fits a pocket, a gym bag, a carry-on. No bottles rattling around.</span></li><li><b>1 strip</b><span>One labeled dose per strip. No scoops, no guessing.</span></li></ul></div></section>';
+    html += '<section class="psec psec--dark"><div class="container"><div class="psec__head"><div><p class="eyebrow eyebrow--light">Why a strip</p><h2 class="display display--light">Built for your routine</h2></div><p>A portable format without water or pills. Follow the directions on each box.</p></div><ul class="whystrip"><li><b>~15s</b><span>Dissolves in about 15 seconds. No water or pill to swallow.</span></li><li><b>30 strips</b><span>Per full-size formula box. The Sample Pack has four strips.</span></li><li><b>1 strip</b><span>Ingredient amounts are listed per strip. Follow the box directions.</span></li></ul></div></section>';
     /* pair it & save */
      function chips(p) { var out = [], seen = {}; function add(c) { var k = String(c).toLowerCase().replace(/\s*flavor$/, ''); if (!c || seen[k]) return; seen[k] = 1; out.push(c); } if (p.flavor) add(p === P.sport ? 'Strawberry + Mint' : p.flavor + ' flavor'); add(p.strips + ' strips'); p.pills.forEach(function (x) { if (!/^\d+ strips$/i.test(x) && !(p === P.sport && x === 'Strawberry-mint')) add(x); }); return out; }
     function dealHTML(s, k) { var d = P[s], full = d.includes.length * P.multi.price; return '<a class="deal" href="/product?sku=' + s + '" style="--c:' + d.color + '"><span class="deal__save">Save ' + money(full - d.price) + '</span><div class="deal__media"><img src="' + d.pouch + '" alt="" loading="lazy"></div><div><p class="deal__k">' + esc(k) + '</p><h3>' + esc(d.name) + '</h3><p class="deal__inc">' + d.includes.map(function (x) { return P[x].name; }).join(' + ') + ' · ' + d.strips + ' strips</p><div class="deal__price"><b>' + money(d.price) + '</b><s>' + money(full) + '</s><small>or ' + money(d.sub) + '/mo subscribed</small></div><span class="btn btn--chip">View the deal →</span></div></a>'; }
@@ -435,7 +439,7 @@
       '<tr><td>Key actives</td>' + F.map(function (s) { return cell(s, P[s].ingredients.slice(0, 3).map(function (r) { return r[0] + ' <b>' + r[1] + '</b>'; }).join('<br>')); }).join('') + '</tr>' +
       '<tr><td>Flavor</td>' + F.map(function (s) { return cell(s, esc(P[s].flavor)); }).join('') + '</tr>' +
       '<tr><td>When</td>' + F.map(function (s) { return cell(s, TIMING[s].when); }).join('') + '</tr>' +
-      '<tr><td>Caffeine</td>' + F.map(function (s) { return cell(s, s === 'sport' ? '80 mg natural caffeine' : 'None'); }).join('') + '</tr>' +
+      '<tr><td>Caffeine</td>' + F.map(function (s) { return cell(s, s === 'sport' ? '80 mg natural caffeine' : 'No added caffeine'); }).join('') + '</tr>' +
       '<tr><td>Price</td>' + F.map(function (s) { return cell(s, '<b>' + money(P[s].price) + '</b> · ' + P[s].strips + ' strips<br><a href="/product?sku=' + s + '">' + (cur.indexOf(s) > -1 && !isB ? 'This page' : 'View') + ' →</a>'); }).join('') + '</tr></tbody></table></div></div></section>';
     /* good to know */
     var faqs = isB ? [].concat.apply([], p.includes.map(function (s) { return PFAQ[s].slice(0, 1); })) : PFAQ[sku];
@@ -509,16 +513,16 @@
 
   /* ---------- quiz v2: multi-select where it makes sense → a recommended stack ---------- */
   var QUESTIONS = [
-    { q: 'What are you working on right now?', sub: 'Pick everything that applies.', multi: true, opts: [
-      { t: 'Energy for training', d: 'Gym, runs, game day', s: { sport: 3, multi: 1 } }, { t: 'Focus for work', d: 'Deep work, long days', s: { sport: 2, calm: 1 } },
-      { t: 'Less stress', d: 'Stay cool under pressure', s: { calm: 3 } }, { t: 'Better sleep', d: 'Fall asleep faster, wake up ready', s: { sleep: 3 } }, { t: 'A daily health baseline', d: 'Cover the basics, every day', s: { multi: 3 } } ] },
-    { q: 'When does your day hit a wall?', sub: 'Choose one or more.', multi: true, opts: [ { t: 'First thing in the morning', s: { sport: 2, multi: 1 } }, { t: 'The mid-afternoon slump', s: { sport: 2 } }, { t: 'Evening — I can’t switch off', s: { calm: 2, sleep: 1 } }, { t: 'At night — I can’t fall asleep', s: { sleep: 2 } }, { t: 'I don’t crash — I want consistency', s: { multi: 2 } } ] },
+    { q: 'What would you like to explore?', sub: 'Pick everything that applies.', multi: true, opts: [
+      { t: 'Training routine', d: '80 mg caffeine + 30 mg L-theanine', s: { sport: 3, multi: 1 } }, { t: 'Workday routine', d: 'Caffeine, L-theanine and B12', s: { sport: 2, calm: 1 } },
+      { t: 'Calm + Stress', d: '50 mg L-theanine + 5 botanicals', s: { calm: 3 } }, { t: 'Sleep', d: 'Tart cherry, saffron and B6', s: { sleep: 3 } }, { t: 'Multivitamin', d: '10 vitamins and minerals', s: { multi: 3 } } ] },
+    { q: 'When does your day hit a wall?', sub: 'Choose one or more.', multi: true, opts: [ { t: 'First thing in the morning', s: { sport: 2, multi: 1 } }, { t: 'The mid-afternoon slump', s: { sport: 2 } }, { t: 'Evening — I can’t switch off', s: { calm: 2, sleep: 1 } }, { t: 'At night — I can’t fall asleep', s: { sleep: 2 } }, { t: 'I prefer a consistent routine', s: { multi: 2 } } ] },
     { q: 'How’s your sleep lately?', opts: [ { t: 'Great, honestly', s: { multi: 1 } }, { t: 'Fine, but it could be deeper', s: { sleep: 1, calm: 1 } }, { t: 'Rough — I lie awake', s: { sleep: 3 } }, { t: 'Short — I’m up early by choice', s: { sport: 1, multi: 1 } } ] },
     { q: 'Describe your typical day.', opts: [ { t: 'Nonstop & physical', s: { sport: 2, multi: 1 } }, { t: 'Nonstop & mental', s: { calm: 2, sport: 1 } }, { t: 'Steady — I want to do more', s: { multi: 2, sport: 1 } }, { t: 'Honestly, overwhelming', s: { calm: 3 } } ] },
     { q: 'How do you feel about caffeine?', opts: [ { t: 'Love it', s: { sport: 2 } }, { t: 'A little is fine', s: { sport: 1, multi: 1 } }, { t: 'No thanks — jitters', s: { calm: 2, sleep: 1, sport: -4 } } ] }
   ];
-  var ROLE = { multi: 'your daily baseline', sport: 'clean energy when you need it', calm: 'a calmer, clearer day', sleep: 'better nights' };
-  var QWHEN = { multi: 'Any time, daily', sport: '15–20 min before', calm: 'When you need a pause', sleep: '30 min before bed' };
+  var ROLE = { multi: 'your daily nutrient routine', sport: 'a portable caffeine option', calm: 'your pause-and-reset routine', sleep: 'your evening routine' };
+  var QWHEN = { multi: 'Follow box directions', sport: 'Follow box directions', calm: 'Follow box directions', sleep: 'Follow box directions' };
   var quiz = $('#quiz-modal'), qStep = $('#qStep'), qBar = $('#qBar'), qCount = $('#qCount'), qBack = $('#qBack'), qNext = $('#qNext'), qi = 0, answers = [];
   function picked(k) { var a = answers[k]; return a == null ? [] : (Array.isArray(a) ? a : [a]); }
   function renderQ(dir) {

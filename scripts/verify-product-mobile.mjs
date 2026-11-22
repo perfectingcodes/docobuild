@@ -51,7 +51,7 @@ try {
     if (sku === 'stack') {
       await expect(page.locator('.pdp__perks')).toContainText('4 boxes · 120 strips');
       await expect(page.locator('#inside h2')).toHaveText('4 formulas, 4 boxes');
-      await expect(page.locator('.pdp__details')).toContainText('energy, calm, sleep and daily nutrients');
+      await expect(page.locator('.pdp__details')).toContainText('Four full-size boxes: one each of Multivitamin, Sports Energy, Calm + Stress and Sleep. 120 strips total.');
       await expect(page.locator('[data-related] .pcard')).toHaveCount(1);
       await expect(page.locator('[data-related]')).toContainText('Gift one to a friend');
       await expect(page.locator('[data-related] [data-add]')).toHaveAttribute('data-add', 'sample');
@@ -89,12 +89,18 @@ try {
   }
   await page.goto(`${base}/product?sku=sample`);
   await page.locator('#pdp h1').waitFor();
-  assert.equal(await page.locator('#pdp').innerHTML(), baseline.sample.html, 'Sample Pack DOM must be identical');
+  // The site-wide claims correction intentionally updates shared product copy.
+  // Preserve every element/attribute rather than requiring the old inaccurate text.
+  const markup = html => html.replace(/>[^<]*</g, '><');
+  assert.equal(markup(await page.locator('#pdp').innerHTML()), markup(baseline.sample.html), 'Sample Pack markup and attributes must be identical');
+  await expect(page.locator('#pdp .facts')).toHaveCount(baseline.sample.facts.length);
+  assert.deepEqual(await page.locator('#pdp .facts').evaluateAll(els => els.map(e => e.textContent)), baseline.sample.facts, 'Sample ingredient panels unchanged');
+  await expect(page.locator('#pdp')).toContainText('$11.99');
   assert.equal(await page.locator('.pdp__sticky').evaluate(e => e.outerHTML), baseline.sample.sticky, 'Sample sticky identical');
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${base}/product?sku=stack`);
   await expect(page.locator('.pdp__buy [data-add]')).toBeVisible();
   await expect(page.locator('.pdp__sticky')).not.toBeVisible();
   assert.deepEqual(errors, []);
-  console.log('PASS Sample Pack unchanged, desktop layout, no browser errors');
+  console.log('PASS Sample Pack structure, price, sticky bar and facts unchanged; desktop layout and no browser errors');
 } finally { await browser.close(); }

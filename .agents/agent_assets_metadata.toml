@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "9Vu17xH40jT6SsRnAQazL"
+uri = "file://generated-artifacts/text-changes-review.html"
+type = "html"
+title = "Complete before/after text changes"
+description = "208 page-by-page entries covering visible text, metadata, product and quiz copy, accessible labels, and creator-page changes. Searchable and printable."
+logical_id = "96b10c65-eaf0-43af-8e82-57f738d34b41"
+content_hash = "sha256:39000b79e3153a89b6a7efc9e846ef14332402372a8759cbbf77a179a1a7db7e"
+size = 53360
+mtime_ms = 1795379892226
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/96b10c65-eaf0-43af-8e82-57f738d34b41/a1ac01c0-3274-441f-bac7-8a579dbdeb5a"
+storage_version_token = "1795379993888734"
+content_type = "text/html"
