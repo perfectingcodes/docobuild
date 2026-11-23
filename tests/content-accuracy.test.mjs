@@ -20,7 +20,7 @@ test('public copy and generated metadata do not repeat removed absorption and gu
   })) assert.doesNotMatch(source, forbidden, name);
 });
 test('hero uses the approved testing statement and no public page or script invents star ratings', () => {
-  assert.match(home, /<p class="rating">Tested every batch by Eurofins · Made in an NSF GMP-certified facility<\/p>/);
+  assert.match(home, /<p class="rating">THIRD-PARTY LAB TESTED by Eurofins · Made in an NSF GMP-certified facility<\/p>/);
   const files = [
     ...readdirSync('.').filter(name => name.endsWith('.html') && name !== 'admin.html'),
     ...readdirSync('js').filter(name => name.endsWith('.js')).map(name => 'js/' + name),
@@ -30,6 +30,17 @@ test('hero uses the approved testing statement and no public page or script inve
     assert.doesNotMatch(readFileSync(file, 'utf8'), unsupportedRatings, `${file}: no fabricated star rating or count`);
   }
   assert.doesNotMatch(home, /Reviews open with the first orders/);
+});
+test('lab testing statements never imply that every batch has been tested', () => {
+  const files = [
+    ...readdirSync('.').filter(name => name.endsWith('.html')),
+    ...readdirSync('js').filter(name => name.endsWith('.js')).map(name => 'js/' + name),
+    'llms.txt',
+  ];
+  for (const file of files) assert.doesNotMatch(plainText(readFileSync(file, 'utf8')), /\b(?:every|each)\s+batch\b|\ball\s+batches\b/i, file);
+  const bf = readFileSync('black-friday.html', 'utf8');
+  assert.match(bf, /<h2 id="bfTestedTitle">THIRD-PARTY<br>LAB TESTED<\/h2>/);
+  assert.match(bf, /<p>THIRD-PARTY LAB TESTED<\/p>/);
 });
 test('home FAQ search answers come from the visible corrected answers, without changing other structured data', () => {
   const parse = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
