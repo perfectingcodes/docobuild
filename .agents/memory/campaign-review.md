@@ -20,3 +20,9 @@ For layout-only Black Friday revisions, keep changes on `/black-friday`. Preserv
 **Why:** The user explicitly limited the redesign to the landing page and listed these behaviors as protected.
 
 **How to apply:** Add page-local presentation behavior rather than changing shared storefront or payment code. Treat unrelated content inconsistencies as separate work for approval.
+
+Keep the Black Friday videos, posters and box images in the site's normal static assets and committed to the project. Do not use App Storage for this campaign's media. Keep the existing three sandbox preview modes; no ended-state preview is needed.
+
+**Why:** The user explicitly chose normal publishing of this small media set over App Storage and declined an additional preview mode.
+
+**How to apply:** Preserve the normal static build path and existing preview allowlist when revising campaign media.

@@ -1,7 +1,5 @@
-// Exact uploaded media, with large video files kept in durable App Storage.
-import { copyFile, mkdir, readFile, stat } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
-import { Client } from '@replit/object-storage';
+// Exact uploaded media, committed in assets/ and copied by the normal site build.
+import { copyFile, mkdir } from 'node:fs/promises';
 
 const uploads = {
   'bf-box-calm.webp': 'bf-box-calm_1795478808818.webp',
@@ -17,24 +15,9 @@ const uploads = {
   'bf-testimonial-pete-poster.jpg': 'bf-testimonial-pete-poster_1795478808820.jpg',
   'bf-testimonial-pete.mp4': 'bf-testimonial-pete_1795478808820.mp4',
 };
-await mkdir('generated-artifacts/bf-redesign/storage-check', { recursive: true });
+await mkdir('assets', { recursive: true });
 for (const [filename, source] of Object.entries(uploads)) {
   await copyFile(`attached_assets/${source}`, `assets/${filename}`);
   console.log(`Copied public asset ${filename}`);
 }
-if (process.argv.includes('--local-only')) {
-  console.log('Local preview assets prepared; durable App Storage upload was not requested.');
-} else {
-  const client = new Client();
-  for (const filename of Object.keys(uploads).filter(name => name.endsWith('.mp4'))) {
-    const dest = `assets/${filename}`;
-    const result = await client.uploadFromFilename(`bf26/visual/${filename}`, dest);
-    if (!result.ok) throw new Error(`App Storage upload failed for ${filename}: ${result.error?.message || 'unknown error'}`);
-    const check = `generated-artifacts/bf-redesign/storage-check/${filename}`;
-    const downloaded = await client.downloadToFilename(`bf26/visual/${filename}`, check);
-    if (!downloaded.ok) throw new Error(`App Storage verification failed for ${filename}`);
-    const digest = async file => createHash('sha256').update(await readFile(file)).digest('hex');
-    if (await digest(dest) !== await digest(check)) throw new Error(`Stored bytes differ for ${filename}`);
-    console.log(`Stored and verified ${filename} (${(await stat(dest)).size} bytes)`);
-  }
-}
+console.log('All 12 public assets are ready for the normal static build; no external storage is used.');

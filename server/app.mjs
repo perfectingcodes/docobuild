@@ -16,7 +16,6 @@ import { createStudio } from './studio.mjs';
 import { registerNewsletter } from './newsletter.mjs';
 import { bf26State, checkoutAttribution, bf26Choice } from './bf26.mjs';
 import { validateOfferCheckout, buildOfferCheckout } from './bf26-checkout.mjs';
-import { registerBF26Media } from './bf26-media.mjs';
 
 export const studio = createStudio({ pool, stripe });
 
@@ -39,7 +38,6 @@ app.use(helmet({
   crossOriginEmbedderPolicy: false,
   frameguard: false,
 }));
-registerBF26Media(app);
 app.post('/api/stripe/webhook', express.raw({ type: 'application/json', limit: '1mb' }), async (req, res) => {
   if (!req.headers['stripe-signature']) return res.status(400).json({ error: 'Missing signature' });
   try {

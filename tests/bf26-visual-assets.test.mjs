@@ -1,11 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import express from 'express';
-import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
-import path from 'node:path';
-import os from 'node:os';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { bf26VisualData } from '../server/bf26-visual-data.mjs';
-import { createBF26VisualAssetHandler, BF26_VISUAL_VIDEOS } from '../server/bf26-visual-assets.mjs';
+
+const assetRoot = fileURLToPath(new URL('../assets/', import.meta.url));
+const visualFiles = [
+  ...['calm', 'energy', 'multivitamin', 'sleep'].map(name => `bf-box-${name}.webp`),
+  'bf-hero-loop.mp4', 'bf-hero-poster.jpg',
+  ...['ethan', 'amelia', 'pete'].flatMap(name =>
+    [`bf-testimonial-${name}.mp4`, `bf-testimonial-${name}-poster.jpg`]),
+];
+const cardFiles = ['card-no-pills', 'card-no-water', 'card-pocket']
+  .flatMap(name => [`bf26/${name}.mp4`, `bf26/${name}.jpg`]);
 
 test('Black Friday display savings derive from canonical full-size single-box prices', () => {
   assert.deepEqual(bf26VisualData(), {
@@ -24,14 +32,11 @@ test('display savings are unavailable rather than invented for missing or differ
   }
 });
 
-async function fixture(t, options = {}) {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'bf26-visual-test-'));
-  const localRoot = path.join(root, 'assets');
-  await mkdir(localRoot);
+async function fixture(t) {
   const app = express();
-  app.get('/assets/:filename', createBF26VisualAssetHandler({
-    localRoot, cacheRoot: path.join(root, 'cache'), ...options,
-  }));
+  app.set('env', 'production');
+  // The site's ordinary static middleware, with no special video route or bucket.
+  app.use('/assets', express.static(assetRoot, { dotfiles: 'deny', etag: true }));
   app.use((_req, res) => res.sendStatus(404));
   const server = await new Promise(resolve => {
     const instance = app.listen(0, '127.0.0.1', () => resolve(instance));
@@ -39,66 +44,63 @@ async function fixture(t, options = {}) {
   t.after(async () => {
     server.closeAllConnections();
     await new Promise(resolve => server.close(resolve));
-    await rm(root, { recursive: true, force: true });
   });
-  return { base: `http://127.0.0.1:${server.address().port}`, localRoot };
+  return { base: `http://127.0.0.1:${server.address().port}` };
 }
 
-test('visual asset route touches only the four named video URLs', async t => {
-  let downloads = 0;
-  const { base } = await fixture(t, { production: true, download: async () => { downloads++; } });
-  assert.equal(BF26_VISUAL_VIDEOS.size, 4);
-  for (const name of ['logo-orange.png', 'random.mp4', 'bf26-visual-data.json', '..%2Fprivate.mp4']) {
-    assert.equal((await fetch(`${base}/assets/${name}`)).status, 404);
+test('all 12 Black Friday visual assets serve exact committed-source bytes through production static middleware', async t => {
+  const { base } = await fixture(t);
+  assert.equal(visualFiles.length, 12);
+  for (const name of visualFiles) {
+    const response = await fetch(`${base}/assets/${name}`);
+    assert.equal(response.status, 200, name);
+    const expected = await readFile(`${assetRoot}/${name}`);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), expected, name);
+    const type = name.endsWith('.mp4') ? 'video/mp4' : name.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
+    assert.equal(response.headers.get('content-type'), type, name);
+    const head = await fetch(`${base}/assets/${name}`, { method: 'HEAD' });
+    assert.equal(head.status, 200, name);
+    assert.equal(Number(head.headers.get('content-length')), expected.length, name);
   }
-  assert.equal(downloads, 0);
 });
 
-test('preview serves exact local videos and supports byte-range playback', async t => {
-  const { base, localRoot } = await fixture(t, {
-    production: false,
-    download: async () => assert.fail('Local preview must not download existing media'),
-  });
-  await writeFile(path.join(localRoot, 'bf-hero-loop.mp4'), '0123456789abcdef');
-  const response = await fetch(`${base}/assets/bf-hero-loop.mp4`, { headers: { Range: 'bytes=2-5' } });
-  assert.equal(response.status, 206);
-  assert.equal(response.headers.get('content-type'), 'video/mp4');
-  assert.equal(response.headers.get('content-range'), 'bytes 2-5/16');
-  assert.equal(await response.text(), '2345');
-});
-
-test('published video route reads durable storage rather than relying on a workspace file', async t => {
-  let downloads = 0;
-  const { base, localRoot } = await fixture(t, {
-    production: true,
-    download: async (key, dest) => {
-      assert.equal(key, 'bf26/visual/bf-testimonial-ethan.mp4');
-      downloads++;
-      await writeFile(dest, 'durable video bytes');
-    },
-  });
-  await writeFile(path.join(localRoot, 'bf-testimonial-ethan.mp4'), 'wrong local bytes');
-  for (let i = 0; i < 2; i++) {
-    const response = await fetch(`${base}/assets/bf-testimonial-ethan.mp4`);
-    assert.equal(response.status, 200);
-    assert.equal(await response.text(), 'durable video bytes');
+test('all seven Black Friday videos support partial byte ranges for mobile playback and seeking', async t => {
+  const { base } = await fixture(t);
+  for (const name of [...visualFiles, ...cardFiles].filter(name => name.endsWith('.mp4'))) {
+    const expected = await readFile(`${assetRoot}/${name}`);
+    const response = await fetch(`${base}/assets/${name}`, { headers: { Range: 'bytes=2-99' } });
+    assert.equal(response.status, 206, name);
+    assert.equal(response.headers.get('content-range'), `bytes 2-99/${expected.length}`, name);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), expected.subarray(2, 100), name);
   }
-  assert.equal(downloads, 1, 'The durable download is cached');
 });
 
-test('failed storage requests return a clear 404 and can recover on retry', async t => {
-  let attempts = 0;
-  const { base } = await fixture(t, {
-    production: true,
-    download: async (_key, dest) => {
-      if (++attempts === 1) throw new Error('Expected test outage');
-      await writeFile(dest, 'recovered media');
-    },
-  });
-  const failed = await fetch(`${base}/assets/bf-testimonial-pete.mp4`);
-  assert.equal(failed.status, 404);
-  assert.equal(failed.headers.get('cache-control'), 'no-store');
-  const recovered = await fetch(`${base}/assets/bf-testimonial-pete.mp4`);
-  assert.equal(recovered.status, 200);
-  assert.equal(await recovered.text(), 'recovered media');
+test('existing value-card clips and posters also ship as ordinary static files', async t => {
+  const { base } = await fixture(t);
+  for (const name of cardFiles) {
+    const response = await fetch(`${base}/assets/${name}`);
+    assert.equal(response.status, 200, name);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), await readFile(`${assetRoot}/${name}`), name);
+  }
+});
+
+test('Pete has only his name, while Ethan and Amelia retain accurate creator disclosures', async () => {
+  const html = await readFile(new URL('../black-friday.html', import.meta.url), 'utf8');
+  const cards = html.match(/<article class="bf-creator-card"[\s\S]*?<\/article>/g);
+  assert.equal(cards.length, 3);
+  assert.match(cards[0], /<h3>Ethan<\/h3><p>DOCO creator partner<\/p>/);
+  assert.match(cards[1], /<h3>Amelia<\/h3><p>DOCO creator partner<\/p>/);
+  assert.match(cards[2], /<h3>Pete<\/h3>/);
+  assert.match(cards[2], /alt="Pete"/);
+  assert.doesNotMatch(cards[2], /creator partner|verified buyer/i);
+  assert.match(html, /Ethan and Amelia received DOCO product\. Individual experiences vary\./);
+});
+
+test('the app and media preparation scripts have no Black Friday storage interceptors or uploads', async () => {
+  const source = await readFile(new URL('../server/app.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /registerBF26Media|registerBF26VisualAssets/);
+  for (const name of ['prepare-bf26-media.mjs', 'prepare-bf26-visual-assets.mjs']) {
+    const script = await readFile(new URL(`../scripts/${name}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(script, /@replit\/object-storage|uploadFromFilename|downloadToFilename/);
+  }
 });

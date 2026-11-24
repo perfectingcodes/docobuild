@@ -63,7 +63,7 @@ try {
 
   for (const missingPoster of [false, true]) {
     const failed = await context({ viewport: { width: 390, height: 844 } });
-    await failed.route(/\/media\/bf26\/|\/assets\/bf-hero-(?:loop\.mp4|poster\.jpg)/, async route => {
+    await failed.route(/\/assets\/bf26\/|\/assets\/bf-hero-(?:loop\.mp4|poster\.jpg)/, async route => {
       if (route.request().url().endsWith('.mp4') || missingPoster) {
         await route.fulfill({ status: 404, body: '' });
       } else await route.continue();

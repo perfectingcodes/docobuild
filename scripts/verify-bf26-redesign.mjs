@@ -53,6 +53,12 @@ try {
     results.push({ preview, phase, mobileVideoHeight: height });
   }
   assert.equal(clips.length, 0, 'No testimonial MP4 bytes requested before a visitor clicks');
+  await expect(page.locator('.bf-creator-card h3')).toHaveText(['Ethan', 'Amelia', 'Pete']);
+  await expect(page.locator('.bf-creator-card').nth(0).locator('p')).toHaveText('DOCO creator partner');
+  await expect(page.locator('.bf-creator-card').nth(1).locator('p')).toHaveText('DOCO creator partner');
+  await expect(page.locator('.bf-creator-card').nth(2).locator('p')).toHaveCount(0);
+  await expect(page.locator('.bf-creator-card').nth(2).locator('img')).toHaveAttribute('alt', 'Pete');
+  await expect(page.locator('.bf-creators__disclosure')).toHaveText('Ethan and Amelia received DOCO product. Individual experiences vary.');
   await expect(page.locator('[data-offer-savings]')).toHaveText(['SAVE $69.96', 'SAVE $29.99', 'SAVE $6.00']);
   await expect(page.locator('[data-offer="mix5"] .bf-offer__image img')).toHaveCount(4);
   await expect(page.locator('[data-offer="buy2get1"] .bf-offer__image img')).toHaveCount(3);
