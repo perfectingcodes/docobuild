@@ -734,8 +734,8 @@
   --bf-night: inherit;
 }
 .bf-page.bf-live-prototype .bf-edge {
-  color: #fff;
-  background: #000;
+  color: #000;
+  background: #fff;
   border-top-color: #fff;
 }
 

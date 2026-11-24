@@ -170,8 +170,8 @@ try {
         for (const selector of ['add', 'step', 'checkout']) {
           assert.equal(requested[selector].background, 'rgb(114, 234, 219)', `${selector} uses existing DOCO teal`);
         }
-        assert.equal(requested.edge.background, 'rgb(0, 0, 0)');
-        assert.equal(requested.edge.color, 'rgb(255, 255, 255)');
+        assert.equal(requested.edge.background, 'rgb(255, 255, 255)');
+        assert.equal(requested.edge.color, 'rgb(0, 0, 0)');
         assert.deepEqual(await sharedStyles(), homeStyles, 'Header, logo, nav, button and announcement reuse exact homepage styling');
         const initial = await contrast();
         await writeFile(`${out}/contrast-${screen}.json`, JSON.stringify(initial, null, 2));
