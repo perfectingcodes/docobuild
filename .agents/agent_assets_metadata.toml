@@ -168,3 +168,59 @@ mtime_ms = 1795547826794
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/c945affc-ab32-47cd-83a0-2d8d5dd19d83/b61dcc5d-ea6f-43d4-bd67-22e9ba34c720"
 storage_version_token = "1795547847097054"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "7ekM2QOGUxyuvrmx0vciM"
+uri = "file://generated-artifacts/bf-centered-prototype/live-desktop.jpg"
+type = "image"
+title = "Desktop — first screen"
+description = "1440 × 900. Centered live-sale hero; full-size offer cards start at the bottom of the screen."
+logical_id = "f2ee2884-63b0-4a2b-9987-4d0d53b75f3b"
+content_hash = "sha256:d73cfb17fc10cf227146f989c62bade040f85144bafcc4221184234f56498bde"
+size = 109763
+mtime_ms = 1795549689017
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/f2ee2884-63b0-4a2b-9987-4d0d53b75f3b/259d666e-7533-44a0-8723-578109307c7b"
+storage_version_token = "1795549769376670"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "9L5TJWgIfEkG1gFrDCVZH"
+uri = "file://generated-artifacts/bf-centered-prototype/live-desktop-one-scroll.jpg"
+type = "image"
+title = "Desktop — one scroll down"
+description = "1440 × 900, scrolled down one viewport. Original offer cards and box pickers."
+logical_id = "c833072f-189f-45d7-a3f6-3ecf247579f8"
+content_hash = "sha256:274aa047b2bcdcf87199f03fe93bd7bbb0f1064a858b2e80b34347a7a462c8cb"
+size = 110000
+mtime_ms = 1795549689225
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/c833072f-189f-45d7-a3f6-3ecf247579f8/abcf33f4-a865-4909-a7e9-3eed93d5a4ac"
+storage_version_token = "1795549769894767"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "WwEdI3LvHuuVoAChYSCVv"
+uri = "file://generated-artifacts/bf-centered-prototype/live-mobile.jpg"
+type = "image"
+title = "Mobile — first screen"
+description = "390 × 844. Centered live-sale hero with the beginning of the offers below."
+logical_id = "6c908a87-6c14-4d23-abf9-984e172c4e33"
+content_hash = "sha256:5421c81f43a4d53ba9bd72b0cc2c79f5c52447dfd912fe853cdfd45205c1d8a4"
+size = 57151
+mtime_ms = 1795549699161
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/6c908a87-6c14-4d23-abf9-984e172c4e33/a8ea5f34-2da2-4abe-9127-c57832538f2c"
+storage_version_token = "1795549770408866"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "cgZ6TvC0lZ1r93SZdLEE4"
+uri = "file://generated-artifacts/bf-centered-prototype/live-mobile-one-scroll.jpg"
+type = "image"
+title = "Mobile — one scroll down"
+description = "390 × 844, scrolled down one viewport. Full-size offer cards and formula pickers."
+logical_id = "0ffd93d4-eea0-4d88-b275-b98370caf1ce"
+content_hash = "sha256:d7a92211b45915efca818a798220fad6a75e14ac42cb672ad709542a014a6237"
+size = 48542
+mtime_ms = 1795549699293
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/0ffd93d4-eea0-4d88-b275-b98370caf1ce/98e9bba6-2886-4d52-94c0-f603f1758d5f"
+storage_version_token = "1795549770869130"
+content_type = "image/jpeg"

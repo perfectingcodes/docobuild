@@ -25,6 +25,8 @@ try {
     const visible = await page.evaluate(() => {
       const rect = document.getElementById('bfOfferCards').getBoundingClientRect();
       const offersVisible = rect.top < innerHeight && rect.bottom > 0;
+      if (window.docoBF26.getState().phase === 'active' &&
+          rect.top + scrollY <= innerHeight * 1.75) return false;
       return ['reveal', 'active'].includes(window.docoBF26.getState().phase) && innerWidth <= 700 && !offersVisible;
     });
     if (visible) await expect(page.locator('.bf-sticky-shop')).toBeVisible();
@@ -56,7 +58,8 @@ try {
     const [media, heading, price] = await Promise.all([
       hero.boundingBox(), page.locator('#bfTitle').boundingBox(), page.locator('.bf-hero__deal').boundingBox(),
     ]);
-    assert.ok(heading.y > media.y, 'All states keep the original video-first mobile layout');
+    if (phase === 'active') assert.ok(media.y > heading.y, 'Active prototype moves video below offers');
+    else assert.ok(heading.y > media.y, 'Pre/reveal keep the approved video-first mobile layout');
     if (price) assert.ok(price.y >= heading.y + heading.height - 1, 'Price follows the headline');
     results.push({ preview, phase, mobileVideoHeight: height });
   }

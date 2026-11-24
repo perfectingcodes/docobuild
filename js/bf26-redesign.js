@@ -12,10 +12,88 @@
   var offerVisible = false;
   var phone = window.matchMedia('(max-width: 700px)');
   var creatorCards = Array.from(document.querySelectorAll('[data-bf-creator]'));
+  var heroStage = document.querySelector('.bf-box-stage');
+  var heroFine = document.querySelector('.bf-hero__fine');
+  var heroStats = document.querySelector('.bf-hero__stats');
+  var titleBreak = document.querySelector('#bfTitle br');
+  var titleSpace = null;
+  var liveStageWrap = document.createElement('section');
+  var liveStageContainer = document.createElement('div');
+  var liveStageSlot = null;
+  var liveFineSlot = null;
+  var liveStatsSlot = null;
+  liveStageWrap.className = 'bf-live-stage';
+  liveStageWrap.setAttribute('aria-label', 'DOCO creator partner');
+  liveStageContainer.className = 'container bf-live-stage__container';
+  liveStageWrap.appendChild(liveStageContainer);
+
+  function makeRestoreSlot(node) {
+    if (!node || !node.parentNode) return null;
+    var slot = document.createComment(' DOCO live layout restore point ');
+    node.parentNode.insertBefore(slot, node);
+    return slot;
+  }
+
+  function moveToLiveLayout(node, slot) {
+    if (node && slot && slot.parentNode) liveStageContainer.appendChild(node);
+  }
+
+  function restoreFromLiveLayout(node, slot) {
+    if (!node || !slot || !slot.parentNode) return;
+    slot.parentNode.insertBefore(node, slot);
+    slot.parentNode.removeChild(slot);
+  }
+
+  function liveOffersAreNear() {
+    if (!page.classList.contains('bf-live-prototype') || !phone.matches || !offerCards) return true;
+    return offerCards.getBoundingClientRect().top <= window.innerHeight * 1.75;
+  }
+
+  function syncLiveHeadline(active) {
+    if (!titleBreak) return;
+    if (!active || phone.matches) {
+      if (titleSpace && titleSpace.parentNode) titleSpace.parentNode.removeChild(titleSpace);
+      titleSpace = null;
+      titleBreak.style.display = '';
+      return;
+    }
+    if (!titleSpace && titleBreak.parentNode) {
+      titleSpace = document.createTextNode(' ');
+      titleBreak.parentNode.insertBefore(titleSpace, titleBreak.nextSibling);
+    }
+    titleBreak.style.display = 'none';
+  }
+
+  function setLivePrototype(active) {
+    var enabled = Boolean(active && new URLSearchParams(window.location.search).get('preview') === 'bf26');
+    if (enabled === page.classList.contains('bf-live-prototype')) {
+      syncLiveHeadline(enabled);
+      return;
+    }
+    page.classList.toggle('bf-live-prototype', enabled);
+    if (enabled) {
+      if (!liveStageSlot) liveStageSlot = makeRestoreSlot(heroStage);
+      if (!liveFineSlot) liveFineSlot = makeRestoreSlot(heroFine);
+      if (!liveStatsSlot) liveStatsSlot = makeRestoreSlot(heroStats);
+      if (offerSection && offerSection.parentNode) offerSection.parentNode.insertBefore(liveStageWrap, offerSection.nextSibling);
+      moveToLiveLayout(heroStage, liveStageSlot);
+      moveToLiveLayout(heroFine, liveFineSlot);
+      moveToLiveLayout(heroStats, liveStatsSlot);
+      syncLiveHeadline(true);
+      return;
+    }
+    restoreFromLiveLayout(heroStage, liveStageSlot);
+    restoreFromLiveLayout(heroFine, liveFineSlot);
+    restoreFromLiveLayout(heroStats, liveStatsSlot);
+    liveStageSlot = liveFineSlot = liveStatsSlot = null;
+    if (liveStageWrap.parentNode) liveStageWrap.parentNode.removeChild(liveStageWrap);
+    syncLiveHeadline(false);
+  }
 
   function renderSticky() {
+    var suppressLiveSticky = page.classList.contains('bf-live-prototype') && liveOffersAreNear();
     if (sticky) sticky.classList.toggle('is-visible',
-      page.classList.contains('bf-revealed-shop') && !offerVisible && phone.matches);
+      page.classList.contains('bf-revealed-shop') && !suppressLiveSticky && !offerVisible && phone.matches);
   }
 
   function money(cents) {
@@ -42,6 +120,7 @@
     if (price) price.hidden = !(state && (state.phase === 'active' || state.phase === 'reveal'));
     page.classList.toggle('bf-revealed-shop', presentationVisible);
     page.classList.toggle('bf-live-shop', Boolean(state && state.active && state.phase === 'active'));
+    setLivePrototype(Boolean(state && state.active && state.phase === 'active' && state.preview === 'bf26'));
     renderSticky();
   }
 
@@ -74,6 +153,8 @@
       updateFallback();
     }
     phone.addEventListener('change', renderSticky);
+    window.addEventListener('scroll', renderSticky, { passive: true });
+    window.addEventListener('resize', renderSticky);
   }
 
   function initCreatorVideos() {
@@ -166,6 +247,9 @@
     initCreatorVideos();
     initEntrances();
     page.classList.add('bf-motion-ready');
+    phone.addEventListener('change', function () {
+      syncLiveHeadline(page.classList.contains('bf-live-prototype'));
+    });
 
     var api = window.docoBF26;
     if (!api) return;

@@ -426,3 +426,51 @@
   .bf-page *, .bf-page *::before, .bf-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .bf-countdown strong { animation: none; }
 }
+
+/* Live preview composition only: centered sale message, full-size offers, then
+   the original phone-video stage at its original rendered dimensions. */
+.bf-page.bf-live-prototype .bf-hero {
+  min-height: 0;
+  padding-top: calc(var(--ticker-h) + var(--header-h) + 14px);
+  padding-bottom: 48px;
+}
+.bf-page.bf-live-prototype .bf-hero__layout { display: block; max-width: 1440px; }
+.bf-page.bf-live-prototype .bf-hero__copy { max-width: 1120px; margin: 0 auto; text-align: center; }
+.bf-page.bf-live-prototype .bf-kicker { justify-content: center; margin-bottom: 14px; }
+.bf-page.bf-live-prototype .bf-hero h1 { white-space: nowrap; text-align: center; }
+.bf-page.bf-live-prototype .bf-hero h1 em { margin-top: .16em; }
+.bf-page.bf-live-prototype .bf-hero__deal { justify-content: center; gap: 7px 16px; margin: 14px 0 12px; }
+.bf-page.bf-live-prototype .bf-hero__deal-label { text-align: center; }
+.bf-page.bf-live-prototype .bf-hero__unit { flex-basis: auto; }
+.bf-page.bf-live-prototype .bf-hero__sub { max-width: 60ch; margin: 12px auto 10px; }
+.bf-page.bf-live-prototype .bf-state { justify-content: center; margin-bottom: 8px; }
+.bf-page.bf-live-prototype .bf-buy { display: none; }
+.bf-page.bf-live-prototype .bf-countdown { width: min(100%, 390px); min-height: 0; margin: 11px auto 0; padding: 10px 14px; }
+.bf-page.bf-live-prototype .bf-countdown__digits { justify-self: center; }
+.bf-page.bf-live-prototype .bf-countdown strong { font-size: clamp(1.65rem, 3vw, 2.35rem); }
+.bf-page.bf-live-prototype .bf-edge { padding-top: 9px; padding-bottom: 9px; }
+.bf-page.bf-live-prototype .bf-deals { padding-top: 18px; }
+.bf-page.bf-live-prototype .bf-deals__head { margin-bottom: 23px; }
+.bf-page.bf-live-prototype .bf-live-stage { position: relative; overflow: hidden; padding: 22px 0 42px; color: var(--bf-white); background: var(--bf-night); }
+.bf-page.bf-live-prototype .bf-live-stage__container { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 1440px; }
+.bf-page.bf-live-prototype .bf-live-stage .bf-box-stage { width: calc((100% - clamp(35px, 6vw, 88px)) * .48); min-height: 640px; margin: 0 auto; }
+.bf-page.bf-live-prototype .bf-live-stage .bf-hero__fine { max-width: 54ch; margin: 0 auto 14px; text-align: center; }
+.bf-page.bf-live-prototype .bf-live-stage .bf-hero__stats { width: min(100%, 640px); margin: 0 auto; }
+@media (max-width: 900px) {
+  .bf-page.bf-live-prototype .bf-hero { padding-bottom: 42px; }
+  .bf-page.bf-live-prototype .bf-live-stage .bf-box-stage { width: max(290px, calc((100% - 28px) * .45054945)); min-height: 540px; }
+}
+@media (max-width: 700px) {
+  .bf-page.bf-live-prototype .bf-hero { padding-top: calc(var(--ticker-h) + 68px + 14px); padding-bottom: 38px; }
+  .bf-page.bf-live-prototype .bf-hero__layout { display: block; }
+  .bf-page.bf-live-prototype .bf-hero__copy { max-width: none; }
+  .bf-page.bf-live-prototype .bf-kicker { margin-bottom: 12px; }
+  .bf-page.bf-live-prototype .bf-hero h1 { white-space: normal; }
+  .bf-page.bf-live-prototype .bf-hero__deal { margin: 13px 0 10px; }
+  .bf-page.bf-live-prototype .bf-hero__sub { margin: 12px auto 9px; }
+  .bf-page.bf-live-prototype .bf-countdown { width: min(100%, 390px); margin-top: 10px; text-align: center; }
+  .bf-page.bf-live-prototype .bf-countdown__digits { margin: 2px auto 0; }
+  .bf-page.bf-live-prototype .bf-live-stage { padding: 16px 0 34px; }
+  .bf-page.bf-live-prototype .bf-live-stage .bf-box-stage { width: calc(100% + 20px); min-height: 0; height: min(44vh, 380px); margin: -4px -10px 0; }
+  .bf-page.bf-live-prototype .bf-live-stage .bf-hero__stats { width: 100%; margin-top: 0; }
+}

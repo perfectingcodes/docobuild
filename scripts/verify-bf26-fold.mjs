@@ -4,10 +4,10 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium, expect } from '@playwright/test';
 
 const base = `https://${process.env.REPLIT_DEV_DOMAIN}`;
-const out = 'generated-artifacts/bf-fullsize';
+const out = 'generated-artifacts/bf-centered-prototype';
 await mkdir(out, { recursive: true });
 const original = Object.fromEntries(['css/bf26-redesign.css', 'js/bf26-redesign.js']
-  .map(file => [file, execFileSync('git', ['show', `b1ffe15:${file}`], { encoding: 'utf8' })]));
+  .map(file => [file, execFileSync('git', ['show', `2c7ff4a:${file}`], { encoding: 'utf8' })]));
 const browser = await chromium.launch({
   executablePath: '/repl/tools/bin/chromium', args: ['--no-sandbox'],
 });
@@ -32,7 +32,7 @@ try {
     async function geometry() {
       await page.evaluate(() => document.fonts.ready);
       return page.evaluate(() => {
-        const selectors = ['#bfTitle', '.bf-hero__deal', '.bf-box--hero', '#bfCountdownWrap',
+        const selectors = ['#bfTitle', '#bfTitle em', '.bf-hero__deal', '.bf-hero__price', '.bf-box--hero', '#bfCountdownWrap',
           '.bf-hero__sub', '.bf-hero__stats', '.bf-offer', '.bf-offer__image', '.bf-picker'];
         return Object.fromEntries(selectors.map(selector => {
           const el = document.querySelector(selector);
@@ -56,7 +56,9 @@ try {
       const after = await geometry();
       for (const [selector, values] of Object.entries(before)) {
         const hero = !selector.startsWith('.bf-offer') && selector !== '.bf-picker';
-        for (const dimension of hero ? ['x', 'y', 'width', 'height'] : ['width', 'height']) {
+        const dimensions = state !== 'live' ? (hero ? ['x', 'y', 'width', 'height'] : ['width', 'height'])
+          : selector === '.bf-box--hero' || !hero ? ['width', 'height'] : [];
+        for (const dimension of dimensions) {
           assert.ok(Math.abs(values[dimension] - after[selector][dimension]) < 1,
             `${screen}/${state} ${selector} ${dimension} matches full-size original`);
         }
@@ -78,10 +80,40 @@ try {
       } else {
         await expect(page.locator('.bf-offer__price')).toHaveText(['$79.99', '$59.98', '$23.99']);
         await expect(page.locator('[data-offer-savings]')).toHaveText(['SAVE $69.96', 'SAVE $29.99', 'SAVE $6.00']);
-        if (screen === 'mobile') await expect(sticky).toBeVisible();
+        if (screen === 'mobile' && state !== 'live') await expect(sticky).toBeVisible();
+        else if (screen === 'mobile') {
+          const cards = await page.locator('#bfOfferCards').boundingBox();
+          if (cards.y <= height * 1.75) await expect(sticky).toBeHidden();
+          else await expect(sticky).toBeVisible();
+        }
         else await expect(sticky).toBeHidden();
         await page.screenshot({ path: `${out}/${state}-${screen}.jpg`, animations: 'disabled' });
-        if (screen === 'mobile') await sticky.click();
+        if (state === 'live') {
+          const order = await page.evaluate(() => {
+            const cards = document.getElementById('bfOffers');
+            const stage = document.querySelector('.bf-box-stage');
+            const value = document.querySelector('.bf-value');
+            return {
+              afterCards: Boolean(cards.compareDocumentPosition(stage) & Node.DOCUMENT_POSITION_FOLLOWING),
+              beforeValue: Boolean(stage.compareDocumentPosition(value) & Node.DOCUMENT_POSITION_FOLLOWING),
+              insideHero: Boolean(stage.closest('.bf-hero')),
+              centered: Math.abs(document.querySelector('.bf-hero__copy').getBoundingClientRect().x +
+                document.querySelector('.bf-hero__copy').getBoundingClientRect().width / 2 - innerWidth / 2) < 1,
+            };
+          });
+          assert.deepEqual(order, { afterCards: true, beforeValue: true, insideHero: false, centered: true });
+          const timer = await page.locator('.bf-countdown').boundingBox();
+          const digits = await page.locator('.bf-countdown__digits').boundingBox();
+          assert.ok(Math.abs(timer.x + timer.width / 2 - digits.x - digits.width / 2) < 1,
+            'Countdown digits are centered under the hero');
+          if (screen === 'desktop') {
+            const cards = await page.locator('#bfOfferCards').boundingBox();
+            assert.ok(cards.y < height - 30, 'The top of the full-size cards is visible on the first screen');
+          }
+          await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), height);
+          await page.screenshot({ path: `${out}/${state}-${screen}-one-scroll.jpg`, animations: 'disabled' });
+        }
+        if (screen === 'mobile' && await sticky.isVisible()) await sticky.click();
         else await page.locator('#bfOfferCards').scrollIntoViewIfNeeded();
         await expect(page.locator('#bfOfferCards')).toBeInViewport();
         await expect(sticky).toBeHidden();
@@ -91,20 +123,20 @@ try {
         if (state === 'reveal') {
           for (const button of await page.locator('[data-add-offer]').all()) await expect(button).toBeDisabled();
         }
-        if (screen === 'mobile') {
+        if (screen === 'mobile' && state !== 'live') {
           await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
           await expect(sticky).toBeVisible();
         }
       }
       assert.deepEqual(errors, []);
-      results.push({ screen, state, heroAndCardsMatchOriginal: true });
+      results.push({ screen, state, preservedOriginalFontsAndMediaSizes: true });
     }
     await context.close();
   }
   await writeFile(`${out}/results.json`, JSON.stringify(results, null, 2));
-  console.log('PASS exact original hero geometry and card sizes in all three states at 1440x900 and 390x844');
-  console.log('PASS offers immediately follow hero; no compact strip; mobile reveal/live sticky scrolls and hides at cards');
-  console.log('PASS prices, badges, locked reveal purchases, pre-reveal hiding, no horizontal overflow or browser errors');
+  console.log('PASS pre/reveal geometry unchanged; active fonts, full-size cards and phone video match the approved baseline');
+  console.log('PASS active centered hero, then offers, then video, then No Pills; desktop cards visible on the first screen');
+  console.log('PASS mobile sticky decision, prices, badges, reveal purchase locks, pre-reveal hiding, no overflow or browser errors');
 } finally {
   await browser.close();
 }
