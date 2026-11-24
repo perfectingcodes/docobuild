@@ -42,3 +42,59 @@ mtime_ms = 1795489181614
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/51079cfd-f462-42ca-8bde-b864e9dda828/41c33061-96fd-489c-b1e5-11cb04993af8"
 storage_version_token = "1795489331618568"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "3LLF2l4de63eyuDuIlIpw"
+uri = "file://generated-artifacts/bf-fold/reveal-desktop.jpg"
+type = "image"
+title = "Reveal — desktop 1440 × 900"
+description = "First viewport, no scrolling. All three offers and navigation buttons are visible."
+logical_id = "46e20f55-eb60-418a-8b46-e1029437d075"
+content_hash = "sha256:521f11dad8362f85a9e3fa0bacfb247ba93def4ef0ac763d3d09f057f17f278a"
+size = 151674
+mtime_ms = 1795545465539
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/46e20f55-eb60-418a-8b46-e1029437d075/58554237-327a-4aca-a827-fab6f7df66b0"
+storage_version_token = "1795545834408198"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "AC5bNyDhuvoinWoI1-3DR"
+uri = "file://generated-artifacts/bf-fold/reveal-mobile.jpg"
+type = "image"
+title = "Reveal — mobile 390 × 844"
+description = "First viewport, no scrolling. Compact deal rows remain visible before buying unlocks."
+logical_id = "f62617ab-18c9-40f6-88bd-c6ec564bd352"
+content_hash = "sha256:d173fd7da8508df73510b913e9be3b424186a49a412e9d829f876d6325fe6392"
+size = 59244
+mtime_ms = 1795545747722
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/f62617ab-18c9-40f6-88bd-c6ec564bd352/155c60da-2c1f-4298-83c4-3d97f0cbad61"
+storage_version_token = "1795545834943962"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "Brxqc9knfl_QXgCxJSBkA"
+uri = "file://generated-artifacts/bf-fold/live-desktop.jpg"
+type = "image"
+title = "Live sale — desktop 1440 × 900"
+description = "First viewport, no scrolling. Deal buttons lead to the existing box pickers."
+logical_id = "06b135b9-0184-4c4b-9fce-78eafe5a527d"
+content_hash = "sha256:b46da46af19b6069abad2b037c05bec98eaaf9d86ce61c1cca51673c8d570b89"
+size = 150945
+mtime_ms = 1795545486203
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/06b135b9-0184-4c4b-9fce-78eafe5a527d/256acbae-447f-46ff-aa8e-7b4081471a12"
+storage_version_token = "1795545835473377"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "dSdrVvpyMgMMbmrP3PNkz"
+uri = "file://generated-artifacts/bf-fold/live-mobile.jpg"
+type = "image"
+title = "Live sale — mobile 390 × 844"
+description = "First viewport, no scrolling. Three deals, buy-navigation buttons, main price and compact countdown."
+logical_id = "c98be673-b3f2-4849-92a1-d49d3fe4956d"
+content_hash = "sha256:8d4c49914ba23f079bb742ecc74334025afa17e87a9b171b2a20c3467b46e204"
+size = 58951
+mtime_ms = 1795545748750
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/c98be673-b3f2-4849-92a1-d49d3fe4956d/ee5bc1e6-cf7a-4a1f-9b9a-943ab3a23b51"
+storage_version_token = "1795545836091341"
+content_type = "image/jpeg"

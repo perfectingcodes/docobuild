@@ -21,6 +21,15 @@ try {
   page.on('request', request => {
     if (/\/assets\/bf-testimonial-.*\.mp4/.test(request.url())) clips.push(request.url());
   });
+  async function assertStickyState() {
+    const visible = await page.evaluate(() => {
+      const rect = document.getElementById('bfOffers').getBoundingClientRect();
+      const offersVisible = rect.top < innerHeight && rect.bottom > 0;
+      return window.docoBF26.getState().active && innerWidth <= 700 && !offersVisible;
+    });
+    if (visible) await expect(page.locator('.bf-sticky-shop')).toBeVisible();
+    else await expect(page.locator('.bf-sticky-shop')).toBeHidden();
+  }
 
   for (const [preview, phase] of [
     ['bf26-pre', 'pre'], ['bf26-reveal', 'reveal'], ['bf26', 'active'],
@@ -36,7 +45,7 @@ try {
       await expect(page.locator('.bf-hero__deal')).toContainText('5 boxes for $79.99');
       await expect(page.locator('.bf-creators')).toBeVisible();
       await expect(page.locator('.bf-offer__price')).toHaveText(['$79.99', '$59.98', '$23.99']);
-      if (phase === 'active') await expect(page.locator('.bf-sticky-shop')).toBeVisible();
+      if (phase === 'active') await assertStickyState();
       else {
         await expect(page.locator('.bf-sticky-shop')).toBeHidden();
         for (const button of await page.locator('[data-add-offer]').all()) await expect(button).toBeDisabled();
@@ -48,7 +57,7 @@ try {
     const [media, heading, price] = await Promise.all([
       hero.boundingBox(), page.locator('#bfTitle').boundingBox(), page.locator('.bf-hero__deal').boundingBox(),
     ]);
-    assert.ok(heading.y > media.y, 'Phone video precedes heading on mobile');
+    if (phase === 'pre') assert.ok(heading.y > media.y, 'Pre-reveal keeps the existing video-first layout');
     if (price) assert.ok(price.y >= heading.y + heading.height - 1, 'Price follows the headline');
     results.push({ preview, phase, mobileVideoHeight: height });
   }
@@ -68,7 +77,7 @@ try {
   await page.locator('#bfOffers').scrollIntoViewIfNeeded();
   await expect(page.locator('.bf-sticky-shop')).toBeHidden();
   await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(page.locator('.bf-sticky-shop')).toBeVisible();
+  await assertStickyState();
   await page.setViewportSize({ width: 1440, height: 1000 });
   await expect(page.locator('.bf-sticky-shop')).toBeHidden();
   console.log('PASS state-gated hero, actual-price savings badges, offer art, mobile-only sticky CTA and zero eager testimonial downloads');

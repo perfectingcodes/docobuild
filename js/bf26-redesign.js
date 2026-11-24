@@ -37,10 +37,40 @@
 
   function setLiveState(state) {
     live = Boolean(state && state.active && state.phase === 'active');
+    var presentationVisible = Boolean(state && (state.phase === 'reveal' || state.phase === 'active'));
     var price = document.querySelector('.bf-hero__deal');
+    var strip = document.querySelector('.bf-deal-strip');
     if (price) price.hidden = !(state && (state.phase === 'active' || state.phase === 'reveal'));
+    if (strip) strip.hidden = !presentationVisible;
     renderSticky();
     page.classList.toggle('bf-live-shop', live);
+    page.classList.toggle('bf-revealed-shop', presentationVisible);
+  }
+
+  function initOfferNavigation() {
+    var hero = document.querySelector('.bf-hero');
+    var strip = document.querySelector('.bf-deal-strip');
+    if (hero && offerSection && offerSection.previousElementSibling !== hero) hero.after(offerSection);
+    if (!strip) return;
+    var highlighted = null;
+    var highlightTimer = null;
+    strip.querySelectorAll('[data-offer-jump]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        if (!page.classList.contains('bf-revealed-shop')) return;
+        var target = document.querySelector('[data-offer="' + button.dataset.offerJump + '"]');
+        if (!target) return;
+        if (highlightTimer) window.clearTimeout(highlightTimer);
+        if (highlighted) highlighted.classList.remove('is-jump-highlight');
+        highlighted = target;
+        target.classList.add('is-jump-highlight');
+        target.scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'center' });
+        highlightTimer = window.setTimeout(function () {
+          target.classList.remove('is-jump-highlight');
+          highlighted = null;
+          highlightTimer = null;
+        }, 2200);
+      });
+    });
   }
 
   function initSticky() {
@@ -142,6 +172,7 @@
   }
 
   function boot() {
+    initOfferNavigation();
     initSticky();
     initCreatorVideos();
     initEntrances();
