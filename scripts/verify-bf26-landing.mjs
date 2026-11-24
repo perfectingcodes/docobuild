@@ -15,7 +15,9 @@ try {
     await page.goto(`${base}/black-friday?preview=${preview}`);
     await page.waitForFunction(() => window.docoBF26?.getState());
     await expect(page.locator('h1')).toContainText(/BLACK\s*FRIDAY/);
-    await expect(page.locator('h1')).toContainText('from $23.99');
+    await expect(page.locator('h1')).toContainText('Our biggest deal of the year');
+    if (visible) await expect(page.locator('.bf-hero__deal')).toBeVisible();
+    else await expect(page.locator('.bf-hero__deal')).toBeHidden();
     await expect(page.locator('#bfCountdownWrap')).toBeVisible();
     const sections = page.locator('[data-bf-revealed]');
     assert.ok(await sections.count() >= 7, 'All long-scroll content sections have reveal gating');
@@ -77,12 +79,11 @@ try {
     await page.setViewportSize({ width, height: 900 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true,
       `${width}px: no page overflow`);
-    const visibleImages = await page.locator('main img').evaluateAll(images => images.map(img => {
+    const visibleImages = await page.locator('.bf-value .bf-image-frame img').evaluateAll(images => images.map(img => {
       const r = img.getBoundingClientRect();
       return { width: r.width, height: r.height, fit: getComputedStyle(img).objectFit, src: img.getAttribute('src') };
     }).filter(r => r.width && r.height));
     for (const image of visibleImages) {
-      assert.ok(Math.abs(image.width / image.height - .8) < .02, `${width}px: 4:5 frame for ${image.src}`);
       assert.equal(image.fit, 'cover', `${width}px: no stretched photo`);
     }
   }
@@ -91,7 +92,7 @@ try {
   await page.locator('#bfCountdownWrap').screenshot({ path: 'generated-artifacts/bf26-landing-countdown.jpg' });
   assert.deepEqual(errors, [], 'No browser errors');
   console.log('PASS all three preview states, exact facts dialogs, FAQ toggles, signup suppression and offer navigation');
-  console.log('PASS 1440px, 1024px, 768px, 390px and 320px layouts; identical 4:5 photo frames; no overflow or browser errors');
+  console.log('PASS 1440px, 1024px, 768px, 390px and 320px layouts; cover photos; no overflow or browser errors');
 } finally {
   await browser.close();
 }

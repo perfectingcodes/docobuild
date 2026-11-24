@@ -2,6 +2,7 @@ import { Client } from '@replit/object-storage';
 import { mkdir, access, rm, rename } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
+import { registerBF26VisualAssets } from './bf26-visual-assets.mjs';
 
 const files = new Set(['hero', 'card-no-pills', 'card-no-water', 'card-pocket']
   .flatMap(name => [`${name}.mp4`, `${name}.jpg`]));
@@ -10,6 +11,7 @@ const cache = path.join(os.tmpdir(), 'doco-bf26-media');
 let client;
 
 export function registerBF26Media(app) {
+  registerBF26VisualAssets(app);
   app.get('/media/bf26/:filename', async (req, res) => {
     const { filename } = req.params;
     if (!files.has(filename)) return res.sendStatus(404);

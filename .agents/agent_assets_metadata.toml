@@ -14,3 +14,17 @@ mtime_ms = 1795379892226
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/96b10c65-eaf0-43af-8e82-57f738d34b41/a1ac01c0-3274-441f-bac7-8a579dbdeb5a"
 storage_version_token = "1795379993888734"
 content_type = "text/html"
+
+[[outputs]]
+id = "KkLVktMyYaz_Lg5SvJoUL"
+uri = "file://generated-artifacts/bf-redesign/screenshots.html"
+type = "html"
+title = "Black Friday redesign — desktop and mobile screenshots"
+description = "All six requested hero, offers and testimonial screenshots, plus the tested ended-state view. Each original image can be downloaded from the gallery. Nothing was published."
+logical_id = "e549fbc8-33f7-4d19-9b4b-bb9a7f3f504c"
+content_hash = "sha256:553cfa0cde7ad837bb2368cacb6a4369612314bac5f138fa455b03b14668106f"
+size = 2120815
+mtime_ms = 1795480400084
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/e549fbc8-33f7-4d19-9b4b-bb9a7f3f504c/100b88ef-c5d8-4401-86cf-5f155eef940f"
+storage_version_token = "1795480431463658"
+content_type = "text/html"

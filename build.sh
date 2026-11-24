@@ -9,4 +9,5 @@ cp index.html shop.html product.html thanks.html creators.html admin.html black-
 cp -R assets css js dist/
 node scripts/build-bf26-pages.mjs
 node scripts/build-content-schema.mjs
+node scripts/build-bf26-visuals.mjs
 echo "Static site ready in dist/"

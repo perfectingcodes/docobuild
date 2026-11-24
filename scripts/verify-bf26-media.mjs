@@ -14,13 +14,13 @@ try {
   const page = await ctx.newPage();
   const requests = [];
   const errors = [];
-  page.on('request', req => { if (/\/media\/bf26\/.*\.mp4/.test(req.url())) requests.push(req.url()); });
+  page.on('request', req => { if (/(?:\/media\/bf26\/.*|\/assets\/bf-hero-loop)\.mp4/.test(req.url())) requests.push(req.url()); });
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url);
   const frames = page.locator('[data-bf-video]');
   await expect(frames).toHaveCount(4);
   await expect(frames.first()).toHaveClass(/is-playing/, { timeout: 30000 });
-  assert.ok(requests.some(src => src.endsWith('hero.mp4')), 'Hero loaded');
+  assert.ok(requests.some(src => src.endsWith('bf-hero-loop.mp4')), 'New uploaded hero loaded');
   assert.equal(requests.some(src => src.includes('card-')), false, 'Card videos stay unloaded offscreen');
   for (const video of await frames.locator('video').all()) {
     assert.deepEqual(await video.evaluate(v => ({
@@ -63,7 +63,7 @@ try {
 
   for (const missingPoster of [false, true]) {
     const failed = await context({ viewport: { width: 390, height: 844 } });
-    await failed.route('**/media/bf26/**', async route => {
+    await failed.route(/\/media\/bf26\/|\/assets\/bf-hero-(?:loop\.mp4|poster\.jpg)/, async route => {
       if (route.request().url().endsWith('.mp4') || missingPoster) {
         await route.fulfill({ status: 404, body: '' });
       } else await route.continue();
@@ -93,10 +93,10 @@ try {
   assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await mobile.close();
 
-  const range = await fetch(`${base}/media/bf26/hero.mp4`, { headers: { Range: 'bytes=0-99' } });
+  const range = await fetch(`${base}/assets/bf-hero-loop.mp4`, { headers: { Range: 'bytes=0-99' } });
   assert.equal(range.status, 206, 'Seeking/mobile streaming accepts byte ranges');
   assert.equal((await range.arrayBuffer()).byteLength, 100);
-  console.log('PASS all four clips play muted/inline, 4:5 cover, lazy cards, creator labels, phone layout, byte ranges');
+  console.log('PASS uploaded hero and three existing cards play muted/inline, cover framing, lazy cards, creator labels, phone layout, byte ranges');
   console.log('PASS reduced motion (including live preference change), missing clips and missing posters retain photos');
 } finally {
   await browser.close();
