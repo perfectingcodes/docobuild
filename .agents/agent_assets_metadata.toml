@@ -28,3 +28,17 @@ mtime_ms = 1795480400084
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/e549fbc8-33f7-4d19-9b4b-bb9a7f3f504c/100b88ef-c5d8-4401-86cf-5f155eef940f"
 storage_version_token = "1795480431463658"
 content_type = "text/html"
+
+[[outputs]]
+id = "i9_1HtziSxg1kf9FKwmIW"
+uri = "file://generated-artifacts/bf-redesign/desktop-testimonials.jpg"
+type = "image"
+title = "Updated Black Friday testimonial labels"
+description = "Pete is shown by name only. Ethan and Amelia retain their creator-partner labels, and the disclosure now names only Ethan and Amelia."
+logical_id = "51079cfd-f462-42ca-8bde-b864e9dda828"
+content_hash = "sha256:6a9f82de64237de6fefec233ec62527c9da195c18ce259f1fa4c2b57228ffac5"
+size = 139930
+mtime_ms = 1795489181614
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/51079cfd-f462-42ca-8bde-b864e9dda828/41c33061-96fd-489c-b1e5-11cb04993af8"
+storage_version_token = "1795489331618568"
+content_type = "image/jpeg"
