@@ -24,7 +24,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="/assets/bf-hero-poster.jpg" fetchpriority="high">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="css/style.css?v=67">
   <link rel="stylesheet" href="css/black-friday.css?v=1">
@@ -75,10 +74,8 @@
       <div class="bf-hero__grain" aria-hidden="true"></div>
       <div class="container bf-hero__layout">
         <div class="bf-hero__copy">
-          <p class="bf-kicker"><span class="bf-kicker__dot"></span> DOCO BLACK FRIDAY / 2026</p>
           <h1 id="bfTitle">BLACK<br>FRIDAY <em>Our biggest deal of the year</em></h1>
           <div class="bf-hero__deal" hidden aria-label="5 boxes for $79.99, $16 per box">
-            <span class="bf-hero__deal-label">The full lineup</span>
             <span class="bf-hero__price">5 boxes for $79.99</span>
             <span class="bf-hero__unit">$16/box</span>
           </div>
@@ -89,29 +86,7 @@
           <button type="button" class="btn bf-buy" id="promoCheckout" disabled>
             <span class="bf-buy__label">Shop the offers</span><span class="bf-buy__arrow" aria-hidden="true">→</span>
           </button>
-          <p class="bf-hero__fine">Free shipping on $44.99+ · 30-day refund · Ships in 1 business day</p>
           <div class="bf-countdown-wrap" id="bfCountdownWrap" hidden><div class="container"><div class="bf-countdown" id="bfCountdown" role="timer" aria-live="off"><span class="bf-countdown__label">Goes live in…</span><div class="bf-countdown__digits" aria-hidden="true"><strong id="bfClock">--:--:--:--</strong><div class="bf-countdown__units"><span>DAYS</span><span>HRS</span><span>MIN</span><span>SEC</span></div></div><span class="bf-countdown__readable" id="bfClockReadable">Starts in —</span><span class="bf-countdown__note"></span></div></div></div>
-          <ul class="bf-hero__stats" aria-label="DOCO product details">
-            <li><strong>4</strong><span>formulas</span></li>
-            <li><strong>30</strong><span>strips per box</span></li>
-            <li><strong>~15 sec</strong><span>to dissolve</span></li>
-          </ul>
-        </div>
-        <div class="bf-box-stage">
-          <div class="bf-box-stage__halo" aria-hidden="true"></div>
-          <div class="bf-box-stage__art" aria-hidden="true">
-            <img src="/assets/bf-box-energy.webp" alt="">
-            <img src="/assets/bf-box-calm.webp" alt="">
-            <img src="/assets/bf-box-sleep.webp" alt="">
-            <img src="/assets/bf-box-multivitamin.webp" alt="">
-          </div>
-          <figure class="bf-box bf-box--hero"><div class="bf-video-frame" data-bf-video data-eager>
-            <img class="bf-video-fallback" src="assets/box-grass-four.jpg" alt="The four DOCO retail boxes: Multivitamin, Sports Energy, Calm + Stress and Sleep" loading="lazy" decoding="async">
-            <img class="bf-video-poster" src="/assets/bf-hero-poster.jpg" alt="" aria-hidden="true" fetchpriority="high">
-            <video muted autoplay loop playsinline preload="none" data-src="/assets/bf-hero-loop.mp4" poster="/assets/bf-hero-poster.jpg" aria-label="DOCO creator partner sharing a daily routine"></video>
-            <span class="bf-video-credit">DOCO creator partner</span>
-          </div></figure>
-          <div class="bf-box-stage__caption"><b>YOUR DAY, IN STRIDE</b><span>four formulas · one easy ritual</span></div>
         </div>
       </div>
       <div class="bf-edge" aria-hidden="true"><span>YOUR DAILY LINEUP</span><span>FOUR FORMULAS · NO WATER</span><span>DOCO WELLNESS STRIPS</span></div>
@@ -152,6 +127,7 @@
             <div class="bf-value-card__copy"><span class="bf-card-index">03 / THE CARRY</span><h3>Fits in your pocket</h3><p>Keep a box close and choose energy, calm, sleep or daily nutrients when it fits your routine.</p></div>
           </article>
         </div>
+        <p class="bf-value__disclosure">Ethan, Jessica and Amelia are DOCO creator partners who received DOCO product. Individual experiences vary.</p>
       </div>
     </section>
 
@@ -186,30 +162,16 @@
       </div>
     </section>
 
-    <section class="bf-facts" data-bf-revealed hidden aria-labelledby="bfFactsSectionTitle">
-      <div class="container">
-        <header class="bf-section-head bf-section-head--split">
-          <div><p class="bf-eyebrow">No mystery ingredients</p><h2 id="bfFactsSectionTitle">Read the<br><em>whole label.</em></h2></div>
-          <p>See what’s in each formula. Tap a panel to open the full supplement facts.</p>
-        </header>
-        <div id="shopIngredients" hidden aria-hidden="true"></div>
-        <div class="bf-panel-grid">
-          <button type="button" class="bf-panel-card bf-panel-card--sport" data-bf-panel="sport" aria-label="View Sports Energy supplement facts"><span class="bf-panel-card__name">Sports Energy</span><span class="bf-panel-preview" aria-hidden="true"></span><span class="bf-panel-card__action">View full label <b aria-hidden="true">↗</b></span></button>
-          <button type="button" class="bf-panel-card bf-panel-card--calm" data-bf-panel="calm" aria-label="View Calm + Stress supplement facts"><span class="bf-panel-card__name">Calm + Stress</span><span class="bf-panel-preview" aria-hidden="true"></span><span class="bf-panel-card__action">View full label <b aria-hidden="true">↗</b></span></button>
-          <button type="button" class="bf-panel-card bf-panel-card--sleep" data-bf-panel="sleep" aria-label="View Sleep supplement facts"><span class="bf-panel-card__name">Sleep</span><span class="bf-panel-preview" aria-hidden="true"></span><span class="bf-panel-card__action">View full label <b aria-hidden="true">↗</b></span></button>
-          <button type="button" class="bf-panel-card bf-panel-card--multi" data-bf-panel="multi" aria-label="View Multivitamin supplement facts"><span class="bf-panel-card__name">Multivitamin</span><span class="bf-panel-preview" aria-hidden="true"></span><span class="bf-panel-card__action">View full label <b aria-hidden="true">↗</b></span></button>
-        </div>
-      </div>
-    </section>
+    <div id="shopIngredients" hidden aria-hidden="true"></div>
 
     <section class="bf-deadline" data-bf-revealed hidden aria-label="Sale deadline">
-      <div class="container bf-deadline__inner"><p>Ends Mon, Nov 30 at 11:59 PM ET</p><div class="bf-deadline__clock" role="timer" aria-label="Time remaining"><span data-bf-deadline-clock></span></div></div>
+      <div class="container bf-deadline__inner"><p>Ends Mon, Nov 30 at 11:59 PM ET</p></div>
     </section>
 
     <section class="bf-deals" id="bfOffers" aria-labelledby="lineupTitle" hidden>
       <span class="bf-offers-anchor" id="offers" aria-hidden="true"></span>
       <div class="container">
-        <header class="bf-deals__head"><div><h2 id="lineupTitle">Pick your <span>everyday.</span></h2></div><p>One-time purchases only. Build your mix, then check out when it feels right.</p></header>
+        <header class="bf-deals__head"><div><h2 id="lineupTitle">Pick your <span>everyday.</span></h2></div></header>
         <p class="bf-reveal-note" id="bfRevealNote" hidden>Deals revealed Tuesday</p>
         <div class="bf-offers" id="bfOfferCards">
           <article class="bf-offer bf-offer--best" data-offer="mix5">
@@ -224,10 +186,10 @@
             </div>
             <div class="bf-offer__body"><p class="bf-offer__eyebrow">MIX &amp; MATCH 5</p><div class="bf-offer__price">$79.99</div><p class="bf-offer__unit"><strong>$16.00 per box</strong><span>FREE Sample Pack + free shipping</span></p>
               <div class="bf-picker" data-picker="mix5" data-total="5"><p>Choose exactly 5 boxes</p>
-                <div class="bf-formula" data-formula="sleep"><span>Sleep</span><div><button type="button" data-step="-1" aria-label="Remove Sleep">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sleep">+</button></div></div>
-                <div class="bf-formula" data-formula="sport"><span>Sports Energy</span><div><button type="button" data-step="-1" aria-label="Remove Sports Energy">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sports Energy">+</button></div></div>
-                <div class="bf-formula" data-formula="calm"><span>Calm + Stress</span><div><button type="button" data-step="-1" aria-label="Remove Calm + Stress">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Calm + Stress">+</button></div></div>
-                <div class="bf-formula" data-formula="multi"><span>Multivitamin</span><div><button type="button" data-step="-1" aria-label="Remove Multivitamin">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Multivitamin">+</button></div></div>
+                <div class="bf-formula" data-formula="sleep"><span>Sleep <a class="bf-facts-link" href="#bfFactsDialog" data-bf-panel="sleep">View Supplement Facts</a></span><div><button type="button" data-step="-1" aria-label="Remove Sleep">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sleep">+</button></div></div>
+                <div class="bf-formula" data-formula="sport"><span>Sports Energy <a class="bf-facts-link" href="#bfFactsDialog" data-bf-panel="sport">View Supplement Facts</a></span><div><button type="button" data-step="-1" aria-label="Remove Sports Energy">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sports Energy">+</button></div></div>
+                <div class="bf-formula" data-formula="calm"><span>Calm + Stress <a class="bf-facts-link" href="#bfFactsDialog" data-bf-panel="calm">View Supplement Facts</a></span><div><button type="button" data-step="-1" aria-label="Remove Calm + Stress">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Calm + Stress">+</button></div></div>
+                <div class="bf-formula" data-formula="multi"><span>Multivitamin <a class="bf-facts-link" href="#bfFactsDialog" data-bf-panel="multi">View Supplement Facts</a></span><div><button type="button" data-step="-1" aria-label="Remove Multivitamin">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Multivitamin">+</button></div></div>
               </div><button class="bf-add bf-add-offer" type="button" data-add-offer="mix5" disabled>Add offer to bag</button>
             </div>
           </article>
@@ -242,10 +204,10 @@
             </div>
             <div class="bf-offer__body"><p class="bf-offer__eyebrow">BUY 2, GET 1 FREE</p><div class="bf-offer__price">$59.98</div><p class="bf-offer__unit"><strong>$19.99 per box</strong><span>Free shipping</span></p>
               <div class="bf-picker" data-picker="buy2get1" data-total="3"><p>Choose exactly 3 boxes</p>
-                <div class="bf-formula" data-formula="sleep"><span>Sleep</span><div><button type="button" data-step="-1" aria-label="Remove Sleep">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sleep">+</button></div></div>
-                <div class="bf-formula" data-formula="sport"><span>Sports Energy</span><div><button type="button" data-step="-1" aria-label="Remove Sports Energy">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sports Energy">+</button></div></div>
-                <div class="bf-formula" data-formula="calm"><span>Calm + Stress</span><div><button type="button" data-step="-1" aria-label="Remove Calm + Stress">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Calm + Stress">+</button></div></div>
-                <div class="bf-formula" data-formula="multi"><span>Multivitamin</span><div><button type="button" data-step="-1" aria-label="Remove Multivitamin">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Multivitamin">+</button></div></div>
+                <div class="bf-formula" data-formula="sleep"><span>Sleep <a class="bf-facts-link" href="#bfFactsDialog" data-bf-panel="sleep">View Supplement Facts</a></span><div><button type="button" data-step="-1" aria-label="Remove Sleep">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sleep">+</button></div></div>
+                <div class="bf-formula" data-formula="sport"><span>Sports Energy <a class="bf-facts-link" href="#bfFactsDialog" data-bf-panel="sport">View Supplement Facts</a></span><div><button type="button" data-step="-1" aria-label="Remove Sports Energy">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sports Energy">+</button></div></div>
+                <div class="bf-formula" data-formula="calm"><span>Calm + Stress <a class="bf-facts-link" href="#bfFactsDialog" data-bf-panel="calm">View Supplement Facts</a></span><div><button type="button" data-step="-1" aria-label="Remove Calm + Stress">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Calm + Stress">+</button></div></div>
+                <div class="bf-formula" data-formula="multi"><span>Multivitamin <a class="bf-facts-link" href="#bfFactsDialog" data-bf-panel="multi">View Supplement Facts</a></span><div><button type="button" data-step="-1" aria-label="Remove Multivitamin">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Multivitamin">+</button></div></div>
               </div><button class="bf-add bf-add-offer" type="button" data-add-offer="buy2get1" disabled>Add offer to bag</button>
             </div>
           </article>
@@ -258,54 +220,18 @@
             </div>
             <div class="bf-offer__body"><p class="bf-offer__eyebrow">20% OFF ONE BOX</p><div class="bf-offer__price">$23.99</div><p class="bf-offer__unit"><strong>$23.99 per box</strong><span>+$5.99 shipping</span></p>
               <div class="bf-picker" data-picker="single20" data-total="1"><p>Choose exactly 1 formula</p>
-                <div class="bf-formula" data-formula="sleep"><span>Sleep</span><div><button type="button" data-step="-1" aria-label="Remove Sleep">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sleep">+</button></div></div>
-                <div class="bf-formula" data-formula="sport"><span>Sports Energy</span><div><button type="button" data-step="-1" aria-label="Remove Sports Energy">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sports Energy">+</button></div></div>
-                <div class="bf-formula" data-formula="calm"><span>Calm + Stress</span><div><button type="button" data-step="-1" aria-label="Remove Calm + Stress">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Calm + Stress">+</button></div></div>
-                <div class="bf-formula" data-formula="multi"><span>Multivitamin</span><div><button type="button" data-step="-1" aria-label="Remove Multivitamin">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Multivitamin">+</button></div></div>
+                <div class="bf-formula" data-formula="sleep"><span>Sleep <a class="bf-facts-link" href="#bfFactsDialog" data-bf-panel="sleep">View Supplement Facts</a></span><div><button type="button" data-step="-1" aria-label="Remove Sleep">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sleep">+</button></div></div>
+                <div class="bf-formula" data-formula="sport"><span>Sports Energy <a class="bf-facts-link" href="#bfFactsDialog" data-bf-panel="sport">View Supplement Facts</a></span><div><button type="button" data-step="-1" aria-label="Remove Sports Energy">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Sports Energy">+</button></div></div>
+                <div class="bf-formula" data-formula="calm"><span>Calm + Stress <a class="bf-facts-link" href="#bfFactsDialog" data-bf-panel="calm">View Supplement Facts</a></span><div><button type="button" data-step="-1" aria-label="Remove Calm + Stress">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Calm + Stress">+</button></div></div>
+                <div class="bf-formula" data-formula="multi"><span>Multivitamin <a class="bf-facts-link" href="#bfFactsDialog" data-bf-panel="multi">View Supplement Facts</a></span><div><button type="button" data-step="-1" aria-label="Remove Multivitamin">−</button><output>0</output><button type="button" data-step="1" aria-label="Add Multivitamin">+</button></div></div>
               </div><button class="bf-add bf-add-offer" type="button" data-add-offer="single20" disabled>Add offer to bag</button>
             </div>
           </article>
         </div>
-        <p class="bf-terms">One-time purchases only. Ends Mon Nov 30, 11:59 PM ET.</p>
         <aside class="bf-bag" id="bfBag" aria-label="Selected Black Friday deals"><div class="bf-bag__head"><div><p class="bf-eyebrow">Your selected deals</p><h3>Bag <span id="bfBagCount">0</span></h3></div><p>Up to 3 of each offer</p></div><div id="bfBagItems" class="bf-bag__items"><p class="bf-bag__empty">Choose an offer and build your box mix.</p></div><div class="bf-bag__checkout"><p id="bfBagTotal">Estimated total — · Shipping —</p><button type="button" id="bfCheckout" disabled>Checkout <span aria-hidden="true">→</span></button></div><p class="bf-checkout-message" id="checkoutMessage" aria-live="polite"></p></aside>
       </div>
     </section>
     <section class="bf-trust" data-bf-revealed hidden aria-label="DOCO order assurances"><div class="container"><p>30-day refund</p><p>THIRD-PARTY LAB TESTED</p><p>Ships in 1 business day <span>from Fort Myers</span></p></div></section>
-    <section class="bf-creators" data-bf-revealed hidden aria-labelledby="bfCreatorsTitle" data-bf-enter>
-      <div class="container">
-        <header class="bf-creators__head">
-          <div><p class="bf-eyebrow">A DOCO day, in real life</p><h2 id="bfCreatorsTitle">REAL PEOPLE.<br><span>REAL ROUTINES.</span></h2></div>
-          <p>Hear directly from people about where wellness strips fit into their days.</p>
-        </header>
-        <div class="bf-creator-grid">
-          <article class="bf-creator-card" data-bf-creator>
-            <div class="bf-creator-video">
-              <img class="bf-creator-poster" src="/assets/bf-testimonial-ethan-poster.jpg" alt="Ethan, DOCO creator partner" loading="lazy">
-              <video playsinline preload="none" poster="/assets/bf-testimonial-ethan-poster.jpg" data-src="/assets/bf-testimonial-ethan.mp4" aria-label="Ethan shares his DOCO routine"></video>
-              <button class="bf-creator-play" type="button" aria-label="Play Ethan's video with sound"></button>
-            </div>
-            <h3>Ethan</h3><p>DOCO creator partner</p>
-          </article>
-          <article class="bf-creator-card" data-bf-creator>
-            <div class="bf-creator-video">
-              <img class="bf-creator-poster" src="/assets/bf-testimonial-amelia-poster.jpg" alt="Amelia, DOCO creator partner" loading="lazy">
-              <video playsinline preload="none" poster="/assets/bf-testimonial-amelia-poster.jpg" data-src="/assets/bf-testimonial-amelia.mp4" aria-label="Amelia shares her DOCO routine"></video>
-              <button class="bf-creator-play" type="button" aria-label="Play Amelia's video with sound"></button>
-            </div>
-            <h3>Amelia</h3><p>DOCO creator partner</p>
-          </article>
-          <article class="bf-creator-card" data-bf-creator>
-            <div class="bf-creator-video">
-              <img class="bf-creator-poster" src="/assets/bf-testimonial-pete-poster.jpg" alt="Pete" loading="lazy">
-              <video playsinline preload="none" poster="/assets/bf-testimonial-pete-poster.jpg" data-src="/assets/bf-testimonial-pete.mp4" aria-label="Pete shares his DOCO routine"></video>
-              <button class="bf-creator-play" type="button" aria-label="Play Pete's video with sound"></button>
-            </div>
-            <div class="bf-creator-name"><h3>Pete</h3><p class="bf-live-customer-label">Real DOCO Customer</p></div>
-          </article>
-        </div>
-        <p class="bf-creators__disclosure">Ethan and Amelia received DOCO product. Individual experiences vary.</p>
-      </div>
-    </section>
     <section class="bf-faq" data-bf-revealed hidden aria-labelledby="bfFaqTitle">
       <div class="container bf-faq__layout">
         <header class="bf-section-head"><p class="bf-eyebrow">The useful details</p><h2 id="bfFaqTitle">Good to<br><em>know.</em></h2><p>Quick answers for a busy day.</p></header>

@@ -1,4 +1,4 @@
-/* Presentation only: reuse canonical facts and the existing server-anchored sale clock. */
+/* Presentation only: reuse the canonical Supplement Facts renderer. */
 (function () {
   'use strict';
   if (!document.body.classList.contains('bf-page')) return;
@@ -7,30 +7,31 @@
   var returnFocus = null;
   var previousOverflow = '';
 
-  var panelButtons = Array.from(document.querySelectorAll('[data-bf-panel]'));
+  var panelTriggers = Array.from(document.querySelectorAll('[data-bf-panel]'));
   var sourceRoot = document.getElementById('shopIngredients');
   function initPanels() {
-    if (!dialog || !panelButtons.length || !panelButtons.every(function (button) {
-      return document.querySelector('#ingredients-' + button.dataset.bfPanel + ' .facts');
+    if (!dialog || !panelTriggers.length || !panelTriggers.every(function (trigger) {
+      return document.querySelector('#ingredients-' + trigger.dataset.bfPanel + ' .facts');
     })) return false;
-    panelButtons.forEach(function (button) {
-      var source = document.getElementById('ingredients-' + button.dataset.bfPanel);
+    panelTriggers.forEach(function (trigger) {
+      var source = document.getElementById('ingredients-' + trigger.dataset.bfPanel);
       var facts = source && source.querySelector('.facts');
       var title = source && source.querySelector('h3');
-      var preview = button.querySelector('.bf-panel-preview');
-      if (!facts || !title || !preview || !dialog) {
-        button.disabled = true;
+      var preview = trigger.querySelector('.bf-panel-preview');
+      if (!facts || !title || !dialog) {
+        if (trigger.tagName === 'BUTTON') trigger.disabled = true;
         return;
       }
-      preview.replaceChildren(facts.cloneNode(true));
-      button.disabled = false;
-      button.setAttribute('aria-haspopup', 'dialog');
-      button.setAttribute('aria-controls', dialog.id);
-      button.setAttribute('aria-label', 'View full Supplement Facts for ' + title.textContent);
-      button.addEventListener('click', function () {
+      if (preview) preview.replaceChildren(facts.cloneNode(true));
+      if (trigger.tagName === 'BUTTON') trigger.disabled = false;
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-controls', dialog.id);
+      trigger.setAttribute('aria-label', 'View full Supplement Facts for ' + title.textContent);
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
         document.getElementById('bfFactsTitle').textContent = title.textContent;
         document.getElementById('bfFactsBody').replaceChildren(facts.cloneNode(true));
-        returnFocus = button;
+        returnFocus = trigger;
         previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
         dialog.showModal();
@@ -40,7 +41,9 @@
   }
   // The shared engine awaits checkout readiness before rendering its canonical panels.
   // Watch the existing renderer instead of copying ingredients or racing that request.
-  panelButtons.forEach(function (button) { button.disabled = true; });
+  panelTriggers.forEach(function (trigger) {
+    if (trigger.tagName === 'BUTTON') trigger.disabled = true;
+  });
   if (!initPanels() && sourceRoot) {
     var observer = new MutationObserver(function () {
       if (initPanels()) observer.disconnect();
@@ -80,26 +83,10 @@
       popup.classList.remove('is-on');
     }
     if (!revealed && dialog && dialog.open) dialog.close();
-    updateDeadline(state);
-  }
-
-  function updateDeadline(state) {
-    var api = window.docoBF26;
-    if (!state || !api || typeof api.formatCountdown !== 'function') return;
-    var target = Date.parse(state.active ? state.endsAt : state.startsAt);
-    var readable = api.formatCountdown(target).split(':').map(function (part, i) {
-      return Number(part) + ['d', 'h', 'm', 's'][i];
-    }).join(' ');
-    document.querySelectorAll('[data-bf-deadline-clock]').forEach(function (clock) {
-      clock.textContent = (state.active ? 'Ends in ' : 'Starts in ') + readable;
-    });
   }
 
   if (window.docoBF26) {
     window.docoBF26.ready.then(update).catch(function () { /* Keep unrevealed sections hidden on failure. */ });
     window.addEventListener('doco:bf26', function (event) { update(event.detail); });
-    window.addEventListener('doco:bf26-tick', function (event) {
-      if (event.detail) updateDeadline(event.detail.state);
-    });
   }
 })();

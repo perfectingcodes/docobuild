@@ -84,17 +84,16 @@ test('existing value-card clips and posters also ship as ordinary static files',
   }
 });
 
-test('Pete has an accurate live-preview customer label; creator disclosures remain unchanged', async () => {
+test('removed testimonial section stays absent and original value clips have the approved disclosure', async () => {
   const html = await readFile(new URL('../black-friday.html', import.meta.url), 'utf8');
-  const cards = html.match(/<article class="bf-creator-card"[\s\S]*?<\/article>/g);
+  assert.doesNotMatch(html, /<section class="bf-creators"/);
+  const cards = html.match(/<article class="bf-value-card"[\s\S]*?<\/article>/g);
   assert.equal(cards.length, 3);
-  assert.match(cards[0], /<h3>Ethan<\/h3><p>DOCO creator partner<\/p>/);
-  assert.match(cards[1], /<h3>Amelia<\/h3><p>DOCO creator partner<\/p>/);
-  assert.match(cards[2], /<h3>Pete<\/h3>/);
-  assert.match(cards[2], /class="bf-live-customer-label">Real DOCO Customer<\/p>/);
-  assert.match(cards[2], /alt="Pete"/);
-  assert.doesNotMatch(cards[2], /creator partner|verified buyer/i);
-  assert.match(html, /Ethan and Amelia received DOCO product\. Individual experiences vary\./);
+  for (const [i, name] of ['card-no-pills', 'card-no-water', 'card-pocket'].entries()) {
+    assert.match(cards[i], new RegExp(`data-src="/assets/bf26/${name}\\.mp4"`));
+    assert.match(cards[i], new RegExp(`poster="/assets/bf26/${name}\\.jpg"`));
+  }
+  assert.match(html, /Ethan, Jessica and Amelia are DOCO creator partners who received DOCO product\. Individual experiences vary\./);
 });
 
 test('the app and media preparation scripts have no Black Friday storage interceptors or uploads', async () => {

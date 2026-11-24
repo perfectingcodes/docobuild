@@ -476,3 +476,115 @@ mtime_ms = 1795560325203
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/017fb510-c72a-458c-ae11-72353426c140/a6dfdc92-2a68-42b5-b176-81572e4b82c2"
 storage_version_token = "1795560438377207"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "vLg6XS-qJQV6Me6HIuS2T"
+uri = "file://generated-artifacts/bf-owner-revisions/reveal-1280x680.jpg"
+type = "image"
+title = "Reveal — 1280x680"
+description = "First screen, no scrolling; unpublished development preview."
+logical_id = "888835e3-7125-4c47-9530-d2d126ccf76a"
+content_hash = "sha256:d9b415bb938b5a1ea22084dca1f43a4d0c3075904aab2044d4de4a4330b7f58d"
+size = 103867
+mtime_ms = 1795562836450
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/888835e3-7125-4c47-9530-d2d126ccf76a/d4c2ec9b-ff1f-4bc8-84ed-89e9f637c581"
+storage_version_token = "1795562955439054"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "uZdh8oGfcc4hdSpVLelLr"
+uri = "file://generated-artifacts/bf-owner-revisions/live-1280x680.jpg"
+type = "image"
+title = "Live sale — 1280x680"
+description = "First screen, no scrolling; unpublished development preview."
+logical_id = "43435332-a6e1-4bf1-bb12-a451f9d992e2"
+content_hash = "sha256:0adedb18841bf35cb25d09de795a68dcab57d67e181fff9e7e5be74d2f4531e1"
+size = 102630
+mtime_ms = 1795562840582
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/43435332-a6e1-4bf1-bb12-a451f9d992e2/d138be26-58f4-4d6f-845d-dd37b0d5be79"
+storage_version_token = "1795562955988184"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "YAjvWWGACTS2UiGXu6t-v"
+uri = "file://generated-artifacts/bf-owner-revisions/reveal-1440x900.jpg"
+type = "image"
+title = "Reveal — 1440x900"
+description = "First screen, no scrolling; unpublished development preview."
+logical_id = "593d4e8e-1f16-40dc-9b2b-0c8d3c0b8f72"
+content_hash = "sha256:1738b13391dd7f26d2dfcdd2a5b66297f6ba13629c9d49a06ddd1e20f61b9c61"
+size = 148923
+mtime_ms = 1795562846202
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/593d4e8e-1f16-40dc-9b2b-0c8d3c0b8f72/f2900ab4-26af-44b7-8644-ff405c308012"
+storage_version_token = "1795562956500001"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "3mIMP9ouaay93phmjVC1W"
+uri = "file://generated-artifacts/bf-owner-revisions/live-1440x900.jpg"
+type = "image"
+title = "Live sale — 1440x900"
+description = "First screen, no scrolling; unpublished development preview."
+logical_id = "744b15a9-16ff-4258-9dc7-5e822d3a4656"
+content_hash = "sha256:b39005d6d427239ca296b03b95751954c3e3700177c3c5cba33e76c1df49be88"
+size = 148477
+mtime_ms = 1795562850462
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/744b15a9-16ff-4258-9dc7-5e822d3a4656/f7f69e6e-e309-4e6a-84d9-392cd14533b6"
+storage_version_token = "1795562957013024"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "8EW0g8OP9UxhRzfQwawvW"
+uri = "file://generated-artifacts/bf-owner-revisions/reveal-390x844.jpg"
+type = "image"
+title = "Reveal — 390x844"
+description = "First screen, no scrolling; unpublished development preview."
+logical_id = "dc9be1e2-7385-4a10-b147-94807cee9606"
+content_hash = "sha256:d018edfc77f87d19745e0bcaf1cd41e99345bf304f843f5c19eccab5ee692ebb"
+size = 74643
+mtime_ms = 1795562856298
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/dc9be1e2-7385-4a10-b147-94807cee9606/e1b777d2-0e75-4682-80e2-d6606a656d2d"
+storage_version_token = "1795562957596120"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "VKuARL9_ew_OLjuKsxGkg"
+uri = "file://generated-artifacts/bf-owner-revisions/live-390x844.jpg"
+type = "image"
+title = "Live sale — 390x844"
+description = "First screen, no scrolling; unpublished development preview."
+logical_id = "10490028-6c21-4e6c-ba0d-5c1cbfd2f714"
+content_hash = "sha256:e676e70c040a71616e7d877a17fb1e4ce1b5058d11fc17fffe6c2f24c37a7f65"
+size = 76260
+mtime_ms = 1795562859902
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/10490028-6c21-4e6c-ba0d-5c1cbfd2f714/44e24714-5414-4380-8f08-c5725dd89d6a"
+storage_version_token = "1795562958084184"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "c7GLW0IpOt0KlraMdCJ_n"
+uri = "file://generated-artifacts/bf-owner-revisions/no-pills-1440.jpg"
+type = "image"
+title = "No Pills section — desktop"
+description = "DOCO orange section with the original Ethan, Jessica and Amelia clips and the requested disclosure."
+logical_id = "49f4c3c8-c2b9-4fd0-9e67-63d2019698a6"
+content_hash = "sha256:e9177f2ffcb82b6aba8bc31274eca9affdd70ac2e29983106cefc3e1fca7bea7"
+size = 194657
+mtime_ms = 1795562923922
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/49f4c3c8-c2b9-4fd0-9e67-63d2019698a6/07d0195f-cd61-4a69-a4ed-0509d5146e13"
+storage_version_token = "1795562958543197"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "3_WI-sY6_o_g1sHQpkspt"
+uri = "file://generated-artifacts/bf-owner-revisions/no-pills-390.jpg"
+type = "image"
+title = "No Pills section — mobile"
+description = "390px-wide mobile section preview."
+logical_id = "c9ac88e9-6a74-4f69-9ad3-a0ea2bbd5259"
+content_hash = "sha256:00310881262bc5b4b8be04a9724fcb1d225cc20f62cfdf2a36a0e4a066187c9c"
+size = 88422
+mtime_ms = 1795562927170
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/c9ac88e9-6a74-4f69-9ad3-a0ea2bbd5259/ec59b3f0-18d4-4930-8384-f5d7c10732b5"
+storage_version_token = "1795562959006133"
+content_type = "image/jpeg"

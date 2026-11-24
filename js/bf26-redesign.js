@@ -11,43 +11,11 @@
   var sticky = document.querySelector('.bf-sticky-shop');
   var offerVisible = false;
   var phone = window.matchMedia('(max-width: 700px)');
-  var creatorCards = Array.from(document.querySelectorAll('[data-bf-creator]'));
-  var heroStage = document.querySelector('.bf-box-stage');
-  var heroFine = document.querySelector('.bf-hero__fine');
-  var heroStats = document.querySelector('.bf-hero__stats');
   var titleBreak = document.querySelector('#bfTitle br');
   var titleSpace = null;
-  var headerLogo = document.querySelector('#siteHeader .brand img');
-  var liveStageWrap = document.createElement('section');
-  var liveStageContainer = document.createElement('div');
-  var liveStageSlot = null;
-  var liveFineSlot = null;
-  var liveStatsSlot = null;
-  var liveLayoutPlaced = false;
-  liveStageWrap.className = 'bf-live-stage';
-  liveStageWrap.setAttribute('aria-label', 'DOCO creator partner');
-  liveStageContainer.className = 'container bf-live-stage__container';
-  liveStageWrap.appendChild(liveStageContainer);
-
-  function makeRestoreSlot(node) {
-    if (!node || !node.parentNode) return null;
-    var slot = document.createComment(' DOCO live layout restore point ');
-    node.parentNode.insertBefore(slot, node);
-    return slot;
-  }
-
-  function moveToLiveLayout(node, slot) {
-    if (node && slot && slot.parentNode) liveStageContainer.appendChild(node);
-  }
-
-  function liveOffersAreNear() {
-    if (!page.classList.contains('bf-live-prototype') || !phone.matches || !offerCards) return true;
-    return offerCards.getBoundingClientRect().top <= window.innerHeight * 1.75;
-  }
-
-  function syncLiveHeadline(active) {
+  function syncLiveHeadline() {
     if (!titleBreak) return;
-    if (!active || phone.matches) {
+    if (phone.matches) {
       if (titleSpace && titleSpace.parentNode) titleSpace.parentNode.removeChild(titleSpace);
       titleSpace = null;
       titleBreak.style.display = '';
@@ -59,23 +27,14 @@
     }
     titleBreak.style.display = 'none';
   }
+  function liveOffersAreNear() {
+    if (!page.classList.contains('bf-live-prototype') || !window.matchMedia('(max-width: 700px)').matches || !offerCards) return true;
+    return offerCards.getBoundingClientRect().top <= window.innerHeight * 1.75;
+  }
 
   function setLivePrototype() {
     page.classList.add('bf-live-prototype');
-    if (liveLayoutPlaced) {
-      syncLiveHeadline(true);
-      return;
-    }
-    liveLayoutPlaced = true;
-    if (headerLogo) headerLogo.setAttribute('src', '/assets/logo-orange.png');
-    if (!liveStageSlot) liveStageSlot = makeRestoreSlot(heroStage);
-    if (!liveFineSlot) liveFineSlot = makeRestoreSlot(heroFine);
-    if (!liveStatsSlot) liveStatsSlot = makeRestoreSlot(heroStats);
-    if (offerSection && offerSection.parentNode) offerSection.parentNode.insertBefore(liveStageWrap, offerSection.nextSibling);
-    moveToLiveLayout(heroStage, liveStageSlot);
-    moveToLiveLayout(heroFine, liveFineSlot);
-    moveToLiveLayout(heroStats, liveStatsSlot);
-    syncLiveHeadline(true);
+    syncLiveHeadline();
   }
 
   function renderSticky() {
@@ -109,7 +68,6 @@
     page.classList.toggle('bf-revealed-shop', presentationVisible);
     page.classList.toggle('bf-live-shop', Boolean(state && state.active && state.phase === 'active'));
     setLivePrototype();
-    liveStageWrap.hidden = Boolean(state && state.phase === 'after');
     renderSticky();
   }
 
@@ -146,70 +104,6 @@
     window.addEventListener('resize', renderSticky);
   }
 
-  function initCreatorVideos() {
-    function stopOthers(except) {
-      creatorCards.forEach(function (card) {
-        if (card === except) return;
-        var video = card.querySelector('video');
-        if (!video) return;
-        video.pause();
-        card.classList.remove('is-playing');
-        video.controls = false;
-      });
-    }
-    creatorCards.forEach(function (card) {
-      var button = card.querySelector('.bf-creator-play');
-      var video = card.querySelector('video');
-      if (!button || !video) return;
-      button.addEventListener('click', function () {
-        stopOthers(card);
-        if (!video.getAttribute('src')) {
-          video.src = video.dataset.src;
-          video.load();
-        }
-        video.muted = false;
-        video.defaultMuted = false;
-        video.controls = true;
-        var request = video.play();
-        if (request && typeof request.catch === 'function') {
-          request.catch(function () {
-            video.controls = false;
-            card.classList.remove('is-playing');
-            button.focus();
-          });
-        }
-      });
-      video.addEventListener('play', function () { stopOthers(card); });
-      video.addEventListener('playing', function () { card.classList.add('is-playing'); });
-      video.addEventListener('pause', function () {
-        if (video.ended) card.classList.remove('is-playing');
-      });
-      video.addEventListener('ended', function () {
-        card.classList.remove('is-playing');
-        video.controls = false;
-        button.focus();
-      });
-      video.addEventListener('error', function () {
-        card.classList.remove('is-playing');
-        video.controls = false;
-        video.removeAttribute('src');
-        video.load();
-      });
-    });
-    motion.addEventListener('change', function (event) {
-      if (!event.matches) return;
-      creatorCards.forEach(function (card) {
-        var video = card.querySelector('video');
-        if (!video) return;
-        video.pause();
-        video.removeAttribute('src');
-        video.load();
-        video.controls = false;
-        card.classList.remove('is-playing');
-      });
-    });
-  }
-
   function initEntrances() {
     if (motion.matches || !('IntersectionObserver' in window)) return;
     var targets = Array.from(document.querySelectorAll('.bf-page [data-bf-enter]'));
@@ -234,12 +128,9 @@
     initOfferPlacement();
     setLivePrototype();
     initSticky();
-    initCreatorVideos();
     initEntrances();
     page.classList.add('bf-motion-ready');
-    phone.addEventListener('change', function () {
-      syncLiveHeadline(page.classList.contains('bf-live-prototype'));
-    });
+    phone.addEventListener('change', syncLiveHeadline);
 
     var api = window.docoBF26;
     if (!api) return;

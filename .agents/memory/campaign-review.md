@@ -33,8 +33,8 @@ Keep the Black Friday hero and offer cards full-size; do not shrink them to fit 
 
 **How to apply:** Preserve the restored hero sizes on desktop and mobile. Improve access through section order, spacing and the mobile shop button instead.
 
-The owner approved the campaign design for every state where its sections exist: centered hero text, full-size offers, then Ethan's phone video and fanned boxes. Reveal and live use the same design, with state-specific copy, countdown target and purchase availability.
+The owner approved applying the campaign design to every state where its sections exist. Reveal and live share the design, with state-specific copy and purchase availability. Later owner revisions removed the standalone phone video, full-label section and testimonial section, and kept the countdown only in the top announcement bar.
 
 **Why:** The user approved the staged live-sale prototype, then explicitly authorized applying the entire approved design to reveal, pre-reveal and ended states.
 
-**How to apply:** Keep the pre-reveal price/offer hiding and ended-state removal intact. Presentation is no longer sandbox-preview-only. Keep the homepage header and navy announcement styling, white lineup banner, teal deal controls and Pete's “Real DOCO Customer” label. Do not publish without explicit authorization.
+**How to apply:** Keep the pre-reveal price/offer hiding and ended-state removal intact. Presentation is no longer sandbox-preview-only. Preserve the homepage header, navy announcement bar and teal deal controls. Use the owner's latest black lineup banner and orange value section, with original Ethan/Jessica/Amelia clips and their product-received disclosure. Keep Supplement Facts accessible from deal cards. Do not restore removed sections or publish without explicit authorization.
