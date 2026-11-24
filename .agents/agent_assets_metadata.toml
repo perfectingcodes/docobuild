@@ -336,3 +336,59 @@ mtime_ms = 1795552651385
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/ac73d9aa-9f98-4760-972b-d02f639174e3/1f61a614-e199-4f35-a4ba-66d756f2785b"
 storage_version_token = "1795552786807732"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "dD6C-4Bi--6ovEGH-FfOB"
+uri = "file://generated-artifacts/bf-home-header-teal/live-desktop-top.jpg"
+type = "image"
+title = "Desktop: top of page"
+description = "1440 × 900 first-screen preview with the shared homepage header and navy announcement bar."
+logical_id = "00c3b387-a790-4343-99be-4e9f810182e0"
+content_hash = "sha256:568fbe5f0d2aa6755d42aeb2d8e77908201c30edf916443b6ec1bcf42ef62c88"
+size = 126558
+mtime_ms = 1795558551583
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/00c3b387-a790-4343-99be-4e9f810182e0/257b6965-8767-4dd3-8014-a6dcb52b8311"
+storage_version_token = "1795558625863612"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "2ue6-TvzHeFZjDJ8qtVDL"
+uri = "file://generated-artifacts/bf-home-header-teal/live-desktop-pricing-full.jpg"
+type = "image"
+title = "Desktop: pricing and selected deals"
+description = "Full pricing section captured at a 1440 × 900 viewport, including a selected deal and teal Checkout button."
+logical_id = "1bedab13-0c7f-41be-815a-9b58e8c54552"
+content_hash = "sha256:544b0d2c73fdb5ef69df61ab8bf716b879e8a7fab9b522401d4d64aaa23d8984"
+size = 190158
+mtime_ms = 1795558552599
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/1bedab13-0c7f-41be-815a-9b58e8c54552/7d52136a-097b-44ff-9e06-e33a529fae5f"
+storage_version_token = "1795558626424760"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "Z56NFHisQHkSESIfxQxKR"
+uri = "file://generated-artifacts/bf-home-header-teal/live-mobile-top.jpg"
+type = "image"
+title = "Mobile: top of page"
+description = "390 × 844 first-screen preview."
+logical_id = "bcecd81b-9ccf-49ee-9175-1bc933d1b4c2"
+content_hash = "sha256:9f0e6d0c082ea9ee38eb70cde58f679f896ee9a213d93ccf619a311169e6dbdc"
+size = 66645
+mtime_ms = 1795558568839
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/bcecd81b-9ccf-49ee-9175-1bc933d1b4c2/7d294775-f08a-4c8d-ba3f-7b5e874be3f6"
+storage_version_token = "1795558626958964"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "5qnJJyNjNMpOFgFcpfs3M"
+uri = "file://generated-artifacts/bf-home-header-teal/live-mobile-pricing-full.jpg"
+type = "image"
+title = "Mobile: pricing and selected deals"
+description = "Full pricing section captured at a 390 × 844 viewport, including the selected-deals box."
+logical_id = "12249833-b7c5-4a9d-aa0d-7bc00e1f5e03"
+content_hash = "sha256:89db0c9e1138ecf2419fb21d1ed8bb6d22836a44c0cf705143daae5bb55151e7"
+size = 126427
+mtime_ms = 1795558569511
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/12249833-b7c5-4a9d-aa0d-7bc00e1f5e03/46c471fd-e543-41c1-9d4d-bab332712fe4"
+storage_version_token = "1795558627516605"
+content_type = "image/jpeg"

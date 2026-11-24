@@ -5,8 +5,9 @@ import { chromium, expect } from '@playwright/test';
 import { bf26State, BF26_END, BF26_START } from '../server/bf26.mjs';
 
 const base = `https://${process.env.REPLIT_DEV_DOMAIN}`;
-const out = 'generated-artifacts/bf-owner-colors';
-const baselineCss = execFileSync('git', ['show', '2336fae:css/bf26-redesign.css'], { encoding: 'utf8' });
+const out = 'generated-artifacts/bf-home-header-teal';
+const originals = Object.fromEntries(['css/bf26-redesign.css', 'css/black-friday.css', 'js/bf26-redesign.js']
+  .map(file => [file, execFileSync('git', ['show', `79c877e:${file}`], { encoding: 'utf8' })]));
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({
   executablePath: '/repl/tools/bin/chromium', args: ['--no-sandbox'],
@@ -21,16 +22,32 @@ try {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     let baseline = false;
-    await context.route('**/css/bf26-redesign.css*', route => baseline
-      ? route.fulfill({ body: baselineCss + '\n.bf-live-customer-label{display:none!important}', contentType: 'text/css' }) : route.fallback());
-    await context.route('**/black-friday?*', async route => {
-      if (!baseline) return route.fallback();
-      const response = await route.fetch();
-      const html = (await response.text()).replace(
-        /<div class="bf-creator-name"><h3>Pete<\/h3><p class="bf-live-customer-label">Real DOCO Customer<\/p><\/div>/,
-        '<h3>Pete</h3>');
-      await route.fulfill({ response, body: html });
+    await context.route('**/*', async route => {
+      const file = new URL(route.request().url()).pathname.slice(1);
+      if (baseline && originals[file]) return route.fulfill({
+        body: originals[file], contentType: file.endsWith('.css') ? 'text/css' : 'application/javascript',
+      });
+      return route.fallback();
     });
+    const sharedStyles = () => page.evaluate(() => {
+      const read = selector => {
+        const el = document.querySelector(selector);
+        const s = getComputedStyle(el);
+        return Object.fromEntries(['backgroundColor','color','borderColor','boxShadow','backdropFilter','filter']
+          .map(key => [key, s[key]]));
+      };
+      return {
+        header: read('.site-header'), nav: read('.mainnav a'),
+        button: read('.site-header__actions .btn'), arrow: read('.site-header__actions .arr'),
+        logo: read('.brand img'), bar: read('#bf26SiteCountdown'),
+        logoPath: new URL(document.querySelector('.brand img').src).pathname,
+      };
+    });
+    await page.goto(`${base}/?preview=bf26`);
+    await page.locator('.launch-notice').waitFor({ state: 'attached' });
+    await expect(page.locator('#bf26SiteCountdown')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const homeStyles = await sharedStyles();
     async function snapshot() {
       // Storefront readiness also inserts footer account links independently
       // of the campaign response; compare only after both have settled.
@@ -150,11 +167,12 @@ try {
         assert.equal(requested.offers, requested.hero);
         assert.equal(requested.bag, requested.hero);
         for (const card of requested.cards) assert.equal(card, requested.hero);
-        for (const selector of ['edge', 'header', 'bar', 'add', 'step', 'checkout']) {
-          assert.equal(requested[selector].background, 'rgb(247, 148, 29)', `${selector} uses DOCO orange`);
+        for (const selector of ['add', 'step', 'checkout']) {
+          assert.equal(requested[selector].background, 'rgb(114, 234, 219)', `${selector} uses existing DOCO teal`);
         }
-        assert.equal(requested.headerButton.background, requested.hero);
-        assert.equal(requested.headerButton.color, 'rgb(255, 255, 255)');
+        assert.equal(requested.edge.background, 'rgb(0, 0, 0)');
+        assert.equal(requested.edge.color, 'rgb(255, 255, 255)');
+        assert.deepEqual(await sharedStyles(), homeStyles, 'Header, logo, nav, button and announcement reuse exact homepage styling');
         const initial = await contrast();
         await writeFile(`${out}/contrast-${screen}.json`, JSON.stringify(initial, null, 2));
         assert.deepEqual(initial.failures, [], 'All visible campaign text and controls meet 4.5:1');
@@ -171,7 +189,7 @@ try {
           await page.locator(selector).first().hover();
           assert.deepEqual((await contrast()).failures, [], `${selector} hover colors meet 4.5:1`);
         }
-        // Reload the normal empty-bag presentation for the requested full-page captures.
+        // Keep a selected deal in the requested pricing/bag captures.
         await page.reload();
         await expect(page.locator('#promoState')).toHaveAttribute('data-phase', 'active');
         await snapshot();
@@ -184,6 +202,8 @@ try {
           scrollTo({ top: 0, behavior: 'instant' });
         });
         await page.screenshot({ path: `${out}/live-${screen}-top.jpg`, quality: 85, animations: 'disabled' });
+        for (let i = 0; i < 5; i++) await page.locator('[data-picker="mix5"] [data-step="1"]').first().click();
+        await page.locator('[data-add-offer="mix5"]').click();
         for (const [name, selector] of [['pricing', '.bf-deals'], ['creators', '.bf-creators']]) {
           await page.evaluate(selector => {
             const el = document.querySelector(selector);
@@ -212,7 +232,7 @@ try {
   await writeFile(`${out}/results.json`, JSON.stringify(results, null, 2));
   console.log('PASS live-only DOCO section colors, >=4.5:1 text/control contrast including expanded FAQ and populated bag');
   console.log('PASS unchanged geometry and other section colors at both sizes; pre/reveal, natural live, ended and footer untouched');
-  console.log('PASS requested orange header/buttons and hero-black pricing surfaces; desktop/mobile area screenshots; no browser errors');
+  console.log('PASS exact shared homepage header/announcement, teal buttons, black/white edge and selected-deals screenshots; no browser errors');
 } finally {
   await browser.close();
 }

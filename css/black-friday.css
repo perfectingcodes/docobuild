@@ -17,8 +17,8 @@
   color: var(--bf-ink);
 }
 .bf-page [hidden] { display: none !important; }
-.bf-page .site-header { background: rgba(244, 237, 223, .94); }
-.bf-page .brand img { height: 43px; }
+.bf-page:not(.bf-live-prototype) .site-header { background: rgba(244, 237, 223, .94); }
+.bf-page:not(.bf-live-prototype) .brand img { height: 43px; }
 .bf-ticker { background: var(--bf-navy); color: var(--bf-teal); border-color: var(--bf-teal); }
 .bf-ticker .ticker__track i { color: var(--bf-purple); padding: 0 4px; }
 .bf-page :focus-visible { outline: 3px solid var(--bf-purple); outline-offset: 4px; }

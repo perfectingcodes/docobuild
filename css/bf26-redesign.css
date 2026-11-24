@@ -19,13 +19,13 @@
 .bf-page :focus-visible { outline: 3px solid var(--bf-orange); outline-offset: 4px; }
 .bf-page .ticker { position: relative; z-index: 20; color: var(--bf-night); background: var(--bf-orange); border-color: var(--bf-orange); }
 .bf-page .ticker__track i { color: var(--bf-night); }
-.bf-page .site-header { color: var(--bf-white); background: rgba(11, 11, 15, .94); border-bottom: 1px solid var(--bf-rule); backdrop-filter: blur(18px); }
-.bf-page .mainnav a { color: var(--bf-white); }
-.bf-page .site-header .btn--solid { color: var(--bf-night); background: var(--bf-orange); border-color: var(--bf-orange); }
+.bf-page:not(.bf-live-prototype) .site-header { color: var(--bf-white); background: rgba(11, 11, 15, .94); border-bottom: 1px solid var(--bf-rule); backdrop-filter: blur(18px); }
+.bf-page:not(.bf-live-prototype) .mainnav a { color: var(--bf-white); }
+.bf-page:not(.bf-live-prototype) .site-header .btn--solid { color: var(--bf-night); background: var(--bf-orange); border-color: var(--bf-orange); }
 .bf-page .skip { z-index: 100; }
-.bf-page #bf26SiteCountdown { background: #15151b; border-bottom-color: rgba(247,148,29,.3); }
-.bf-page .site-header .burger span { background: var(--bf-white); }
-.bf-page .site-header .iconbtn svg { color: var(--bf-white); stroke: currentColor; }
+.bf-page:not(.bf-live-prototype) #bf26SiteCountdown { background: #15151b; border-bottom-color: rgba(247,148,29,.3); }
+.bf-page:not(.bf-live-prototype) .site-header .burger span { background: var(--bf-white); }
+.bf-page:not(.bf-live-prototype) .site-header .iconbtn svg { color: var(--bf-white); stroke: currentColor; }
 
 .bf-hero {
   --hero-gutter: clamp(20px, 5.5vw, 80px);
@@ -727,58 +727,16 @@
   border-color: var(--bf-navy);
 }
 
-/* Live-preview color corrections; intentionally scoped so the published page is unchanged. */
+/* Live-preview exceptions, scoped so the natural campaign phases remain untouched. */
+.bf-page.bf-live-prototype .site-header { color: var(--ink); }
 .bf-page.bf-live-prototype .bf-offer,
 .bf-page.bf-live-prototype .bf-bag {
   --bf-night: inherit;
 }
-.bf-page.bf-live-prototype #bf26SiteCountdown {
-  color: var(--bf-night);
-  background: var(--accent);
-  border-bottom-color: var(--accent);
-}
-.bf-page.bf-live-prototype #bf26SiteCountdown *,
-.bf-page.bf-live-prototype #bf26SiteCountdown a {
-  color: var(--bf-night);
-}
-.bf-page.bf-live-prototype .site-header {
-  color: var(--bf-night);
-  background: var(--accent);
-  border-bottom-color: var(--accent);
-}
-.bf-page.bf-live-prototype .site-header .brand img {
-  filter: brightness(0);
-}
-.bf-page.bf-live-prototype .site-header .mainnav a,
-.bf-page.bf-live-prototype .site-header .burger span,
-.bf-page.bf-live-prototype .site-header .iconbtn svg {
-  color: var(--bf-night);
-  stroke: currentColor;
-  background-color: var(--bf-night);
-}
-.bf-page.bf-live-prototype .site-header .mainnav a {
-  background-color: transparent;
-}
-.bf-page.bf-live-prototype .site-header .iconbtn { color: var(--bf-night); }
-.bf-page.bf-live-prototype .site-header .iconbtn svg { background-color: transparent; }
-.bf-page.bf-live-prototype .site-header .btn--solid {
-  color: var(--paper);
-  background: var(--bf-night);
-  border-color: var(--bf-night);
-}
-.bf-page.bf-live-prototype .site-header .btn--solid:hover,
-.bf-page.bf-live-prototype .site-header .btn--solid:focus-visible {
-  color: var(--paper);
-  background: var(--bf-night);
-  border-color: var(--bf-night);
-}
-.bf-page.bf-live-prototype .site-header .btn--solid .arr {
-  color: var(--paper);
-}
 .bf-page.bf-live-prototype .bf-edge {
-  color: var(--bf-night);
-  background: var(--accent);
-  border-top-color: var(--accent);
+  color: #fff;
+  background: #000;
+  border-top-color: #fff;
 }
 
 .bf-page.bf-live-prototype .bf-deals {
@@ -817,29 +775,33 @@
 .bf-page.bf-live-prototype .bf-formula button,
 .bf-page.bf-live-prototype .bf-formula button:disabled,
 .bf-page.bf-live-prototype .bf-bag__qty button {
-  color: var(--bf-night);
-  background: var(--bf-orange);
-  border-color: var(--bf-orange);
+  color: var(--bf-ink);
+  background: var(--bf-teal);
+  border-color: var(--bf-teal);
 }
 .bf-page.bf-live-prototype .bf-formula button:hover:not(:disabled),
 .bf-page.bf-live-prototype .bf-bag__qty button:hover:not(:disabled) {
-  color: var(--bf-night);
-  background: var(--bf-orange-hot);
-  border-color: var(--bf-orange-hot);
+  color: var(--bf-ink);
+  background: var(--bf-teal);
+  border-color: var(--bf-teal);
+}
+.bf-page.bf-live-prototype .bf-formula button:disabled {
+  opacity: 1;
+  cursor: not-allowed;
 }
 .bf-page.bf-live-prototype .bf-add,
 .bf-page.bf-live-prototype .bf-add:disabled,
 .bf-page.bf-live-prototype .bf-bag__checkout button,
 .bf-page.bf-live-prototype .bf-bag__checkout button:disabled {
-  color: var(--bf-night);
-  background: var(--bf-orange);
-  border-color: var(--bf-orange);
+  color: var(--bf-ink);
+  background: var(--bf-teal);
+  border-color: var(--bf-teal);
 }
 .bf-page.bf-live-prototype .bf-add:not(:disabled):hover,
 .bf-page.bf-live-prototype .bf-bag__checkout button:hover:not(:disabled) {
-  color: var(--bf-night);
-  background: var(--bf-orange-hot);
-  border-color: var(--bf-orange-hot);
+  color: var(--bf-ink);
+  background: var(--bf-teal);
+  border-color: var(--bf-teal);
 }
 .bf-page.bf-live-prototype .bf-add:disabled,
 .bf-page.bf-live-prototype .bf-bag__checkout button:disabled {

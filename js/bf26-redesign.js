@@ -17,6 +17,8 @@
   var heroStats = document.querySelector('.bf-hero__stats');
   var titleBreak = document.querySelector('#bfTitle br');
   var titleSpace = null;
+  var headerLogo = document.querySelector('#siteHeader .brand img');
+  var originalHeaderLogo = headerLogo ? headerLogo.getAttribute('src') : null;
   var liveStageWrap = document.createElement('section');
   var liveStageContainer = document.createElement('div');
   var liveStageSlot = null;
@@ -72,6 +74,7 @@
     }
     page.classList.toggle('bf-live-prototype', enabled);
     if (enabled) {
+      if (headerLogo) headerLogo.setAttribute('src', '/assets/logo-orange.png');
       if (!liveStageSlot) liveStageSlot = makeRestoreSlot(heroStage);
       if (!liveFineSlot) liveFineSlot = makeRestoreSlot(heroFine);
       if (!liveStatsSlot) liveStatsSlot = makeRestoreSlot(heroStats);
@@ -86,6 +89,7 @@
     restoreFromLiveLayout(heroFine, liveFineSlot);
     restoreFromLiveLayout(heroStats, liveStatsSlot);
     liveStageSlot = liveFineSlot = liveStatsSlot = null;
+    if (headerLogo && originalHeaderLogo) headerLogo.setAttribute('src', originalHeaderLogo);
     if (liveStageWrap.parentNode) liveStageWrap.parentNode.removeChild(liveStageWrap);
     syncLiveHeadline(false);
   }
