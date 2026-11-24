@@ -252,3 +252,87 @@ mtime_ms = 1795551288393
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/6afe02e4-f9af-4fcf-aea6-03dacb2da0dc/8cf65cb4-a085-4343-8010-468d0f419c29"
 storage_version_token = "1795551306222939"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "5z1ibzIxnp2Mr83X6pekx"
+uri = "file://generated-artifacts/bf-owner-colors/live-desktop-top.jpg"
+type = "image"
+title = "Desktop — top of page"
+description = "1440 × 900 viewport: orange announcement/header, black header button and orange banner under the hero."
+logical_id = "1ac1b636-b1b5-4ad6-8eda-ad048464c761"
+content_hash = "sha256:cf491bc807c88da0802375504a1b0f52ba2403c6992d3d509ea73fb9d6c90ad2"
+size = 128322
+mtime_ms = 1795552635197
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/1ac1b636-b1b5-4ad6-8eda-ad048464c761/ca0d3a3b-e6ab-47b0-94eb-c8d9cc5a6d5a"
+storage_version_token = "1795552784287988"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "vIYgGUEsf4QYqEzBUplL2"
+uri = "file://generated-artifacts/bf-owner-colors/live-desktop-pricing-full.jpg"
+type = "image"
+title = "Desktop — pricing and selected deals"
+description = "Pricing section captured using the 1440 × 900 viewport; includes all full-size cards and the selected-deals bag."
+logical_id = "4e13234d-012b-42ea-9cdb-e8c9736aa9aa"
+content_hash = "sha256:aa0a0cb03dca1f53e5c8bf27d2bd95281b0c8ef31d72d1eeb22897af77e518b1"
+size = 184099
+mtime_ms = 1795552635673
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/4e13234d-012b-42ea-9cdb-e8c9736aa9aa/65a462b1-577a-4e3d-a2d0-677668f017e2"
+storage_version_token = "1795552784815562"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "M_Q47EIropqF0D23QWqP-"
+uri = "file://generated-artifacts/bf-owner-colors/live-desktop-creators-full.jpg"
+type = "image"
+title = "Desktop — creator videos"
+description = "Creator section captured using the 1440 × 900 viewport; Pete now has Real DOCO Customer, with disclosure unchanged."
+logical_id = "f422e13d-7b60-4ca8-ac98-179f548a680d"
+content_hash = "sha256:6c2b579913d3483c7d7024a8e1d5e5261b388a546d3b816adbbfb3635c56b305"
+size = 186497
+mtime_ms = 1795552636081
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/f422e13d-7b60-4ca8-ac98-179f548a680d/57436d6f-3d7c-4275-bd81-e727dfd05531"
+storage_version_token = "1795552785295873"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "82eX6N7omvpxN7fqauiqx"
+uri = "file://generated-artifacts/bf-owner-colors/live-mobile-top.jpg"
+type = "image"
+title = "Mobile — top of page"
+description = "390 × 844 viewport."
+logical_id = "1930d8da-6570-4284-9fb3-6fd18d32aa8f"
+content_hash = "sha256:2fcaa377f9a1d02ba54754f3aa010a01cf730772d03510649b49fea94b765a4b"
+size = 67948
+mtime_ms = 1795552650813
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/1930d8da-6570-4284-9fb3-6fd18d32aa8f/58a97896-2ace-452e-8f89-dad460da3619"
+storage_version_token = "1795552785816909"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "g3h134ims_CdnCtXYhjWg"
+uri = "file://generated-artifacts/bf-owner-colors/live-mobile-pricing-full.jpg"
+type = "image"
+title = "Mobile — pricing and selected deals"
+description = "Complete pricing section captured at a 390 × 844 viewport; full-size cards, box pickers and orange buttons retained."
+logical_id = "0051ace6-edfb-46c6-ac3d-1a9e2a22ab75"
+content_hash = "sha256:d7376c67fd1a538eb692d7fa42b2902810bf189759a00c660307da7e7072f034"
+size = 122180
+mtime_ms = 1795552651129
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/0051ace6-edfb-46c6-ac3d-1a9e2a22ab75/7431b69c-ff8a-4bfa-b90e-180a921e1fca"
+storage_version_token = "1795552786318586"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "AisKSg-AMheZZ1sTRr5h7"
+uri = "file://generated-artifacts/bf-owner-colors/live-mobile-creators-full.jpg"
+type = "image"
+title = "Mobile — creator videos"
+description = "Complete creator section captured at a 390 × 844 viewport, including Pete’s label and the unchanged disclosure."
+logical_id = "ac73d9aa-9f98-4760-972b-d02f639174e3"
+content_hash = "sha256:50faec3b99dccb2658ea0379f9fb25cb05da9230bf7dcfb6acb0505f92ef17f9"
+size = 152099
+mtime_ms = 1795552651385
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/ac73d9aa-9f98-4760-972b-d02f639174e3/1f61a614-e199-4f35-a4ba-66d756f2785b"
+storage_version_token = "1795552786807732"
+content_type = "image/jpeg"

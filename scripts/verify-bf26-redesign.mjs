@@ -67,7 +67,8 @@ try {
   await expect(page.locator('.bf-creator-card h3')).toHaveText(['Ethan', 'Amelia', 'Pete']);
   await expect(page.locator('.bf-creator-card').nth(0).locator('p')).toHaveText('DOCO creator partner');
   await expect(page.locator('.bf-creator-card').nth(1).locator('p')).toHaveText('DOCO creator partner');
-  await expect(page.locator('.bf-creator-card').nth(2).locator('p')).toHaveCount(0);
+  await expect(page.locator('.bf-creator-card').nth(2).locator('p')).toHaveText('Real DOCO Customer');
+  await expect(page.locator('.bf-creator-card').nth(2).locator('p')).toBeVisible();
   await expect(page.locator('.bf-creator-card').nth(2).locator('img')).toHaveAttribute('alt', 'Pete');
   await expect(page.locator('.bf-creators__disclosure')).toHaveText('Ethan and Amelia received DOCO product. Individual experiences vary.');
   await expect(page.locator('[data-offer-savings]')).toHaveText(['SAVE $69.96', 'SAVE $29.99', 'SAVE $6.00']);

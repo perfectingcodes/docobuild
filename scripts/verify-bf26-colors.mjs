@@ -5,8 +5,8 @@ import { chromium, expect } from '@playwright/test';
 import { bf26State, BF26_END, BF26_START } from '../server/bf26.mjs';
 
 const base = `https://${process.env.REPLIT_DEV_DOMAIN}`;
-const out = 'generated-artifacts/bf-brand-colors';
-const baselineCss = execFileSync('git', ['show', '14d436c:css/bf26-redesign.css'], { encoding: 'utf8' });
+const out = 'generated-artifacts/bf-owner-colors';
+const baselineCss = execFileSync('git', ['show', '2336fae:css/bf26-redesign.css'], { encoding: 'utf8' });
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({
   executablePath: '/repl/tools/bin/chromium', args: ['--no-sandbox'],
@@ -22,7 +22,15 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     let baseline = false;
     await context.route('**/css/bf26-redesign.css*', route => baseline
-      ? route.fulfill({ body: baselineCss, contentType: 'text/css' }) : route.fallback());
+      ? route.fulfill({ body: baselineCss + '\n.bf-live-customer-label{display:none!important}', contentType: 'text/css' }) : route.fallback());
+    await context.route('**/black-friday?*', async route => {
+      if (!baseline) return route.fallback();
+      const response = await route.fetch();
+      const html = (await response.text()).replace(
+        /<div class="bf-creator-name"><h3>Pete<\/h3><p class="bf-live-customer-label">Real DOCO Customer<\/p><\/div>/,
+        '<h3>Pete</h3>');
+      await route.fulfill({ response, body: html });
+    });
     async function snapshot() {
       // Storefront readiness also inserts footer account links independently
       // of the campaign response; compare only after both have settled.
@@ -57,13 +65,14 @@ try {
           v /= 255;
           return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
         }).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
-        const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         const failures = [];
         let checked = 0;
         while (walker.nextNode()) {
           const node = walker.currentNode;
           const el = node.parentElement;
-          if (!node.textContent.trim() || !el || el.closest('[aria-hidden="true"],script,style')) continue;
+          if (!node.textContent.trim() || !el || !el.closest('main,.site-header,#bf26SiteCountdown') ||
+              el.closest('[aria-hidden="true"],script,style')) continue;
           const rect = el.getBoundingClientRect();
           const style = getComputedStyle(el);
           if (!rect.width || !rect.height || style.visibility === 'hidden') continue;
@@ -109,16 +118,43 @@ try {
             `${screen}/${state} ${before[i].name} ${key} is unchanged (${before[i][key]} -> ${after[i][key]})`);
         }
         assert.equal(before[i].fontSize, after[i].fontSize);
-        if (state !== 'live' || /site-header|bf26SiteCountdown|footer/.test(before[i].name)) {
+        if (state !== 'live' || !/bfOffers|bf-offer|bf-picker|bf-formula|bf-add|bf-bag|siteHeader|bf26SiteCountdown/.test(before[i].name)) {
           assert.equal(before[i].color, after[i].color);
           assert.equal(before[i].background, after[i].background);
         }
       }
       if (state === 'live') {
+        const pete = page.locator('.bf-live-customer-label');
+        await expect(pete).toHaveText('Real DOCO Customer');
+        await expect(pete).toBeVisible();
+        const peteBox = await pete.boundingBox();
+        const disclosureBox = await page.locator('.bf-creators__disclosure').boundingBox();
+        assert.ok(peteBox.y + peteBox.height <= disclosureBox.y, 'Pete label fits before the unchanged disclosure');
         const colors = await page.evaluate(() => Object.fromEntries(
           ['.bf-hero', '.bf-deals', '.bf-live-stage', '.bf-value', '.bf-creators', '.bf-faq'].map(selector =>
             [selector, getComputedStyle(document.querySelector(selector)).backgroundColor])));
         assert.ok(new Set(Object.values(colors)).size >= 5, 'Distinct brand backgrounds separate the main sections');
+        const requested = await page.evaluate(() => {
+          const bg = selector => getComputedStyle(document.querySelector(selector)).backgroundColor;
+          const style = selector => {
+            const s = getComputedStyle(document.querySelector(selector));
+            return { background: s.backgroundColor, color: s.color };
+          };
+          return {
+            hero: bg('.bf-hero'), offers: bg('.bf-deals'), cards: [...document.querySelectorAll('.bf-offer')].map(el => getComputedStyle(el).backgroundColor),
+            bag: bg('.bf-bag'), edge: style('.bf-edge'), header: style('.site-header'),
+            bar: style('#bf26SiteCountdown'), headerButton: style('.site-header__actions .btn'),
+            add: style('.bf-add'), step: style('.bf-formula button[data-step="1"]'), checkout: style('.bf-bag__checkout button'),
+          };
+        });
+        assert.equal(requested.offers, requested.hero);
+        assert.equal(requested.bag, requested.hero);
+        for (const card of requested.cards) assert.equal(card, requested.hero);
+        for (const selector of ['edge', 'header', 'bar', 'add', 'step', 'checkout']) {
+          assert.equal(requested[selector].background, 'rgb(247, 148, 29)', `${selector} uses DOCO orange`);
+        }
+        assert.equal(requested.headerButton.background, requested.hero);
+        assert.equal(requested.headerButton.color, 'rgb(255, 255, 255)');
         const initial = await contrast();
         await writeFile(`${out}/contrast-${screen}.json`, JSON.stringify(initial, null, 2));
         assert.deepEqual(initial.failures, [], 'All visible campaign text and controls meet 4.5:1');
@@ -147,10 +183,21 @@ try {
           }
           scrollTo({ top: 0, behavior: 'instant' });
         });
-        await page.screenshot({ path: `${out}/live-${screen}-full.jpg`, fullPage: true, quality: 85, animations: 'disabled' });
-        await page.screenshot({ path: `${out}/live-${screen}-first.jpg`, quality: 85, animations: 'disabled' });
+        await page.screenshot({ path: `${out}/live-${screen}-top.jpg`, quality: 85, animations: 'disabled' });
+        for (const [name, selector] of [['pricing', '.bf-deals'], ['creators', '.bf-creators']]) {
+          await page.evaluate(selector => {
+            const el = document.querySelector(selector);
+            const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
+            scrollTo({ top: el.getBoundingClientRect().top + scrollY - headerBottom - 8, behavior: 'instant' });
+          }, selector);
+          await page.screenshot({ path: `${out}/live-${screen}-${name}.jpg`, quality: 85, animations: 'disabled' });
+          await page.locator(selector).screenshot({ path: `${out}/live-${screen}-${name}-full.jpg`, quality: 85, animations: 'disabled' });
+        }
         results.push({ screen, state, colors, checked: initial.checked, expandedChecked: expanded.checked });
-      } else results.push({ screen, state, unchanged: true });
+      } else {
+        await expect(page.locator('.bf-live-customer-label')).toBeHidden();
+        results.push({ screen, state, unchanged: true });
+      }
     }
     // Natural live and ended states must not activate this sandbox-only styling.
     for (const now of [BF26_START + 1000, BF26_END + 1000]) {
@@ -164,8 +211,8 @@ try {
   }
   await writeFile(`${out}/results.json`, JSON.stringify(results, null, 2));
   console.log('PASS live-only DOCO section colors, >=4.5:1 text/control contrast including expanded FAQ and populated bag');
-  console.log('PASS unchanged geometry at both sizes; pre/reveal, natural live, ended, header and footer untouched');
-  console.log('PASS full-page desktop 1440x900 and mobile 390x844 screenshots; no browser errors');
+  console.log('PASS unchanged geometry and other section colors at both sizes; pre/reveal, natural live, ended and footer untouched');
+  console.log('PASS requested orange header/buttons and hero-black pricing surfaces; desktop/mobile area screenshots; no browser errors');
 } finally {
   await browser.close();
 }

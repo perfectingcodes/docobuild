@@ -84,13 +84,14 @@ test('existing value-card clips and posters also ship as ordinary static files',
   }
 });
 
-test('Pete has only his name, while Ethan and Amelia retain accurate creator disclosures', async () => {
+test('Pete has an accurate live-preview customer label; creator disclosures remain unchanged', async () => {
   const html = await readFile(new URL('../black-friday.html', import.meta.url), 'utf8');
   const cards = html.match(/<article class="bf-creator-card"[\s\S]*?<\/article>/g);
   assert.equal(cards.length, 3);
   assert.match(cards[0], /<h3>Ethan<\/h3><p>DOCO creator partner<\/p>/);
   assert.match(cards[1], /<h3>Amelia<\/h3><p>DOCO creator partner<\/p>/);
   assert.match(cards[2], /<h3>Pete<\/h3>/);
+  assert.match(cards[2], /class="bf-live-customer-label">Real DOCO Customer<\/p>/);
   assert.match(cards[2], /alt="Pete"/);
   assert.doesNotMatch(cards[2], /creator partner|verified buyer/i);
   assert.match(html, /Ethan and Amelia received DOCO product\. Individual experiences vary\./);
