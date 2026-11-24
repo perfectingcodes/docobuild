@@ -224,3 +224,31 @@ mtime_ms = 1795549699293
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/0ffd93d4-eea0-4d88-b275-b98370caf1ce/98e9bba6-2886-4d52-94c0-f603f1758d5f"
 storage_version_token = "1795549770869130"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "Dcl-VqlP7a8-b4U160bwr"
+uri = "file://generated-artifacts/bf-brand-colors/live-desktop-full.jpg"
+type = "image"
+title = "Live-sale colors — full desktop page"
+description = "Full-page screenshot captured with a 1440 × 900 desktop viewport. Existing DOCO colors, approved layout and full-size cards preserved."
+logical_id = "6088e053-6a3e-4221-b5ab-1f6c2f2d99b8"
+content_hash = "sha256:02de07c5e0b87d52f22430a2786669a3d36b66b54ca1b42301c634b4701899f7"
+size = 1126415
+mtime_ms = 1795551273629
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/6088e053-6a3e-4221-b5ab-1f6c2f2d99b8/216e351e-87ea-4625-86f6-429db15394ba"
+storage_version_token = "1795551305603201"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "RR1L8BtMhTAfw-ROvwVoU"
+uri = "file://generated-artifacts/bf-brand-colors/live-mobile-full.jpg"
+type = "image"
+title = "Live-sale colors — full mobile page"
+description = "Full-page screenshot captured with a 390 × 844 mobile viewport. Live-sale sandbox preview only."
+logical_id = "6afe02e4-f9af-4fcf-aea6-03dacb2da0dc"
+content_hash = "sha256:16785bfeb163764894a05a1d3ff22694b84d805cb136e6a1086a8470c5e23d73"
+size = 654055
+mtime_ms = 1795551288393
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/6afe02e4-f9af-4fcf-aea6-03dacb2da0dc/8cf65cb4-a085-4343-8010-468d0f419c29"
+storage_version_token = "1795551306222939"
+content_type = "image/jpeg"

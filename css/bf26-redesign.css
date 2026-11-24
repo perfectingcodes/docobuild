@@ -474,3 +474,255 @@
   .bf-page.bf-live-prototype .bf-live-stage .bf-box-stage { width: calc(100% + 20px); min-height: 0; height: min(44vh, 380px); margin: -4px -10px 0; }
   .bf-page.bf-live-prototype .bf-live-stage .bf-hero__stats { width: 100%; margin-top: 0; }
 }
+
+/* Live-preview color rhythm only. Keep this prototype gated; geometry and
+   the published/other page states remain untouched. */
+.bf-page.bf-live-prototype .bf-live-stage {
+  --bf-white: var(--bf-ink);
+  --bf-muted: var(--bf-ink);
+  --bf-rule: var(--bf-line);
+  color: var(--bf-ink);
+  background: var(--bf-orange);
+}
+.bf-page.bf-live-prototype .bf-live-stage .bf-hero__fine,
+.bf-page.bf-live-prototype .bf-live-stage .bf-hero__stats strong,
+.bf-page.bf-live-prototype .bf-live-stage .bf-hero__stats span,
+.bf-page.bf-live-prototype .bf-live-stage .bf-box-stage__caption,
+.bf-page.bf-live-prototype .bf-live-stage .bf-box-stage__caption b {
+  color: var(--bf-ink);
+}
+
+.bf-page.bf-live-prototype .bf-value {
+  --bf-white: var(--bf-paper);
+  --bf-muted: var(--bf-paper-dark);
+  --bf-orange: var(--bf-teal);
+  --bf-rule: var(--bf-line);
+  color: var(--bf-paper);
+  background: var(--bf-navy);
+}
+.bf-page.bf-live-prototype .bf-value .bf-section-head h2,
+.bf-page.bf-live-prototype .bf-value .bf-value-card h3 {
+  color: var(--bf-paper);
+}
+.bf-page.bf-live-prototype .bf-value .bf-section-head h2 em,
+.bf-page.bf-live-prototype .bf-value .bf-eyebrow,
+.bf-page.bf-live-prototype .bf-value .bf-card-index {
+  color: var(--bf-teal);
+}
+.bf-page.bf-live-prototype .bf-value .bf-value-card {
+  --bf-white: var(--bf-paper);
+  --bf-rule: var(--bf-line);
+  color: var(--bf-paper);
+  background: var(--bf-deep-navy);
+}
+.bf-page.bf-live-prototype .bf-value .bf-value-card p {
+  color: var(--bf-paper);
+}
+
+.bf-page.bf-live-prototype .bf-formula-stats {
+  --bf-white: var(--bf-ink);
+  --bf-muted: var(--bf-ink);
+  --bf-rule: var(--bf-line);
+  color: var(--bf-ink);
+  background: var(--bf-paper);
+}
+.bf-page.bf-live-prototype .bf-formula-stats .bf-section-head h2,
+.bf-page.bf-live-prototype .bf-formula-stats .bf-section-head h2 em,
+.bf-page.bf-live-prototype .bf-formula-stats .bf-section-head > p,
+.bf-page.bf-live-prototype .bf-formula-stats .bf-eyebrow,
+.bf-page.bf-live-prototype .bf-formula-stats .bf-stat__index,
+.bf-page.bf-live-prototype .bf-formula-stats .bf-stat p,
+.bf-page.bf-live-prototype .bf-formula-stats .bf-stat strong,
+.bf-page.bf-live-prototype .bf-formula-stats .bf-stat > span:last-child {
+  color: var(--bf-ink);
+}
+.bf-page.bf-live-prototype .bf-formula-stats .bf-stat--sport { --bf-stat-color: var(--bf-ink); background: var(--sport-bg); }
+.bf-page.bf-live-prototype .bf-formula-stats .bf-stat--calm { --bf-stat-color: var(--bf-ink); background: var(--calm-bg); }
+.bf-page.bf-live-prototype .bf-formula-stats .bf-stat--sleep { --bf-stat-color: var(--bf-ink); background: var(--sleep-bg); }
+.bf-page.bf-live-prototype .bf-formula-stats .bf-stat--multi { --bf-stat-color: var(--bf-ink); background: var(--multi-bg); }
+
+.bf-page.bf-live-prototype .bf-tested {
+  --bf-white: var(--bf-ink);
+  --bf-muted: var(--bf-ink);
+  --bf-rule: var(--bf-line);
+  color: var(--bf-ink);
+  background: var(--bf-teal);
+}
+.bf-page.bf-live-prototype .bf-tested .bf-section-head h2,
+.bf-page.bf-live-prototype .bf-tested .bf-section-head > p,
+.bf-page.bf-live-prototype .bf-tested .bf-eyebrow,
+.bf-page.bf-live-prototype .bf-tested .bf-test-list strong,
+.bf-page.bf-live-prototype .bf-tested .bf-test-list small,
+.bf-page.bf-live-prototype .bf-tested .bf-test-list li > b,
+.bf-page.bf-live-prototype .bf-tested .bf-test-icon {
+  color: var(--bf-ink);
+}
+.bf-page.bf-live-prototype .bf-tested .bf-test-icon {
+  border-color: var(--bf-navy);
+}
+
+.bf-page.bf-live-prototype .bf-facts {
+  --bf-white: var(--bf-ink);
+  --bf-muted: var(--bf-ink);
+  --bf-rule: var(--bf-line);
+  color: var(--bf-ink);
+  background: var(--bf-paper);
+}
+.bf-page.bf-live-prototype .bf-facts .bf-section-head h2,
+.bf-page.bf-live-prototype .bf-facts .bf-section-head h2 em,
+.bf-page.bf-live-prototype .bf-facts .bf-section-head > p,
+.bf-page.bf-live-prototype .bf-facts .bf-eyebrow {
+  color: var(--bf-ink);
+}
+.bf-page.bf-live-prototype .bf-facts .bf-panel-card {
+  --bf-white: var(--bf-paper);
+  --bf-muted: var(--bf-paper);
+  --bf-rule: var(--bf-line);
+  color: var(--bf-paper);
+  background: var(--bf-deep-navy);
+}
+.bf-page.bf-live-prototype .bf-facts .bf-panel-card__name,
+.bf-page.bf-live-prototype .bf-facts .bf-panel-card__action {
+  color: var(--bf-paper);
+}
+.bf-page.bf-live-prototype .bf-facts .bf-panel-card__action b {
+  color: var(--bf-teal);
+}
+.bf-page.bf-live-prototype .bf-facts .bf-panel-card--sport { --panel-accent: var(--sport); }
+.bf-page.bf-live-prototype .bf-facts .bf-panel-card--calm { --panel-accent: var(--calm); }
+.bf-page.bf-live-prototype .bf-facts .bf-panel-card--sleep { --panel-accent: var(--sleep); }
+.bf-page.bf-live-prototype .bf-facts .bf-panel-card--multi { --panel-accent: var(--multi); }
+
+.bf-page.bf-live-prototype .bf-deadline {
+  --bf-white: var(--bf-ink);
+  --bf-muted: var(--bf-ink);
+  --bf-rule: var(--bf-line);
+  color: var(--bf-ink);
+  background: var(--bf-orange);
+  border-color: var(--bf-line);
+}
+.bf-page.bf-live-prototype .bf-deadline__inner > p,
+.bf-page.bf-live-prototype .bf-deadline__clock > span,
+.bf-page.bf-live-prototype .bf-deadline .bf-countdown__units {
+  color: var(--bf-ink);
+}
+
+.bf-page.bf-live-prototype .bf-deals {
+  --bf-white: var(--bf-ink);
+  --bf-muted: var(--bf-ink);
+  color: var(--bf-ink);
+  background: var(--bf-paper);
+}
+.bf-page.bf-live-prototype .bf-deals__head h2,
+.bf-page.bf-live-prototype .bf-deals__head h2 span,
+.bf-page.bf-live-prototype .bf-deals__head > p,
+.bf-page.bf-live-prototype .bf-deals .bf-eyebrow,
+.bf-page.bf-live-prototype .bf-terms {
+  color: var(--bf-ink);
+}
+.bf-page.bf-live-prototype .bf-offer {
+  --bf-white: var(--bf-paper);
+  --bf-muted: var(--bf-paper-dark);
+  --bf-panel: var(--bf-deep-navy);
+  --bf-night: var(--bf-ink);
+  background: var(--bf-deep-navy);
+}
+.bf-page.bf-live-prototype .bf-offer--purple { --offer-accent: var(--bf-purple); }
+.bf-page.bf-live-prototype .bf-offer--cyan { --offer-accent: var(--bf-teal); }
+.bf-page.bf-live-prototype .bf-offer__eyebrow,
+.bf-page.bf-live-prototype .bf-offer__unit,
+.bf-page.bf-live-prototype .bf-offer__unit strong,
+.bf-page.bf-live-prototype .bf-picker > p,
+.bf-page.bf-live-prototype .bf-formula,
+.bf-page.bf-live-prototype .bf-formula output,
+.bf-page.bf-live-prototype .bf-formula button {
+  color: var(--bf-paper);
+}
+.bf-page.bf-live-prototype .bf-formula button:disabled {
+  opacity: 1;
+  color: var(--bf-paper-dark);
+  border-color: var(--bf-paper-dark);
+}
+.bf-page.bf-live-prototype .bf-offer__savings { color: var(--paper); }
+.bf-page.bf-live-prototype .bf-bag .bf-eyebrow { color: var(--bf-orange); }
+.bf-page.bf-live-prototype .bf-formula button:hover:not(:disabled) {
+  color: var(--bf-ink);
+  background: var(--bf-orange);
+}
+.bf-page.bf-live-prototype .bf-add:disabled,
+.bf-page.bf-live-prototype .bf-bag__checkout button:disabled {
+  opacity: 1;
+  color: var(--bf-ink);
+  background: var(--bf-paper-dark);
+  border-color: var(--bf-paper-dark);
+}
+.bf-page.bf-live-prototype .bf-bag {
+  --bf-white: var(--bf-paper);
+  --bf-muted: var(--bf-paper-dark);
+  --bf-night: var(--bf-ink);
+  color: var(--bf-paper);
+  background: var(--bf-deep-navy);
+}
+.bf-page.bf-live-prototype .bf-bag__head h3,
+.bf-page.bf-live-prototype .bf-bag__head h3 span,
+.bf-page.bf-live-prototype .bf-bag__name,
+.bf-page.bf-live-prototype .bf-bag__meta,
+.bf-page.bf-live-prototype .bf-bag__empty,
+.bf-page.bf-live-prototype .bf-bag__head > p,
+.bf-page.bf-live-prototype .bf-bag__checkout > p,
+.bf-page.bf-live-prototype .bf-checkout-message {
+  color: var(--bf-paper);
+}
+.bf-page.bf-live-prototype .bf-checkout-message.is-error {
+  color: var(--bf-orange);
+}
+
+.bf-page.bf-live-prototype .bf-trust {
+  --bf-white: var(--bf-paper);
+  --bf-muted: var(--bf-paper);
+  --bf-rule: var(--bf-line);
+  color: var(--bf-paper);
+  background: var(--bf-navy);
+  border-color: var(--bf-line);
+}
+.bf-page.bf-live-prototype .bf-trust span {
+  color: var(--bf-paper);
+}
+
+.bf-page.bf-live-prototype .bf-creators {
+  --bf-white: var(--bf-ink);
+  --bf-muted: var(--bf-ink);
+  color: var(--bf-ink);
+  background: var(--bf-teal);
+}
+.bf-page.bf-live-prototype .bf-creators__head h2,
+.bf-page.bf-live-prototype .bf-creators__head h2 span,
+.bf-page.bf-live-prototype .bf-creators__head > p,
+.bf-page.bf-live-prototype .bf-creators .bf-eyebrow,
+.bf-page.bf-live-prototype .bf-creator-card h3,
+.bf-page.bf-live-prototype .bf-creator-card p,
+.bf-page.bf-live-prototype .bf-creators__disclosure {
+  color: var(--bf-ink);
+}
+
+.bf-page.bf-live-prototype .bf-faq {
+  --bf-white: var(--bf-ink);
+  --bf-muted: var(--bf-ink);
+  --bf-orange: var(--bf-navy);
+  --bf-rule: var(--bf-line);
+  color: var(--bf-ink);
+  background: var(--bf-paper);
+  border-color: var(--bf-line);
+}
+.bf-page.bf-live-prototype .bf-faq .bf-section-head h2,
+.bf-page.bf-live-prototype .bf-faq .bf-section-head h2 em,
+.bf-page.bf-live-prototype .bf-faq .bf-section-head > p,
+.bf-page.bf-live-prototype .bf-faq .bf-eyebrow,
+.bf-page.bf-live-prototype .bf-faq-list summary,
+.bf-page.bf-live-prototype .bf-faq-list details > p {
+  color: var(--bf-ink);
+}
+.bf-page.bf-live-prototype .bf-faq-list summary::after {
+  color: var(--bf-navy);
+  border-color: var(--bf-navy);
+}

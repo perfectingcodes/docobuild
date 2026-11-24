@@ -32,3 +32,9 @@ Keep the Black Friday hero and offer cards full-size; do not shrink them to fit 
 **Why:** The user said the owner does not want anything shrunk and explicitly rejected the compact hero deal strip.
 
 **How to apply:** Preserve the restored hero sizes on desktop and mobile. Improve access through section order, spacing and the mobile shop button instead.
+
+The owner approved the live-preview order: centered hero text, full-size offers, then Ethan's phone video and fanned boxes. Do not extend the prototype to other states without approval.
+
+**Why:** The user explicitly approved this layout and requested separate approval before changing reveal or any other state.
+
+**How to apply:** Keep subsequent visual trials limited to the live-sale sandbox preview until the user approves wider application.
