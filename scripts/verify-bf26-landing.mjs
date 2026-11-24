@@ -34,8 +34,7 @@ try {
     await expect(page.locator('#offers')).toHaveCount(1);
     await expect(page.locator('[data-bf-panel]')).toHaveCount(4);
     await expect(page.locator('.footer')).toBeVisible();
-    if (active) await expect(page.locator('.footer .signup')).toBeHidden();
-    else await expect(page.locator('.footer .signup')).toBeVisible();
+    await expect(page.locator('.footer .signup')).toBeHidden();
     await expect(page.locator('#pop:visible')).toHaveCount(0);
     await expect(page.locator('[data-bf-deadline-clock]')).toContainText(active ? 'Ends in ' : 'Starts in ');
     if (!active) {
@@ -73,7 +72,9 @@ try {
     await expect(faq).toHaveAttribute('open', '');
     await faq.locator('summary').click();
   }
-  await page.locator('#promoCheckout').click();
+  // Approved centered layout puts the offer cards directly below the hero.
+  await expect(page.locator('#promoCheckout')).toBeHidden();
+  await page.locator('#bfOffers').scrollIntoViewIfNeeded();
   await expect(page.locator('#bfOffers')).toBeInViewport();
   for (const width of [1440, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });

@@ -18,12 +18,12 @@
   var titleBreak = document.querySelector('#bfTitle br');
   var titleSpace = null;
   var headerLogo = document.querySelector('#siteHeader .brand img');
-  var originalHeaderLogo = headerLogo ? headerLogo.getAttribute('src') : null;
   var liveStageWrap = document.createElement('section');
   var liveStageContainer = document.createElement('div');
   var liveStageSlot = null;
   var liveFineSlot = null;
   var liveStatsSlot = null;
+  var liveLayoutPlaced = false;
   liveStageWrap.className = 'bf-live-stage';
   liveStageWrap.setAttribute('aria-label', 'DOCO creator partner');
   liveStageContainer.className = 'container bf-live-stage__container';
@@ -38,12 +38,6 @@
 
   function moveToLiveLayout(node, slot) {
     if (node && slot && slot.parentNode) liveStageContainer.appendChild(node);
-  }
-
-  function restoreFromLiveLayout(node, slot) {
-    if (!node || !slot || !slot.parentNode) return;
-    slot.parentNode.insertBefore(node, slot);
-    slot.parentNode.removeChild(slot);
   }
 
   function liveOffersAreNear() {
@@ -66,32 +60,22 @@
     titleBreak.style.display = 'none';
   }
 
-  function setLivePrototype(active) {
-    var enabled = Boolean(active && new URLSearchParams(window.location.search).get('preview') === 'bf26');
-    if (enabled === page.classList.contains('bf-live-prototype')) {
-      syncLiveHeadline(enabled);
-      return;
-    }
-    page.classList.toggle('bf-live-prototype', enabled);
-    if (enabled) {
-      if (headerLogo) headerLogo.setAttribute('src', '/assets/logo-orange.png');
-      if (!liveStageSlot) liveStageSlot = makeRestoreSlot(heroStage);
-      if (!liveFineSlot) liveFineSlot = makeRestoreSlot(heroFine);
-      if (!liveStatsSlot) liveStatsSlot = makeRestoreSlot(heroStats);
-      if (offerSection && offerSection.parentNode) offerSection.parentNode.insertBefore(liveStageWrap, offerSection.nextSibling);
-      moveToLiveLayout(heroStage, liveStageSlot);
-      moveToLiveLayout(heroFine, liveFineSlot);
-      moveToLiveLayout(heroStats, liveStatsSlot);
+  function setLivePrototype() {
+    page.classList.add('bf-live-prototype');
+    if (liveLayoutPlaced) {
       syncLiveHeadline(true);
       return;
     }
-    restoreFromLiveLayout(heroStage, liveStageSlot);
-    restoreFromLiveLayout(heroFine, liveFineSlot);
-    restoreFromLiveLayout(heroStats, liveStatsSlot);
-    liveStageSlot = liveFineSlot = liveStatsSlot = null;
-    if (headerLogo && originalHeaderLogo) headerLogo.setAttribute('src', originalHeaderLogo);
-    if (liveStageWrap.parentNode) liveStageWrap.parentNode.removeChild(liveStageWrap);
-    syncLiveHeadline(false);
+    liveLayoutPlaced = true;
+    if (headerLogo) headerLogo.setAttribute('src', '/assets/logo-orange.png');
+    if (!liveStageSlot) liveStageSlot = makeRestoreSlot(heroStage);
+    if (!liveFineSlot) liveFineSlot = makeRestoreSlot(heroFine);
+    if (!liveStatsSlot) liveStatsSlot = makeRestoreSlot(heroStats);
+    if (offerSection && offerSection.parentNode) offerSection.parentNode.insertBefore(liveStageWrap, offerSection.nextSibling);
+    moveToLiveLayout(heroStage, liveStageSlot);
+    moveToLiveLayout(heroFine, liveFineSlot);
+    moveToLiveLayout(heroStats, liveStatsSlot);
+    syncLiveHeadline(true);
   }
 
   function renderSticky() {
@@ -124,7 +108,8 @@
     if (price) price.hidden = !(state && (state.phase === 'active' || state.phase === 'reveal'));
     page.classList.toggle('bf-revealed-shop', presentationVisible);
     page.classList.toggle('bf-live-shop', Boolean(state && state.active && state.phase === 'active'));
-    setLivePrototype(Boolean(state && state.active && state.phase === 'active' && state.preview === 'bf26'));
+    setLivePrototype();
+    liveStageWrap.hidden = Boolean(state && state.phase === 'after');
     renderSticky();
   }
 
@@ -247,6 +232,7 @@
 
   function boot() {
     initOfferPlacement();
+    setLivePrototype();
     initSticky();
     initCreatorVideos();
     initEntrances();

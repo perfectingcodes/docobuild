@@ -72,7 +72,7 @@
     var footer = document.querySelector('.footer');
     if (footer) footer.hidden = state.phase === 'pre';
     document.querySelectorAll('.footer .signup').forEach(function (signup) {
-      signup.hidden = Boolean(state.active);
+      signup.hidden = Boolean(revealed);
     });
     var popup = document.getElementById('pop');
     if (popup && state.active) {

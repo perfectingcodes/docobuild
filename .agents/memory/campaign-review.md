@@ -33,8 +33,8 @@ Keep the Black Friday hero and offer cards full-size; do not shrink them to fit 
 
 **How to apply:** Preserve the restored hero sizes on desktop and mobile. Improve access through section order, spacing and the mobile shop button instead.
 
-The owner approved the live-preview order: centered hero text, full-size offers, then Ethan's phone video and fanned boxes. Do not extend the prototype to other states without approval.
+The owner approved the campaign design for every state where its sections exist: centered hero text, full-size offers, then Ethan's phone video and fanned boxes. Reveal and live use the same design, with state-specific copy, countdown target and purchase availability.
 
-**Why:** The user explicitly approved this layout and requested separate approval before changing reveal or any other state.
+**Why:** The user approved the staged live-sale prototype, then explicitly authorized applying the entire approved design to reveal, pre-reveal and ended states.
 
-**How to apply:** Keep subsequent visual trials limited to the live-sale sandbox preview until the user approves wider application.
+**How to apply:** Keep the pre-reveal price/offer hiding and ended-state removal intact. Presentation is no longer sandbox-preview-only. Keep the homepage header and navy announcement styling, white lineup banner, teal deal controls and Pete's “Real DOCO Customer” label. Do not publish without explicit authorization.

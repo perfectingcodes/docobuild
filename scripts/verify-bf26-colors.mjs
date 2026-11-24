@@ -1,13 +1,10 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium, expect } from '@playwright/test';
 import { bf26State, BF26_END, BF26_START } from '../server/bf26.mjs';
 
 const base = `https://${process.env.REPLIT_DEV_DOMAIN}`;
-const out = 'generated-artifacts/bf-home-header-teal';
-const originals = Object.fromEntries(['css/bf26-redesign.css', 'css/black-friday.css', 'js/bf26-redesign.js']
-  .map(file => [file, execFileSync('git', ['show', `79c877e:${file}`], { encoding: 'utf8' })]));
+const out = 'generated-artifacts/bf-approved-colors';
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({
   executablePath: '/repl/tools/bin/chromium', args: ['--no-sandbox'],
@@ -21,14 +18,6 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    let baseline = false;
-    await context.route('**/*', async route => {
-      const file = new URL(route.request().url()).pathname.slice(1);
-      if (baseline && originals[file]) return route.fulfill({
-        body: originals[file], contentType: file.endsWith('.css') ? 'text/css' : 'application/javascript',
-      });
-      return route.fallback();
-    });
     const sharedStyles = () => page.evaluate(() => {
       const read = selector => {
         const el = document.querySelector(selector);
@@ -119,28 +108,12 @@ try {
     for (const [state, preview, phase] of [
       ['pre', 'bf26-pre', 'pre'], ['reveal', 'bf26-reveal', 'reveal'], ['live', 'bf26', 'active'],
     ]) {
-      baseline = true;
-      await page.goto(`${base}/black-friday?preview=${preview}`);
-      await expect(page.locator('#promoState')).toHaveAttribute('data-phase', phase);
-      const before = await snapshot();
-      baseline = false;
       await page.goto(`${base}/black-friday?preview=${preview}`);
       await expect(page.locator('#promoState')).toHaveAttribute('data-phase', phase);
       const after = await snapshot();
-      await writeFile(`${out}/geometry-${screen}-${state}.json`, JSON.stringify({ before, after }, null, 2));
-      assert.equal(before.length, after.length);
-      for (let i = 0; i < before.length; i++) {
-        for (const key of ['x', 'y', 'width', 'height']) {
-          assert.ok(Math.abs(before[i][key] - after[i][key]) < 1,
-            `${screen}/${state} ${before[i].name} ${key} is unchanged (${before[i][key]} -> ${after[i][key]})`);
-        }
-        assert.equal(before[i].fontSize, after[i].fontSize);
-        if (state !== 'live' || !/bfOffers|bf-offer|bf-picker|bf-formula|bf-add|bf-bag|siteHeader|bf26SiteCountdown/.test(before[i].name)) {
-          assert.equal(before[i].color, after[i].color);
-          assert.equal(before[i].background, after[i].background);
-        }
-      }
-      if (state === 'live') {
+      await writeFile(`${out}/geometry-${screen}-${state}.json`, JSON.stringify(after, null, 2));
+      assert.deepEqual(await sharedStyles(), homeStyles, 'Every phase reuses the shared homepage header and bar');
+      if (state !== 'pre') {
         const pete = page.locator('.bf-live-customer-label');
         await expect(pete).toHaveText('Real DOCO Customer');
         await expect(pete).toBeVisible();
@@ -179,19 +152,21 @@ try {
         for (const detail of await page.locator('.bf-faq-list details').all()) {
           await detail.evaluate(el => { el.open = true; });
         }
-        for (let i = 0; i < 5; i++) await page.locator('[data-picker="mix5"] [data-step="1"]').first().click();
-        await page.locator('[data-add-offer="mix5"]').click();
+        if (state === 'live') {
+          for (let i = 0; i < 5; i++) await page.locator('[data-picker="mix5"] [data-step="1"]').first().click();
+          await page.locator('[data-add-offer="mix5"]').click();
+        }
         const expanded = await contrast();
         await writeFile(`${out}/contrast-expanded-${screen}.json`, JSON.stringify(expanded, null, 2));
         assert.deepEqual(expanded.failures, [], 'Expanded FAQ, enabled buttons and populated bag meet 4.5:1');
         for (const selector of ['.bf-formula button[data-step="1"]:not(:disabled)',
           '.bf-bag__qty button', '.bf-bag__checkout button', '.bf-faq-list summary']) {
-          await page.locator(selector).first().hover();
+          if (await page.locator(selector).count()) await page.locator(selector).first().hover();
           assert.deepEqual((await contrast()).failures, [], `${selector} hover colors meet 4.5:1`);
         }
         // Keep a selected deal in the requested pricing/bag captures.
         await page.reload();
-        await expect(page.locator('#promoState')).toHaveAttribute('data-phase', 'active');
+        await expect(page.locator('#promoState')).toHaveAttribute('data-phase', phase);
         await snapshot();
         // Trigger lazy posters/videos without leaving the capture scrolled down.
         await page.evaluate(async () => {
@@ -202,8 +177,10 @@ try {
           scrollTo({ top: 0, behavior: 'instant' });
         });
         await page.screenshot({ path: `${out}/live-${screen}-top.jpg`, quality: 85, animations: 'disabled' });
-        for (let i = 0; i < 5; i++) await page.locator('[data-picker="mix5"] [data-step="1"]').first().click();
-        await page.locator('[data-add-offer="mix5"]').click();
+        if (state === 'live') {
+          for (let i = 0; i < 5; i++) await page.locator('[data-picker="mix5"] [data-step="1"]').first().click();
+          await page.locator('[data-add-offer="mix5"]').click();
+        }
         for (const [name, selector] of [['pricing', '.bf-deals'], ['creators', '.bf-creators']]) {
           await page.evaluate(selector => {
             const el = document.querySelector(selector);
@@ -219,19 +196,19 @@ try {
         results.push({ screen, state, unchanged: true });
       }
     }
-    // Natural live and ended states must not activate this sandbox-only styling.
+    // Approved presentation also applies to natural live and ended phases.
     for (const now of [BF26_START + 1000, BF26_END + 1000]) {
       await page.route('**/api/promo/bf26*', route => route.fulfill({ json: bf26State({ now }) }));
       await page.goto(`${base}/black-friday`);
-      await expect(page.locator('body')).not.toHaveClass(/bf-live-prototype/);
+      await expect(page.locator('body')).toHaveClass(/bf-live-prototype/);
       await page.unroute('**/api/promo/bf26*');
     }
     assert.deepEqual(errors, []);
     await context.close();
   }
   await writeFile(`${out}/results.json`, JSON.stringify(results, null, 2));
-  console.log('PASS live-only DOCO section colors, >=4.5:1 text/control contrast including expanded FAQ and populated bag');
-  console.log('PASS unchanged geometry and other section colors at both sizes; pre/reveal, natural live, ended and footer untouched');
+  console.log('PASS approved DOCO section colors in reveal/live, >=4.5:1 contrast including expanded FAQ and populated bag');
+  console.log('PASS shared homepage header/bar in every preview state and styling enabled for natural live/ended');
   console.log('PASS exact shared homepage header/announcement, teal buttons, black/white edge and selected-deals screenshots; no browser errors');
 } finally {
   await browser.close();

@@ -236,6 +236,7 @@
   function updateClock(state, now) {
     var label = document.querySelector(".bf-countdown__label");
     var clock = document.getElementById("bfClock");
+    var readable = document.getElementById("bfClockReadable");
     if (!state || !label || !clock) return;
     label.textContent = state.active ? "Ends in…" : "Goes live in…";
     document.querySelector(".bf-countdown__note").textContent = state.active
@@ -253,6 +254,27 @@
       var minutes = Math.floor((seconds % 3600) / 60);
       var secs = seconds % 60;
       clock.textContent = [days, hours, minutes, secs].map(function (x) { return String(x).padStart(2, "0"); }).join(":");
+    }
+    if (readable && Number.isFinite(timestamp)) {
+      // Keep exactly the same server-anchored ticks as the original clock.
+      var units = clock.textContent.split(":");
+      var targetDate = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+      }).formatToParts(new Date(state.active ? timestamp - 60000 : timestamp));
+      var part = function (type) {
+        var item = targetDate.find(function (value) { return value.type === type; });
+        return item ? item.value : "";
+      };
+      readable.textContent = (state.active ? "Ends in " : "Starts in ") +
+        units[0] + "d " + units[1] + "h " + units[2] + "m " + units[3] + "s · " +
+        part("weekday") + ", " + part("month") + " " + part("day") + ", " +
+        part("hour") + ":" + part("minute") + " " + part("dayPeriod") + " ET";
     }
   }
 

@@ -392,3 +392,87 @@ mtime_ms = 1795558569511
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/12249833-b7c5-4a9d-aa0d-7bc00e1f5e03/46c471fd-e543-41c1-9d4d-bab332712fe4"
 storage_version_token = "1795558627516605"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "srTXq_R_8r8zGOBFUobn7"
+uri = "file://generated-artifacts/bf-final/reveal-1280x680.jpg"
+type = "image"
+title = "Reveal — 1280x680"
+description = "First screen with no scrolling. Approved full-size design and compact server-driven countdown."
+logical_id = "7193170e-c8ba-4b36-8eea-1a8120492880"
+content_hash = "sha256:f24646f7549a915ca411999f18aab736ab7316b078beef78b1c9b2d8057b0f73"
+size = 116549
+mtime_ms = 1795560314347
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/7193170e-c8ba-4b36-8eea-1a8120492880/c433827c-94e1-4bcc-bcc9-058ddca5fdde"
+storage_version_token = "1795560435766711"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "dWyeWCRfC4ePjaep33eFo"
+uri = "file://generated-artifacts/bf-final/reveal-1440x900.jpg"
+type = "image"
+title = "Reveal — 1440x900"
+description = "First screen with no scrolling. Approved full-size design and compact server-driven countdown."
+logical_id = "b25b211a-5e6c-4707-835c-227aef1d697a"
+content_hash = "sha256:6818f38498f672efea397459f9188edc9d314a0ccdc96af21a12487c0b19a75e"
+size = 164618
+mtime_ms = 1795560319219
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/b25b211a-5e6c-4707-835c-227aef1d697a/ceff4778-4363-4d13-8fb2-c8c0d989e82b"
+storage_version_token = "1795560436287607"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "aDlEHqOymwv72tdZoyXMu"
+uri = "file://generated-artifacts/bf-final/reveal-390x844.jpg"
+type = "image"
+title = "Reveal — 390x844"
+description = "First screen with no scrolling. Approved full-size design and compact server-driven countdown."
+logical_id = "0df271a4-474f-4523-bfad-d89d81538a36"
+content_hash = "sha256:cfb831bdc340c78457bb21d3a094a3e00ebfd6321bc868ec5b5289200fbfaf43"
+size = 75380
+mtime_ms = 1795560323771
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/0df271a4-474f-4523-bfad-d89d81538a36/1dc7ec48-fcd6-4a05-9aae-b0b2393bdccf"
+storage_version_token = "1795560436819268"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "aj57zf4pQ4CSUQ2pUO5km"
+uri = "file://generated-artifacts/bf-final/live-1280x680.jpg"
+type = "image"
+title = "Live sale — 1280x680"
+description = "First screen with no scrolling. Approved full-size design and compact server-driven countdown."
+logical_id = "65910af7-8288-45a1-9aef-f4d6239a22c1"
+content_hash = "sha256:f502a3ad6a9427639be52928c1a1f8c3c30c8c10f8f56253913cde8463671e93"
+size = 117000
+mtime_ms = 1795560316011
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/65910af7-8288-45a1-9aef-f4d6239a22c1/2fda2626-1268-40b0-913a-3d9d2b1568c1"
+storage_version_token = "1795560437364698"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "MEqLNGqrHMZndELXt3oTV"
+uri = "file://generated-artifacts/bf-final/live-1440x900.jpg"
+type = "image"
+title = "Live sale — 1440x900"
+description = "First screen with no scrolling. Approved full-size design and compact server-driven countdown."
+logical_id = "9c97858d-2595-478e-a90b-b34916dd4b3d"
+content_hash = "sha256:8e9a9c2ab6cf64dc0c77a422fe042eba26c98867af445ecded15bcf43c610b64"
+size = 164501
+mtime_ms = 1795560320719
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/9c97858d-2595-478e-a90b-b34916dd4b3d/412162fe-0d95-4f73-993c-2757dd84a9bb"
+storage_version_token = "1795560437902355"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "1x2agCX2JrA0PnQC5AtZ0"
+uri = "file://generated-artifacts/bf-final/live-390x844.jpg"
+type = "image"
+title = "Live sale — 390x844"
+description = "First screen with no scrolling. Approved full-size design and compact server-driven countdown."
+logical_id = "017fb510-c72a-458c-ae11-72353426c140"
+content_hash = "sha256:4c0fc161e47e596a7f93e8eb63715d536151c11cd5f8be9fccbea6a7a7d71ba0"
+size = 75266
+mtime_ms = 1795560325203
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/017fb510-c72a-458c-ae11-72353426c140/a6dfdc92-2a68-42b5-b176-81572e4b82c2"
+storage_version_token = "1795560438377207"
+content_type = "image/jpeg"

@@ -850,3 +850,58 @@
   line-height: 1.6;
   text-transform: uppercase;
 }
+
+/* Final approved campaign composition, shared by natural and preview phases. */
+.bf-page.bf-live-prototype .bf-countdown {
+  display: block;
+  width: fit-content;
+  min-height: 0;
+  margin: 5px auto 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+.bf-page.bf-live-prototype .bf-countdown__label,
+.bf-page.bf-live-prototype .bf-countdown__digits,
+.bf-page.bf-live-prototype .bf-countdown__note {
+  display: none;
+}
+.bf-page.bf-live-prototype .bf-countdown__readable {
+  display: block;
+  color: var(--bf-paper);
+  font-size: clamp(.66rem, 1vw, .76rem);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .015em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bf-page.bf-live-prototype .bf-reveal-note { display: none; }
+@media (min-width: 901px) {
+  .bf-page.bf-live-prototype .bf-hero {
+    padding-bottom: 36px;
+  }
+  .bf-page.bf-live-prototype .bf-kicker { margin-bottom: 10px; }
+  .bf-page.bf-live-prototype .bf-hero__deal { margin-top: 8px; margin-bottom: 6px; }
+  .bf-page.bf-live-prototype .bf-hero__sub { margin-top: 7px; margin-bottom: 6px; }
+  .bf-page.bf-live-prototype .bf-state { min-height: 22px; margin-bottom: 4px; }
+  .bf-page.bf-live-prototype .bf-countdown { margin-top: 1px; }
+  .bf-page.bf-live-prototype .bf-edge { padding-top: 7px; padding-bottom: 7px; }
+  .bf-page.bf-live-prototype .bf-deals { padding-top: 7px; }
+  .bf-page.bf-live-prototype .bf-deals__head { margin-bottom: 12px; }
+}
+@media (max-width: 900px) {
+  .bf-page.bf-live-prototype .bf-countdown__readable {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+@media (max-width: 700px) {
+  .bf-page.bf-live-prototype .bf-hero { padding-bottom: 36px; }
+  .bf-page.bf-live-prototype .bf-kicker { margin-bottom: 10px; }
+  .bf-page.bf-live-prototype .bf-countdown { width: 100%; margin-top: 2px; }
+  .bf-page.bf-live-prototype .bf-countdown__readable { font-size: .66rem; }
+  .bf-page.bf-live-prototype .bf-deals { padding-top: 24px; }
+  .bf-page.bf-live-prototype .bf-deals__head { margin-bottom: 20px; }
+}
