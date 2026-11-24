@@ -26,3 +26,9 @@ Keep the Black Friday videos, posters and box images in the site's normal static
 **Why:** The user explicitly chose normal publishing of this small media set over App Storage and declined an additional preview mode.
 
 **How to apply:** Preserve the normal static build path and existing preview allowlist when revising campaign media.
+
+Keep the Black Friday hero and offer cards full-size; do not shrink them to fit extra offers above the fold.
+
+**Why:** The user said the owner does not want anything shrunk and explicitly rejected the compact hero deal strip.
+
+**How to apply:** Preserve the restored hero sizes on desktop and mobile. Improve access through section order, spacing and the mobile shop button instead.

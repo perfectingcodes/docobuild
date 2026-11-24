@@ -23,9 +23,9 @@ try {
   });
   async function assertStickyState() {
     const visible = await page.evaluate(() => {
-      const rect = document.getElementById('bfOffers').getBoundingClientRect();
+      const rect = document.getElementById('bfOfferCards').getBoundingClientRect();
       const offersVisible = rect.top < innerHeight && rect.bottom > 0;
-      return window.docoBF26.getState().active && innerWidth <= 700 && !offersVisible;
+      return ['reveal', 'active'].includes(window.docoBF26.getState().phase) && innerWidth <= 700 && !offersVisible;
     });
     if (visible) await expect(page.locator('.bf-sticky-shop')).toBeVisible();
     else await expect(page.locator('.bf-sticky-shop')).toBeHidden();
@@ -45,9 +45,8 @@ try {
       await expect(page.locator('.bf-hero__deal')).toContainText('5 boxes for $79.99');
       await expect(page.locator('.bf-creators')).toBeVisible();
       await expect(page.locator('.bf-offer__price')).toHaveText(['$79.99', '$59.98', '$23.99']);
-      if (phase === 'active') await assertStickyState();
-      else {
-        await expect(page.locator('.bf-sticky-shop')).toBeHidden();
+      await assertStickyState();
+      if (phase === 'reveal') {
         for (const button of await page.locator('[data-add-offer]').all()) await expect(button).toBeDisabled();
       }
     }
@@ -57,7 +56,7 @@ try {
     const [media, heading, price] = await Promise.all([
       hero.boundingBox(), page.locator('#bfTitle').boundingBox(), page.locator('.bf-hero__deal').boundingBox(),
     ]);
-    if (phase === 'pre') assert.ok(heading.y > media.y, 'Pre-reveal keeps the existing video-first layout');
+    assert.ok(heading.y > media.y, 'All states keep the original video-first mobile layout');
     if (price) assert.ok(price.y >= heading.y + heading.height - 1, 'Price follows the headline');
     results.push({ preview, phase, mobileVideoHeight: height });
   }
@@ -74,7 +73,7 @@ try {
   await expect(page.locator('[data-offer="single20"] .bf-offer__image img')).toHaveCount(1);
   assert.equal(await page.locator('.bf-box--hero video').getAttribute('muted'), '');
   assert.equal(await page.locator('.bf-box--hero video').evaluate(v => v.loop && v.playsInline), true);
-  await page.locator('#bfOffers').scrollIntoViewIfNeeded();
+  await page.locator('#bfOfferCards').scrollIntoViewIfNeeded();
   await expect(page.locator('.bf-sticky-shop')).toBeHidden();
   await page.evaluate(() => window.scrollTo(0, 0));
   await assertStickyState();

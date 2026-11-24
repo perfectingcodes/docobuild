@@ -7,14 +7,15 @@
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var offerData = null;
   var offerSection = document.getElementById('bfOffers');
+  var offerCards = document.getElementById('bfOfferCards');
   var sticky = document.querySelector('.bf-sticky-shop');
   var offerVisible = false;
-  var live = false;
   var phone = window.matchMedia('(max-width: 700px)');
   var creatorCards = Array.from(document.querySelectorAll('[data-bf-creator]'));
 
   function renderSticky() {
-    if (sticky) sticky.classList.toggle('is-visible', live && !offerVisible && phone.matches);
+    if (sticky) sticky.classList.toggle('is-visible',
+      page.classList.contains('bf-revealed-shop') && !offerVisible && phone.matches);
   }
 
   function money(cents) {
@@ -36,54 +37,42 @@
   }
 
   function setLiveState(state) {
-    live = Boolean(state && state.active && state.phase === 'active');
     var presentationVisible = Boolean(state && (state.phase === 'reveal' || state.phase === 'active'));
     var price = document.querySelector('.bf-hero__deal');
-    var strip = document.querySelector('.bf-deal-strip');
     if (price) price.hidden = !(state && (state.phase === 'active' || state.phase === 'reveal'));
-    if (strip) strip.hidden = !presentationVisible;
-    renderSticky();
-    page.classList.toggle('bf-live-shop', live);
     page.classList.toggle('bf-revealed-shop', presentationVisible);
+    page.classList.toggle('bf-live-shop', Boolean(state && state.active && state.phase === 'active'));
+    renderSticky();
   }
 
-  function initOfferNavigation() {
+  function initOfferPlacement() {
     var hero = document.querySelector('.bf-hero');
-    var strip = document.querySelector('.bf-deal-strip');
     if (hero && offerSection && offerSection.previousElementSibling !== hero) hero.after(offerSection);
-    if (!strip) return;
-    var highlighted = null;
-    var highlightTimer = null;
-    strip.querySelectorAll('[data-offer-jump]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        if (!page.classList.contains('bf-revealed-shop')) return;
-        var target = document.querySelector('[data-offer="' + button.dataset.offerJump + '"]');
-        if (!target) return;
-        if (highlightTimer) window.clearTimeout(highlightTimer);
-        if (highlighted) highlighted.classList.remove('is-jump-highlight');
-        highlighted = target;
-        target.classList.add('is-jump-highlight');
-        target.scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'center' });
-        highlightTimer = window.setTimeout(function () {
-          target.classList.remove('is-jump-highlight');
-          highlighted = null;
-          highlightTimer = null;
-        }, 2200);
-      });
-    });
   }
 
   function initSticky() {
-    if (!offerSection || !sticky) return;
+    if (!offerCards || !sticky) return;
     sticky.addEventListener('click', function () {
-      offerSection.scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'start' });
+      offerCards.scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth', block: 'start' });
     });
-    if (!('IntersectionObserver' in window)) return;
-    var observer = new IntersectionObserver(function (entries) {
-      offerVisible = entries.some(function (entry) { return entry.isIntersecting; });
+    function updateOfferVisibility(entries) {
+      offerVisible = entries
+        ? entries.some(function (entry) { return entry.isIntersecting; })
+        : (function () {
+          var bounds = offerCards.getBoundingClientRect();
+          return bounds.top < window.innerHeight && bounds.bottom > 0;
+        })();
       renderSticky();
-    }, { threshold: 0 });
-    observer.observe(offerSection);
+    }
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(updateOfferVisibility, { threshold: 0 });
+      observer.observe(offerCards);
+    } else {
+      var updateFallback = function () { updateOfferVisibility(); };
+      window.addEventListener('scroll', updateFallback, { passive: true });
+      window.addEventListener('resize', updateFallback);
+      updateFallback();
+    }
     phone.addEventListener('change', renderSticky);
   }
 
@@ -172,7 +161,7 @@
   }
 
   function boot() {
-    initOfferNavigation();
+    initOfferPlacement();
     initSticky();
     initCreatorVideos();
     initEntrances();

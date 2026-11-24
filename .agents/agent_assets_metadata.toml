@@ -98,3 +98,73 @@ mtime_ms = 1795545748750
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/c98be673-b3f2-4849-92a1-d49d3fe4956d/ee5bc1e6-cf7a-4a1f-9b9a-943ab3a23b51"
 storage_version_token = "1795545836091341"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "JVBiD-tJ0_PRre9zOIhRW"
+uri = "file://generated-artifacts/bf-fullsize/live-desktop.jpg"
+type = "image"
+title = "Live sale — desktop first screen"
+description = "1440 × 900, no scrolling; restored original full-size hero."
+logical_id = "49c68636-e560-4f83-8fa1-d6f12ba94ddf"
+content_hash = "sha256:8be27d8816f4a13047a2749167b2a5ab5e93b5684990eae17dd5b3217a395240"
+size = 123087
+mtime_ms = 1795547725410
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/49c68636-e560-4f83-8fa1-d6f12ba94ddf/59eb3314-7826-4314-87b8-6337cbcc2c2e"
+storage_version_token = "1795547845014674"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "910WFXapvb2Wv1Ev_5ey4"
+uri = "file://generated-artifacts/bf-fullsize/live-mobile.jpg"
+type = "image"
+title = "Live sale — mobile first screen"
+description = "390 × 844, no scrolling; full-size video and mobile Shop Black Friday deals button."
+logical_id = "1a8937b5-3d93-4ca8-8c9a-e1dafd9e732b"
+content_hash = "sha256:a4992ba617e964cac271708511d731ba295663a3a6e3d1ee520ff83d30aa77a3"
+size = 54496
+mtime_ms = 1795547735270
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/1a8937b5-3d93-4ca8-8c9a-e1dafd9e732b/ae97967e-1af8-4c9f-ae3a-88a991a3ed26"
+storage_version_token = "1795547845547923"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "oqM3DGRMA7bOQDOiCImYF"
+uri = "file://generated-artifacts/bf-fullsize/reveal-desktop.jpg"
+type = "image"
+title = "Reveal — desktop first screen"
+description = "1440 × 900, no scrolling."
+logical_id = "957ebdb7-392e-4e29-9a27-875cd756cf1d"
+content_hash = "sha256:81f9684a8017d6a032c2d73ecc09e943da9bde289f9a18fc5e5a56667bc96368"
+size = 123203
+mtime_ms = 1795547722298
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/957ebdb7-392e-4e29-9a27-875cd756cf1d/d9887b94-fa5b-4c6e-8b25-1a0fb439901c"
+storage_version_token = "1795547846068362"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "Qqsfbs0mnNEOvN7ARkgGE"
+uri = "file://generated-artifacts/bf-fullsize/reveal-mobile.jpg"
+type = "image"
+title = "Reveal — mobile first screen"
+description = "390 × 844, no scrolling; mobile shop button also enabled in reveal."
+logical_id = "d0179263-cbdd-434e-a69e-55943161f750"
+content_hash = "sha256:813bc50d8825bcde72b56b107a83bfba7ebb12272dc55258120d7ef82dc22ef5"
+size = 53854
+mtime_ms = 1795547731906
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/d0179263-cbdd-434e-a69e-55943161f750/3c774f59-aa50-4fa1-bf4a-a203e7907008"
+storage_version_token = "1795547846580083"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "EPtyHhEGcKUyzpYPthV03"
+uri = "file://generated-artifacts/bf-fullsize/offers-desktop.jpg"
+type = "image"
+title = "Full-size offer cards directly after the hero"
+description = "Desktop offers section with the original box photos, savings badges and formula pickers."
+logical_id = "c945affc-ab32-47cd-83a0-2d8d5dd19d83"
+content_hash = "sha256:eb6128ada60b3290c3f2d2b8d6235c1566a1a20e0eeb147008250cde8685acf0"
+size = 153126
+mtime_ms = 1795547826794
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/c945affc-ab32-47cd-83a0-2d8d5dd19d83/b61dcc5d-ea6f-43d4-bd67-22e9ba34c720"
+storage_version_token = "1795547847097054"
+content_type = "image/jpeg"
