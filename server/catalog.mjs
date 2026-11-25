@@ -8,7 +8,7 @@ export const CATALOG = {
   sleep: { name: 'Sleep Strips', once: 2999, sub: 2549 },
   'duo-domore': { name: 'The Do More Duo', once: 4499, sub: 3824 },
   'duo-relax': { name: 'The Relaxation Duo', once: 4499, sub: 3824 },
-  stack: { name: 'Mix & Match 4', once: 7999, sub: 7199 },
+  stack: { name: 'Mix & Match 4', once: 7999 },
   sample: { name: 'Sample Pack', once: 1199 },
 };
 export function purchaseModes(item) {

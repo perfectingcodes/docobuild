@@ -62,7 +62,7 @@ test('Mix & Match 4 fulfillment mix is included in both webhook-triggered emails
   assert.equal(f.sent.length, 2);
 });
 
-test('subscription first-order customer and owner emails retain the four-box mix', async () => {
+test('historical subscription first-order emails still retain the four-box mix', async () => {
   const f = fixture({ overrides: { mode: 'subscription', amount_total: 7199,
     metadata: { doco_checkout: 'true', ...mix4Metadata([
       { sku: 'stack', mode: 'sub', qty: 1, mix: { sleep: 2, sport: 2 } },

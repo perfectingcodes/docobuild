@@ -60,7 +60,7 @@ test('all three offers use fixed server-owned prices, packing manifests and corr
 test('regular products and subscriptions never receive sale price_data or the removed dropdown', () => {
   for (const [items, options] of [
     [pack(), { now: BF26_START - 1 }], [pack(), { now: BF26_END }],
-    [pack(1, 'sub'), promo], [[{ sku: 'duo-relax', mode: 'once', qty: 1 }], promo],
+    [[{ sku: 'multi', mode: 'sub', qty: 2 }], promo], [[{ sku: 'duo-relax', mode: 'once', qty: 1 }], promo],
   ]) {
     const result = buildCheckout(items, prices, { ...urls, promoOptions: options });
     assert.equal(result.custom_fields, undefined);

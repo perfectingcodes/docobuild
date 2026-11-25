@@ -826,3 +826,45 @@ mtime_ms = 1795584445621
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/f4a096d3-ca1c-4ac1-ba5f-1303b63355ad/9b96e425-31cd-4916-8677-40fced99bb3d"
 storage_version_token = "1795585083141122"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "cMZ5Oa4YUTb6p8iBdbvGj"
+uri = "file://generated-artifacts/bf-cart-mix4/review.html"
+type = "html"
+title = "Preview report and eight desktop/mobile screenshots"
+description = "One-time-only bundle, Black Friday header cart, separate regular bag, actual Stripe test-session evidence and 98 passing tests."
+logical_id = "f3732a65-4f8b-4c39-ac4a-0b1d56fddc11"
+content_hash = "sha256:6a6cc94b222d3d71f9cf90aa7d7136fdc43ec37a0dcb208f9e2e50184c50d2ef"
+size = 893332
+mtime_ms = 1795586722908
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/f3732a65-4f8b-4c39-ac4a-0b1d56fddc11/6ff2fac7-f128-4227-a9d4-7936fb6464a2"
+storage_version_token = "1795586748309288"
+content_type = "text/html"
+
+[[outputs]]
+id = "QQIGhCt11aZNk3tU1a77k"
+uri = "file://generated-artifacts/bf-cart-mix4/bf-selected-deals-390.jpg"
+type = "image"
+title = "Mobile Black Friday bag — badge, deals and Checkout"
+description = "Header shows three deals; the selected-deals box explains the separate regular bag."
+logical_id = "2c40e062-4a6d-42b7-a466-85dcbac4e8c7"
+content_hash = "sha256:3316b28e47ae3e33090866860c3cd08e2acf3f491ac3651f4ea20f28c3ebe419"
+size = 44077
+mtime_ms = 1795586418133
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/2c40e062-4a6d-42b7-a466-85dcbac4e8c7/2e876407-1440-499f-a9e4-b8eee373fd88"
+storage_version_token = "1795586748883721"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "Npqqw3HfQRyAp9jrM2it_"
+uri = "file://generated-artifacts/bf-cart-mix4/mix4-one-time-390.jpg"
+type = "image"
+title = "Mobile Mix & Match 4 — one-time only"
+description = "Four chosen boxes, $79.99, no Subscribe & Save option."
+logical_id = "2f851162-df48-4f86-bac5-e5c1a0df586e"
+content_hash = "sha256:564074d84749cc77d335cbde77643da7ffa2b1453a3c4bde7be11a0f54d66d17"
+size = 48767
+mtime_ms = 1795586288376
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/2f851162-df48-4f86-bac5-e5c1a0df586e/2540437a-bbed-4c3a-8be5-3610293d8e7e"
+storage_version_token = "1795586749458622"
+content_type = "image/jpeg"

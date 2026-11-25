@@ -7,6 +7,14 @@ import { synchronizeFAQ, plainText } from '../scripts/build-content-schema.mjs';
 const main = readFileSync('js/main.js', 'utf8');
 const home = readFileSync('index.html', 'utf8');
 const catalog = vm.runInNewContext(`(${main.match(/var P = (\{[\s\S]*?\n  \});/)[1]})`);
+test('bundle upsells render one-time Mix & Match 4 without a monthly price', () => {
+  const declaration = main.match(/function dealHTML\(s, k\) \{[^\n]+/)[0];
+  const context = { P: catalog, money: n => '$' + n.toFixed(2), esc: String };
+  const once = vm.runInNewContext(declaration + ';dealHTML("stack", "Best value")', context);
+  assert.match(once, /\$79\.99/);
+  assert.doesNotMatch(once, /subscribed|71\.99/);
+  assert.match(vm.runInNewContext(declaration + ';dealHTML("duo-relax", "Pair")', context), /38\.24\/mo subscribed/);
+});
 const text = synchronizeFAQ(home);
 const forbidden = /Absorbs in seconds|absorbed in seconds|absorbs directly|delivers through the lining|no digestion to wait on|No crash later|Energy and Sleep are quick and noticeable|actives go to work fast|6 botanicals|★★★★★/i;
 
@@ -122,7 +130,7 @@ test('catalog prices remain unchanged and Sleep does not claim melatonin is abse
     assert.ok(catalog[sku].pills.includes('Save $14.99'));
   }
   assert.equal(catalog.stack.price, 79.99);
-  assert.equal(catalog.stack.sub, 71.99);
+  assert.equal(catalog.stack.sub, undefined);
   assert.equal(catalog.sample.price, 11.99);
   assert.ok(catalog.sleep.pills.includes('No added melatonin'));
   assert.ok(catalog.sleep.callouts.includes('No added melatonin'));

@@ -35,8 +35,8 @@ test('series and summaries aggregate correctly', () => {
   assert.deepEqual(summarizeOrders(orders), { revenue: 7498, orders: 2, aov: 3749 });
 });
 test('live carts sum open sessions by sku', () => {
-  const r = liveCarts([{ sid: 'a', meta: { items: [{ sku: 'multi', mode: 'once', qty: 2 }] } }, { sid: 'b', meta: { items: [] } }, { sid: 'c', meta: { items: [{ sku: 'stack', mode: 'sub', qty: 1 }, { sku: 'bogus', qty: 1 }] } }], CATALOG);
-  assert.equal(r.sessions, 2); assert.equal(r.bySku.multi, 2); assert.equal(r.value, 2999 * 2 + 7199);
+  const r = liveCarts([{ sid: 'a', meta: { items: [{ sku: 'multi', mode: 'once', qty: 2 }] } }, { sid: 'b', meta: { items: [] } }, { sid: 'c', meta: { items: [{ sku: 'stack', mode: 'once', qty: 1 }, { sku: 'bogus', qty: 1 }] } }], CATALOG);
+  assert.equal(r.sessions, 2); assert.equal(r.bySku.multi, 2); assert.equal(r.value, 2999 * 2 + 7999);
 });
 test('checkout sessions map to orders and csv', () => {
   const o = sessionToOrder({ id: 'cs_test_ABCDEFGH12345678', created: 1, livemode: false, mode: 'payment', payment_status: 'paid', amount_total: 3598, currency: 'usd',

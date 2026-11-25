@@ -37,7 +37,7 @@ test('same mixes merge, different mixes stay separate and cannot inject prices',
   assert.throws(() => normalizeCart([line(mix, 'once', 20), line()]), /Maximum/);
 });
 test('regular mix checkout retains approved prices, US free shipping and fulfillment metadata', () => {
-  for (const mode of ['once', 'sub']) {
+  for (const mode of ['once']) {
     const params = buildCheckout([line(mix, mode)], prices, urls);
     assert.deepEqual(params.line_items, [{ price: `stack-${mode}`, quantity: 1 }]);
     assert.equal(params.line_items[0].price_data, undefined);
@@ -45,7 +45,8 @@ test('regular mix checkout retains approved prices, US free shipping and fulfill
     assert.match(params.custom_text.submit.message, /2x Sleep, 2x Sports Energy/);
     assert.deepEqual(JSON.parse(params.metadata.mix4_0), { mode, qty: 1, mix });
     assert.equal(params.metadata.promo, undefined);
-    if (mode === 'sub') assert.equal(params.subscription_data.metadata.mix4_0, params.metadata.mix4_0);
+    assert.equal(params.mode, 'payment');
+    assert.equal(params.subscription_data, undefined);
   }
 });
 test('multiple pack mixes survive metadata and customer and owner email variables', () => {
@@ -61,12 +62,16 @@ test('multiple pack mixes survive metadata and customer and owner email variable
   assert.equal(mix4PackingDetails({ metadata: { ...metadata, promo: 'bf26' } }), '');
   assert.equal(mix4PackingDetails({ metadata: {} }), '');
 });
-test('subscription metadata excludes one-time packs from mixed checkouts', () => {
-  const params = buildCheckout([line({ calm: 4 }, 'once'), line(mix, 'sub')], prices, urls);
-  assert.equal(params.metadata.mix4_count, '2', 'First order includes both packs');
-  assert.equal(params.subscription_data.metadata.mix4_count, '1', 'Only the monthly pack renews');
-  assert.deepEqual(JSON.parse(params.subscription_data.metadata.mix4_0), { mode: 'sub', qty: 1, mix });
+test('Mix & Match 4 subscriptions are rejected, including forged and mixed-cart requests', () => {
+  assert.deepEqual(purchaseModes(CATALOG.stack), ['once']);
+  assert.throws(() => normalizeCart([line(mix, 'sub')]), /Invalid item/);
+  assert.throws(() => buildCheckout([line(mix, 'sub')], prices, urls), /Invalid item/);
+  assert.throws(() => buildCheckout([line(mix, 'sub'), { sku: 'multi', mode: 'sub', qty: 1 }], prices, urls), /Invalid item/);
+});
+test('other subscriptions still work and never recur the one-time four-box pack', () => {
   const monthlyFormula = buildCheckout([line(mix, 'once'), { sku: 'multi', mode: 'sub', qty: 1 }], prices, urls);
+  assert.equal(monthlyFormula.mode, 'subscription');
+  assert.equal(monthlyFormula.metadata.mix4_count, '1');
   assert.equal(monthlyFormula.subscription_data.metadata.mix4_count, undefined);
 });
 test('old regular bundle links redirect to the picker without losing attribution', () => {

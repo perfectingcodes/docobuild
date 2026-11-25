@@ -32,6 +32,6 @@ window.DOCO_COMMERCE = {
     'sleep':      { once: '', sub: '' },
     'duo-domore': { once: '', sub: '' },
     'duo-relax':  { once: '', sub: '' },
-    'stack':      { once: '', sub: '' }
+    'stack':      { once: '' }
   }
 };

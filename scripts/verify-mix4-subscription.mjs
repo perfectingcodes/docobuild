@@ -16,16 +16,9 @@ if (!process.argv.includes('--inspect')) {
     body: JSON.stringify({ items: [{ sku: 'stack', mode: 'sub', qty: 1, mix: { sleep: 2, sport: 2 } }] }),
   });
   const result = await response.json();
-  assert.equal(response.status, 200, JSON.stringify(result));
-  const id = result.url.match(/cs_test_[a-zA-Z0-9]+/)?.[0];
-  assert.ok(id);
-  const session = await stripe.checkout.sessions.retrieve(id);
-  assert.equal(session.livemode, false);
-  assert.equal(session.mode, 'subscription');
-  assert.equal(session.amount_total, 7199);
-  assert.deepEqual(JSON.parse(session.metadata.mix4_0).mix, { sleep: 2, sport: 2 });
-  await writeFile(file, JSON.stringify({ id, url: result.url, status: session.status, metadata: session.metadata }, null, 2));
-  console.log(JSON.stringify({ id, total: 71.99, status: session.status, metadata: session.metadata }));
+  assert.equal(response.status, 400, JSON.stringify(result));
+  assert.match(result.error, /Invalid item/);
+  console.log('Mix & Match 4 subscription creation correctly rejected; no Stripe session created.');
 } else {
   const { id } = JSON.parse(await readFile(file, 'utf8'));
   const session = await stripe.checkout.sessions.retrieve(id, { expand: ['subscription', 'invoice'] });

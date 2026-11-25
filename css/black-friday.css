@@ -495,6 +495,10 @@
 .bf-bag__head h3 span { color: #096d68; }
 .bf-bag__head > p { color: #405763; font-size: .72rem; font-weight: 800; }
 .bf-bag__items { padding: 8px 0; }
+.bf-bag.is-highlighted { outline: 3px solid var(--bf-teal); outline-offset: 5px; scroll-margin-top: 130px; }
+.bf-bag [data-regular-bag-open] { --fg: var(--bf-teal); border-color: var(--bf-teal); }
+#bfSeparateBagNotice { margin: 0; padding: 12px 24px; font-size: .82rem; }
+.bf-page #bag { color: var(--ink); color-scheme: light; }
 .bf-bag__empty { margin: 8px 0; color: #526778; font-size: .84rem; }
 .bf-bag__row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid rgba(16, 28, 55, .12); }
 .bf-bag__name { font-size: .82rem; font-weight: 900; }

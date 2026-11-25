@@ -86,7 +86,7 @@ test('mixed cart includes free initial shipping but paid monthly shipping when a
   assert.deepEqual(p.discounts, [{ coupon: 'doco-first-shipping-free' }]);
 });
 test('qualifying subscription shipments have no shipping charge', () => {
-  const p = buildCheckout([{ sku: 'stack', mode: 'sub', qty: 1, mix: { sleep: 4 } }], prices, urls);
+  const p = buildCheckout([{ sku: 'multi', mode: 'sub', qty: 2 }], prices, urls);
   assert.equal(p.line_items.length, 1);
   assert.equal(p.discounts, undefined);
 });

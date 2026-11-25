@@ -180,6 +180,7 @@
       "Estimated total " + money(estimate.total) + " · Shipping " +
       (estimate.shipping ? money(estimate.shipping) : "FREE") + " · Subtotal " + money(estimate.subtotal) :
       "Estimated total — · Shipping —";
+    document.dispatchEvent(new CustomEvent("doco:bf-cart"));
   }
 
   function changeQuantity(entryId, delta) {
@@ -422,6 +423,16 @@
   }
 
   function init() {
+    var highlightTimer;
+    document.addEventListener("doco:bf-bag-open", function () {
+      var target = document.getElementById("bfBag");
+      target.classList.add("is-highlighted");
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      clearTimeout(highlightTimer);
+      highlightTimer = setTimeout(function () { target.classList.remove("is-highlighted"); }, 2000);
+    });
     document.querySelectorAll(".bf-picker").forEach(function (picker) {
       picker.addEventListener("click", function (event) {
         var button = event.target.closest("button[data-step]");
