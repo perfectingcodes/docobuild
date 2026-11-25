@@ -1,0 +1,16 @@
+import { readFile, writeFile } from 'node:fs/promises';
+const dir = 'generated-artifacts/mix4';
+const report = JSON.parse(await readFile(`${dir}/verification.json`, 'utf8'));
+const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+const image = async name => 'data:image/jpeg;base64,' + (await readFile(`${dir}/${name}`)).toString('base64');
+let html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DOCO — Homepage and Mix &amp; Match 4 preview</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f3;color:#17130d;font:16px/1.5 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:30px 20px}h1,h2{line-height:1.1}header,section{margin-bottom:45px}p{max-width:900px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}figure{margin:0}img{display:block;width:100%;border:1px solid #ccc;border-radius:10px}figcaption{font-weight:700;margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:18px;border:1px solid #ddd;border-radius:10px}.status{background:#f7941d;padding:12px 16px;border-radius:8px;font-weight:700}a{color:#09234e}@media(max-width:700px){.grid{grid-template-columns:1fr}.grid figure:last-child{max-width:390px}}
+</style><main><header><p class="status">PREVIEW ONLY — NOT PUBLISHED · BLACK FRIDAY UNCHANGED</p><h1>Homepage + Mix &amp; Match 4</h1><p>Original lifestyle hero restored. Pick Your Edge sachets stay static. The regular four-box bundle now supports any exact-four mix, including repeats, at the existing price and shipping rules.</p><p><a href="https://${esc(process.env.REPLIT_DEV_DOMAIN)}/">Homepage preview</a> · <a href="https://${esc(process.env.REPLIT_DEV_DOMAIN)}/product?sku=mix-match-4">Mix &amp; Match 4 preview</a></p><p>94 automated tests passed, plus desktop and mobile browser checks for exact-four gating, repeats, persistent bags, separate mixes, subscription selection, checkout payload and rejected invalid quantities.</p></header>`;
+for (const [key, title] of [['hero', 'Original homepage hero'], ['pick-your-edge', 'Pick Your Edge — static sachets'], ['picker', 'Mix & Match 4 — selected mix'], ['bag', 'Bag — mix preserved per pack']]) {
+  html += `<section><h2>${esc(title)}</h2><div class="grid">`;
+  for (const [width, height] of [[1440, 900], [390, 844]]) html += `<figure><figcaption>${width} × ${height}</figcaption><img src="${await image(`${key}-${width}.jpg`)}" alt="${esc(title)} at ${width} pixels wide"></figure>`;
+  html += '</div></section>';
+}
+html += `<section><h2>Actual Stripe TEST MODE session</h2><p><strong>$79.99 total · $0 shipping · existing Price ID retained.</strong> The session was created and inspected; it remains open/unpaid. No live charge was made.</p><p>Both customer and owner fulfillment-email paths passed automated webhook tests with the chosen mix. No claim of real email delivery is made for this unpaid session.</p><pre>${esc(JSON.stringify(report.checkout, null, 2))}</pre></section></main></html>`;
+await writeFile(`${dir}/preview-review.html`, html);
+console.log(`${dir}/preview-review.html`);

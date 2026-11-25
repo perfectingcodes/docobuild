@@ -3,6 +3,12 @@ export const PAGES = ['index', 'shop', 'product', 'thanks', 'creators', 'admin',
 
 /** Returns the clean path for a legacy .html request path, or null when no redirect applies. */
 export function cleanRedirect(url) {
+  const parsed = new URL(url, 'https://local.invalid');
+  if (['/variety-pack', '/mix-match-4', '/product/variety-pack', '/product/mix-match-4'].includes(parsed.pathname) ||
+      (['/product', '/product.html'].includes(parsed.pathname) && ['stack', 'variety-pack'].includes(parsed.searchParams.get('sku')))) {
+    parsed.searchParams.set('sku', 'mix-match-4');
+    return '/product?' + parsed.searchParams.toString();
+  }
   const q = url.indexOf('?');
   const path = q === -1 ? url : url.slice(0, q);
   const query = q === -1 ? '' : url.slice(q);

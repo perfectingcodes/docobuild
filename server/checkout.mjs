@@ -1,9 +1,12 @@
 import { CATALOG, normalizeCart, cartTotals } from './catalog.mjs';
 import { checkoutAttribution } from './bf26.mjs';
+import { mix4Metadata, mix4PackingDetails } from './mix4.mjs';
 
 export function buildCheckout(items, prices, { successUrl, cancelUrl, requestId, promoOptions, attribution }) {
   const cart = normalizeCart(items);
   const totals = cartTotals(cart);
+  const packingMetadata = mix4Metadata(cart);
+  const packingDetails = mix4PackingDetails({ metadata: packingMetadata });
   const line_items = cart.map(item => {
     const price = prices.find(p => p.sku === item.sku && p.mode === item.mode &&
       p.unit_amount === CATALOG[item.sku][item.mode]);
@@ -25,10 +28,10 @@ export function buildCheckout(items, prices, { successUrl, cancelUrl, requestId,
     phone_number_collection: { enabled: true },
     success_url: successUrl, cancel_url: cancelUrl,
     metadata: { doco_checkout: 'true', checkout_request_id: requestId, content_ids: JSON.stringify([...new Set(cart.map(item => item.sku))]),
-      ...checkoutAttribution(attribution),
+      ...checkoutAttribution(attribution), ...packingMetadata,
     },
     ...(totals.monthly ? {
-      subscription_data: { metadata: { doco_subscription: 'true', shipping_country: 'US' } },
+      subscription_data: { metadata: { doco_subscription: 'true', shipping_country: 'US', ...packingMetadata } },
     } : { customer_creation: 'always' }),
     ...(totals.monthlyShipping && !totals.firstShipping ? {
       discounts: [{ coupon: 'doco-first-shipping-free' }],
@@ -39,9 +42,9 @@ export function buildCheckout(items, prices, { successUrl, cancelUrl, requestId,
     }),
     // No unapproved tax assumptions or tax-rate changes. Stripe totals are final.
     custom_text: {
-      submit: { message: totals.monthly
+      submit: { message: ((packingDetails ? packingDetails + '\n' : '') + (totals.monthly
         ? `Subscriptions renew monthly until canceled. Monthly products: $${(totals.monthly / 100).toFixed(2)}; monthly shipping: $${(totals.monthlyShipping / 100).toFixed(2)}. Manage or cancel through our subscription management link.`
-        : 'Ships within the United States. Contact DOCO for shipping and returns questions.' },
+        : 'Ships within the United States. Contact DOCO for shipping and returns questions.')).slice(0, 1200) },
     },
   };
 }

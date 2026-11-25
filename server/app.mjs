@@ -8,6 +8,7 @@ import { stripe, pool, account, getStripeSync } from './stripe.mjs';
 import { listCheckoutPrices } from './storage.mjs';
 import { normalizeCart } from './catalog.mjs';
 import { buildCheckout } from './checkout.mjs';
+import { ensureMix4Label } from './mix4.mjs';
 import { catalogReadiness, portalReady } from './readiness.mjs';
 import { registerAdmin } from './admin.mjs';
 import { checkoutOrigin } from './checkout-origin.mjs';
@@ -121,6 +122,7 @@ app.post('/api/create-checkout-session', async (req, res, next) => {
       requestId, promoOptions, attribution,
     };
     const params = isOffer ? buildOfferCheckout(offers, checkoutOptions) : buildCheckout(cart, prices, checkoutOptions);
+    if (!isOffer) await ensureMix4Label(stripe, cart, prices);
     const session = await stripe.checkout.sessions.create(params, { idempotencyKey: `doco-${requestId}` });
     await pool.query('UPDATE public.checkout_requests SET session_id=$1 WHERE id=$2', [session.id, requestId]);
     res.json({ url: session.url, total: session.amount_total / 100 });

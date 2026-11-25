@@ -71,6 +71,9 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
       if (['owner_order', 'order_confirmation'].includes(kind) && vars.bf26 && !mail.text.includes(vars.bf26)) {
         mail = renderEmail({ ...tpl, body: tpl.body + '\n\n' + vars.bf26 }, vars);
       }
+      if (['owner_order', 'order_confirmation'].includes(kind) && vars.mix4 && !mail.text.includes(vars.mix4)) {
+        mail = renderEmail({ ...tpl, body: tpl.body + '\n\n' + vars.mix4 }, vars);
+      }
       const providerId = await sendEmail({ from, to, subject: mail.subject, html: mail.html, text: mail.text,
         replyTo: kind === 'welcome' ? 'joyce@docostrips.com' : settings.email.replyTo || undefined,
         ...(kind === 'owner_order' && ref ? { idempotencyKey: `doco-owner-order-${ref}` } : {}),
@@ -101,8 +104,8 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
         await stripe.checkout.sessions.update(session.id, { metadata: { free_box: bf26Choice(session) } });
       }
       const order = sessionToOrder(session);
-      await notify('order_confirmation', { ...orderVars(order), bf26: packingLine }, { to: order.email, ref: session.id });
-      await notify('owner_order', { ...ownerOrderVars(session, order), bf26: packingLine }, { to: 'joyce@docostrips.com', ref: session.id });
+      await notify('order_confirmation', { ...orderVars(order), bf26: packingLine, mix4: order.packing }, { to: order.email, ref: session.id });
+      await notify('owner_order', { ...ownerOrderVars(session, order), bf26: packingLine, mix4: order.packing }, { to: 'joyce@docostrips.com', ref: session.id });
     } catch (error) { console.error('order email hook failed:', error.message); }
   }
 

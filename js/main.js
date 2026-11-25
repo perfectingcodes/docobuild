@@ -8,6 +8,10 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var money = function (n) { return '$' + n.toFixed(2); };
+  var MIX4 = await import('/js/mix4.mjs');
+  var selectedMix = null;
+  function productUrl(sku) { return '/product?sku=' + (sku === 'stack' ? 'mix-match-4' : sku); }
+  function validMix(mix) { try { return MIX4.normalizeMix(mix); } catch (_) { return null; } }
   // The footer must work even while checkout readiness is still loading.
   bindNewsletter();
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -122,10 +126,10 @@
       desc: 'Calm + Stress to stay composed, Sleep to recover fully. Wind down and come back stronger.',
       pills: ['Calm + Stress', 'Sleep', 'Save $14.99'], benefits: ['Two formulas for your pause and evening routines', 'Two formulas, one simple routine', 'Save $14.99 vs. buying separately'],
       inside: 'One box of Calm + Stress (lemon) and one box of Sleep (cranberry).', gallery: ['assets/box-calm-sleep-sky.jpg', 'assets/box-calm-lemons.jpg', 'assets/box-sleep-sky-2.jpg'] },
-     stack: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], name: 'The Variety Pack', eyebrow: 'Best value', tag: 'All four formulas. Every part of your day.', strips: 120, price: 79.99, sub: 71.99, color: '#17130d', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
-       desc: 'Four full-size boxes: one each of Multivitamin, Sports Energy, Calm + Stress and Sleep. 120 strips total.',
-       pills: ['4 formulas', 'Save 33%', '4 boxes · 120 strips'], benefits: ['Four full-size boxes, one of each formula', 'Save 33% vs. buying separately', '4 boxes · 120 strips'],
-      inside: 'One box each of Multivitamin, Sports Energy, Calm + Stress and Sleep.', gallery: ['assets/box-grass-four.jpg', 'assets/box-calm-sleep-sky.jpg', 'assets/box-sport-berries.jpg'] },
+     stack: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], name: 'Mix & Match 4', eyebrow: 'Best value', tag: 'Four boxes. Your mix.', strips: 120, price: 79.99, sub: 71.99, color: '#17130d', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
+       desc: 'Choose exactly 4 full-size boxes in any combination of Sleep, Sports Energy, Calm + Stress and Multivitamin. Repeats welcome. 120 strips total.',
+       pills: ['Choose 4 boxes', 'Save 33%', '4 boxes · 120 strips'], benefits: ['Four full-size boxes in your chosen mix', 'Save 33% vs. buying separately', '4 boxes · 120 strips'],
+      inside: 'Choose 4 boxes from Sleep, Sports Energy, Calm + Stress and Multivitamin. Choose any combination, including repeats.', gallery: ['assets/box-grass-four.jpg', 'assets/box-calm-sleep-sky.jpg', 'assets/box-sport-berries.jpg'] },
     sample: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], name: 'Sample Pack', eyebrow: 'Try DOCO', tag: 'Start small. Find your favorites.', strips: 4, price: 11.99, color: '#ef8120', img: 'assets/pouch-stack.webp', pouch: 'assets/pouch-stack.webp',
       desc: 'Try DOCO with a 4-strip Sample Pack for $11.99. A simple way to explore the collection before choosing a full-size pack.',
       pills: ['4 strips', 'Sample size', 'One-time purchase'], benefits: ['Try DOCO before choosing a full-size pack', '4 strips per pack', 'One-time purchase — no subscription'],
@@ -183,9 +187,10 @@
   initModes(document);
 
   /* ---------- cart ---------- */
-  var cart = []; if (COMMERCE_ENABLED) { try {
+  var cart = [], mixNeedsSelection = false; if (COMMERCE_ENABLED) { try {
     var stored = JSON.parse(localStorage.getItem('doco_cart') || '[]');
     if (Array.isArray(stored)) cart = stored.filter(function (l) {
+      if (l && l.sku === 'stack' && !validMix(l.mix)) { mixNeedsSelection = true; return false; }
       return l && ORDER.indexOf(l.sku) >= 0 && ['once', 'sub'].indexOf(l.mode) >= 0 && (l.mode !== 'sub' || P[l.sku].sub != null) && Number.isInteger(l.qty) && l.qty > 0 && l.qty <= 20;
     }).slice(0, 20);
   } catch (e) {} }
@@ -209,23 +214,35 @@
       : 'US only. Shipping: ' + (freeShipping ? 'free' : '$5.99') + '. Final total shown in Stripe checkout.';
     checkoutBtn.disabled = c === 0;
     if (!cart.length) { bagItems.innerHTML = '<div class="bag__empty"><img src="assets/mark-orange.png" alt=""><h4>Your bag is empty</h4><p>Pick a formula and start doing more.</p><a class="btn btn--solid btn--sm" href="/shop">Shop the formulas →</a></div>'; return; }
-    bagItems.innerHTML = cart.map(function (l, i) { var p = P[l.sku]; return '<div class="line" style="--c:' + p.color + '"><div class="line__img"><img src="' + p.img + '" alt=""></div><div class="line__body"><div class="line__top"><b>' + p.name + '</b><span class="line__price">' + money(linePrice(l) * l.qty) + '</span></div><p class="line__meta">' + (l.mode === 'sub' ? 'Subscribe & save · ' + money(p.sub) + '/mo' : 'One-time · ' + money(p.price)) + '</p><div class="line__ctl"><div class="qty"><button type="button" aria-label="Decrease" data-line-qty="-1" data-i="' + i + '">−</button><span>' + l.qty + '</span><button type="button" aria-label="Increase" data-line-qty="1" data-i="' + i + '">+</button></div><button type="button" class="line__rm" data-rm="' + i + '">Remove</button></div></div></div>'; }).join('');
+    bagItems.innerHTML = cart.map(function (l, i) { var p = P[l.sku]; return '<div class="line" style="--c:' + p.color + '"><div class="line__img"><img src="' + p.img + '" alt=""></div><div class="line__body"><div class="line__top"><b>' + p.name + '</b><span class="line__price">' + money(linePrice(l) * l.qty) + '</span></div><p class="line__meta">' + (l.mode === 'sub' ? 'Subscribe & save · ' + money(p.sub) + '/mo' : 'One-time · ' + money(p.price)) + '</p>' + (l.sku === 'stack' ? '<p class="line__mix">Per pack: ' + esc(MIX4.mixSummary(l.mix)) + '</p>' : '') + '<div class="line__ctl"><div class="qty"><button type="button" aria-label="Decrease" data-line-qty="-1" data-i="' + i + '">−</button><span>' + l.qty + '</span><button type="button" aria-label="Increase" data-line-qty="1" data-i="' + i + '">+</button></div><button type="button" class="line__rm" data-rm="' + i + '">Remove</button></div></div></div>'; }).join('');
   }
-  function addToCart(sku, mode, qty, quiet) {
+  function addToCart(sku, mode, qty, quiet, mix) {
     if (!COMMERCE_ENABLED) return;
+    if (sku === 'stack') {
+      mix = validMix(mix || selectedMix);
+      if (!mix) { location.href = productUrl('stack') + '&mode=' + (mode === 'sub' ? 'sub' : 'once'); return false; }
+    }
     if (ORDER.indexOf(sku) < 0 || (mode === 'sub' && P[sku].sub == null)) return; mode = mode === 'sub' ? 'sub' : 'once'; qty = Math.min(20, Math.max(1, qty || 1));
-    var i = -1; cart.forEach(function (l, k) { if (l.sku === sku && l.mode === mode) i = k; });
-    if (i > -1) cart[i].qty = Math.min(20, cart[i].qty + qty); else cart.push({ sku: sku, mode: mode, qty: qty });
+    if (cart.length >= 20 && !cart.some(function (line) { return line.sku === sku && line.mode === mode && (sku !== 'stack' || MIX4.mixKey(line.mix) === MIX4.mixKey(mix)); })) {
+      toast('<div><b>Your bag is full</b><span>Check out or remove an item before adding another mix.</span></div>'); return false;
+    }
+    var i = -1; cart.forEach(function (l, k) { if (l.sku === sku && l.mode === mode && (sku !== 'stack' || MIX4.mixKey(l.mix) === MIX4.mixKey(mix))) i = k; });
+    if (i > -1) cart[i].qty = Math.min(20, cart[i].qty + qty); else cart.push({ sku: sku, mode: mode, qty: qty, ...(mix ? { mix: mix } : {}) });
     track('add_to_cart', { sku: sku, mode: mode, qty: qty });
     if (window.docoMeta) window.docoMeta('AddToCart', { content_ids: [sku], content_type: 'product', value: (mode === 'sub' ? P[sku].sub : P[sku].price) * qty, currency: 'USD' });
     save(); renderCart();
     if (!quiet) toast('<img src="' + P[sku].img + '" alt=""><div><b>Added to your bag</b><span>' + P[sku].name + (qty > 1 ? ' × ' + qty : '') + (mode === 'sub' ? ' · subscription' : '') + '</span></div><button type="button" data-bag-open>View bag</button>');
     if (headCount) { headCount.classList.remove('pop'); void headCount.offsetWidth; headCount.classList.add('pop'); }
+    return true;
   }
   function openBag() { if (!COMMERCE_ENABLED) return; bag.classList.add('open'); bag.setAttribute('aria-hidden', 'false'); bagScrim.hidden = false; requestAnimationFrame(function () { bagScrim.classList.add('show'); }); lock(true); $('.bag__close', bag).focus(); }
   function closeBag() { if (!bag.classList.contains('open')) return; bag.classList.remove('open'); bag.setAttribute('aria-hidden', 'true'); bagScrim.classList.remove('show'); lock(false); setTimeout(function () { bagScrim.hidden = true; }, 400); }
   bagScrim.addEventListener('click', closeBag);
   renderCart();
+  if (mixNeedsSelection) {
+    save();
+    toast('<div><b>Your four-box pack needs a mix</b><span>Please choose your four boxes again.</span></div><a href="' + productUrl('stack') + '">Choose boxes</a>');
+  }
 
   /* ---------- checkout (demo) ---------- */
   function openModal(m) { m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); lock(true); var f = $('input, button', m); if (f) setTimeout(function () { f.focus(); }, 50); }
@@ -233,7 +250,7 @@
   /* Stripe Checkout handoff: POST the cart to the Replit endpoint, redirect to the session URL */
   function stripeCheckout() {
     track('checkout_start', { items: cart.map(function (l) { return { sku: l.sku, mode: l.mode, qty: l.qty }; }) });
-    var items = cart.map(function (l) { return { sku: l.sku, mode: l.mode, qty: l.qty }; });
+    var items = cart.map(function (l) { return { sku: l.sku, mode: l.mode, qty: l.qty, ...(l.mix ? { mix: l.mix } : {}) }; });
     var checkoutBody = { items: items, attribution: attribution };
     var requestKey = 'doco_checkout_request', body = JSON.stringify(checkoutBody), pending;
     try { pending = JSON.parse(sessionStorage.getItem(requestKey) || 'null'); } catch (_) {}
@@ -301,7 +318,7 @@
       '<a class="pcard__media" href="/product?sku=' + sku + '">' + media + '<span class="pcard__tag">' + esc(p.eyebrow) + '</span></a>' +
       '<div class="pcard__body"><div class="pcard__top"><h3><a href="/product?sku=' + sku + '">' + esc(p.name) + '</a></h3><span class="pcard__price">' + money(p.price) + '</span></div>' +
       '<p class="pcard__tagline">' + esc(typeof tagline === 'string' && tagline ? tagline : p.tag) + '</p>' + panelLinks +
-      '<div class="pcard__foot"><span class="pcard__sub">' + (COMMERCE_ENABLED ? (p.sub == null ? 'One-time purchase' : 'One-time or ' + money(p.sub) + '/month') : 'Checkout unavailable') + '</span><span class="pcard__acts">' + (COMMERCE_ENABLED ? '<button type="button" class="pcard__add" data-add="' + sku + '" data-mode="once">Add to bag</button>' : '') + '<a class="pcard__link" href="/product?sku=' + sku + '">View &rarr;</a></span></div></div></article>';
+      '<div class="pcard__foot"><span class="pcard__sub">' + (COMMERCE_ENABLED ? (p.sub == null ? 'One-time purchase' : 'One-time or ' + money(p.sub) + '/month') : 'Checkout unavailable') + '</span><span class="pcard__acts">' + (COMMERCE_ENABLED ? sku === 'stack' ? '<a class="pcard__add" href="' + productUrl(sku) + '">Choose boxes</a>' : '<button type="button" class="pcard__add" data-add="' + sku + '" data-mode="once">Add to bag</button>' : '') + '<a class="pcard__link" href="/product?sku=' + sku + '">View &rarr;</a></span></div></div></article>';
   }
   $$('[data-product-grid]').forEach(function (g) {
     var list = ORDER.filter(function (s) { return (!g.dataset.kind || P[s].kind === g.dataset.kind) && s !== g.dataset.exclude; });
@@ -369,7 +386,7 @@
     return items.join('');
   }
   function seoProduct(sku, p) {
-    var SITE = 'https://docostrips.com', url = SITE + '/product?sku=' + sku, desc = (p.desc || p.inside || p.tag || '').replace(/\s+/g, ' ').trim();
+    var SITE = 'https://docostrips.com', url = SITE + productUrl(sku), desc = (p.desc || p.inside || p.tag || '').replace(/\s+/g, ' ').trim();
     function meta(sel, v) { var el = $(sel); if (el) el.setAttribute('content', v); }
     meta('meta[name="description"]', desc); meta('#ogTitle', document.title); meta('#ogDesc', desc); meta('#ogUrl', url); meta('#ogImg', SITE + '/' + p.pouch); meta('meta[name="twitter:title"]', document.title); meta('meta[name="twitter:description"]', desc); meta('meta[name="twitter:image"]', SITE + '/' + p.pouch);
     var canon = $('#canon'); if (canon) canon.href = url;
@@ -386,11 +403,11 @@
   }
   var pdp = $('#pdp');
   if (pdp) {
-    var sku = (new URLSearchParams(location.search).get('sku') || 'multi'); if (ORDER.indexOf(sku) < 0) sku = 'multi';
+    var sku = (new URLSearchParams(location.search).get('sku') || 'multi'); if (sku === 'mix-match-4') sku = 'stack'; if (ORDER.indexOf(sku) < 0) sku = 'multi';
     var p = P[sku], isB = p.kind === 'bundle', isSample = sku === 'sample'; document.title = 'DOCO ' + p.name + ' Strips — ' + money(p.price) + ' · ' + p.strips + ' strips'; seoProduct(sku, p);
     if (window.docoMeta) window.docoMeta('ViewContent', { content_ids: [sku], content_type: 'product', value: p.price, currency: 'USD' });
      pdp.style.setProperty('--c', p.color); pdp.dataset.sku = sku; pdp.classList.toggle('pdp--sample', isSample); pdp.classList.toggle('pdp--buy-first', !isSample);
-    var keys = isSample ? [] : isB ? [{ a: p.includes.length, n: 'formulas' }, { a: p.strips, n: 'strips' }, { a: 'Save ' + money(p.includes.length * P.multi.price - p.price), n: 'vs. singles' }] : p.ingredients.slice(0, 3).map(function (r) { return { a: r[1], n: r[0] }; });
+     var keys = isSample ? [] : isB ? [{ a: p.includes.length, n: sku === 'stack' ? 'boxes' : 'formulas' }, { a: p.strips, n: 'strips' }, { a: 'Save ' + money(p.includes.length * P.multi.price - p.price), n: 'vs. singles' }] : p.ingredients.slice(0, 3).map(function (r) { return { a: r[1], n: r[0] }; });
      var first = isB ? P[p.includes[0]] : p, timing = TIMING[isB ? p.includes[0] : sku];
      var useBoxPhoto = !isSample && sku !== 'duo-domore';
      var galleryMarkup = '<div class="pdp__gallery"><div class="pdp__main"><div class="pstage' + (isB ? ' pstage--bundle' : '') + '" id="pdpStage"' + (useBoxPhoto ? ' hidden' : '') + '><div class="pstage__pattern"></div><img class="pstage__pouch" src="' + p.pouch + '" alt="' + esc(p.name) + '">' + (p.strip ? '<img class="pstage__strip" src="' + p.strip + '" alt="">' : '') +
@@ -418,7 +435,7 @@
         '<div class="facts-note"><h3>Read the label with us</h3><p>Every amount above is printed on the box. We list actives in plain numbers so you know exactly what you are choosing — nothing hidden in a blend.</p><ul>' + p.benefits.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div></div></section>';
       html += '<section class="psec psec--tint"><div class="container"><div class="psec__head"><div><p class="eyebrow">The rest of the strip</p><h2 class="display">Other ingredients, explained</h2></div><p>The supporting ingredients that form, sweeten, flavor and stabilize a strip — and why each one is there.</p></div><ul class="oth">' + otherHTML(p) + '</ul></div></section>';
     } else {
-       html += '<section class="psec psec--tint" id="inside"><div class="container"><div class="psec__head"><div><p class="eyebrow">' + (isSample ? 'Sample size' : 'What’s in the box') + '</p><h2 class="display">' + (isSample ? '4 strips to try DOCO' : sku === 'stack' ? '4 formulas, 4 boxes' : p.includes.length + ' formulas, one box') + '</h2></div><p>' + esc(p.inside) + '</p></div>' +
+      html += '<section class="psec psec--tint" id="inside"><div class="container"><div class="psec__head"><div><p class="eyebrow">' + (isSample ? 'Sample size' : 'What’s in the box') + '</p><h2 class="display">' + (isSample ? '4 strips to try DOCO' : sku === 'stack' ? '4 boxes, your mix' : p.includes.length + ' formulas, one box') + '</h2></div><p>' + esc(p.inside) + '</p></div>' +
         '<div class="bundle-inc">' + p.includes.map(function (s) { var q = P[s]; return '<div class="inc" style="--c:' + q.color + '"><img src="' + q.pouch + '" alt="" loading="lazy"><div><b>' + esc(q.name) + '</b><span>' + q.ingredients.slice(0, 3).map(function (r) { return r[0] + ' ' + r[1]; }).join(' · ') + '</span><a href="/product?sku=' + s + '">Full panel →</a></div></div>'; }).join('') + '</div></div></section>';
       html += '<section class="psec"><div class="container"><div class="psec__head"><div><p class="eyebrow">Supplement facts</p><h2 class="display">Every panel, side by side</h2></div><p>Each formula’s full label, exactly as printed on its box.</p></div>' + (isSample ? '<details class="sample-facts"><summary>See full ingredient panels</summary>' : '') + '<div class="facts-grid">' + p.includes.map(function (s) { return '<div style="--c:' + P[s].color + '"><p class="eyebrow" style="margin-bottom:8px">' + esc(P[s].name) + '</p>' + factsHTML(P[s]) + '</div>'; }).join('') + '</div>' + (isSample ? '</details>' : '') + '</div></section>';
     }
@@ -430,7 +447,7 @@
      function chips(p) { var out = [], seen = {}; function add(c) { var k = String(c).toLowerCase().replace(/\s*flavor$/, ''); if (!c || seen[k]) return; seen[k] = 1; out.push(c); } if (p.flavor) add(p === P.sport ? 'Strawberry + Mint' : p.flavor + ' flavor'); add(p.strips + ' strips'); p.pills.forEach(function (x) { if (!/^\d+ strips$/i.test(x) && !(p === P.sport && x === 'Strawberry-mint')) add(x); }); return out; }
     function dealHTML(s, k) { var d = P[s], full = d.includes.length * P.multi.price; return '<a class="deal" href="/product?sku=' + s + '" style="--c:' + d.color + '"><span class="deal__save">Save ' + money(full - d.price) + '</span><div class="deal__media"><img src="' + d.pouch + '" alt="" loading="lazy"></div><div><p class="deal__k">' + esc(k) + '</p><h3>' + esc(d.name) + '</h3><p class="deal__inc">' + d.includes.map(function (x) { return P[x].name; }).join(' + ') + ' · ' + d.strips + ' strips</p><div class="deal__price"><b>' + money(d.price) + '</b><s>' + money(full) + '</s><small>or ' + money(d.sub) + '/mo subscribed</small></div><span class="btn btn--chip">View the deal →</span></div></a>'; }
     var dealList = sku === 'stack' ? [['duo-domore', 'Prefer a pair?'], ['duo-relax', 'Prefer a pair?']] : isB ? [[sku === 'duo-domore' ? 'duo-relax' : 'duo-domore', 'The other pair'], ['stack', 'Go all in']] : [[(sku === 'multi' || sku === 'sport') ? 'duo-domore' : 'duo-relax', 'Pairs with ' + esc(p.name)], ['stack', 'Best value']];
-     if (!isSample) html += '<section class="psec"><div class="container"><div class="psec__head"><div><p class="eyebrow">Combo deals</p><h2 class="display">Pair it &amp; save</h2></div><p>Matched pairs come at a duo price. All four together is the Variety Pack — the best value in the lineup.</p></div><div class="deals">' + dealList.map(function (d) { return dealHTML(d[0], d[1]); }).join('') + '</div></div></section>';
+     if (!isSample) html += '<section class="psec"><div class="container"><div class="psec__head"><div><p class="eyebrow">Combo deals</p><h2 class="display">Pair it &amp; save</h2></div><p>Matched pairs come at a duo price. Choose any four boxes with Mix &amp; Match 4 — the best value in the lineup.</p></div><div class="deals">' + dealList.map(function (d) { return dealHTML(d[0], d[1]); }).join('') + '</div></div></section>';
     /* compare the four */
     var F = ['multi', 'sport', 'calm', 'sleep'], cur = isB ? p.includes : [sku];
     function cell(s, v) { return '<td' + (cur.indexOf(s) > -1 ? ' class="is-cur"' : '') + '>' + v + '</td>'; }
@@ -447,6 +464,7 @@
      if (sku === 'sport') html += '<section class="pdp-creator"><div class="container"><p class="eyebrow">From our creators</p><figure class="pdp-creator__card"><blockquote>Gotten me through my day a thousand percent.</blockquote><figcaption>DOCO creator partner</figcaption></figure><p class="pdp-creator__disclaimer">Creators received DOCO product. Individual experiences vary.</p></div></section>';
      if (sku === 'sleep') html += '<section class="pdp-creator"><div class="container"><p class="eyebrow">From our creators</p><figure class="pdp-creator__card"><blockquote>Woke up without feeling groggy.</blockquote><figcaption>Jessica, DOCO creator partner</figcaption></figure><p class="pdp-creator__disclaimer">Creators received DOCO product. Individual experiences vary.</p></div></section>';
     pdp.innerHTML = html;
+     if (sku === 'stack') pdp.dataset.mode = new URLSearchParams(location.search).get('mode') === 'sub' ? 'sub' : 'once';
     if (!isSample) {
       var supporting = document.createElement('div');
       supporting.className = 'container pdp__supporting';
@@ -492,7 +510,15 @@
          }
        });
      }
-    var buyBox = $('.pdp__buy', pdp); if (!isSample && buyBox && 'IntersectionObserver' in window) { new IntersectionObserver(function (es) { bar.classList.toggle('is-on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(buyBox); }
+     if (sku === 'stack') {
+       var mixStyle = document.createElement('link'); mixStyle.rel = 'stylesheet'; mixStyle.href = '/css/mix4.css'; document.head.appendChild(mixStyle);
+       var picker = document.createElement('div'); $('.pdp__buy', pdp).before(picker);
+       MIX4.mountPicker(picker, function (mix) {
+         selectedMix = mix;
+         $$('[data-add="stack"]').forEach(function (button) { button.disabled = !mix || !COMMERCE_ENABLED; });
+       });
+     }
+     var buyBox = $('.pdp__buy', pdp); if (!isSample && buyBox && 'IntersectionObserver' in window) { new IntersectionObserver(function (es) { bar.classList.toggle('is-on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(buyBox); }
     pdp.addEventListener('click', function (e) { var t = e.target.closest('[data-thumb]'); if (!t) return; var st = t.dataset.thumb === 'stage', m = $('#pdpMain'), bl = $('#pdpBlur'); $('#pdpStage').hidden = !st; m.hidden = st; bl.hidden = st; if (!st) { m.src = t.dataset.thumb; bl.src = t.dataset.thumb; } $$('[data-thumb]', pdp).forEach(function (x) { x.classList.toggle('is-on', x === t); }); });
      var rel = $('[data-related]'); if (rel) { var list = sku === 'stack' ? ['sample'] : ORDER.filter(function (s) { return s !== sku; }); if (p.kind === 'bundle' && sku !== 'stack') list = p.includes.concat(list.filter(function (s) { return p.includes.indexOf(s) < 0; })); rel.innerHTML = list.slice(0, sku === 'stack' ? 1 : 3).map(function (item) { return cardHTML(item, sku === 'stack' ? 'Gift one to a friend' : ''); }).join(''); if (sku === 'stack') { var relatedGrid = rel.closest('.pdp__related'); if (relatedGrid) { var title = $('.lineup__head .display', relatedGrid); if (title) title.innerHTML = 'A little something <span class="accent">extra.</span>'; var allLink = $('.lineup__head .btn', relatedGrid); if (allLink) allLink.hidden = true; } rel.classList.add('pgrid--gift'); } }
   }
@@ -500,7 +526,7 @@
   /* ---------- global clicks ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-add]');
-    if (t) { e.preventDefault(); var card = t.closest('[data-sku]') || (t.closest('.pdp__sticky') && $('#pdp')); addToCart(t.dataset.add, t.dataset.mode || (card && card.dataset.mode) || 'once', +(t.dataset.qty || (card && card.dataset.qty) || 1));
+    if (t) { e.preventDefault(); var card = t.closest('[data-sku]') || (t.closest('.pdp__sticky') && $('#pdp')); if (!addToCart(t.dataset.add, t.dataset.mode || (card && card.dataset.mode) || 'once', +(t.dataset.qty || (card && card.dataset.qty) || 1))) return;
       t.classList.add('is-added'); var orig = t.innerHTML; t.innerHTML = 'Added ✓'; setTimeout(function () { t.innerHTML = orig; t.classList.remove('is-added'); }, 1400); return; }
     if (e.target.closest('[data-bag-open]')) { e.preventDefault(); closeDrawer(); openBag(); return; }
     if (e.target.closest('[data-bag-close]')) { e.preventDefault(); closeBag(); return; }
@@ -553,7 +579,7 @@
       '<div class="result__price"><div class="result__pricebox"><span class="result__k">' + (bundle ? P[sku].strips + ' strips · bundle price' : picks.length * 30 + ' strips') + '</span><b>' + money(price) + '</b>' + (price < full ? '<s>' + money(full) + '</s><i>Save ' + money(full - price) + '</i>' : '') + '</div>' +
       '<div class="mode mode--light" role="radiogroup" aria-label="Purchase option"><button type="button" class="mode__opt is-on" data-mode="once" role="radio">One-time</button><button type="button" class="mode__opt" data-mode="sub" role="radio">Subscribe <b>' + money(P[ctaSku].sub) + '/mo</b></button></div></div>' +
       '<ul class="result__why">' + lead.benefits.slice(0, 3).map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul>' +
-      '<div class="result__cta">' + (COMMERCE_ENABLED ? '<button type="button" class="btn btn--solid btn--lg" data-quiz-checkout>Checkout with ' + (picks.length > 1 ? 'this stack' : 'it') + ' <span class="arr">→</span></button><button type="button" class="btn btn--chip" data-quiz-add>Add to bag</button>' : '<a class="btn btn--solid btn--lg" href="/product?sku=' + ctaSku + '">View ' + (bundle ? P[sku].name : lead.name) + ' →</a>') + '<a class="btn btn--chip" href="/product?sku=' + ctaSku + '">Details</a>' + (picks.length > 1 ? '<a class="btn btn--chip" href="' + tweak + '">Tweak</a>' : '') + '</div>' +
+      '<div class="result__cta">' + (COMMERCE_ENABLED ? sku === 'stack' ? '<button type="button" class="btn btn--solid btn--lg" data-quiz-checkout>Choose your 4 boxes <span class="arr">→</span></button>' : '<button type="button" class="btn btn--solid btn--lg" data-quiz-checkout>Checkout with ' + (picks.length > 1 ? 'this stack' : 'it') + ' <span class="arr">→</span></button><button type="button" class="btn btn--chip" data-quiz-add>Add to bag</button>' : '<a class="btn btn--solid btn--lg" href="/product?sku=' + ctaSku + '">View ' + (bundle ? P[sku].name : lead.name) + ' →</a>') + '<a class="btn btn--chip" href="/product?sku=' + ctaSku + '">Details</a>' + (picks.length > 1 ? '<a class="btn btn--chip" href="' + tweak + '">Tweak</a>' : '') + '</div>' +
       '<button type="button" class="result__retake" data-retake>Retake the quiz</button></div>';
     quizSkus = sku ? [sku] : picks.slice();
     initModes(qStep);
@@ -571,7 +597,7 @@
     }
     if (e.target.closest('[data-retake]')) { qi = 0; answers = []; renderQ('in'); }
     var qc = e.target.closest('[data-quiz-checkout],[data-quiz-add]');
-    if (qc) { var res = $('.result', qStep), mode = (res && res.dataset.mode) || 'once'; quizSkus.forEach(function (k) { addToCart(k, mode, 1, true); }); closeModal(quiz); openBag(); if (qc.hasAttribute('data-quiz-checkout')) setTimeout(function () { checkoutBtn.click(); }, 400); else toast('<div><b>Added to your bag</b><span>' + quizSkus.map(function (k) { return P[k].name; }).join(' + ') + '</span></div>'); }
+    if (qc) { var res = $('.result', qStep), mode = (res && res.dataset.mode) || 'once'; if (quizSkus.indexOf('stack') >= 0) { location.href = productUrl('stack') + '&mode=' + mode; return; } quizSkus.forEach(function (k) { addToCart(k, mode, 1, true); }); closeModal(quiz); openBag(); if (qc.hasAttribute('data-quiz-checkout')) setTimeout(function () { checkoutBtn.click(); }, 400); else toast('<div><b>Added to your bag</b><span>' + quizSkus.map(function (k) { return P[k].name; }).join(' + ') + '</span></div>'); }
   });
   qNext.addEventListener('click', advance);
   qBack.addEventListener('click', function () { if (qCount.textContent === 'Your match') qi = QUESTIONS.length - 1; else if (qi > 0) qi--; renderQ('back'); });
@@ -658,7 +684,7 @@
       el.price.textContent = n ? money(price) : '$0';
       el.was.hidden = !(price < full); el.was.textContent = money(full);
       el.save.hidden = !(price < full); el.save.textContent = 'Save ' + money(full - price);
-      el.note.textContent = n === 0 ? 'tap a formula above' : sku === 'stack' ? 'the best value in the lineup' : bundle ? 'duo price unlocked' : n === 1 ? 'pair it to unlock a duo price' : n === 3 ? 'add the fourth for the Variety Pack price' : 'pair Multivitamin + Sports Energy or Calm + Sleep for a duo price';
+      el.note.textContent = n === 0 ? 'tap a formula above' : sku === 'stack' ? 'the best value in the lineup' : bundle ? 'duo price unlocked' : n === 1 ? 'pair it to unlock a duo price' : n === 3 ? 'add the fourth for the Mix & Match 4 price' : 'pair Multivitamin + Sports Energy or Calm + Sleep for a duo price';
       el.cta.href = sku ? '/product?sku=' + sku : '/shop';
       if (calc.ran) track('builder_pick', { picks: on, sku: sku }); calc.ran = true;
       el.cta.innerHTML = (sku ? 'View ' + esc(P[sku].name) : n ? 'Shop these formulas' : 'Browse all formulas') + ' <span class="arr">&rarr;</span>';
@@ -670,6 +696,17 @@
   })();
 
   /* ---------- FAQ: show four, expand the rest ---------- */
+  if (!document.body.classList.contains('bf-page')) {
+    function upgradeMixLinks(root) {
+      $$('a[href*="product?sku=stack"]', root).forEach(function (link) {
+        link.href = link.href.replace('product?sku=stack', 'product?sku=mix-match-4');
+      });
+    }
+    upgradeMixLinks(document);
+    new MutationObserver(function (records) {
+      if (records.some(function (record) { return record.addedNodes.length; })) upgradeMixLinks(document);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
   $$('[data-faq-more]').forEach(function (b) { b.addEventListener('click', function () { var wrap = b.closest('.faq__list'); wrap.classList.add('is-open'); b.remove(); }); });
 
   /* ---------- welcome offer popup: first visit to the home page ---------- */

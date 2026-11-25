@@ -9,9 +9,9 @@ Homepage replacement media must ship from the normal static assets, not depend o
 
 **How to apply:** Keep homepage presentation and optimized derivatives isolated from shared storefront code and campaign source assets.
 
-Keep videos off the homepage and retain the original 3D sachet images and interactive behavior rather than replacing them with flat cutouts.
+Keep videos off the homepage, use the original lifestyle hero, and retain the original dimensional sachet images rather than replacing them with flat cutouts. In “Pick your edge,” sachet pictures stay static on hover and focus; the separate interactive sachet showcase keeps its original behavior.
 
-**Why:** The user rejected the homepage videos as too blurry and said the new flat sachet images “lose the 3D look.” They requested the original tongue and story images restored, with full-resolution Black Friday retail-box images for the homepage hero instead.
+**Why:** The user rejected the homepage videos as too blurry and said the new flat sachet images “lose the 3D look.” They subsequently requested the original lifestyle hero back instead of the four-box hero and explicitly removed image swapping in “Pick your edge.”
 
 **How to apply:** Preserve those restorations during future homepage edits unless the user asks otherwise. Do not reintroduce the removed video treatments or flat sachets from the earlier media experiment.
 

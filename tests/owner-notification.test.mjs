@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createStudio } from '../server/studio.mjs';
 import { DEFAULT_SETTINGS } from '../server/studio-lib.mjs';
 import { buildOfferCheckout } from '../server/bf26-checkout.mjs';
+import { mix4Metadata } from '../server/mix4.mjs';
 
 function fixture({ customerFails = false, ownerFails = false, connected = true, overrides = {} } = {}) {
   const sent = [], logs = [];
@@ -45,6 +46,21 @@ function fixture({ customerFails = false, ownerFails = false, connected = true, 
   return { studio, session, sent, logs, allowOwnerSend: () => { ownerFails = false; }, retrievals: () => retrievals,
     event: (type = 'checkout.session.completed') => ({ type, data: { object: structuredClone(session) } }) };
 }
+
+test('Mix & Match 4 fulfillment mix is included in both webhook-triggered emails', async () => {
+  const f = fixture({ overrides: { metadata: { doco_checkout: 'true', ...mix4Metadata([
+    { sku: 'stack', mode: 'once', qty: 2, mix: { sleep: 2, sport: 2 } },
+  ]) }, amount_total: 15998, line_items: { data: [{ description: 'Mix & Match 4', quantity: 2, amount_total: 15998 }] } } });
+  await f.studio.onStripeEvent(f.event());
+  assert.equal(f.sent.length, 2);
+  for (const mail of f.sent) {
+    assert.match(mail.text, /2x Sleep, 2x Sports Energy/);
+    assert.match(mail.text, /8 boxes total/);
+    assert.ok(mail.html.includes('2x Sleep, 2x Sports Energy'));
+  }
+  await f.studio.onStripeEvent(f.event());
+  assert.equal(f.sent.length, 2);
+});
 
 test('paid checkout sends separate customer and owner emails, with real order details, once', async () => {
   const f = fixture();

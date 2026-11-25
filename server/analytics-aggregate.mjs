@@ -51,6 +51,7 @@ export function liveCarts(snapshots, catalog) {
   }
   return { sessions, value, bySku };
 }
+import { mix4PackingDetails } from './mix4.mjs';
 export function sessionToOrder(s) {
   const items = (s.line_items?.data || []).map(li => ({ name: li.description || li.price?.nickname || 'Item', qty: li.quantity || 1, amount: li.amount_total || 0 }));
   const sub = s.mode === 'subscription';
@@ -59,7 +60,7 @@ export function sessionToOrder(s) {
     email: s.customer_details?.email || '', name: s.customer_details?.name || s.shipping_details?.name || '',
     phone: s.customer_details?.phone || '',
     total: s.amount_total || 0, currency: s.currency || 'usd', mode: sub ? 'subscription' : 'one-time',
-    status: s.payment_status, items,
+    status: s.payment_status, items, packing: mix4PackingDetails(s),
     shipping: s.shipping_details?.address ? { city: s.shipping_details.address.city || '', state: s.shipping_details.address.state || '', postal: s.shipping_details.address.postal_code || '', line1: s.shipping_details.address.line1 || '' } : null,
     subscription: s.subscription || null,
   };

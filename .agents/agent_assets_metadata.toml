@@ -742,3 +742,45 @@ mtime_ms = 1795580687218
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/349041d5-16cf-4217-9adb-2aa0bcebfaf2/d4dbecd4-14c6-4edd-b264-9343ba9b9801"
 storage_version_token = "1795580940187615"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "Oa5udqxDy2ykTRYNQIDCh"
+uri = "file://generated-artifacts/mix4/preview-review.html"
+type = "html"
+title = "Homepage + Mix & Match 4 — screenshots and Stripe evidence"
+description = "Desktop and mobile views of the restored hero, static sachets, four-box picker and bag, plus actual sandbox session metadata and totals."
+logical_id = "45dc1bdf-04d7-47c0-a9b0-f3ca0ee2f78e"
+content_hash = "sha256:f197641ee7c888b9a24ac06954a71dce8711ce122443637cb897a6292d04dab8"
+size = 1073405
+mtime_ms = 1795583277941
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/45dc1bdf-04d7-47c0-a9b0-f3ca0ee2f78e/f80f9ccb-0bc1-407a-acef-d524b52edaf7"
+storage_version_token = "1795583384638288"
+content_type = "text/html"
+
+[[outputs]]
+id = "39CbXR33HIzxpza4a0ZMb"
+uri = "file://generated-artifacts/mix4/picker-390.jpg"
+type = "image"
+title = "Mix & Match 4 — mobile picker"
+description = "390×844 preview with 2 Sleep + 2 Sports Energy selected."
+logical_id = "6574038c-b61d-4a5c-aafb-53c66c9524e7"
+content_hash = "sha256:40a46198719d98a3b1820e1c9a2c65bc6f1ead5d56a4481d5b4210e63266307b"
+size = 56675
+mtime_ms = 1795583251045
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/6574038c-b61d-4a5c-aafb-53c66c9524e7/c2d639c5-2b7e-4b50-a2a1-b6dcca8e67ae"
+storage_version_token = "1795583385200516"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "mx6NEXPcgz_dJwjFqEBoC"
+uri = "file://generated-artifacts/mix4/hero-1440.jpg"
+type = "image"
+title = "Original homepage hero restored"
+description = "1440×900 preview using hero-lifestyle.jpg."
+logical_id = "5cc86cc1-2195-42ba-9432-6d3c2e3e061d"
+content_hash = "sha256:4a9f040271ca3837ec51d4ff8e4a8953a36fcd5fa64ac8ba753c9f9318ec6da4"
+size = 158092
+mtime_ms = 1795583239465
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/5cc86cc1-2195-42ba-9432-6d3c2e3e061d/0623e231-3626-458f-869f-02456a52102e"
+storage_version_token = "1795583385782661"
+content_type = "image/jpeg"

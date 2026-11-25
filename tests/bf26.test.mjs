@@ -7,7 +7,7 @@ import { BF26_OFFERS, buildOfferCheckout, validateOfferCheckout, normalizeOffers
 import { buildCheckout } from '../server/checkout.mjs';
 import { CATALOG, purchaseModes } from '../server/catalog.mjs';
 
-const pack = (qty = 1, mode = 'once') => [{ sku: 'stack', qty, mode }];
+const pack = (qty = 1, mode = 'once') => [{ sku: 'stack', qty, mode, mix: { multi: 1, sport: 1, calm: 1, sleep: 1 } }];
 const prices = Object.entries(CATALOG).flatMap(([sku, p]) =>
   purchaseModes(p).map(mode => ({ sku, mode, id: `${sku}-${mode}`, unit_amount: p[mode] })));
 const urls = { successUrl: 'https://example.com/thanks', cancelUrl: 'https://example.com/shop', requestId: 'request' };

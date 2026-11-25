@@ -42,7 +42,7 @@ test('one-time checkout collects US address and uses approved Stripe Price IDs',
 });
 test('every product supports its approved purchase modes', () => {
   for (const sku of Object.keys(CATALOG)) for (const mode of purchaseModes(CATALOG[sku])) {
-    const p = buildCheckout([{ sku, mode, qty: 1 }], prices, urls);
+    const p = buildCheckout([{ sku, mode, qty: 1, ...(sku === 'stack' ? { mix: { multi: 1, sport: 1, calm: 1, sleep: 1 } } : {}) }], prices, urls);
     assert.equal(p.line_items[0].price, `${sku}-${mode}`);
     assert.equal(p.mode, mode === 'sub' ? 'subscription' : 'payment');
   }
@@ -86,7 +86,7 @@ test('mixed cart includes free initial shipping but paid monthly shipping when a
   assert.deepEqual(p.discounts, [{ coupon: 'doco-first-shipping-free' }]);
 });
 test('qualifying subscription shipments have no shipping charge', () => {
-  const p = buildCheckout([{ sku: 'stack', mode: 'sub', qty: 1 }], prices, urls);
+  const p = buildCheckout([{ sku: 'stack', mode: 'sub', qty: 1, mix: { sleep: 4 } }], prices, urls);
   assert.equal(p.line_items.length, 1);
   assert.equal(p.discounts, undefined);
 });

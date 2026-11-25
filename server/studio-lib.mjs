@@ -76,7 +76,7 @@ export function orderVars(order) {
   const s = order.shipping;
   return {
     name: (order.name || '').split(' ')[0] || 'there', reference: order.reference,
-    items: (order.items || []).map(i => `${i.qty} × ${i.name} — ${money(i.amount)}`).join('\n'),
+    items: [(order.items || []).map(i => `${i.qty} × ${i.name} — ${money(i.amount)}`).join('\n'), order.packing || ''].filter(Boolean).join('\n\n'),
     total: money(order.total), mode: order.mode,
     ship_to: s ? [order.name, s.line1, s.line2, [s.city, s.state, s.postal].filter(Boolean).join(' ')].filter(Boolean).join('\n') : 'Address on file with Stripe',
   };
