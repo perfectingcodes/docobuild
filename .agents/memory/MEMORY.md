@@ -5,3 +5,4 @@
 - [Review integrity](review-integrity.md) — Do not display star ratings or review counts without real customer reviews; retain creator disclosures.
 - [Dissolving claims](dissolving-claims.md) — Describe about 15 seconds to dissolve, never faster absorption, digestion bypass or speed of results.
 - [Visual readiness boundaries](visual-readiness.md) — Campaign state and shared storefront readiness settle independently; visual comparisons must wait for both.
+- [Homepage media](homepage-media.md) — Keep media static and isolated from Black Friday; compare initial LCP and full-scroll transfer for performance review.

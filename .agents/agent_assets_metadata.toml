@@ -658,3 +658,45 @@ mtime_ms = 1795574332897
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/9decc6e5-7ced-413b-a924-e1c04f457ec4/55752b06-d34b-473d-a069-10c391773a62"
 storage_version_token = "1795574392266884"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "ZINgUaEP4grVojK_QAOGH"
+uri = "file://generated-artifacts/home-media/homepage-review.html"
+type = "html"
+title = "Homepage screenshots — desktop and mobile"
+description = "All five requested areas at 1440×900 and 390×844, with full-section views and the before/after mobile performance comparison."
+logical_id = "502550b0-1a6b-48b9-b06e-94c0c0695920"
+content_hash = "sha256:2954eb83a3c648252468f596f5243c164d02abe90844dc0ad882e5aae2ca6730"
+size = 2184012
+mtime_ms = 1795579067839
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/502550b0-1a6b-48b9-b06e-94c0c0695920/93b63519-6647-4b50-a346-ad1cd7a1a881"
+storage_version_token = "1795579087643235"
+content_type = "text/html"
+
+[[outputs]]
+id = "2fEzeWoFEAKdPZ-xLym86"
+uri = "file://generated-artifacts/home-media/hero-1440.jpg"
+type = "image"
+title = "Homepage hero — desktop"
+description = "1440×900 preview with Jessica’s poster-first video."
+logical_id = "9a21701b-c352-475c-a0b5-d145aad64efa"
+content_hash = "sha256:046fde650918558c9aecdb977db7692a45b9f2bfa2f935c99429d4d5115b6a0b"
+size = 122248
+mtime_ms = 1795579032707
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/9a21701b-c352-475c-a0b5-d145aad64efa/0f48b70f-dc92-4e14-92dc-4fbdb01704b6"
+storage_version_token = "1795579088284808"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "YvcOOMIEALpmsfEvDyXl_"
+uri = "file://generated-artifacts/home-media/hero-390.jpg"
+type = "image"
+title = "Homepage hero — mobile"
+description = "390×844 preview with the creator-partner label."
+logical_id = "afef6757-deee-43c2-9c95-d9d3061f329a"
+content_hash = "sha256:c8a3da32529cd26a374dfafe67a4a9f129704a179697d52ae7451917493bfe4d"
+size = 59396
+mtime_ms = 1795579044919
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/afef6757-deee-43c2-9c95-d9d3061f329a/d5389824-c97e-45da-9a59-1f03daeeda50"
+storage_version_token = "1795579088774371"
+content_type = "image/jpeg"
