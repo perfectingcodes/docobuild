@@ -700,3 +700,45 @@ mtime_ms = 1795579044919
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/afef6757-deee-43c2-9c95-d9d3061f329a/d5389824-c97e-45da-9a59-1f03daeeda50"
 storage_version_token = "1795579088774371"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "I4MCzeRyOR3SerUHMEUD-"
+uri = "file://generated-artifacts/home-boxes/homepage-review.html"
+type = "html"
+title = "Revised homepage — all desktop and mobile screenshots"
+description = "Hero, six-photo strip, original 3D sachets and restored tongue section at 1440×900 and 390×844, plus before/after performance results."
+logical_id = "c490518b-c3db-4cae-aee0-3433f7e311ec"
+content_hash = "sha256:f63129385c5414a1d57971d1708a1099e9b5f49ab8272dea9b0c9cbd7f0dd6a2"
+size = 1413405
+mtime_ms = 1795580884147
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/c490518b-c3db-4cae-aee0-3433f7e311ec/8b3fac5f-39d5-4539-9803-30466eb4e3da"
+storage_version_token = "1795580938965325"
+content_type = "text/html"
+
+[[outputs]]
+id = "zwHGmji9ZDAlyB0KIcNXY"
+uri = "file://generated-artifacts/home-boxes/hero-1440.jpg"
+type = "image"
+title = "Four-box hero — desktop"
+description = "1440×900 preview using the original full-resolution retail-box WebPs."
+logical_id = "53e9dbf7-a572-4fbc-b1cf-8c7a63bb6e9e"
+content_hash = "sha256:8d29e0838c57754cf1fa77bbccfebb54f124b81fc3b1815ca5f23a516bd13ec3"
+size = 129366
+mtime_ms = 1795580675954
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/53e9dbf7-a572-4fbc-b1cf-8c7a63bb6e9e/1a519db5-f2ce-42b3-9119-d28669107de4"
+storage_version_token = "1795580939628362"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "nGYBp40gXJ80W76mYFCyE"
+uri = "file://generated-artifacts/home-boxes/hero-390.jpg"
+type = "image"
+title = "Four-box hero — mobile"
+description = "390×844 preview; no videos or creator tags."
+logical_id = "349041d5-16cf-4217-9adb-2aa0bcebfaf2"
+content_hash = "sha256:6b7649ef7057565f90f90536be14e95f5e1ebba5f1e0883dc7e7f6e5bfd35c48"
+size = 64986
+mtime_ms = 1795580687218
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/349041d5-16cf-4217-9adb-2aa0bcebfaf2/d4dbecd4-14c6-4edd-b264-9343ba9b9801"
+storage_version_token = "1795580940187615"
+content_type = "image/jpeg"

@@ -9,6 +9,12 @@ Homepage replacement media must ship from the normal static assets, not depend o
 
 **How to apply:** Keep homepage presentation and optimized derivatives isolated from shared storefront code and campaign source assets.
 
+Keep videos off the homepage and retain the original 3D sachet images and interactive behavior rather than replacing them with flat cutouts.
+
+**Why:** The user rejected the homepage videos as too blurry and said the new flat sachet images “lose the 3D look.” They requested the original tongue and story images restored, with full-resolution Black Friday retail-box images for the homepage hero instead.
+
+**How to apply:** Preserve those restorations during future homepage edits unless the user asks otherwise. Do not reintroduce the removed video treatments or flat sachets from the earlier media experiment.
+
 Compare both initial-load LCP and full-scroll transfer size for homepage media updates.
 
 **Why:** The user requires a before/after mobile speed check. Lazy loading can improve the initial render while still increasing bandwidth substantially once the visitor scrolls; existing photo reuse also means replacing one section does not necessarily remove its old downloads.
