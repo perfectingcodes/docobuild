@@ -12,7 +12,8 @@ import { mix4Page } from '../scripts/build-mix4-pages.mjs';
 const mix = { sleep: 2, sport: 2 };
 const line = (selection = mix, mode = 'once', qty = 1) => ({ sku: 'stack', mode, qty, mix: selection });
 const prices = Object.entries(CATALOG).flatMap(([sku, product]) =>
-  purchaseModes(product).map(mode => ({ sku, mode, id: `${sku}-${mode}`, unit_amount: product[mode] })));
+  purchaseModes(product).map(mode => ({ sku, mode, id: `${sku}-${mode}`, unit_amount: product[mode] })))
+  .concat(['once', 'sub'].map(mode => ({ sku: '_shipping', mode, id: `shipping-${mode}`, unit_amount: 599 })));
 const urls = { successUrl: 'https://example.com/thanks', cancelUrl: 'https://example.com/shop', requestId: 'test-mix4' };
 
 test('Mix & Match 4 accepts repeats and canonicalizes equivalent mixes', () => {
@@ -59,6 +60,14 @@ test('multiple pack mixes survive metadata and customer and owner email variable
   assert.ok(ownerOrderVars(session, order).items.includes(packing));
   assert.equal(mix4PackingDetails({ metadata: { ...metadata, promo: 'bf26' } }), '');
   assert.equal(mix4PackingDetails({ metadata: {} }), '');
+});
+test('subscription metadata excludes one-time packs from mixed checkouts', () => {
+  const params = buildCheckout([line({ calm: 4 }, 'once'), line(mix, 'sub')], prices, urls);
+  assert.equal(params.metadata.mix4_count, '2', 'First order includes both packs');
+  assert.equal(params.subscription_data.metadata.mix4_count, '1', 'Only the monthly pack renews');
+  assert.deepEqual(JSON.parse(params.subscription_data.metadata.mix4_0), { mode: 'sub', qty: 1, mix });
+  const monthlyFormula = buildCheckout([line(mix, 'once'), { sku: 'multi', mode: 'sub', qty: 1 }], prices, urls);
+  assert.equal(monthlyFormula.subscription_data.metadata.mix4_count, undefined);
 });
 test('old regular bundle links redirect to the picker without losing attribution', () => {
   assert.equal(cleanRedirect('/product?sku=stack&utm_source=ad'), '/product?sku=mix-match-4&utm_source=ad');

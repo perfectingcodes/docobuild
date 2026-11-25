@@ -43,7 +43,7 @@ Hosted Stripe Checkout can change its form structure independently of this app, 
 
 **Why:** A previously working browser payment test could not find any fields even though Checkout visibly rendered and accepted sandbox payments. The failure was an obsolete test assumption, not a broken checkout.
 
-**How to apply:** Inspect the current hosted page's frames and accessible fields before diagnosing missing selectors as a payment failure. Do not change storefront payment behavior to accommodate outdated test selectors.
+**How to apply:** Inspect the current hosted page's frames and accessible fields before diagnosing missing selectors as a payment failure. Do not change storefront payment behavior to accommodate outdated test selectors. Embedded hosted forms can also appear mostly blank in headless screenshots despite exposing usable controls. Treat captures as diagnostic only: confirm actual paid status, a created subscription and its invoice through Stripe before reporting a successful subscription checkout.
 
 A successful API attachment of a promotion by its ID does not prove that entering its public code works in hosted Checkout.
 

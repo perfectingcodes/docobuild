@@ -784,3 +784,45 @@ mtime_ms = 1795583239465
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/5cc86cc1-2195-42ba-9432-6d3c2e3e061d/0623e231-3626-458f-869f-02456a52102e"
 storage_version_token = "1795583385782661"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "KEVwLbfmS6Er54NUovfQl"
+uri = "file://generated-artifacts/mix4-subscription/followup-evidence.html"
+type = "html"
+title = "Subscription audit — paid test, metadata and email evidence"
+description = "Actual sandbox session/subscription/invoice metadata, both Resend acceptance records, renewal limitations and published Black Friday byte comparison."
+logical_id = "2f04792e-ad8f-4076-9464-657a63382550"
+content_hash = "sha256:3e639ac9a778844052828cd09fbd76949899df188e905da41c615ec3d0c149eb"
+size = 8302
+mtime_ms = 1795585081273
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/2f04792e-ad8f-4076-9464-657a63382550/b26e87d0-2ba0-4bae-88ec-8f320cbb2687"
+storage_version_token = "1795585081957524"
+content_type = "text/html"
+
+[[outputs]]
+id = "USYvy_bRDwRnCFpmIEaFa"
+uri = "file://generated-artifacts/mix4-subscription/one-time-mobile.jpg"
+type = "image"
+title = "One-time selected — renewal notice hidden"
+description = "390×844 mobile preview."
+logical_id = "cb9b6d37-62ab-414f-958d-559cbd8ee423"
+content_hash = "sha256:b114045513f651442d3decb747ea900b5ff0b7e4e6b64d2aeece81f19476be6c"
+size = 50948
+mtime_ms = 1795584445769
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/cb9b6d37-62ab-414f-958d-559cbd8ee423/da5df2c2-8f1c-41fa-9c8d-2c1503de90e3"
+storage_version_token = "1795585082592700"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "Ugn2c_vhWyEoZJkXGKfmG"
+uri = "file://generated-artifacts/mix4-subscription/subscribe-mobile.jpg"
+type = "image"
+title = "Subscribe & Save selected — renewal notice visible"
+description = "390×844 mobile preview."
+logical_id = "f4a096d3-ca1c-4ac1-ba5f-1303b63355ad"
+content_hash = "sha256:5ba61edd1729e4140672ae62cd8fcf6a7be319f0d94f4f3cbc538aadcb0f0f29"
+size = 53260
+mtime_ms = 1795584445621
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/f4a096d3-ca1c-4ac1-ba5f-1303b63355ad/9b96e425-31cd-4916-8677-40fced99bb3d"
+storage_version_token = "1795585083141122"
+content_type = "image/jpeg"

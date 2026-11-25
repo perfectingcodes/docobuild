@@ -31,7 +31,8 @@ export function buildCheckout(items, prices, { successUrl, cancelUrl, requestId,
       ...checkoutAttribution(attribution), ...packingMetadata,
     },
     ...(totals.monthly ? {
-      subscription_data: { metadata: { doco_subscription: 'true', shipping_country: 'US', ...packingMetadata } },
+      subscription_data: { metadata: { doco_subscription: 'true', shipping_country: 'US',
+        ...mix4Metadata(cart.filter(item => item.mode === 'sub')) } },
     } : { customer_creation: 'always' }),
     ...(totals.monthlyShipping && !totals.firstShipping ? {
       discounts: [{ coupon: 'doco-first-shipping-free' }],

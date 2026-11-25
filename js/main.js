@@ -478,6 +478,8 @@
      function updatePdpPurchase() {
        if (isSample) return;
        var mode = pdp.dataset.mode || 'once', qty = Math.max(1, +(pdp.dataset.qty || 1));
+       var renewalEl = $('.pdp__renewal', pdp);
+       if (renewalEl) renewalEl.hidden = mode !== 'sub';
        var unit = mode === 'sub' ? p.sub : p.price;
        var current = Math.round(unit * 100) * qty;
        var cartInitial = shippingSubtotal(), cartRecurring = cart.reduce(function (sum, line) { return sum + (line.mode === 'sub' && line.sku !== 'sample' ? Math.round(linePrice(line) * 100) * line.qty : 0); }, 0);
