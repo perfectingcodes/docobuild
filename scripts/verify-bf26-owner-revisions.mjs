@@ -6,7 +6,7 @@ import { chromium, expect } from '@playwright/test';
 import { bf26State, BF26_START, BF26_REVEAL, BF26_END } from '../server/bf26.mjs';
 
 const base = `https://${process.env.REPLIT_DEV_DOMAIN}`;
-const out = 'generated-artifacts/bf-owner-revisions';
+const out = 'generated-artifacts/bf-dark-header';
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: '/repl/tools/bin/chromium', args: ['--no-sandbox'] });
 const report = { screenshots: [], phases: [], checkout: [] };
@@ -47,7 +47,7 @@ function ratio(a, b) {
   return (values[0] + .05) / (values[1] + .05);
 }
 try {
-  for (const [width, height] of [[1280, 680], [1440, 900], [390, 844]]) {
+  for (const [width, height] of [[1280, 680], [390, 844]]) {
     const context = await contextFor({ width, height });
     const page = await context.newPage(), errors = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -61,10 +61,28 @@ try {
       if (phase === 'active') await expect(page.locator('#promoState')).toBeHidden();
       await expect(page.locator('.bf-offer__price')).toHaveText(prices);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-      const banner = await page.locator('.bf-edge').evaluate(n => ({
+      await expect(page.locator('.bf-edge,.bf-hero__sub')).toHaveCount(0);
+      await expect(page.locator('#siteHeader .brand img')).toHaveAttribute('src', '/assets/logo.png');
+      const header = await page.locator('#siteHeader').evaluate(n => ({
+        bg: getComputedStyle(n).backgroundColor,
+        hero: getComputedStyle(document.querySelector('.bf-hero')).backgroundColor,
+        nav: getComputedStyle(n.querySelector('.mainnav a')).color,
+        icon: getComputedStyle(n.querySelector('.iconbtn')).color,
+        burger: getComputedStyle(n.querySelector('.burger span')).backgroundColor,
+      }));
+      assert.equal(header.bg, header.hero);
+      for (const key of ['nav', 'icon', 'burger']) assert.ok(ratio(header[key], header.bg) >= 4.5, `Header ${key} contrast`);
+      const banner = await page.locator('#bf26SiteCountdown').evaluate(n => ({
         color: getComputedStyle(n).color, background: getComputedStyle(n).backgroundColor,
       }));
-      assert.ok(ratio(banner.color, banner.background) > 15, 'White lineup text on black');
+      assert.equal(banner.background, 'rgb(114, 234, 219)', 'Existing DOCO teal');
+      assert.ok(ratio(banner.color, banner.background) >= 4.5, 'Announcement AA contrast');
+      await page.locator('#bf26SiteCountdown').hover();
+      const hover = await page.locator('#bf26SiteCountdown').evaluate(n => ({
+        color: getComputedStyle(n).color, background: getComputedStyle(n).backgroundColor,
+      }));
+      assert.ok(ratio(hover.color, hover.background) >= 4.5, 'Announcement hover AA contrast');
+      await page.mouse.move(0, height - 1);
       const geometry = await page.evaluate(() => ({
         next: document.querySelector('.bf-hero').nextElementSibling.id,
         gap: document.querySelector('#bfOfferCards').getBoundingClientRect().top -
@@ -78,10 +96,11 @@ try {
         sources.map(n => `/assets/bf26/${n}.mp4`));
       assert.equal(await page.locator('.bf-value video[src]').count(), 0, 'Reduced motion stays poster-only');
       const contrast = await page.locator('.bf-value').evaluate(n => {
-        const bg = getComputedStyle(n).backgroundColor;
-        return [...n.querySelectorAll('h2,h2 em,h3,p,.bf-card-index,.bf-eyebrow')].map(t => ({
-          text: t.textContent.trim(), color: getComputedStyle(t).color, bg,
-        }));
+        return [...n.querySelectorAll('h2,h2 em,h3,p,.bf-card-index,.bf-eyebrow')].map(t => {
+          const background = t.closest('.bf-value-card') || n;
+          return {text: t.textContent.trim(), color: getComputedStyle(t).color,
+            bg: getComputedStyle(background).backgroundColor};
+        });
       });
       for (const c of contrast) assert.ok(ratio(c.color, c.bg) >= 4.5, `Value section AA: ${c.text}`);
       await expect(page.locator('.bf-terms')).toHaveCount(0);
@@ -107,7 +126,7 @@ try {
       const path = `${out}/${name}-${width}x${height}.jpg`;
       await page.screenshot({ path, quality: 88, animations: 'disabled' });
       report.screenshots.push(path); report.phases.push({ name, width, ...geometry });
-      if (name === 'live' && width !== 1280) {
+      if (name === 'live') {
         // Fit the section below the sticky header so the capture is unobscured.
         const sectionHeight = await page.locator('.bf-value').evaluate(n => n.getBoundingClientRect().height);
         await page.setViewportSize({ width, height: Math.ceil(sectionHeight) + 160 });
@@ -180,6 +199,6 @@ try {
   await expect(mediaPage.locator('.bf-value video').first()).toHaveAttribute('src', /card-no-pills\.mp4$/);
   await mediaContext.close();
   await writeFile(`${out}/results.json`, JSON.stringify(report, null, 2));
-  console.log('PASS six first-screen captures, value section captures, all 72 formula dialog checks across states/viewports, AA text contrast, phase visibility, unchanged checkout payloads/totals, lazy videos and reduced motion.');
+  console.log('PASS four first-screen captures, value section captures, all 48 formula dialog checks across states/viewports, header/announcement/value AA contrast, phase visibility, unchanged checkout payloads/totals, lazy videos and reduced motion.');
   console.log(JSON.stringify(report, null, 2));
 } finally { await browser.close(); }

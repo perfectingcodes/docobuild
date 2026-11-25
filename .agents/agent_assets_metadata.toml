@@ -588,3 +588,73 @@ mtime_ms = 1795562927170
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/c9ac88e9-6a74-4f69-9ad3-a0ea2bbd5259/ec59b3f0-18d4-4930-8384-f5d7c10732b5"
 storage_version_token = "1795562959006133"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "2udSOXYE-tsRI7AdScMdl"
+uri = "file://generated-artifacts/bf-dark-header/reveal-1280x680.jpg"
+type = "image"
+title = "Reveal — 1280x680"
+description = "First-screen screenshot of the unpublished Black Friday preview."
+logical_id = "7324518e-3540-4754-a58f-11c59ec3630a"
+content_hash = "sha256:21bf3c796413e80377050058411d57739839357b4d1814a296cd984834fd35a7"
+size = 100648
+mtime_ms = 1795574328225
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/7324518e-3540-4754-a58f-11c59ec3630a/e0d12d6f-3da1-4599-ac44-5f459c79068a"
+storage_version_token = "1795574390141782"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "mlhLZLs-doJ3pfSlzz5_x"
+uri = "file://generated-artifacts/bf-dark-header/live-1280x680.jpg"
+type = "image"
+title = "Live sale — 1280x680"
+description = "First-screen screenshot of the unpublished Black Friday preview."
+logical_id = "81feed5a-5752-4fc9-b124-4bfcd3484814"
+content_hash = "sha256:5b74f43599d8d90e4b9b452d61378704106a04c5b7ce577e43208ac77f643142"
+size = 102408
+mtime_ms = 1795574332673
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/81feed5a-5752-4fc9-b124-4bfcd3484814/b94f0266-99e1-475c-88d6-cf94bc3dc188"
+storage_version_token = "1795574390686298"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "V5pHVct5M82WkilUkDjD7"
+uri = "file://generated-artifacts/bf-dark-header/reveal-390x844.jpg"
+type = "image"
+title = "Reveal — 390x844"
+description = "First-screen screenshot of the unpublished Black Friday preview."
+logical_id = "323513a3-dcaf-4e49-adcd-37ca00e4ae3d"
+content_hash = "sha256:2289f34b804ddbeebf28c64f15819141f895a8908d7625a481c22f9598e24937"
+size = 70568
+mtime_ms = 1795574338765
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/323513a3-dcaf-4e49-adcd-37ca00e4ae3d/6dfbf50f-d4f2-4a74-a4ce-6813105267a3"
+storage_version_token = "1795574391213392"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "g5wIerEIZC68hBCEIY8ko"
+uri = "file://generated-artifacts/bf-dark-header/live-390x844.jpg"
+type = "image"
+title = "Live sale — 390x844"
+description = "First-screen screenshot of the unpublished Black Friday preview."
+logical_id = "f86c6795-f574-40de-9ef7-123a6b57cb31"
+content_hash = "sha256:0e2e2013fe154d296d971d7b11034e70122b065d080a488e3e7343da12bc3417"
+size = 68925
+mtime_ms = 1795574342805
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/f86c6795-f574-40de-9ef7-123a6b57cb31/d110370b-c37b-4fe0-ac7f-aa988392d1e1"
+storage_version_token = "1795574391797846"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "ATOkCgQn2pSwOjsCvk_2u"
+uri = "file://generated-artifacts/bf-dark-header/no-pills-1280.jpg"
+type = "image"
+title = "No Pills — orange section, dark cards"
+description = "Original value-card videos, light card text and the unchanged creator-partner disclosure."
+logical_id = "9decc6e5-7ced-413b-a924-e1c04f457ec4"
+content_hash = "sha256:60f6109e576712db189ea11a516cdc232dde22780bcf2d488130f47111ea9fe3"
+size = 189009
+mtime_ms = 1795574332897
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/9decc6e5-7ced-413b-a924-e1c04f457ec4/55752b06-d34b-473d-a069-10c391773a62"
+storage_version_token = "1795574392266884"
+content_type = "image/jpeg"

@@ -86,7 +86,6 @@
 .bf-video-frame.is-failed > .bf-video-fallback { opacity: 1; visibility: visible; }
 .bf-video-credit { position: absolute; z-index: 3; right: 10px; bottom: 10px; display: none; max-width: calc(100% - 20px); padding: 6px 9px; color: #fff; background: rgba(11,11,15,.78); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; font-size: .55rem; font-weight: 800; line-height: 1.25; letter-spacing: .055em; text-transform: uppercase; }
 .bf-video-frame.has-poster:not(.is-failed) > .bf-video-credit, .bf-video-frame.is-playing:not(.is-failed) > .bf-video-credit { display: block; }
-.bf-edge { position: absolute; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-between; gap: 12px; padding: 11px var(--hero-gutter); border-top: 1px solid var(--bf-rule); color: var(--bf-muted); font-size: .54rem; font-weight: 900; letter-spacing: .13em; }
 
 .bf-countdown-wrap { padding: 0; color: var(--bf-white); background: transparent; }
 .bf-countdown-wrap > .container { padding: 0; }
@@ -339,8 +338,6 @@
   .bf-state { font-size: .6rem; }
   .bf-buy { width: 100%; min-height: 56px; }
   .bf-hero__stats { margin-top: 20px; }
-  .bf-edge { font-size: .44rem; letter-spacing: .06em; }
-  .bf-edge span:nth-child(2) { text-align: center; }
   .bf-countdown { width: 100%; margin-top: 15px; }
   .bf-section-head--split, .bf-deals__head, .bf-creators__head { display: block; }
   .bf-section-head--split > p, .bf-deals__head > p, .bf-creators__head > p { margin-top: 16px; }
@@ -419,7 +416,6 @@
 .bf-page.bf-live-prototype .bf-countdown { width: min(100%, 390px); min-height: 0; margin: 11px auto 0; padding: 10px 14px; }
 .bf-page.bf-live-prototype .bf-countdown__digits { justify-self: center; }
 .bf-page.bf-live-prototype .bf-countdown strong { font-size: clamp(1.65rem, 3vw, 2.35rem); }
-.bf-page.bf-live-prototype .bf-edge { padding-top: 9px; padding-bottom: 9px; }
 .bf-page.bf-live-prototype .bf-deals { padding-top: 18px; }
 .bf-page.bf-live-prototype .bf-deals__head { margin-bottom: 23px; }
 @media (max-width: 900px) {
@@ -679,11 +675,6 @@
 .bf-page.bf-live-prototype .bf-bag {
   --bf-night: inherit;
 }
-.bf-page.bf-live-prototype .bf-edge {
-  color: #000;
-  background: #fff;
-  border-top-color: #fff;
-}
 
 .bf-page.bf-live-prototype .bf-deals {
   --bf-white: var(--paper);
@@ -833,7 +824,6 @@
   .bf-page.bf-live-prototype .bf-hero__sub { margin-top: 7px; margin-bottom: 6px; }
   .bf-page.bf-live-prototype .bf-state { min-height: 22px; margin-bottom: 4px; }
   .bf-page.bf-live-prototype .bf-countdown { margin-top: 1px; }
-  .bf-page.bf-live-prototype .bf-edge { padding-top: 7px; padding-bottom: 7px; }
   .bf-page.bf-live-prototype .bf-deals { padding-top: 7px; }
   .bf-page.bf-live-prototype .bf-deals__head { margin-bottom: 12px; }
 }
@@ -854,11 +844,6 @@
 
 /* Owner revisions: retain the shared announcement timer while removing the
    redundant hero clock and simplifying the revealed shopping page. */
-.bf-page.bf-live-prototype .bf-edge {
-  color: var(--bf-white);
-  background: var(--bf-night);
-  border-color: var(--bf-night);
-}
 #bfCountdownWrap { display: none !important; }
 .bf-page.bf-live-prototype .bf-state[data-phase="active"] { display: none; }
 .bf-page.bf-live-prototype .bf-value {
@@ -878,9 +863,16 @@
   color: var(--bf-ink);
 }
 .bf-page.bf-live-prototype .bf-value .bf-value-card {
-  color: var(--bf-ink);
-  background: transparent;
-  border-color: var(--bf-ink);
+  --bf-white: var(--bf-paper);
+  --bf-muted: var(--bf-paper);
+  color: var(--bf-paper);
+  background: var(--bf-night);
+  border-color: var(--bf-night);
+}
+.bf-page.bf-live-prototype .bf-value .bf-card-index,
+.bf-page.bf-live-prototype .bf-value .bf-value-card h3,
+.bf-page.bf-live-prototype .bf-value .bf-value-card p {
+  color: var(--bf-paper);
 }
 .bf-page.bf-live-prototype .bf-value__disclosure {
   max-width: 78ch;
@@ -909,3 +901,30 @@
   white-space: nowrap;
 }
 .bf-facts-link:hover { color: var(--bf-paper); }
+
+/* Page-local header and server countdown bar palette. */
+.bf-page.bf-live-prototype .site-header,
+.bf-page.bf-live-prototype .site-header.is-solid {
+  color: var(--bf-white);
+  background: var(--bf-night);
+  border-bottom-color: var(--bf-night);
+}
+.bf-page.bf-live-prototype .site-header .mainnav a { color: var(--bf-white); }
+.bf-page.bf-live-prototype .site-header .iconbtn,
+.bf-page.bf-live-prototype .site-header .iconbtn svg { color: var(--bf-white); }
+.bf-page.bf-live-prototype .site-header .iconbtn svg { stroke: currentColor; }
+.bf-page.bf-live-prototype .site-header .burger span { background: var(--bf-white); }
+.bf-page.bf-live-prototype .site-header .site-header__actions > .btn {
+  color: var(--bf-ink);
+}
+.bf-page.bf-live-prototype #bf26SiteCountdown {
+  color: var(--bf-ink);
+  background: var(--bf-teal);
+  border-bottom-color: var(--bf-ink);
+}
+.bf-page.bf-live-prototype #bf26SiteCountdown:hover,
+.bf-page.bf-live-prototype #bf26SiteCountdown:focus-visible {
+  color: var(--bf-ink);
+  background: var(--bf-teal);
+}
+.bf-page.bf-live-prototype .bf-hero { padding-bottom: 12px; }
