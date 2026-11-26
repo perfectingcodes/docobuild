@@ -51,6 +51,12 @@ A successful API attachment of a promotion by its ID does not prove that enterin
 
 **How to apply:** Test the customer-facing promotion field separately, report its actual result, and never alter an existing promotion's eligibility or duration just to make a test pass.
 
+Checkout test instrumentation must capture a session-creation response before allowing the browser to navigate to hosted Stripe.
+
+**Why:** The preview browser discarded the response body on navigation even with a response listener attached before clicking, so a successful checkout looked like a test failure.
+
+**How to apply:** When a test needs the full creation response, forward the real API request through a browser route, read its response, then fulfill it unchanged. Do not delay or modify the production checkout flow to accommodate the test.
+
 Stripe Checkout dropdown choices are not available when a session is created; fulfill gifts from the completed session's custom fields, then persist the validated choice before sending packing emails.
 
 **Why:** A buyer makes the selection on Stripe's hosted page, after the website has already created its initial session metadata.

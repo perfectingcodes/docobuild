@@ -896,3 +896,17 @@ mtime_ms = 1795720123229
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/846dc00d-ec2c-447a-be17-bb384ce2f57c/0c79c191-6786-4024-9d2e-14fd8a6aad3e"
 storage_version_token = "1795720177428009"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "RvnDkvyEVSaJJM4mHa7kX"
+uri = "file://generated-artifacts/bf-pixel-funnel/mix5-confirmed-390.jpg"
+type = "image"
+title = "Black Friday sandbox order confirmed"
+description = "390px preview: completed Mix & Match 5 test payment; Purchase verified once across two refreshes."
+logical_id = "c86cea50-7cc0-4f54-959b-b6f146971689"
+content_hash = "sha256:712fe8a71c53e95d6e13acb13dcd1ba6bba9bbb6d8a94c0b4838dd329a17ac88"
+size = 46511
+mtime_ms = 1795721436125
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/c86cea50-7cc0-4f54-959b-b6f146971689/9fc5f410-67d1-4475-8242-af527d15928a"
+storage_version_token = "1795721580767430"
+content_type = "image/jpeg"

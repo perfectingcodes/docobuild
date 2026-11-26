@@ -245,6 +245,13 @@
     });
     if (existing) existing.quantity += 1;
     else bag.push({ id: nextEntryId++, offer: offer, quantity: 1, formulas: counts });
+    track("AddToCart", {
+      content_ids: FORMULAS.filter(function (key) { return counts[key] > 0; }).concat(offer === "mix5" ? ["sample"] : []),
+      content_type: "product",
+      content_name: OFFER_INFO[offer].name,
+      value: OFFER_INFO[offer].cents / 100,
+      currency: "USD"
+    });
     invalidateRetryKey();
     picker.querySelectorAll("output").forEach(function (output) { output.textContent = "0"; });
     renderAll();
