@@ -910,3 +910,31 @@ mtime_ms = 1795721436125
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/c86cea50-7cc0-4f54-959b-b6f146971689/9fc5f410-67d1-4475-8242-af527d15928a"
 storage_version_token = "1795721580767430"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "sJExTvWqVV1bAsBknMQ0w"
+uri = "file://generated-artifacts/bf-webkit/preview.jpg"
+type = "image"
+title = "Fixed picker in WebKit iPhone 13 emulation"
+description = "Actual WebKit capture: all four formula rows and touch controls are visible within the offer card."
+logical_id = "b2d6c63d-0258-4f81-91d0-75220c3b4912"
+content_hash = "sha256:601ba276f4870ecaae2dffa8fc4cc67b8c783223df32344aaa7544651808953c"
+size = 136154
+mtime_ms = 1795723007769
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/b2d6c63d-0258-4f81-91d0-75220c3b4912/f384465d-ff6c-4d36-a510-f55db57e0d64"
+storage_version_token = "1795723119534877"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "AooFcerlsPGpcn-V10afv"
+uri = "file://generated-artifacts/bf-webkit/live-before.jpg"
+type = "image"
+title = "Before fix: published iPhone layout"
+description = "Actual WebKit reproduction of the live bug before the CSS fix."
+logical_id = "1f04b763-af76-45ff-a2b3-b57bf0634a6c"
+content_hash = "sha256:8eab9c93254a989172cdb5cc8c4b956e9deffd51368389ee36e5bb612bcab3c0"
+size = 124363
+mtime_ms = 1795722898045
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/1f04b763-af76-45ff-a2b3-b57bf0634a6c/4a371953-f751-41d0-a152-2afb44ff9fdf"
+storage_version_token = "1795723120023282"
+content_type = "image/jpeg"

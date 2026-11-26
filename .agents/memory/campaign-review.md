@@ -38,3 +38,9 @@ The owner approved applying the campaign design to every state where its section
 **Why:** The user approved the staged live-sale prototype, then explicitly authorized applying the entire approved design to reveal, pre-reveal and ended states.
 
 **How to apply:** Keep the pre-reveal price/offer hiding and ended-state removal intact. Presentation is no longer sandbox-preview-only. The owner's latest revision supersedes the homepage header and navy announcement bar: use a near-black header with the white logo, a teal announcement bar, and no lineup banner or hero description. Preserve teal deal controls and the orange value section with near-black cards, original Ethan/Jessica/Amelia clips and their product-received disclosure. Keep Supplement Facts accessible from deal cards. Do not restore removed sections or publish without explicit authorization.
+
+When changing the offer cards from side-by-side to stacked, remove inherited percentage image heights and verify the actual WebKit engine with touch—not just narrow desktop Chromium.
+
+**Why:** iPhone Safari resolved the old image `min-height: 100%` against the whole column-flex card and clipped every picker outside its overflow boundary. Narrow Chromium did not reproduce it.
+
+**How to apply:** Keep stacked media intrinsically sized and non-shrinking. Assert that picker bounds fit inside each card and test five actual taps through to sandbox Stripe on an iPhone profile.

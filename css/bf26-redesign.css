@@ -917,7 +917,15 @@
 @keyframes bf-badge-pop { 50% { transform: scale(1.4); } }
 @media (max-width: 599px) {
   .bf-page.bf-live-prototype .bf-offer { display: flex; flex-direction: column; }
-  .bf-page.bf-live-prototype .bf-offer__image { width: 100%; }
+  /* Reset the older side-by-side layout's percentage height. In WebKit a
+     100% min-height consumes the whole flex card and clips the picker below. */
+  .bf-page.bf-live-prototype .bf-offer__image {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    flex: 0 0 auto;
+    aspect-ratio: 1.28 / 1;
+  }
   .bf-page.bf-live-prototype .bf-formula { gap: 16px; min-height: 80px; }
   .bf-page.bf-live-prototype .bf-formula > span { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
   .bf-page.bf-live-prototype .bf-formula > div { flex-shrink: 0; gap: 6px; }
