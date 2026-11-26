@@ -902,6 +902,32 @@
 }
 .bf-facts-link:hover { color: var(--bf-paper); }
 
+/* Picker feedback and touch targets, scoped to the seasonal page. */
+.bf-page .bf-add-wrap { margin-top: auto; width: 100%; }
+.bf-page .bf-add-wrap:focus-visible { outline: 2px solid var(--bf-teal); outline-offset: 4px; }
+.bf-page .bf-add:disabled { pointer-events: none; }
+.bf-page.bf-live-prototype .bf-add:disabled { color: #d2d2d2; background: #414146; border-color: #68686e; }
+.bf-page.bf-live-prototype .bf-formula button:disabled { color: #bcbcc0; background: #414146; border-color: #68686e; }
+.bf-page.bf-live-prototype .bf-picker > .bf-pick-count { min-height: 0; margin: 0 0 12px; color: var(--bf-teal); }
+.bf-page .bf-pick-help { min-height: 1.5em; margin: 7px 0 0; color: var(--bf-paper); font-size: .75rem; }
+.bf-page .bf-bag__bonus { display: block; margin-top: 7px; color: var(--bf-teal); font-size: .8rem; font-weight: 800; }
+.bf-page .bf-bag__checkout { scroll-margin: 130px 0 90px; }
+.bf-page .bf-add-toast { position: fixed; z-index: 10000; left: 50%; bottom: 86px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 14px 18px; border-radius: 8px; color: var(--bf-ink); background: var(--bf-teal); box-shadow: 0 6px 24px #0006; font-size: .85rem; font-weight: 800; pointer-events: none; }
+.bf-page .bf-badge-pop { animation: bf-badge-pop .4s ease-out; }
+@keyframes bf-badge-pop { 50% { transform: scale(1.4); } }
+@media (max-width: 599px) {
+  .bf-page.bf-live-prototype .bf-offer { display: flex; flex-direction: column; }
+  .bf-page.bf-live-prototype .bf-offer__image { width: 100%; }
+  .bf-page.bf-live-prototype .bf-formula { gap: 16px; min-height: 80px; }
+  .bf-page.bf-live-prototype .bf-formula > span { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .bf-page.bf-live-prototype .bf-formula > div { flex-shrink: 0; gap: 6px; }
+  .bf-page.bf-live-prototype .bf-formula button { width: 44px; height: 44px; min-width: 44px; }
+  .bf-page .bf-facts-link { display: inline-block; padding: 12px 0; font-size: .58rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bf-page .bf-badge-pop { animation: none; }
+}
+
 /* Page-local header and server countdown bar palette. */
 .bf-page.bf-live-prototype .site-header,
 .bf-page.bf-live-prototype .site-header.is-solid {

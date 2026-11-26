@@ -15,6 +15,8 @@
   var checkoutBusy = false;
   var retryKey = null;
   var pageUrl = new URL(window.location.href);
+  var badgeQuantity = 0;
+  var toastTimer;
 
   function track(name, payload) {
     if (typeof window.docoMeta === "function") window.docoMeta(name, payload);
@@ -92,6 +94,8 @@
     var required = Number(picker.dataset.total);
     var counts = readCounts(picker);
     var total = sum(counts);
+    var counter = picker.querySelector(".bf-pick-count");
+    if (counter) counter.textContent = total + " of " + required + " selected";
     picker.querySelectorAll(".bf-formula").forEach(function (row) {
       var key = row.dataset.formula;
       var value = counts[key];
@@ -104,7 +108,13 @@
       var canAdd = phase === "active" && !checkoutBusy && total === required && quantityFor(offer) < 3;
       addButton.disabled = !canAdd;
       addButton.textContent = phase === "reveal" ? "Unlocks Wed 12:00 AM ET" :
-        (quantityFor(offer) >= 3 ? "Maximum 3 per checkout" : "Add offer to bag");
+        (quantityFor(offer) >= 3 ? "Maximum 3 per checkout" :
+          total < required ? "Pick " + (required - total) + " more" :
+            "Add " + required + (required === 1 ? " box" : " boxes") + " to bag – " + money(OFFER_INFO[offer].cents));
+      var wrap = addButton.parentElement;
+      wrap.tabIndex = addButton.disabled && phase === "active" && !checkoutBusy && quantityFor(offer) < 3 ? 0 : -1;
+      wrap.setAttribute("aria-label", addButton.textContent);
+      if (total === required) wrap.querySelector(".bf-pick-help").textContent = "";
     }
   }
 
@@ -142,6 +152,12 @@
         details.innerHTML = '<span class="bf-bag__name"></span><span class="bf-bag__meta"></span>';
         details.querySelector(".bf-bag__name").textContent = OFFER_INFO[offer].name;
         details.querySelector(".bf-bag__meta").textContent = formulaLabel(entry.formulas);
+        if (offer === "mix5") {
+          var bonus = document.createElement("span");
+          bonus.className = "bf-bag__bonus";
+          bonus.textContent = "FREE Sample Pack – $0.00" + (entry.quantity > 1 ? " × " + entry.quantity : "");
+          details.appendChild(bonus);
+        }
 
         var controls = document.createElement("div");
         controls.className = "bf-bag__qty";
@@ -181,6 +197,15 @@
       (estimate.shipping ? money(estimate.shipping) : "FREE") + " · Subtotal " + money(estimate.subtotal) :
       "Estimated total — · Shipping —";
     document.dispatchEvent(new CustomEvent("doco:bf-cart"));
+    if (badgeQuantity !== quantity) {
+      var badge = document.getElementById("cartCount");
+      if (badge) {
+        badge.classList.remove("bf-badge-pop");
+        void badge.offsetWidth;
+        badge.classList.add("bf-badge-pop");
+      }
+      badgeQuantity = quantity;
+    }
   }
 
   function changeQuantity(entryId, delta) {
@@ -226,6 +251,13 @@
     var message = document.getElementById("checkoutMessage");
     message.classList.remove("is-error");
     message.textContent = OFFER_INFO[offer].name + " added to your bag.";
+    var toast = document.getElementById("bfAddToast");
+    var title = { mix5: "Mix & Match 5", buy2get1: "Buy 2 Get 1 Free", single20: "20% Off One Box" };
+    toast.textContent = "Added: " + title[offer] + " – " + money(OFFER_INFO[offer].cents);
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 4000);
+    document.dispatchEvent(new CustomEvent("doco:bf-bag-open", { detail: { checkout: true } }));
   }
 
   function targetEpoch(state) {
@@ -424,16 +456,21 @@
 
   function init() {
     var highlightTimer;
-    document.addEventListener("doco:bf-bag-open", function () {
+    document.addEventListener("doco:bf-bag-open", function (event) {
       var target = document.getElementById("bfBag");
       target.classList.add("is-highlighted");
       target.tabIndex = -1;
       target.focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      var destination = event.detail && event.detail.checkout ? document.querySelector(".bf-bag__checkout") : target;
+      destination.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: event.detail && event.detail.checkout ? "center" : "start" });
       clearTimeout(highlightTimer);
       highlightTimer = setTimeout(function () { target.classList.remove("is-highlighted"); }, 2000);
     });
     document.querySelectorAll(".bf-picker").forEach(function (picker) {
+      var counter = document.createElement("p");
+      counter.className = "bf-pick-count";
+      counter.setAttribute("aria-live", "polite");
+      picker.querySelector("p").after(counter);
       picker.addEventListener("click", function (event) {
         var button = event.target.closest("button[data-step]");
         if (!button || !canSelect()) return;
@@ -448,8 +485,35 @@
       });
     });
     document.querySelectorAll("[data-add-offer]").forEach(function (button) {
+      var wrap = document.createElement("div");
+      wrap.className = "bf-add-wrap";
+      button.before(wrap);
+      wrap.appendChild(button);
+      var help = document.createElement("p");
+      help.className = "bf-pick-help";
+      help.id = "bf-pick-help-" + button.dataset.addOffer;
+      help.setAttribute("aria-live", "polite");
+      button.setAttribute("aria-describedby", help.id);
+      wrap.setAttribute("aria-describedby", help.id);
+      wrap.appendChild(help);
+      function explain() {
+        var info = OFFER_INFO[button.dataset.addOffer];
+        if (button.disabled && phase === "active" && !checkoutBusy && quantityFor(button.dataset.addOffer) < 3) {
+          help.textContent = "Choose exactly " + info.limit + (info.limit === 1 ? " box" : " boxes") + " to continue";
+        }
+      }
+      wrap.addEventListener("click", explain);
+      wrap.addEventListener("keydown", function (event) {
+        if (event.target === wrap && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); explain(); }
+      });
       button.addEventListener("click", function () { addOffer(button.dataset.addOffer); });
     });
+    var toast = document.createElement("div");
+    toast.id = "bfAddToast";
+    toast.className = "bf-add-toast";
+    toast.setAttribute("role", "status");
+    toast.hidden = true;
+    document.body.appendChild(toast);
     document.getElementById("bfCheckout").addEventListener("click", startCheckout);
     var heroCta = document.getElementById("promoCheckout");
     heroCta.addEventListener("click", function () {

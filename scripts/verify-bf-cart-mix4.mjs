@@ -73,7 +73,7 @@ try {
     }
     const page = await newPage();
     await page.goto(base + '/black-friday?preview=bf26');
-    await expect(page.locator('[data-add-offer="mix5"]')).toHaveText('Add offer to bag');
+    await expect(page.locator('[data-add-offer="mix5"]')).toHaveText('Pick 5 more');
     await expect(page.locator('#cartBtn')).toBeVisible();
     await offer(page, key, boxes);
     await expect(page.locator('#cartCount')).toHaveText('1');

@@ -868,3 +868,31 @@ mtime_ms = 1795586288376
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/2f851162-df48-4f86-bac5-e5c1a0df586e/2540437a-bbed-4c3a-8be5-3610293d8e7e"
 storage_version_token = "1795586749458622"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "4Necl8QH5ZmXwghjQwXHz"
+uri = "file://generated-artifacts/bf-picker-feedback/bag-390.jpg"
+type = "image"
+title = "Mobile bag after adding Mix & Match 5"
+description = "Checkout visible immediately, free Sample Pack shown, header count updated and confirmation toast."
+logical_id = "000181af-8c8a-4e8d-ae75-6c4523aa0c86"
+content_hash = "sha256:4dbca6a0a0596494ea8d49d318266cb21673073d75dbe3d474d90503cff20b50"
+size = 42560
+mtime_ms = 1795720123441
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/000181af-8c8a-4e8d-ae75-6c4523aa0c86/cc219593-8aed-43ea-9657-26169625d86c"
+storage_version_token = "1795720176883426"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "3xlBY51gyLpeaDpaTEw8t"
+uri = "file://generated-artifacts/bf-picker-feedback/picker-390.jpg"
+type = "image"
+title = "Mobile picker at five boxes"
+description = "Priced Add button, greyed-out plus buttons and 44px touch controls."
+logical_id = "846dc00d-ec2c-447a-be17-bb384ce2f57c"
+content_hash = "sha256:99c6dc35bd5ddf3692ff44135feb53d5a23ff8d681121c14873b54109993106a"
+size = 34665
+mtime_ms = 1795720123229
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/846dc00d-ec2c-447a-be17-bb384ce2f57c/0c79c191-6786-4024-9d2e-14fd8a6aad3e"
+storage_version_token = "1795720177428009"
+content_type = "image/jpeg"
