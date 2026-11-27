@@ -9,11 +9,11 @@ Homepage replacement media must ship from the normal static assets, not depend o
 
 **How to apply:** Keep homepage presentation and optimized derivatives isolated from shared storefront code and campaign source assets.
 
-Keep videos off the homepage, use the original lifestyle hero, and retain the original dimensional sachet images rather than replacing them with flat cutouts. In “Pick your edge,” sachet pictures stay static on hover and focus; the separate interactive sachet showcase keeps its original behavior.
+Keep videos off the homepage. Later owner-approved image replacements and product-card hover photos supersede the earlier requests to restore the original hero and keep every card static; do not restore those older choices.
 
-**Why:** The user rejected the homepage videos as too blurry and said the new flat sachet images “lose the 3D look.” They subsequently requested the original lifestyle hero back instead of the four-box hero and explicitly removed image swapping in “Pick your edge.”
+**Why:** The user rejected the homepage videos as too blurry, then supplied replacement portraits and pouch artwork and explicitly requested new product-card hover photos.
 
-**How to apply:** Preserve those restorations during future homepage edits unless the user asks otherwise. Do not reintroduce the removed video treatments or flat sachets from the earlier media experiment.
+**How to apply:** Follow the current approved media rather than the earlier restoration instructions. Keep the separate interactive sachet showcase's existing scroll and drag behavior when changing imagery.
 
 Compare both initial-load LCP and full-scroll transfer size for homepage media updates.
 

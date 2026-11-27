@@ -18,3 +18,35 @@
 .home-page .pcard:not(.pcard--photo-hover):focus-within .pcard__media .pcard__pouch{
   opacity:1!important;
 }
+
+/* The new pouch artwork ends about 15% above the image canvas bottom. */
+.home-page #showcase .pouch__shadow{bottom:10%}
+
+@media(max-width:768px){
+  /* Keep the widest callout clear of the pouch throughout its floating motion. */
+  .home-page #showcase .key--1{top:-6%}
+  .home-page #showcase .slide__text{min-width:0}
+  .home-page #showcase .slide__inside ul{
+    flex-wrap:nowrap;
+    align-items:center;
+    max-height:none;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:2px 24px 2px 0;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scroll-behavior:smooth;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent);
+    mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent);
+  }
+  .home-page #showcase .slide__inside ul::-webkit-scrollbar{display:none}
+  .home-page #showcase .slide__inside li{
+    display:inline-flex;
+    flex:0 0 auto;
+    max-width:none;
+    white-space:nowrap;
+    line-height:1.5;
+  }
+}

@@ -1008,3 +1008,31 @@ mtime_ms = 1795817418462
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/120abc2c-32fb-482d-abf7-352b81cc3912/9a8a4b96-a8d7-4c4a-b703-cec05995122b"
 storage_version_token = "1795817447163995"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "MeYybPT_fbdXgz2XiweNO"
+uri = "file://generated-artifacts/showcase-mobile/all-four-390.jpg"
+type = "image"
+title = "All four slides — 390 × 844"
+description = "Four viewport screenshots: Multivitamin, Sports Energy, Calm + Stress and Sleep. Each was checked with touch emulation."
+logical_id = "184b1699-c59a-458e-a59e-a6e57c116a7f"
+content_hash = "sha256:cc9ffadbf05748c47f28116370f62ed2b61be0e85cd05eb7f053c408e5288cd1"
+size = 276952
+mtime_ms = 1795818444386
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/184b1699-c59a-458e-a59e-a6e57c116a7f/43cf49e3-eee3-4749-89ff-536a02924e87"
+storage_version_token = "1795818462334497"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "tizjge1oLF3EeW7lElCV_"
+uri = "file://generated-artifacts/showcase-mobile/all-four-430.jpg"
+type = "image"
+title = "All four slides — 430 × 844"
+description = "Four viewport screenshots showing the swipeable nutrient chips, raised pouch shadows, clear callouts and visible controls."
+logical_id = "a61e5c10-562c-4ef5-a7bc-951b0ac8b8ca"
+content_hash = "sha256:d88b2bc70fdef01a30cde968792ae988e19869f58cd613a6092143fb004549b9"
+size = 291064
+mtime_ms = 1795818444670
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/a61e5c10-562c-4ef5-a7bc-951b0ac8b8ca/368b613d-e784-45b2-886b-8e802325b0c1"
+storage_version_token = "1795818462858072"
+content_type = "image/jpeg"
