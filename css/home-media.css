@@ -1,4 +1,13 @@
 /* Keep the original sachet positioning; selected cards reveal lineup photos. */
+#homeHeroImage{display:block}
+#homeHeroImage img{height:auto}
+#homeHeroImage img,
+#homeStoryImage img{
+  filter:none;
+  transform:none;
+  image-rendering:auto;
+}
+#homeStoryImage img{object-fit:cover;object-position:center top}
 .home-page .pcard__media img,
 .home-page .pcard:hover .pcard__media img,
 .home-page .pcard:focus-within .pcard__media img{

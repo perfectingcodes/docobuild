@@ -938,3 +938,73 @@ mtime_ms = 1795722898045
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/1f04b763-af76-45ff-a2b3-b57bf0634a6c/4a371953-f751-41d0-a152-2afb44ff9fdf"
 storage_version_token = "1795723120023282"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "VWWmNbB1gxb2wP01XMoon"
+uri = "file://generated-artifacts/home-portraits/hero-desktop.jpg"
+type = "image"
+title = "Hero — desktop 1440 × 900"
+description = "Preview screenshot of the updated full-resolution home-page images. Not published."
+logical_id = "c75ada19-580f-4ba8-b794-c6978d394e8a"
+content_hash = "sha256:2069ac2cec90d2bd765fbebf48500cfc9aefe42b8d305a681deabbb8c36fe9c4"
+size = 229480
+mtime_ms = 1795817410978
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/c75ada19-580f-4ba8-b794-c6978d394e8a/f1652340-4c5f-49a0-872a-b7351b1a2d5e"
+storage_version_token = "1795817445060813"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "NYTjDRv4s0vXvecmow951"
+uri = "file://generated-artifacts/home-portraits/hero-mobile.jpg"
+type = "image"
+title = "Hero — mobile 390 × 844"
+description = "Preview screenshot of the updated full-resolution home-page images. Not published."
+logical_id = "ec3b6c17-eb06-403b-af77-ccc0641d09ec"
+content_hash = "sha256:38ece700811fefa6d8ba8abaaf77c5455e0aa4f9540d6785a3e1c2c74db53899"
+size = 93948
+mtime_ms = 1795817416262
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/ec3b6c17-eb06-403b-af77-ccc0641d09ec/7264077f-ce27-4144-9369-a33cdab89656"
+storage_version_token = "1795817445584748"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "pt-BwetyWSOcWUtITstub"
+uri = "file://generated-artifacts/home-portraits/hero-image-mobile.jpg"
+type = "image"
+title = "Hero image detail — mobile layout"
+description = "Preview screenshot of the updated full-resolution home-page images. Not published."
+logical_id = "664580dc-3597-4025-8269-2c6d0cac9978"
+content_hash = "sha256:7a2a679695f3a268aef268ebd7c5efb391ce35c03de4557ba84d2cd3256e6a35"
+size = 42982
+mtime_ms = 1795817416402
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/664580dc-3597-4025-8269-2c6d0cac9978/91635b02-9458-4dc5-8b61-234d1a9f74ce"
+storage_version_token = "1795817446106578"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "Z79uRguL9fTcElCDVkaSA"
+uri = "file://generated-artifacts/home-portraits/story-desktop.jpg"
+type = "image"
+title = "Our Story — desktop 1440 × 900"
+description = "Preview screenshot of the updated full-resolution home-page images. Not published."
+logical_id = "8d48e1d4-fdd7-4c26-944a-aaad168248b3"
+content_hash = "sha256:0a23446ce0896b27b29e0ca01e53ba3d69b4344b2308cc06245fca961ae4f8b8"
+size = 212403
+mtime_ms = 1795817413498
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/8d48e1d4-fdd7-4c26-944a-aaad168248b3/25440207-cdda-4b95-8aa2-3ac11fe218c3"
+storage_version_token = "1795817446625248"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "QMvwAnhQNkMuex49H4Mbs"
+uri = "file://generated-artifacts/home-portraits/story-mobile.jpg"
+type = "image"
+title = "Our Story — mobile 390 × 844"
+description = "Preview screenshot of the updated full-resolution home-page images. Not published."
+logical_id = "120abc2c-32fb-482d-abf7-352b81cc3912"
+content_hash = "sha256:7404eb6ddd892557d2e32dcb97d5796e1d134fecac7fe9b2b3a1d9a68a991be6"
+size = 102145
+mtime_ms = 1795817418462
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c9d87d20-8407-4366-9023-5ceab39b1f8e/120abc2c-32fb-482d-abf7-352b81cc3912/9a8a4b96-a8d7-4c4a-b703-cec05995122b"
+storage_version_token = "1795817447163995"
+content_type = "image/jpeg"
