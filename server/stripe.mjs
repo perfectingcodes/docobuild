@@ -3,8 +3,10 @@ import { ReplitConnectors } from '@replit/connectors-sdk';
 import { StripeSync, runMigrations } from 'stripe-replit-sync';
 import pg from 'pg';
 import { selectStripeConnection } from './stripe-connection.mjs';
+import { createConnectorTransport } from './connector-transport.mjs';
 
 const connectors = new ReplitConnectors();
+const proxyRequest = createConnectorTransport((...args) => connectors.proxy(...args));
 export const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
 let selectedConnection;
 
@@ -19,7 +21,7 @@ async function connectorFetch(url, options = {}) {
   const headers = Object.fromEntries(new Headers(options.headers).entries());
   delete headers.authorization;
   delete headers['content-length'];
-  return connectors.proxy('stripe', parsed.pathname + parsed.search, {
+  return proxyRequest('stripe', parsed.pathname + parsed.search, {
     connectionId: selectedConnection, method: options.method || 'GET',
     headers, body: options.body,
   });
@@ -65,9 +67,11 @@ export async function initializeStripe() {
   return account;
 }
 export async function initializeProductionWebhooks() {
-  if (process.env.NODE_ENV !== 'production') return;
-  await sync.findOrCreateManagedWebhook('https://docobuild.replit.app/api/stripe/webhook');
-  await sync.syncBackfill({ object: 'all' });
+  if (process.env.NODE_ENV === 'production') {
+    await sync.findOrCreateManagedWebhook('https://docobuild.replit.app/api/stripe/webhook');
+    await sync.syncBackfill({ object: 'all' });
+  }
+  proxyRequest.finishStartup();
 }
 export function getStripeSync() {
   if (!sync) throw new Error('Stripe sync is not initialized');

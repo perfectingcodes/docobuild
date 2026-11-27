@@ -3,6 +3,12 @@ name: Stripe environment constraints
 description: Connection boundaries and environment-specific Stripe integration behavior.
 ---
 
+Stripe startup backfills must pace connector requests and respect temporary rate limits before the storefront begins listening.
+
+**Why:** A production publish crash-looped when the full backfill exceeded the connector's per-repl request limit; the reported port timeout was a consequence, not the cause.
+
+**How to apply:** Preserve startup pacing and bounded rate-limit retries when changing Stripe initialization. Do not remove account/catalog validation or treat a successful sandbox startup as proof that the production-only full backfill has passed.
+
 Agent access to a live Stripe account does not mean the website runtime is connected to it. The website integration was provisioned as a separate sandbox. Connect the live account through Publishing before enabling real sales; never infer live readiness from a successful agent-side Stripe query.
 
 **Why:** The existing live Stripe MCP connection and newly connected website API integration resolved to different accounts. Both were valid, but only the sandbox authenticated website requests during development.
