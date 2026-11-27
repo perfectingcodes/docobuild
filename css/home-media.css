@@ -1,12 +1,11 @@
-/* Homepage cards keep their dimensional sachet artwork static. */
-.home-page .pcard__photo{display:none!important;opacity:0!important}
+/* Keep the original sachet positioning; selected cards reveal lineup photos. */
 .home-page .pcard__media img,
 .home-page .pcard:hover .pcard__media img,
 .home-page .pcard:focus-within .pcard__media img{
   transform:none!important;
   transition:none!important;
 }
-.home-page .pcard:hover .pcard__media .pcard__pouch,
-.home-page .pcard:focus-within .pcard__media .pcard__pouch{
+.home-page .pcard:not(.pcard--photo-hover):hover .pcard__media .pcard__pouch,
+.home-page .pcard:not(.pcard--photo-hover):focus-within .pcard__media .pcard__pouch{
   opacity:1!important;
 }

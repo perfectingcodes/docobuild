@@ -331,10 +331,17 @@
   }
 
   /* ---------- product grid + tabs ---------- */
+  var cardHoverPhotos = {
+    multi: 'assets/home/lineup-multi.webp',
+    sport: 'assets/home/lineup-energy.webp',
+    calm: 'assets/home/lineup-calm.webp',
+    sleep: 'assets/home/lineup-sleep.webp',
+    stack: 'assets/home/lineup-variety.webp'
+  };
    function cardHTML(sku, tagline) {
-    var p = P[sku], media = (p.pouch ? '<img class="pcard__pouch" src="' + p.pouch + '" alt="' + esc(p.name) + '" loading="lazy">' : '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy">') + (p.gallery && p.gallery[0] ? '<img class="pcard__photo" src="' + p.gallery[0] + '" alt="" loading="lazy">' : '');
+    var p = P[sku], hoverPhoto = cardHoverPhotos[sku], media = (p.pouch ? '<img class="pcard__pouch" src="' + p.pouch + '" alt="' + esc(p.name) + '" loading="lazy">' : '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy">') + (hoverPhoto ? '<img class="pcard__photo" src="' + hoverPhoto + '" alt="" loading="lazy">' : '');
     var panelLinks = p.kind === 'bundle' && $('#shopIngredients') ? '<div class="pcard__contents"><span>' + (sku === 'sample' ? 'Explore formula ingredient panels' : 'Formula ingredient panels') + '</span><div>' + p.includes.map(function (s) { return '<a href="#ingredients-' + s + '">' + esc(P[s].name) + '</a>'; }).join('') + '</div></div>' : '';
-    return '<article class="pcard pcard--' + p.kind + '" data-kind="' + p.kind + '" style="--c:' + p.color + '">' +
+    return '<article class="pcard pcard--' + p.kind + (hoverPhoto ? ' pcard--photo-hover' : '') + '" data-kind="' + p.kind + '" style="--c:' + p.color + '">' +
       '<a class="pcard__media" href="/product?sku=' + sku + '">' + media + '<span class="pcard__tag">' + esc(p.eyebrow) + '</span></a>' +
       '<div class="pcard__body"><div class="pcard__top"><h3><a href="/product?sku=' + sku + '">' + esc(p.name) + '</a></h3><span class="pcard__price">' + money(p.price) + '</span></div>' +
       '<p class="pcard__tagline">' + esc(typeof tagline === 'string' && tagline ? tagline : p.tag) + '</p>' + panelLinks +

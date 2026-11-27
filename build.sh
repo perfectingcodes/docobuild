@@ -7,6 +7,7 @@ rm -rf dist
 mkdir dist
 cp index.html shop.html product.html thanks.html creators.html admin.html black-friday.html 404.html robots.txt sitemap.xml llms.txt dist/
 cp -R assets css js dist/
+node scripts/build-shop-lineup.mjs
 node scripts/build-bf26-pages.mjs
 node scripts/build-content-schema.mjs
 node scripts/build-bf26-visuals.mjs
