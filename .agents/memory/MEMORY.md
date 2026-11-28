@@ -7,3 +7,4 @@
 - [Visual readiness boundaries](visual-readiness.md) — Campaign state and shared storefront readiness settle independently; visual comparisons must wait for both.
 - [Homepage media](homepage-media.md) — Keep media static and isolated from Black Friday; compare initial LCP and full-scroll transfer for performance review.
 - [Mix & Match 4](mix-match-four.md) — Regular Variety Pack replacement allows any four boxes, including repeats; selected mixes must reach fulfillment.
+- [Email marketing boundaries](email-marketing-boundaries.md) — Klaviyo must preserve signup storage and fulfillment; newsletter consent is email-only, never SMS.

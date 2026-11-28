@@ -17,6 +17,8 @@ import { createStudio } from './studio.mjs';
 import { registerNewsletter } from './newsletter.mjs';
 import { bf26State, checkoutAttribution, bf26Choice } from './bf26.mjs';
 import { validateOfferCheckout, buildOfferCheckout } from './bf26-checkout.mjs';
+import { createKlaviyoOrderHook, KLAVIYO_REVISION, stripeProfile } from './klaviyo.mjs';
+import { createStripeWebhookHandler } from './stripe-webhook.mjs';
 
 export const studio = createStudio({ pool, stripe });
 
@@ -28,10 +30,11 @@ app.use(helmet({
   // Preserve the imported inline styling; card collection is hosted by Stripe.
   contentSecurityPolicy: {
     directives: {
-      defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://connect.facebook.net'], scriptSrcAttr: ["'none'"],
+      defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://connect.facebook.net', 'https://static.klaviyo.com', 'https://*.klaviyo.com'], scriptSrcAttr: ["'none'"],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-      imgSrc: ["'self'", 'data:', 'https://www.facebook.com'], connectSrc: ["'self'", 'https://www.facebook.com', 'https://connect.facebook.net'],
+      imgSrc: ["'self'", 'data:', 'https://www.facebook.com', 'https://*.klaviyo.com', 'https://*.klaviyo-services.com'],
+      connectSrc: ["'self'", 'https://www.facebook.com', 'https://connect.facebook.net', 'https://*.klaviyo.com', 'https://*.klaviyo-services.com'],
       formAction: ["'self'"], frameAncestors: ["'self'", 'https://*.replit.dev', 'https://replit.com'],
       upgradeInsecureRequests: process.env.NODE_ENV === 'production' ? [] : null,
     },
@@ -39,20 +42,16 @@ app.use(helmet({
   crossOriginEmbedderPolicy: false,
   frameguard: false,
 }));
-app.post('/api/stripe/webhook', express.raw({ type: 'application/json', limit: '1mb' }), async (req, res) => {
-  if (!req.headers['stripe-signature']) return res.status(400).json({ error: 'Missing signature' });
-  try {
-    await getStripeSync().processWebhook(req.body, req.headers['stripe-signature']);
-    res.json({ received: true });
-    // Signature already verified above; the email hook never affects the webhook response.
-    try { const event = JSON.parse(req.body.toString('utf8')); studio.onStripeEvent(event).catch(() => {}); } catch { /* ignore */ }
-  } catch {
-    res.status(400).json({ error: 'Webhook signature or processing failed' });
-  }
-});
+app.post('/api/stripe/webhook', express.raw({ type: 'application/json', limit: '1mb' }),
+  createStripeWebhookHandler({ stripe, getSync: getStripeSync, fulfill: studio.onStripeEvent,
+    trackOrder: createKlaviyoOrderHook({ stripe }) }));
 app.use('/api', rateLimit({ windowMs: 60000, limit: 100, standardHeaders: 'draft-8', legacyHeaders: false }));
 app.use(express.json({ limit: '16kb' }));
 app.use('/api', (_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+app.get('/api/klaviyo/config', (_req, res) => {
+  // The list ID is public client configuration, never the private API key.
+  res.json({ listId: process.env.KLAVIYO_LIST_ID || null, revision: KLAVIYO_REVISION });
+});
 function approvedOrigin(req) {
   return checkoutOrigin(req.get('origin'), {
     production: process.env.NODE_ENV === 'production',
@@ -154,7 +153,8 @@ app.get('/api/checkout-status', async (req, res, next) => {
       if (session.metadata?.bf26_version === '2') contentIds = JSON.parse(session.metadata.content_ids);
     }
     res.json({ paid, status: session.status, testMode: !session.livemode, reference: paid ? session.id.slice(-8) : null,
-      ...(paid ? { sessionId: session.id, amount_total: session.amount_total, currency: session.currency, content_ids: contentIds } : {}) });
+      ...(paid ? { sessionId: session.id, amount_total: session.amount_total, currency: session.currency, content_ids: contentIds,
+        profile: stripeProfile(session) } : {}) });
   } catch (error) { next(error); }
 });
 registerNewsletter(app, { pool, notify: studio.notify });

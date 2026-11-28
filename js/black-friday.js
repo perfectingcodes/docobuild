@@ -133,6 +133,20 @@
     return { subtotal: subtotal, shipping: shipping, total: subtotal + shipping };
   }
 
+  function klaviyoItems() {
+    return bag.map(function (entry) {
+      var info = OFFER_INFO[entry.offer];
+      return {
+        ProductName: info.name, ProductID: "bf26-" + entry.offer, SKU: "bf26-" + entry.offer,
+        Categories: ["Black Friday"], Quantity: entry.quantity,
+        ItemPrice: info.cents / 100, Price: info.cents / 100, RowTotal: info.cents * entry.quantity / 100,
+        ImageURL: new URL("/assets/pouch-stack.webp", location.origin).href,
+        URL: new URL("/black-friday", location.origin).href,
+        Formulas: Object.assign({}, entry.formulas), IncludesSamplePack: entry.offer === "mix5"
+      };
+    });
+  }
+
   function renderBag() {
     var items = document.getElementById("bfBagItems");
     var checkout = document.getElementById("bfCheckout");
@@ -245,6 +259,13 @@
     });
     if (existing) existing.quantity += 1;
     else bag.push({ id: nextEntryId++, offer: offer, quantity: 1, formulas: counts });
+    if (window.docoKlaviyo) {
+      var trackedItems = klaviyoItems();
+      var addedItem = Object.assign({}, trackedItems.find(function (item) {
+        return item.SKU === "bf26-" + offer && sameConfiguration(item.Formulas, counts);
+      }), { Quantity: 1, RowTotal: OFFER_INFO[offer].cents / 100 });
+      window.docoKlaviyo.added(addedItem, trackedItems);
+    }
     track("AddToCart", {
       content_ids: FORMULAS.filter(function (key) { return counts[key] > 0; }).concat(offer === "mix5" ? ["sample"] : []),
       content_type: "product",
@@ -452,6 +473,7 @@
         content_type: "product",
         num_items: products.boxes
       });
+      if (window.docoKlaviyo) await window.docoKlaviyo.started(klaviyoItems(), result.url, Number(result.total), retryKey);
       window.location.assign(result.url);
     } catch (error) {
       checkoutBusy = false;

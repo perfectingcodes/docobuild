@@ -202,6 +202,12 @@
   function subtotal() { return cart.reduce(function (s, l) { return s + linePrice(l) * l.qty; }, 0); }
   function shippingSubtotal() { return cart.reduce(function (s, l) { return s + (l.sku === 'sample' ? 0 : Math.round(linePrice(l) * 100) * l.qty); }, 0); }
   function count() { return cart.reduce(function (s, l) { return s + l.qty; }, 0); }
+  function klaviyoCart() {
+    return window.docoKlaviyo ? cart.map(function (line) {
+      return window.docoKlaviyo.item(line.sku, P[line.sku], line.qty, linePrice(line),
+        { IsSubscription: line.mode === 'sub', ...(line.mix ? { Mix: line.mix } : {}) });
+    }) : [];
+  }
   function blackFridayCount() { var node = $('#bfBagCount'); return node ? Number(node.textContent) || 0 : 0; }
   function renderCart() {
     if (!COMMERCE_ENABLED) return;
@@ -246,7 +252,13 @@
       toast('<div><b>Your bag is full</b><span>Check out or remove an item before adding another mix.</span></div>'); return false;
     }
     var i = -1; cart.forEach(function (l, k) { if (l.sku === sku && l.mode === mode && (sku !== 'stack' || MIX4.mixKey(l.mix) === MIX4.mixKey(mix))) i = k; });
+    var previousQty = i > -1 ? cart[i].qty : 0;
     if (i > -1) cart[i].qty = Math.min(20, cart[i].qty + qty); else cart.push({ sku: sku, mode: mode, qty: qty, ...(mix ? { mix: mix } : {}) });
+    var addedQty = (i > -1 ? cart[i].qty : qty) - previousQty;
+    if (addedQty && window.docoKlaviyo) {
+      window.docoKlaviyo.added(window.docoKlaviyo.item(sku, P[sku], addedQty,
+        mode === 'sub' ? P[sku].sub : P[sku].price, { ...(mix ? { Mix: mix } : {}), IsSubscription: mode === 'sub' }), klaviyoCart());
+    }
     track('add_to_cart', { sku: sku, mode: mode, qty: qty });
     if (window.docoMeta) window.docoMeta('AddToCart', { content_ids: [sku], content_type: 'product', value: (mode === 'sub' ? P[sku].sub : P[sku].price) * qty, currency: 'USD' });
     save(); renderCart();
@@ -286,8 +298,9 @@
         }
         return data;
       })
-      .then(function (d) { if (!d || !/^https:\/\/checkout\.stripe\.com\//.test(d.url)) throw new Error('Invalid checkout URL');
+      .then(async function (d) { if (!d || !/^https:\/\/checkout\.stripe\.com\//.test(d.url)) throw new Error('Invalid checkout URL');
         if (window.docoMeta) window.docoMeta('InitiateCheckout', { content_ids: cart.map(function (l) { return l.sku; }), content_type: 'product', value: d.total, currency: 'USD', num_items: count() });
+        if (window.docoKlaviyo) await window.docoKlaviyo.started(klaviyoCart(), d.url, d.total, pending.key);
         location.href = d.url; })
       .catch(function (err) { checkoutBtn.disabled = false; checkoutBtn.innerHTML = orig; toast('<div><b>Checkout is unavailable right now</b><span>Please try again in a moment. (' + esc(err.message) + ')</span></div>'); });
   }
@@ -307,6 +320,7 @@
         if (!response.ok) throw new Error('Unable to verify this checkout.');
         if (status.paid) {
           if (window.docoMetaPurchase) window.docoMetaPurchase(status);
+          if (window.docoKlaviyo && status.profile) window.docoKlaviyo.identify(status.profile);
           cart = []; save(); renderCart();
           try { sessionStorage.removeItem('doco_checkout_request'); } catch (_) {}
           kicker.textContent = status.testMode ? 'Test payment confirmed' : 'Payment confirmed';
@@ -433,6 +447,7 @@
     var sku = (new URLSearchParams(location.search).get('sku') || 'multi'); if (sku === 'mix-match-4') sku = 'stack'; if (ORDER.indexOf(sku) < 0) sku = 'multi';
     var p = P[sku], isB = p.kind === 'bundle', isSample = sku === 'sample'; document.title = 'DOCO ' + p.name + ' Strips — ' + money(p.price) + ' · ' + p.strips + ' strips'; seoProduct(sku, p);
     if (window.docoMeta) window.docoMeta('ViewContent', { content_ids: [sku], content_type: 'product', value: p.price, currency: 'USD' });
+    if (window.docoKlaviyo) window.docoKlaviyo.viewed(window.docoKlaviyo.item(sku, p, 1, p.price));
      pdp.style.setProperty('--c', p.color); pdp.dataset.sku = sku; pdp.classList.toggle('pdp--sample', isSample); pdp.classList.toggle('pdp--buy-first', !isSample);
      var keys = isSample ? [] : isB ? [{ a: p.includes.length, n: sku === 'stack' ? 'boxes' : 'formulas' }, { a: p.strips, n: 'strips' }, { a: 'Save ' + money(p.includes.length * P.multi.price - p.price), n: 'vs. singles' }] : p.ingredients.slice(0, 3).map(function (r) { return { a: r[1], n: r[0] }; });
      var first = isB ? P[p.includes[0]] : p, timing = TIMING[isB ? p.includes[0] : sku];
