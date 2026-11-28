@@ -17,10 +17,8 @@ export function stripeProfile(session) {
     ...(/^\+[1-9]\d{6,14}$/.test(phone) ? { phone_number: phone } : {})
   };
 }
-export function buildOrderEvents(session, lines = session.line_items?.data || []) {
-  const profile = stripeProfile(session);
-  if (!profile.email || session.payment_status !== 'paid') return [];
-  const items = lines.map(line => {
+function lineItems(lines, { withURL = false } = {}) {
+  return lines.map(line => {
     const product = typeof line.price?.product === 'object' && line.price.product || {};
     const sku = product.metadata?.doco_sku || (product.metadata?.offer ? 'bf26-' + product.metadata.offer : product.id || line.id);
     if (sku === '_shipping' || /^US shipping$/i.test(line.description || '')) return null;
@@ -31,24 +29,39 @@ export function buildOrderEvents(session, lines = session.line_items?.data || []
       Quantity: quantity, ItemPrice: subtotal / quantity / 100,
       RowTotal: (line.amount_total ?? subtotal) / 100,
       ImageURL: product.images?.[0] || (POUCHES[sku] ? `https://docostrips.com/assets/pouch-${POUCHES[sku]}.webp` :
-        'https://docostrips.com/assets/pouch-stack.webp')
+        'https://docostrips.com/assets/pouch-stack.webp'),
+      ...(withURL ? { URL: product.url || (product.metadata?.offer
+        ? 'https://docostrips.com/black-friday'
+        : `https://docostrips.com/product?sku=${encodeURIComponent(sku === 'stack' ? 'mix-match-4' : sku)}`) } : {})
     };
   }).filter(Boolean);
+}
+function klaviyoEvent(session, profile, name, id, value, properties, time = session.created) {
+  return { data: { type: 'event', attributes: {
+    metric: { data: { type: 'metric', attributes: { name } } },
+    profile: { data: { type: 'profile', attributes: profile } },
+    unique_id: id, value, value_currency: (session.currency || 'usd').toUpperCase(),
+    ...(time ? { time: new Date(time * 1000).toISOString() } : {}),
+    properties
+  } } };
+}
+function promoConsent(session) {
+  return ['opt_in', 'opt_out'].includes(session.consent?.promotions) ? session.consent.promotions : null;
+}
+export function buildOrderEvents(session, lines = session.line_items?.data || []) {
+  const profile = stripeProfile(session);
+  if (!profile.email || session.payment_status !== 'paid') return [];
+  const items = lineItems(lines);
   const packing = mix4PackingDetails(session) || offerPackingDetails(session);
   const properties = {
     OrderId: session.id, ItemNames: items.map(i => i.ProductName),
     DiscountCode: (session.discounts || []).map(d => d.promotion_code?.code).filter(Boolean).join(', '),
     Items: items, IsSubscription: session.mode === 'subscription' || !!session.subscription,
+    PromoConsent: promoConsent(session),
     ...(packing ? { PackingDetails: packing } : {})
   };
   function event(name, id, value, props) {
-    return { data: { type: 'event', attributes: {
-      metric: { data: { type: 'metric', attributes: { name } } },
-      profile: { data: { type: 'profile', attributes: profile } },
-      unique_id: id, value, value_currency: (session.currency || 'usd').toUpperCase(),
-      ...(session.created ? { time: new Date(session.created * 1000).toISOString() } : {}),
-      properties: props
-    } } };
+    return klaviyoEvent(session, profile, name, id, value, props);
   }
   return [
     event('Placed Order', session.id, session.amount_total / 100, properties),
@@ -62,19 +75,42 @@ export function buildOrderEvents(session, lines = session.line_items?.data || []
   ];
 }
 
+export function canRecoverSession(session) {
+  // Only the expired Session's own explicit consent and checkout email count.
+  // A Customer object's email or newsletter membership is not a substitute.
+  return session?.status === 'expired' && session.payment_status !== 'paid' &&
+    promoConsent(session) === 'opt_in' &&
+    !!(session.customer_details?.email || session.customer_email) &&
+    !!session.after_expiration?.recovery?.url;
+}
+export function buildAbandonedCheckoutEvent(session, lines = session.line_items?.data || []) {
+  if (!canRecoverSession(session)) return null;
+  const items = lineItems(lines, { withURL: true });
+  const profile = { ...stripeProfile(session), email: session.customer_details?.email || session.customer_email };
+  return klaviyoEvent(session, profile, 'Checkout Abandoned', session.id, (session.amount_total ?? 0) / 100, {
+    RecoveryURL: session.after_expiration.recovery.url,
+    ItemNames: items.map(item => item.ProductName), Items: items,
+    IsSubscription: session.mode === 'subscription' || !!session.subscription,
+    Currency: (session.currency || 'usd').toUpperCase(),
+  }, session.expires_at);
+}
+
 export function createKlaviyoOrderHook({ stripe, fetchImpl = fetch, env = process.env, logger = console } = {}) {
   return async function onStripeEvent(event) {
     if (!env.KLAVIYO_PRIVATE_KEY) return 'skipped';
-    if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event?.type)) return 'skipped';
+    if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.expired'].includes(event?.type)) return 'skipped';
     const object = event.data?.object;
-    if (object?.metadata?.doco_checkout !== 'true' || object.payment_status !== 'paid' ||
+    const abandoned = event.type === 'checkout.session.expired';
+    if (object?.metadata?.doco_checkout !== 'true' ||
         !!object.livemode !== (env.NODE_ENV === 'production')) return 'skipped';
+    if (abandoned ? !canRecoverSession(object) : object.payment_status !== 'paid') return 'skipped';
     try {
-      const session = await stripe.checkout.sessions.retrieve(object.id, { expand: ['discounts.promotion_code', 'customer'] });
+      // Use the signature-verified expiry snapshot for consent and recovery URL.
+      const session = abandoned ? object : await stripe.checkout.sessions.retrieve(object.id, { expand: ['discounts.promotion_code', 'customer'] });
       const lines = await stripe.checkout.sessions.listLineItems(object.id, {
         limit: 100, expand: ['data.price.product']
       }).autoPagingToArray({ limit: 1000 });
-      const payloads = buildOrderEvents(session, lines);
+      const payloads = abandoned ? [buildAbandonedCheckoutEvent(session, lines)].filter(Boolean) : buildOrderEvents(session, lines);
       const results = await Promise.all(payloads.map(async payload => {
         try {
           const response = await fetchImpl('https://a.klaviyo.com/api/events', {

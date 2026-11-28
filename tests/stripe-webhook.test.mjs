@@ -5,7 +5,7 @@ import Stripe from 'stripe';
 import { createStripeWebhookHandler } from '../server/stripe-webhook.mjs';
 
 const stripe = new Stripe('test-not-a-real-api-key');
-async function fixture(t, { explicit = true, hooks = {} } = {}) {
+async function fixture(t, { explicit = true, hooks = {}, type = 'checkout.session.completed' } = {}) {
   const calls = [];
   const managed = 'whsec_managed_fixture';
   const secret = 'whsec_explicit_fixture';
@@ -26,7 +26,7 @@ async function fixture(t, { explicit = true, hooks = {} } = {}) {
   const server = app.listen(0, '127.0.0.1');
   await new Promise(resolve => server.once('listening', resolve));
   t.after(() => { server.closeAllConnections(); server.close(); });
-  const body = JSON.stringify({ id: 'evt_fixture', type: 'checkout.session.completed', data: { object: {} } });
+  const body = JSON.stringify({ id: 'evt_fixture', type, data: { object: {} } });
   return { calls, post: async (signingSecret = secret, signed = true) => fetch(`http://127.0.0.1:${server.address().port}/api/stripe/webhook`, {
     method: 'POST', headers: { 'Content-Type': 'application/json',
       ...(signed ? { 'stripe-signature': stripe.webhooks.generateTestHeaderString({ payload: body, secret: signingSecret }) } : {}) }, body
@@ -50,6 +50,13 @@ test('invalid or missing signatures never sync, fulfill or send marketing events
   assert.equal((await f.post('whsec_wrong')).status, 400);
   assert.equal((await f.post('', false)).status, 400);
   assert.deepEqual(f.calls, []);
+});
+test('signature-verified expiry events reach the marketing hook through the same webhook', async t => {
+  let received;
+  const f = await fixture(t, { type: 'checkout.session.expired', hooks: { trackOrder: async event => { received = event; } } });
+  assert.equal((await f.post()).status, 200);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(received.type, 'checkout.session.expired');
 });
 test('pending marketing and failed fulfillment cannot hold or fail webhook acknowledgement', async t => {
   const f = await fixture(t, { hooks: {

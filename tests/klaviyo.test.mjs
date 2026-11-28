@@ -30,7 +30,7 @@ test('Placed Order uses authoritative Stripe total, profile, currency, discounts
     email: 'buyer@example.com', first_name: 'Test', last_name: 'Middle Buyer', phone_number: '+12025550101'
   });
   assert.deepEqual(event.properties, {
-    OrderId: order.id, ItemNames: ['DOCO multi'], DiscountCode: 'LETSGO10', IsSubscription: false,
+    OrderId: order.id, ItemNames: ['DOCO multi'], DiscountCode: 'LETSGO10', IsSubscription: false, PromoConsent: null,
     Items: [{ ProductName: 'DOCO multi', SKU: 'multi', Quantity: 2, ItemPrice: 29.99,
       RowTotal: 53.98, ImageURL: 'https://docostrips.com/assets/pouch-multi.webp' }]
   });

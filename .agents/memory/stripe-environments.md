@@ -9,6 +9,18 @@ Stripe startup backfills must pace connector requests and respect temporary rate
 
 **How to apply:** Preserve startup pacing and bounded rate-limit retries when changing Stripe initialization. Do not remove account/catalog validation or treat a successful sandbox startup as proof that the production-only full backfill has passed.
 
+Stripe promotional-email consent requires the account owner's prior agreement
+to the promotional-email terms in Stripe Checkout settings, separately for the
+account/environment being used.
+
+**Why:** Real sandbox Session creation rejected `consent_collection.promotions=auto`
+even though the payload and local tests were valid. Accepting a provider's legal
+terms is an owner action, not an automated setup step.
+
+**How to apply:** Verify this prerequisite using an unpaid sandbox Session before
+claiming recovery checkout works. If Stripe rejects it, report the blocker and
+ask the owner to review the terms; do not silently omit consent or accept for them.
+
 Agent access to a live Stripe account does not mean the website runtime is connected to it. The website integration was provisioned as a separate sandbox. Connect the live account through Publishing before enabling real sales; never infer live readiness from a successful agent-side Stripe query.
 
 **Why:** The existing live Stripe MCP connection and newly connected website API integration resolved to different accounts. Both were valid, but only the sandbox authenticated website requests during development.

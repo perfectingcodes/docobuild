@@ -26,6 +26,7 @@ Events needed for Klaviyo order tracking:
 
 - `checkout.session.completed`
 - `checkout.session.async_payment_succeeded` (delayed payment success)
+- `checkout.session.expired` (opted-in abandoned-checkout recovery)
 
 Keep the existing managed destination and its other events for synchronization
 and fulfillment. Do not replace its signing secret or remove existing events.
@@ -47,6 +48,41 @@ Klaviyo runs after the webhook acknowledgement, separately from existing order
 emails. It catches/logs failures without customer details or keys and skips when
 the key is absent. Delivery is best effort: provider/network failures are logged,
 not persisted in an outbox or retried by returning a failure to Stripe.
+
+## Abandoned checkout recovery
+
+Every new server-created session (regular, subscription, bundle, sample and Black
+Friday) requests promotional consent with `consent_collection.promotions=auto`,
+enables Stripe recovery with promotion codes, and expires after two hours.
+Stripe requires the account owner to agree to its promotional-email terms in
+Dashboard → Settings → Checkout and Payment Links before accepting this consent
+parameter. This is environment-specific: preview uses the sandbox account.
+On 2026-11-28 the sandbox rejected real Session creation pending this agreement.
+There is no silent fallback that omits promotional consent. Do not publish this
+change until the owner has checked the live account's prerequisite too.
+Existing prices, metadata, top-level discounts and fulfillment are retained.
+The persisted checkout request timestamp keeps the expiry stable on idempotent
+retries; stale requests receive the existing retryable 409 handling.
+
+Only a signature-verified `checkout.session.expired` event whose session is
+expired/unpaid, explicitly `consent.promotions=opt_in`, and has a checkout email
+and recovery URL produces **Checkout Abandoned**. The event uses the session ID
+for deduplication, its total/currency and expanded, paginated product line items.
+It does not call a subscription endpoint or add the profile to any list.
+Placed Order also includes `PromoConsent` as `opt_in`, `opt_out`, or null.
+
+Stripe's recovery URLs are normally usable for 30 days and create a copy of the
+original session. This includes Black Friday sessions as explicitly requested;
+the recovery URL is not gated by the site's current sale window. No new
+promotional discount is created by enabling code entry.
+
+The live `stripe-sync` managed webhook was checked on 2026-11-28: it was enabled
+at `https://docobuild.replit.app/api/stripe/webhook` and already included
+`checkout.session.expired`. No live webhook configuration was changed.
+
+No privacy-policy page or link was found in the project or live homepage.
+The live `/privacy`, `/privacy-policy`, and `/policies/privacy-policy` URLs
+returned 404 on 2026-11-28. No legal text was authored or site design changed.
 
 ## Browser behavior and limitations
 
@@ -74,5 +110,9 @@ not persisted in an outbox or retried by returning a failure to Stripe.
 Run `npm test` and `bash build.sh`. Tests cover order event payloads, signatures,
 managed-secret compatibility, paid/environment filters, missing keys, provider
 failure isolation, browser payloads, newsletter consent and head injection.
+`node scripts/verify-checkout-recovery.mjs` verifies real unpaid sandbox Sessions
+for six checkout types and immediately expires them. It requires Stripe's
+promotional-email terms to be accepted first. It supplies no email or opt-in,
+and therefore cannot send a Checkout Abandoned event.
 Do not send preview test profiles/orders to a live Klaviyo account without
 deliberately configuring it.

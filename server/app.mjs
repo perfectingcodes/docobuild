@@ -19,6 +19,7 @@ import { bf26State, checkoutAttribution, bf26Choice } from './bf26.mjs';
 import { validateOfferCheckout, buildOfferCheckout } from './bf26-checkout.mjs';
 import { createKlaviyoOrderHook, KLAVIYO_REVISION, stripeProfile } from './klaviyo.mjs';
 import { createStripeWebhookHandler } from './stripe-webhook.mjs';
+import { withCheckoutRecovery } from './checkout-recovery.mjs';
 
 export const studio = createStudio({ pool, stripe });
 
@@ -106,7 +107,7 @@ app.post('/api/create-checkout-session', async (req, res, next) => {
     await pool.query(
       'INSERT INTO public.checkout_requests(id,cart_hash) VALUES($1,$2) ON CONFLICT(id) DO NOTHING',
       [requestId, cartHash]);
-    const previous = (await pool.query('SELECT cart_hash,session_id FROM public.checkout_requests WHERE id=$1',
+    const previous = (await pool.query('SELECT cart_hash,session_id,created_at FROM public.checkout_requests WHERE id=$1',
       [requestId])).rows[0];
     if (previous.cart_hash !== cartHash) return res.status(409).json({ error: 'Your bag changed. Please retry checkout.' });
     if (previous.session_id) {
@@ -120,7 +121,12 @@ app.post('/api/create-checkout-session', async (req, res, next) => {
       cancelUrl: `${origin}/${promotion ? 'black-friday' : 'shop.html'}?checkout=canceled${promotion?.preview ? '&preview=' + promotion.preview : ''}${utmQuery ? '&' + utmQuery : ''}`,
       requestId, promoOptions, attribution,
     };
-    const params = isOffer ? buildOfferCheckout(offers, checkoutOptions) : buildCheckout(cart, prices, checkoutOptions);
+    // Keep expiration stable across retries with the same Stripe idempotency key.
+    const params = withCheckoutRecovery(isOffer ? buildOfferCheckout(offers, checkoutOptions) : buildCheckout(cart, prices, checkoutOptions),
+      new Date(previous.created_at).getTime());
+    if (params.expires_at < Math.floor(Date.now() / 1000) + 1800) {
+      return res.status(409).json({ error: 'That checkout request timed out. Please retry checkout.' });
+    }
     if (!isOffer) await ensureMix4Label(stripe, cart, prices);
     const session = await stripe.checkout.sessions.create(params, { idempotencyKey: `doco-${requestId}` });
     await pool.query('UPDATE public.checkout_requests SET session_id=$1 WHERE id=$2', [session.id, requestId]);
