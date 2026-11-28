@@ -1678,6 +1678,18 @@ section[id]{scroll-margin-top:calc(var(--ticker-h) + var(--header-h))}
 .pdp__sticky--sample .btn{min-width:132px}
 .signup__status{min-height:1.35em;margin-top:8px;color:var(--paper);font-size:.78rem;font-weight:700}
 .signup__status.is-error{color:#ffb59a}
+.signup__privacy{margin-top:8px;color:rgba(255,255,255,.7);line-height:1.5}
+.signup__privacy small{font-size:.72rem}
+.signup__privacy a,.footer__bottom [data-privacy-footer]{text-decoration:underline;text-underline-offset:3px}
+.privacy-main{padding-top:calc(var(--ticker-h) + var(--header-h))}
+.privacy-policy{max-width:860px;padding-block:clamp(40px,6vw,80px)}
+.privacy-policy h1{font-family:var(--anton);font-weight:var(--dw);letter-spacing:var(--dls);font-size:clamp(2.2rem,5vw,4rem);line-height:1.1;margin-bottom:20px}
+.privacy-policy h2{font-family:var(--anton);font-weight:var(--dw);letter-spacing:var(--dls);font-size:clamp(1.35rem,2.5vw,1.8rem);line-height:1.25;margin:36px 0 12px}
+.privacy-policy p{margin-bottom:20px}
+.privacy-policy__date{color:var(--ink-2);font-size:.9rem}
+.privacy-policy a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.privacy-footer{padding:16px 20px;text-align:center;font-size:.8rem}
+.privacy-footer a{text-decoration:underline;text-underline-offset:3px}
 .signup__form .signup__row .btn{flex:none}
 .signup__form .signup__row input{min-width:0}
 @media(max-width:700px){

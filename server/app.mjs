@@ -19,7 +19,7 @@ import { bf26State, checkoutAttribution, bf26Choice } from './bf26.mjs';
 import { validateOfferCheckout, buildOfferCheckout } from './bf26-checkout.mjs';
 import { createKlaviyoOrderHook, KLAVIYO_REVISION, stripeProfile } from './klaviyo.mjs';
 import { createStripeWebhookHandler } from './stripe-webhook.mjs';
-import { withCheckoutRecovery } from './checkout-recovery.mjs';
+import { withCheckoutRecovery, createCheckoutRecoveryHandler } from './checkout-recovery.mjs';
 
 export const studio = createStudio({ pool, stripe });
 
@@ -133,6 +133,20 @@ app.post('/api/create-checkout-session', async (req, res, next) => {
     res.json({ url: session.url, total: session.amount_total / 100 });
   } catch (error) { next(error); }
 });
+app.get('/recover/:sessionId', rateLimit({ windowMs: 60000, limit: 20,
+  standardHeaders: 'draft-8', legacyHeaders: false,
+  handler: (_req, res) => res.set('Cache-Control', 'no-store').redirect(302, 'https://docostrips.com/shop') }),
+createCheckoutRecoveryHandler({
+  stripe, listPrices: listCheckoutPrices, confirmationProof: proof,
+  production: process.env.NODE_ENV === 'production',
+  createSession: async (params, requestId) => {
+    const hash = createHash('sha256').update(JSON.stringify(params)).digest('hex');
+    await pool.query('INSERT INTO public.checkout_requests(id,cart_hash) VALUES($1,$2)', [requestId, hash]);
+    const session = await stripe.checkout.sessions.create(params, { idempotencyKey: `doco-${requestId}` });
+    await pool.query('UPDATE public.checkout_requests SET session_id=$1 WHERE id=$2', [session.id, requestId]);
+    return session;
+  },
+}));
 app.get('/api/checkout-status', async (req, res, next) => {
   const { session_id: id, proof: supplied } = req.query;
   if (typeof id !== 'string' || !/^cs_(test_|live_)?[a-zA-Z0-9_]{10,220}$/.test(id) ||

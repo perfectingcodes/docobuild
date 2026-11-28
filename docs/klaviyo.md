@@ -53,36 +53,69 @@ not persisted in an outbox or retried by returning a failure to Stripe.
 
 Every new server-created session (regular, subscription, bundle, sample and Black
 Friday) requests promotional consent with `consent_collection.promotions=auto`,
-enables Stripe recovery with promotion codes, and expires after two hours.
+sets `after_expiration.recovery.enabled=false`, and expires after two hours.
+Stripe-hosted recovery is intentionally disabled because it preserves old prices.
 Stripe requires the account owner to agree to its promotional-email terms in
 Dashboard → Settings → Checkout and Payment Links before accepting this consent
 parameter. This is environment-specific: preview uses the sandbox account.
 On 2026-11-28 the sandbox rejected real Session creation pending this agreement.
 There is no silent fallback that omits promotional consent. Do not publish this
 change until the owner has checked the live account's prerequisite too.
+The owner subsequently reported accepting the terms on the live account.
+A new sandbox-only API attempt still returned the same terms error. The runtime
+identified its separate account as `docobuild Sandbox`
+(`acct_1UTlRwQ7BLS2zgRt`), US. The error directs that sandbox to
+`https://dashboard.stripe.com/settings/checkout`. The live account's test-mode
+page is not the separate sandbox's settings page. Stripe documents opening
+**Sandboxes** in the account picker; if needed, Replit documents **Publishing →
+Adjust settings → Claim your Stripe sandbox** to gain sandbox Dashboard access.
+No acceptance control was independently verified in the signed-in Dashboard.
 Existing prices, metadata, top-level discounts and fulfillment are retained.
 The persisted checkout request timestamp keeps the expiry stable on idempotent
 retries; stale requests receive the existing retryable 409 handling.
 
 Only a signature-verified `checkout.session.expired` event whose session is
 expired/unpaid, explicitly `consent.promotions=opt_in`, and has a checkout email
-and recovery URL produces **Checkout Abandoned**. The event uses the session ID
+and valid session ID produces **Checkout Abandoned**. The event uses the session ID
 for deduplication, its total/currency and expanded, paginated product line items.
 It does not call a subscription endpoint or add the profile to any list.
 Placed Order also includes `PromoConsent` as `opt_in`, `opt_out`, or null.
 
-Stripe's recovery URLs are normally usable for 30 days and create a copy of the
-original session. This includes Black Friday sessions as explicitly requested;
-the recovery URL is not gated by the site's current sale window. No new
-promotional discount is created by enabling code entry.
+`RecoveryURL` is always `https://docostrips.com/recover/SESSION_ID`, never the old
+Stripe recovery URL. GET `/recover/:sessionId` retrieves the original from Stripe
+and only recovers DOCO sessions from the correct live/test environment that are
+expired, unpaid, and less than 72 hours past `expires_at`.
+
+Every recovery creates a fresh Session using today's approved catalog Price IDs,
+quantities, purchase modes, shipping thresholds, and bundle packing selections.
+Known checkout email is prefilled. Old Price IDs, amounts, discounts, and preview
+sale overrides are never copied. The new Session asks for promotional consent
+again, expires in two hours, and also has Stripe-hosted recovery disabled.
+Confirmation uses a new request ID and the existing signed confirmation proof.
+
+For a Black Friday offer, the current campaign builder is used only while the
+sale is genuinely active. After the sale, its physical formula quantities and
+Sample Packs are rebuilt as regular catalog SKUs at current prices. A previously
+free Sample Pack is therefore charged its current regular price, rather than
+preserving an expired gift offer. Unsupported historical bundles or discontinued
+purchase modes are not guessed: they fall back to the shop.
+
+Paid, too-old, invalid, missing, or otherwise unrecoverable sessions and all
+provider/catalog errors redirect to `https://docostrips.com/shop`. Recovery
+responses are uncached, suppress referrers, and reveal no customer information.
+The route is rate-limited; it does not subscribe any profile or preserve an
+earlier opt-in as a new checkout consent decision.
 
 The live `stripe-sync` managed webhook was checked on 2026-11-28: it was enabled
 at `https://docobuild.replit.app/api/stripe/webhook` and already included
 `checkout.session.expired`. No live webhook configuration was changed.
 
-No privacy-policy page or link was found in the project or live homepage.
-The live `/privacy`, `/privacy-policy`, and `/policies/privacy-policy` URLs
-returned 404 on 2026-11-28. No legal text was authored or site design changed.
+The `/privacy` page now builds from the owner's verbatim policy in
+`content/privacy-policy.txt`, using the existing shop header, footer, fonts and
+scripts. A build transform adds the Privacy Policy footer link to every HTML
+page and the requested privacy disclosure beside each footer newsletter form.
+The email is a mailto link. This is an unpublished change; adding the preview
+page does not make `https://docostrips.com/privacy` live.
 
 ## Browser behavior and limitations
 
@@ -114,5 +147,11 @@ failure isolation, browser payloads, newsletter consent and head injection.
 for six checkout types and immediately expires them. It requires Stripe's
 promotional-email terms to be accepted first. It supplies no email or opt-in,
 and therefore cannot send a Checkout Abandoned event.
+The owner authorized a new sandbox creation attempt after accepting live terms;
+the attempt was rejected before creating a session, as recorded above.
+Further real Stripe checkout verification remains blocked by that sandbox's
+terms prerequisite. The first-party route tests use
+injected Stripe/catalog mocks only, including 72-hour boundaries, already-paid
+and invalid IDs, current sale pricing, Mix & Match packing, and provider errors.
 Do not send preview test profiles/orders to a live Klaviyo account without
 deliberately configuring it.

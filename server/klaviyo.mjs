@@ -1,5 +1,6 @@
 import { mix4PackingDetails } from './mix4.mjs';
 import { offerPackingDetails } from './bf26-checkout.mjs';
+import { recoveryLink, validCheckoutSessionId } from './checkout-recovery.mjs';
 
 // Current stable revision, verified against Klaviyo's Events/Subscriptions docs.
 export const KLAVIYO_REVISION = '2026-10-15';
@@ -81,14 +82,14 @@ export function canRecoverSession(session) {
   return session?.status === 'expired' && session.payment_status !== 'paid' &&
     promoConsent(session) === 'opt_in' &&
     !!(session.customer_details?.email || session.customer_email) &&
-    !!session.after_expiration?.recovery?.url;
+    validCheckoutSessionId(session.id);
 }
 export function buildAbandonedCheckoutEvent(session, lines = session.line_items?.data || []) {
   if (!canRecoverSession(session)) return null;
   const items = lineItems(lines, { withURL: true });
   const profile = { ...stripeProfile(session), email: session.customer_details?.email || session.customer_email };
   return klaviyoEvent(session, profile, 'Checkout Abandoned', session.id, (session.amount_total ?? 0) / 100, {
-    RecoveryURL: session.after_expiration.recovery.url,
+    RecoveryURL: recoveryLink(session.id),
     ItemNames: items.map(item => item.ProductName), Items: items,
     IsSubscription: session.mode === 'subscription' || !!session.subscription,
     Currency: (session.currency || 'usd').toUpperCase(),
@@ -105,7 +106,7 @@ export function createKlaviyoOrderHook({ stripe, fetchImpl = fetch, env = proces
         !!object.livemode !== (env.NODE_ENV === 'production')) return 'skipped';
     if (abandoned ? !canRecoverSession(object) : object.payment_status !== 'paid') return 'skipped';
     try {
-      // Use the signature-verified expiry snapshot for consent and recovery URL.
+      // Use the signature-verified expiry snapshot for consent and identity.
       const session = abandoned ? object : await stripe.checkout.sessions.retrieve(object.id, { expand: ['discounts.promotion_code', 'customer'] });
       const lines = await stripe.checkout.sessions.listLineItems(object.id, {
         limit: 100, expand: ['data.price.product']

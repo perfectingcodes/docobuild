@@ -14,12 +14,15 @@ to the promotional-email terms in Stripe Checkout settings, separately for the
 account/environment being used.
 
 **Why:** Real sandbox Session creation rejected `consent_collection.promotions=auto`
-even though the payload and local tests were valid. Accepting a provider's legal
-terms is an owner action, not an automated setup step.
+even though the payload and local tests were valid, and still rejected it after
+the owner accepted terms on the live account. Accepting a provider's legal terms
+is an owner action, not an automated setup step.
 
 **How to apply:** Verify this prerequisite using an unpaid sandbox Session before
 claiming recovery checkout works. If Stripe rejects it, report the blocker and
 ask the owner to review the terms; do not silently omit consent or accept for them.
+The live account's test-mode Dashboard is not the separate provisioned sandbox:
+identify the actual runtime account and use its sandbox Dashboard settings.
 
 Agent access to a live Stripe account does not mean the website runtime is connected to it. The website integration was provisioned as a separate sandbox. Connect the live account through Publishing before enabling real sales; never infer live readiness from a successful agent-side Stripe query.
 

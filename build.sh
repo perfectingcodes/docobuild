@@ -12,5 +12,6 @@ node scripts/build-bf26-pages.mjs
 node scripts/build-content-schema.mjs
 node scripts/build-bf26-visuals.mjs
 node scripts/build-mix4-pages.mjs
+node scripts/build-privacy.mjs
 node scripts/build-klaviyo.mjs
 echo "Static site ready in dist/"

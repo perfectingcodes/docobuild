@@ -31,16 +31,15 @@ try {
     const session = await stripe.checkout.sessions.retrieve(id);
     assert.equal(session.livemode, false);
     assert.equal(session.consent_collection.promotions, 'auto');
-    assert.equal(session.after_expiration.recovery.enabled, true);
-    assert.equal(session.after_expiration.recovery.allow_promotion_codes, true);
+    assert.equal(session.after_expiration.recovery.enabled, false);
     assert.ok(session.expires_at - session.created >= 7140 && session.expires_at - session.created <= 7200,
       'Session must expire approximately two hours after creation');
     assert.notEqual(session.consent?.promotions, 'opt_in');
     const expired = await stripe.checkout.sessions.expire(id);
     pending.delete(id);
     assert.equal(expired.status, 'expired');
-    assert.match(expired.after_expiration.recovery.url, /^https:\/\//);
-    console.log(`PASS ${name}: Stripe accepted consent, recovery and two-hour expiry; unpaid session expired safely`);
+    assert.ok(!expired.after_expiration.recovery.url, 'Stripe must not issue an old-price recovery URL');
+    console.log(`PASS ${name}: Stripe accepted consent, disabled recovery and two-hour expiry; unpaid session expired safely`);
   }
 } finally {
   for (const id of pending) {

@@ -1,5 +1,5 @@
 // Clean page addresses: /shop instead of /shop.html. Old .html links keep working via a 301.
-export const PAGES = ['index', 'shop', 'product', 'thanks', 'creators', 'admin', 'black-friday'];
+export const PAGES = ['index', 'shop', 'product', 'thanks', 'creators', 'admin', 'black-friday', 'privacy'];
 
 /** Returns the clean path for a legacy .html request path, or null when no redirect applies. */
 export function cleanRedirect(url) {

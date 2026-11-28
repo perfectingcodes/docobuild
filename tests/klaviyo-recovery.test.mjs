@@ -13,7 +13,7 @@ function expired(patch = {}) {
     expires_at: 1795867200, currency: 'usd', amount_total: 5997,
     metadata: { doco_checkout: 'true' }, consent: { promotions: 'opt_in' },
     customer_details: { email: 'buyer@example.com', name: 'Test Buyer' },
-    after_expiration: { recovery: { enabled: true, url: 'https://checkout.stripe.com/c/recover/fixture' } },
+    after_expiration: { recovery: { enabled: false } },
     line_items: { data: [structuredClone(line)] }, ...patch
   };
 }
@@ -29,7 +29,7 @@ test('expired opted-in session builds the requested recovery payload with line U
   assert.equal(attributes.time, new Date(session.expires_at * 1000).toISOString());
   assert.deepEqual(attributes.profile.data.attributes, { email: 'buyer@example.com', first_name: 'Test', last_name: 'Buyer' });
   assert.deepEqual(attributes.properties, {
-    RecoveryURL: session.after_expiration.recovery.url,
+    RecoveryURL: `https://docostrips.com/recover/${session.id}`,
     ItemNames: ['DOCO Multivitamin'], Currency: 'USD', IsSubscription: false,
     Items: [{ ProductName: 'DOCO Multivitamin', SKU: 'multi', Quantity: 2,
       ItemPrice: 29.99, RowTotal: 53.98, ImageURL: 'https://example.com/multivitamin.webp',
@@ -43,13 +43,22 @@ test('opt-out, missing, null, unknown or differently cased consent produces no a
     assert.equal(buildAbandonedCheckoutEvent(expired({ consent })), null);
   }
 });
-test('no checkout email, recovery URL, expired status or unpaid status means no abandoned event', () => {
+test('no checkout email, valid session ID, expired status or unpaid status means no abandoned event', () => {
   for (const patch of [
     { customer_details: null, customer_email: null },
     { customer_details: {}, customer: { email: 'customer-only@example.com' } },
-    { after_expiration: null }, { after_expiration: { recovery: {} } },
+    { id: 'invalid' }, { id: '../bad-session' },
     { status: 'open' }, { status: 'complete' }, { payment_status: 'paid' }
   ]) assert.equal(buildAbandonedCheckoutEvent(expired(patch)), null);
+});
+test('first-party recovery events work with no Stripe recovery URL and never reuse one', () => {
+  for (const after_expiration of [null, { recovery: { enabled: false } },
+    { recovery: { enabled: true, url: 'https://checkout.stripe.com/old-price-recovery' } }]) {
+    const session = expired({ after_expiration });
+    const event = buildAbandonedCheckoutEvent(session);
+    assert.equal(event.data.attributes.properties.RecoveryURL, `https://docostrips.com/recover/${session.id}`);
+    assert.doesNotMatch(JSON.stringify(event), /old-price-recovery/);
+  }
 });
 test('customer_email fallback works without names and subscription status is retained', () => {
   const event = buildAbandonedCheckoutEvent(expired({ customer_details: null, customer_email: 'fallback@example.com',

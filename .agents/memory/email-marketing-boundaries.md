@@ -23,3 +23,15 @@ and prohibited list subscriptions from these events.
 
 **How to apply:** Do not substitute newsletter membership or a Customer object's
 email for the expired Session's consent and checkout email.
+
+Abandoned-checkout links must be first-party and rebuild an unpaid checkout at
+current site prices and bundle/sale rules within 72 hours of expiration. Stripe's
+price-preserving recovery must stay disabled.
+
+**Why:** The owner explicitly required that expired sale prices cannot be reused.
+
+**How to apply:** Preserve actual SKU quantities, Mix & Match selections, and
+purchase modes, but never copy historical Price IDs, discounts or sale-preview
+overrides. Outside the campaign window, price physical products (including
+previously free Sample Packs) as regular catalog items. Unrecoverable links go
+to the shop, not the old Checkout URL.

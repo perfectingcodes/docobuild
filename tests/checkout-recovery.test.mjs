@@ -17,7 +17,7 @@ function check(params) {
   const before = structuredClone(params);
   const result = withCheckoutRecovery(params, now);
   assert.deepEqual(result.consent_collection, { promotions: 'auto' });
-  assert.deepEqual(result.after_expiration, { recovery: { enabled: true, allow_promotion_codes: true } });
+  assert.deepEqual(result.after_expiration, { recovery: { enabled: false } });
   assert.equal(result.expires_at, Math.floor(now / 1000) + 7200);
   const { consent_collection, after_expiration, expires_at, ...rest } = result;
   assert.deepEqual(rest, before);
@@ -40,18 +40,20 @@ test('all three Black Friday checkouts retain exact prices, packing metadata and
     assert.equal(withCheckoutRecovery(params, now).allow_promotion_codes, undefined);
   }
 });
-test('recovery preserves any other nested consent and expiration settings', () => {
+test('recovery preserves nested consent but removes Stripe recovery promotion settings', () => {
   const params = { mode: 'subscription', consent_collection: { terms_of_service: 'required' },
-    after_expiration: { recovery: { enabled: false, allow_promotion_codes: false } } };
+    after_expiration: { recovery: { enabled: true, allow_promotion_codes: true } } };
   const result = withCheckoutRecovery(params, now);
   assert.equal(result.consent_collection.terms_of_service, 'required');
-  assert.equal(result.after_expiration.recovery.enabled, true);
-  assert.equal(params.after_expiration.recovery.enabled, false);
+  assert.deepEqual(result.after_expiration.recovery, { enabled: false });
+  assert.equal(params.after_expiration.recovery.enabled, true);
 });
-test('the sole runtime Checkout Session creation path applies recovery and uses persistent request time', () => {
+test('normal and recovered session creation paths apply recovery; normal retries use persistent request time', () => {
   const source = readFileSync('server/app.mjs', 'utf8');
-  assert.equal((source.match(/checkout\.sessions\.create\(/g) || []).length, 1);
+  assert.equal((source.match(/checkout\.sessions\.create\(/g) || []).length, 2);
   assert.match(source, /const params = withCheckoutRecovery\(isOffer \? buildOfferCheckout/);
   assert.match(source, /new Date\(previous\.created_at\)\.getTime\(\)/);
   assert.match(source, /checkout\.sessions\.create\(params,/);
+  assert.match(source, /app\.get\('\/recover\/:sessionId'/);
+  assert.match(source, /createCheckoutRecoveryHandler\(\{/);
 });
