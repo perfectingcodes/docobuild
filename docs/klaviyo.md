@@ -161,18 +161,24 @@ A real non-opted-in expiry event produced no Klaviyo request. This was an isolat
 handler test, not proof of automatic Stripe delivery to the private preview;
 managed sync and fulfillment were stubbed and no marketing request was sent.
 
-**Recovery verification found a failure:** Stripe's manual expire endpoint leaves
-`expires_at` at the original future scheduled time. The running preview recovery
-route rejects that timestamp and redirects the newly expired Session to `/shop`
-instead of creating a fresh Checkout. No application fix was made during this
-verification request. With the recovery handler's clock explicitly advanced to
-one second after that scheduled time, real Stripe reads and creation did rebuild
-an unpaid Checkout from the current $29.99 Multivitamin price and shipping. This
-simulated-clock pass does not resolve the actual preview-route failure.
+**Manual-expiry recovery was fixed and verified:** Stripe's manual expire endpoint
+leaves `expires_at` at the original future scheduled time. For an already-expired
+Session with that future timestamp, recovery now uses the current request time
+as effective expiry; otherwise it retains `expires_at`. The 72-hour cutoff, unpaid
+and identity checks, and current-price rebuild are unchanged.
+
+A fresh unpaid sandbox Checkout was manually expired and the actual preview
+`/recover` URL immediately returned a redirect to a different newly created Stripe
+Checkout, with no simulated clock or mocked Stripe calls. The fresh Session used
+the current $29.99 Multivitamin price, quantity one, and $5.99 shipping ($35.98 total),
+with promotional consent enabled, Stripe recovery disabled, the same payment mode,
+and a new two-hour expiry. Both verification Sessions were expired without payment
+or email/consent, so no Klaviyo event was sent.
 
 Actual preview requests correctly redirected real older-than-72-hour and paid
 sandbox Sessions, malformed IDs, and nonexistent IDs to `/shop`. Existing fixture
 tests additionally cover 72-hour boundaries, current sale pricing, Mix & Match
-packing, and provider errors. All 153 existing tests passed.
+packing, and provider errors. All 154 tests passed, including the new future-dated
+manual-expiry regression and the existing 72-hour, paid, and invalid-ID checks.
 Do not send preview test profiles/orders to a live Klaviyo account without
 deliberately configuring it.

@@ -28,7 +28,11 @@ export function withCheckoutRecovery(params, now = Date.now()) {
 }
 
 export function eligibleForRecovery(session, now = Date.now(), production = false) {
-  const expiredAt = session?.expires_at * 1000;
+  const scheduledExpiry = session?.expires_at * 1000;
+  // Stripe's manual expire endpoint retains the future scheduled timestamp.
+  // For an already-expired Session, use this request's time in that case.
+  const expiredAt = session?.status === 'expired' && scheduledExpiry > now
+    ? now : scheduledExpiry;
   return session?.status === 'expired' && session.payment_status === 'unpaid' &&
     ['payment', 'subscription'].includes(session.mode) &&
     session.metadata?.doco_checkout === 'true' && !!session.livemode === production &&

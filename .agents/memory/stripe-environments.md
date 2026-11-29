@@ -31,9 +31,10 @@ the original scheduled `expires_at`, which can still be in the future.
 that scheduled timestamp as the actual expiration time. Fixture sessions with
 past timestamps did not expose the difference.
 
-**How to apply:** Distinguish scheduled expiry from actual manual-expiry event
-time when implementing recovery age limits. Test the real expire endpoint and
-label clock-controlled handler checks separately from real running-route checks.
+**How to apply:** Per the owner's chosen recovery rule, for an already-expired
+Session with future `expires_at`, use the current webhook/request time as effective
+expiry; otherwise retain `expires_at` and the 72-hour limit. Test the real expire
+endpoint and label clock-controlled checks separately from real running-route checks.
 Hosted consent can persist before payment, but a typed email need not appear in
 the expired Session; use an explicitly prefilled reserved email when verifying
 the email-required payload path without payment.

@@ -94,10 +94,26 @@ test('at or after 72 hours: redirects to shop without listing items or creating 
   assert.notEqual((await f.run()).url, RECOVERY_SHOP_URL);
 });
 
-test('already paid, open, completed, setup, future expiration, foreign and wrong-mode sessions redirect to shop', async () => {
+test('manually expired session with future scheduled expiry recovers immediately at current prices', async () => {
+  const session = expired({ expires_at: now / 1000 + 7200 });
+  const original = structuredClone(session);
+  const f = fixture({ session });
+  assert.notEqual((await f.run()).url, RECOVERY_SHOP_URL);
+  assert.equal(f.calls.create.length, 1);
+  const { params } = f.calls.create[0];
+  assert.deepEqual(params.line_items, [{ price: 'current_multi_once', quantity: 2 }]);
+  assert.equal(params.expires_at, now / 1000 + 7200);
+  assert.equal(params.consent_collection.promotions, 'auto');
+  assert.equal(params.after_expiration.recovery.enabled, false);
+  assert.deepEqual(session, original);
+});
+
+test('already paid, open, completed, setup, missing expiration, foreign and wrong-mode sessions redirect to shop', async () => {
   for (const patch of [
     { payment_status: 'paid' }, { payment_status: 'no_payment_required' }, { status: 'complete' },
-    { status: 'open' }, { mode: 'setup' }, { expires_at: now / 1000 + 1 }, { expires_at: undefined },
+    { status: 'open', expires_at: now / 1000 + 7200 },
+    { payment_status: 'paid', expires_at: now / 1000 + 7200 },
+    { mode: 'setup' }, { expires_at: undefined },
     { metadata: {} }, { livemode: true },
   ]) {
     const f = fixture({ session: expired(patch) });
