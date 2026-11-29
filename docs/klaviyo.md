@@ -69,7 +69,9 @@ identified its separate account as `docobuild Sandbox`
 page is not the separate sandbox's settings page. Stripe documents opening
 **Sandboxes** in the account picker; if needed, Replit documents **Publishing →
 Adjust settings → Claim your Stripe sandbox** to gain sandbox Dashboard access.
-No acceptance control was independently verified in the signed-in Dashboard.
+The owner then accepted the terms in that sandbox. Real unpaid Session creation
+now succeeds with consent enabled for all six verification variants. The hosted
+Checkout checkbox was rendered, selected, and persisted as `opt_in` without payment.
 Existing prices, metadata, top-level discounts and fulfillment are retained.
 The persisted checkout request timestamp keeps the expiry stable on idempotent
 retries; stale requests receive the existing retryable 409 handling.
@@ -147,11 +149,30 @@ failure isolation, browser payloads, newsletter consent and head injection.
 for six checkout types and immediately expires them. It requires Stripe's
 promotional-email terms to be accepted first. It supplies no email or opt-in,
 and therefore cannot send a Checkout Abandoned event.
-The owner authorized a new sandbox creation attempt after accepting live terms;
-the attempt was rejected before creating a session, as recorded above.
-Further real Stripe checkout verification remains blocked by that sandbox's
-terms prerequisite. The first-party route tests use
-injected Stripe/catalog mocks only, including 72-hour boundaries, already-paid
-and invalid IDs, current sale pricing, Mix & Match packing, and provider errors.
+After sandbox terms acceptance, all six real unpaid checkout variants passed
+consent settings, disabled Stripe recovery, and approximately two-hour expiration.
+All created verification Sessions were expired without payment.
+
+A real hosted Checkout opt-in with a prefilled reserved example.com email was
+expired through Stripe's expire endpoint. Its actual Stripe-generated expiry event
+passed through the webhook handler using a test signature and intercepted Klaviyo
+transport: exactly one Checkout Abandoned payload used the first-party recovery URL.
+A real non-opted-in expiry event produced no Klaviyo request. This was an isolated
+handler test, not proof of automatic Stripe delivery to the private preview;
+managed sync and fulfillment were stubbed and no marketing request was sent.
+
+**Recovery verification found a failure:** Stripe's manual expire endpoint leaves
+`expires_at` at the original future scheduled time. The running preview recovery
+route rejects that timestamp and redirects the newly expired Session to `/shop`
+instead of creating a fresh Checkout. No application fix was made during this
+verification request. With the recovery handler's clock explicitly advanced to
+one second after that scheduled time, real Stripe reads and creation did rebuild
+an unpaid Checkout from the current $29.99 Multivitamin price and shipping. This
+simulated-clock pass does not resolve the actual preview-route failure.
+
+Actual preview requests correctly redirected real older-than-72-hour and paid
+sandbox Sessions, malformed IDs, and nonexistent IDs to `/shop`. Existing fixture
+tests additionally cover 72-hour boundaries, current sale pricing, Mix & Match
+packing, and provider errors. All 153 existing tests passed.
 Do not send preview test profiles/orders to a live Klaviyo account without
 deliberately configuring it.

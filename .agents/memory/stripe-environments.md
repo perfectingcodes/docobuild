@@ -24,6 +24,20 @@ ask the owner to review the terms; do not silently omit consent or accept for th
 The live account's test-mode Dashboard is not the separate provisioned sandbox:
 identify the actual runtime account and use its sandbox Dashboard settings.
 
+Stripe's manual Checkout expire endpoint changes status to `expired` but retains
+the original scheduled `expires_at`, which can still be in the future.
+
+**Why:** A real unpaid expiry check failed recovery because the handler treated
+that scheduled timestamp as the actual expiration time. Fixture sessions with
+past timestamps did not expose the difference.
+
+**How to apply:** Distinguish scheduled expiry from actual manual-expiry event
+time when implementing recovery age limits. Test the real expire endpoint and
+label clock-controlled handler checks separately from real running-route checks.
+Hosted consent can persist before payment, but a typed email need not appear in
+the expired Session; use an explicitly prefilled reserved email when verifying
+the email-required payload path without payment.
+
 Agent access to a live Stripe account does not mean the website runtime is connected to it. The website integration was provisioned as a separate sandbox. Connect the live account through Publishing before enabling real sales; never infer live readiness from a successful agent-side Stripe query.
 
 **Why:** The existing live Stripe MCP connection and newly connected website API integration resolved to different accounts. Both were valid, but only the sandbox authenticated website requests during development.
