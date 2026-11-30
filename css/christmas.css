@@ -27,7 +27,7 @@
 .xmas-hero__trust{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.62)}
 .xmas-hero__trust li::before{content:"\2713";color:var(--gold);margin-right:7px}
 .xmas-hero__art{margin:0;position:relative;max-width:440px;justify-self:center;width:100%;border-radius:26px;overflow:hidden;border:2px solid rgba(255,255,255,.9);box-shadow:10px 10px 0 var(--xr);transform:rotate(-2deg)}
-.xmas-hero__art img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.xmas-hero__art img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .xmas-hero__art figcaption{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:3px 3px 0 var(--ink);font-size:.74rem;font-weight:700;line-height:1.15;transform:rotate(2deg)}
 .xmas-hero__art figcaption b{font-family:var(--anton);font-weight:var(--dw);font-size:1.8rem;line-height:1;color:var(--xr)}
 
@@ -62,7 +62,7 @@
 .xmas-gift__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .xmas-gcard{display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--c);color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .xmas-gcard:hover{transform:translate(-2px,-3px);box-shadow:9px 9px 0 var(--c)}
-.xmas-gcard img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.xmas-gcard img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center!important;background:#1a1a1a}
 .xmas-gcard__body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px}
 .xmas-gcard__k{font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin:0}
 .xmas-gcard h3{font-family:var(--anton);font-weight:var(--dw);text-transform:uppercase;font-size:1.5rem;line-height:1;letter-spacing:var(--dls);margin:0}
@@ -99,8 +99,8 @@
   .xmas-count__unit span{font-size:.52rem;margin-top:4px}
   .xmas-hero__cta .btn{width:100%;justify-content:center}
   .xmas-hero__trust{font-size:.68rem;gap:4px 12px;margin-top:16px}
-  .xmas-hero__art{max-width:300px;transform:none;box-shadow:6px 6px 0 var(--xr);border-radius:20px}
-  .xmas-hero__art img{aspect-ratio:1/1}
+  .xmas-hero__art{max-width:320px;transform:none;box-shadow:6px 6px 0 var(--xr);border-radius:20px}
+  .xmas-hero__art img{aspect-ratio:3/4}
   .xmas-hero__art figcaption{left:10px;bottom:10px;padding:8px 10px;font-size:.66rem}
   .xmas-hero__art figcaption b{font-size:1.4rem}
   .xmas-cal,.xmas-gift,.xmas-list{padding:44px 0 48px}
@@ -110,8 +110,35 @@
   .xmas-door__date{font-size:.52rem}
   .xmas-door__lock{width:22px;height:22px;right:8px;top:8px}
   .xmas-door__cta{font-size:.52rem;padding:6px 8px}
-  .xmas-gcard img{aspect-ratio:1/1}
+  .xmas-gcard img{aspect-ratio:3/4}
   .xmas-list__card{padding:22px 18px;border-radius:20px;box-shadow:6px 6px 0 var(--gold)}
   .xmas-form__row{flex-direction:column}
   .xmas-form__row .btn{width:100%;justify-content:center}
+}
+
+/* ---- more Christmas: string lights, ribbon, bow, baubles, candy stripe ---- */
+.xmas-lights{position:absolute;left:0;right:0;top:calc(var(--ticker-h) + var(--header-h) - 2px);height:28px;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none;z-index:2}
+.xmas-lights::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:rgba(0,0,0,.45)}
+.xmas-lights i{width:10px;height:16px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:6px;background:var(--lc);box-shadow:0 0 10px 2px var(--lc),0 0 22px var(--lc);animation:twinkle 2.6s ease-in-out infinite;position:relative}
+.xmas-lights i::before{content:"";position:absolute;left:3px;top:-5px;width:4px;height:6px;background:#2b2b2b;border-radius:2px}
+.xmas-lights i:nth-child(4n+1){--lc:#d63a30}.xmas-lights i:nth-child(4n+2){--lc:#f2c66d;animation-delay:.6s}.xmas-lights i:nth-child(4n+3){--lc:#2592c9;animation-delay:1.2s}.xmas-lights i:nth-child(4n+4){--lc:#ef8120;animation-delay:1.8s}
+@keyframes twinkle{50%{opacity:.45;box-shadow:0 0 4px 1px var(--lc)}}
+.xmas-ribbon{display:inline-block;font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--gold);margin:-6px 0 14px}
+.xmas-bow{position:absolute;right:-6px;top:-6px;width:58px;height:58px;background:radial-gradient(circle at 50% 50%,#d63a30 0 10px,transparent 11px),radial-gradient(circle at 25% 45%,#b3202b 0 16px,transparent 17px),radial-gradient(circle at 75% 45%,#b3202b 0 16px,transparent 17px);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform:rotate(12deg)}
+.xmas-bow::after{content:"";position:absolute;left:18px;top:30px;width:22px;height:24px;background:linear-gradient(90deg,#b3202b 0 45%,transparent 45% 55%,#b3202b 55%);clip-path:polygon(0 0,100% 0,85% 100%,50% 70%,15% 100%)}
+.xmas-baubles{position:relative;z-index:1;height:90px;background:var(--xg2);overflow:visible}
+.xmas-baubles svg{position:absolute;inset:0;width:100%;height:100%}
+.xmas-baubles span{position:absolute;left:var(--x);top:8px;width:2px;height:var(--d);background:#f2c66d}
+.xmas-baubles span::after{content:"";position:absolute;left:50%;top:100%;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8 0 4px,transparent 5px),var(--c);box-shadow:inset -4px -4px 8px rgba(0,0,0,.25),0 6px 12px rgba(0,0,0,.35);animation:sway 4s ease-in-out infinite;transform-origin:50% -100%}
+@keyframes sway{50%{transform:rotate(6deg)}}
+.xmas-list__card{position:relative}
+.xmas-list__card::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:10px;border-radius:28px 28px 0 0;background:repeating-linear-gradient(135deg,#fff 0 10px,#d63a30 10px 20px)}
+.xmas-door--today::before{opacity:.1}
+.xmas-door--today .xmas-door__n::after{content:"\1F381";font-size:.9rem;margin-left:6px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){.xmas-lights i,.xmas-baubles span::after{animation:none}}
+@media(max-width:700px){
+  .xmas-lights{height:20px}.xmas-lights i{width:8px;height:12px}.xmas-lights i:nth-child(n+15){display:none}
+  .xmas-ribbon{font-size:.95rem;margin:-4px 0 10px}
+  .xmas-bow{width:44px;height:44px;right:-4px;top:-4px}
+  .xmas-baubles{height:70px}
 }
