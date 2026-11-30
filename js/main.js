@@ -129,7 +129,7 @@
      stack: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], name: 'Mix & Match 4', eyebrow: 'Best value', tag: 'Four boxes. Your mix.', strips: 120, price: 79.99, color: '#17130d', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
        desc: 'Choose exactly 4 full-size boxes in any combination of Sleep, Sports Energy, Calm + Stress and Multivitamin. Repeats welcome. 120 strips total.',
        pills: ['Choose 4 boxes', 'Save 33%', '4 boxes · 120 strips'], benefits: ['Four full-size boxes in your chosen mix', 'Save 33% vs. buying separately', '4 boxes · 120 strips'],
-      inside: 'Choose 4 boxes from Sleep, Sports Energy, Calm + Stress and Multivitamin. Choose any combination, including repeats.', gallery: ['assets/home/art-four-fan.webp', 'assets/home/art-four-sky.webp', 'assets/box-grass-four.jpg'] },
+      inside: 'Choose 4 boxes from Sleep, Sports Energy, Calm + Stress and Multivitamin. Choose any combination, including repeats.', gallery: ['assets/home/art-four-sky.webp', 'assets/home/art-four-fan.webp', 'assets/box-grass-four.jpg'] },
     sample: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], name: 'Sample Pack', eyebrow: 'Try DOCO', tag: 'Start small. Find your favorites.', strips: 4, price: 11.99, color: '#ef8120', img: 'assets/pouch-stack.webp', pouch: 'assets/pouch-stack.webp',
       desc: 'Try DOCO with a 4-strip Sample Pack for $11.99. A simple way to explore the collection before choosing a full-size pack.',
       pills: ['4 strips', 'Sample size', 'One-time purchase'], benefits: ['Try DOCO before choosing a full-size pack', '4 strips per pack', 'One-time purchase — no subscription'],
