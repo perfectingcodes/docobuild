@@ -333,3 +333,16 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 .adm__tag--paused{background:#ece7fb;color:var(--purple)}
 .adm__creator .todeal{grid-column:1/-1;justify-self:start;font-size:.7rem;font-weight:800;color:var(--accent);margin-top:4px}
 @media(max-width:760px){.adm__inf .acts{grid-column:1/-1;flex-direction:row;align-items:center;margin-top:8px;gap:10px}}
+
+/* plan + playbook */
+.adm__check{flex-direction:row!important;align-items:center;gap:10px;text-transform:none!important;letter-spacing:0!important;font-size:.82rem!important;font-weight:600!important;color:var(--ink2)!important}
+.adm__check input{width:18px!important;height:18px;accent-color:var(--accent)}
+.adm__post.is-open{border-left-style:dashed;background:#fbfbf9}
+.adm__post.is-open b{color:var(--soft)}
+.adm__pday{display:inline-block;font-size:.58rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--ink);color:#fff}
+.adm__play{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.adm__play div{background:var(--paper);border-radius:14px;padding:12px 14px}
+.adm__play b{display:block;font-family:var(--disp);font-weight:800;font-size:.95rem;margin-bottom:4px}
+.adm__play p{margin:0;font-size:.8rem;line-height:1.5;color:var(--ink2)}
+.adm__play p+p{margin-top:6px;color:var(--soft);font-size:.74rem}
+.adm__tag--research{background:#e3f0fa;color:var(--blue)}

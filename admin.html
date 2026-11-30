@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=68">
+<link rel="stylesheet" href="css/admin.css?v=69">
 </head>
 <body class="adm">
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1743915574010251&amp;ev=PageView&amp;noscript=1"></noscript>
@@ -125,9 +125,22 @@
     <section class="adm__panel" data-panel="social" hidden>
       <div class="adm__today" id="socialStats"></div>
       <div class="adm__filters">
-        <div class="adm__chips" id="socialChips"><button type="button" class="is-on" data-sfilter="upcoming">Upcoming</button><button type="button" data-sfilter="posted">Posted</button><button type="button" data-sfilter="all">All</button></div>
+        <div class="adm__chips" id="socialChips"><button type="button" class="is-on" data-sfilter="upcoming">Upcoming</button><button type="button" data-sfilter="week">This week</button><button type="button" data-sfilter="open">Open slots</button><button type="button" data-sfilter="posted">Posted</button><button type="button" data-sfilter="all">All</button></div>
+        <button type="button" class="adm__btn" id="socialPlanBtn">Plan 60 days</button>
         <button type="button" class="adm__btn adm__btn--accent" id="socialNew">+ New post</button>
       </div>
+      <form class="adm__card adm__form adm__plan" id="socialPlan" hidden autocomplete="off">
+        <div class="adm__cardhead"><h2>Build the 60-day plan</h2><button type="button" class="adm__link" data-plan-cancel>Cancel</button></div>
+        <p class="adm__hint">One post a day for 60 days. Days 1–12 are filled in: three Sports Energy (red), three Calm + Stress (blue), three Multivitamin (orange), three Sleep (purple), each with a caption and the photo to use. Days 13–60 are open slots you plug in as you go.</p>
+        <div class="adm__frow adm__frow--3">
+          <label>First post<input name="start" type="datetime-local" required></label>
+          <label>Platform<select name="platform"><option>Instagram</option><option>TikTok</option><option>Facebook</option></select></label>
+          <label>Days<input name="days" type="number" min="7" max="120" value="60"></label>
+        </div>
+        <label class="adm__check" id="planReplaceWrap" hidden><input type="checkbox" name="replace"><span>Replace the existing plan (posts already marked posted are kept)</span></label>
+        <div class="adm__factions"><button type="submit" class="adm__btn adm__btn--solid">Build plan</button></div>
+        <p class="adm__err" id="planErr" hidden></p>
+      </form>
       <form class="adm__card adm__form" id="socialForm" hidden autocomplete="off">
         <div class="adm__cardhead"><h2 id="socialFormTitle">New post</h2><button type="button" class="adm__link" data-social-cancel>Cancel</button></div>
         <div class="adm__frow adm__frow--3">
@@ -185,8 +198,10 @@
       <div class="adm__filters">
         <input type="search" id="infSearch" placeholder="Search name, handle, niche or code" aria-label="Search influencers">
         <div class="adm__chips" id="infChips"><button type="button" class="is-on" data-ifilter="all">All</button><button type="button" data-ifilter="pipeline">In talks</button><button type="button" data-ifilter="active">Active</button><button type="button" data-ifilter="due">Follow up</button><button type="button" data-ifilter="declined">Passed</button></div>
+        <button type="button" class="adm__btn" id="infSeed">Import target list</button>
         <button type="button" class="adm__btn adm__btn--accent" id="infNew">+ Add influencer</button>
       </div>
+      <div class="adm__card" id="infPlaybook" hidden><div class="adm__cardhead"><h2>Deal playbook</h2><button type="button" class="adm__link" data-playbook-close>Hide</button></div><div id="infPlaybookBody"></div></div>
       <form class="adm__card adm__form" id="infForm" hidden autocomplete="off">
         <div class="adm__cardhead"><h2 id="infFormTitle">Add influencer</h2><button type="button" class="adm__link" data-inf-cancel>Cancel</button></div>
         <div class="adm__frow adm__frow--3">
@@ -261,6 +276,6 @@
   </div>
   <div class="adm__toast" id="admToast" hidden></div>
 </div>
-<script src="js/admin.js?v=68"></script>
+<script src="js/admin.js?v=69"></script>
 </body>
 </html>

@@ -159,6 +159,56 @@ export function validateInfluencer(input) {
     status: INF_STATUSES.includes(input?.status) ? input.status : 'prospect',
     rateCents: num(input?.rate, 0, 1e7) == null ? null : Math.round(Number(input.rate) * 100), commissionPct: num(input?.commissionPct, 0, 100), code: str(input?.code, 30).toUpperCase(), freeProduct: str(input?.freeProduct, 120),
     dealNotes: str(input?.dealNotes, 2000), notes: str(input?.notes, 4000), nextAction: str(input?.nextAction, 160), nextActionAt: date(input?.nextActionAt), lastContactAt: date(input?.lastContactAt),
-    source: input?.source === 'application' ? 'application' : 'manual', applicationId: /^[0-9a-f-]{36}$/.test(String(input?.applicationId || '')) ? input.applicationId : null,
+    source: ['application', 'research'].includes(input?.source) ? input.source : 'manual', applicationId: /^[0-9a-f-]{36}$/.test(String(input?.applicationId || '')) ? input.applicationId : null,
   };
 }
+
+/* ---- 60-day social plan ---- */
+const A = 'https://docostrips.com/assets/';
+export const PLAN_OPENERS = [
+  { f: 'sport', title: 'Sports Energy · the no-drink pre-workout', asset: 'box-sport-berries.jpg', caption: 'Red box, real lift. 80 mg natural caffeine + L-theanine in one strawberry-mint strip. No can, no shaker, no water. Place it on your tongue and go.\n\n#DoMoreBeMore #DOCO #SportsEnergy #preworkout #wellnessstrips' },
+  { f: 'sport', title: 'Sports Energy · gym bag essential', asset: 'box-sport-berries-2.jpg', caption: 'What’s in the red box: natural caffeine 80 mg, L-theanine 30 mg, vitamin B12. Thirty strips, pocket-sized, zero liquid to carry.\n\n#DoMoreBeMore #DOCO #gymessentials #cleanenergy' },
+  { f: 'sport', title: 'Sports Energy · sky shot', asset: 'box-sport-sky.jpg', caption: 'Energy for the days that start early and run late. Strawberry + mint. Dissolves on your tongue.\n\nShop the red box at docostrips.com\n\n#DoMoreBeMore #DOCO #energy #morningroutine' },
+  { f: 'calm', title: 'Calm + Stress · less stress, more you', asset: 'home/art-calm-lemon-ice.webp', caption: 'Less stress. More you. The blue box: SunTheanine® L-theanine 50 mg with holy basil, passionflower, lemon balm, ashwagandha and chamomile. Lemon flavored.\n\n#DoMoreBeMore #DOCO #calm #stressrelief #ltheanine' },
+  { f: 'calm', title: 'Calm + Stress · lemon drop', asset: 'box-calm-lemons.jpg', caption: 'Six botanicals, one lemon strip, no water needed. Keep the blue box where the stress happens: desk drawer, car, bag.\n\n#DoMoreBeMore #DOCO #calmstrips #wellness' },
+  { f: 'calm', title: 'Calm + Stress · garden stillness', asset: 'box-calm-flowers.jpg', caption: 'Composure you can carry. Calm + Stress, thirty strips, $29.99 or $25.49 a month subscribed.\n\nFind your formula with the 60-second quiz at docostrips.com\n\n#DoMoreBeMore #DOCO #calm #selfcare' },
+  { f: 'multi', title: 'Multivitamin · the daily foundation', asset: 'home/art-multi-portrait.webp', caption: 'The vitamin habit you can actually keep. Ten nutrients, one cranberry strip, no pills, no water. The orange box is the daily foundation.\n\n#DoMoreBeMore #DOCO #multivitamin #dailyroutine' },
+  { f: 'multi', title: 'Multivitamin · what’s inside', asset: 'box-multi-sky.jpg', caption: 'Inside every orange strip: vitamins A, D3, K2, B5, B6, B12, biotin, folate, iodine and manganese. Thirty strips per box.\n\n#DoMoreBeMore #DOCO #vitamins #wellnessstrips' },
+  { f: 'multi', title: 'Multivitamin · pocket-sized', asset: 'multivitamin-tall.jpg', caption: 'Pocket-sized. Goes anywhere. Place one strip on your tongue each morning and that’s the routine.\n\nShop at docostrips.com\n\n#DoMoreBeMore #DOCO #multivitamin #habits' },
+  { f: 'sleep', title: 'Sleep · from restless to rested', asset: 'home/art-sleep-lavender.webp', caption: 'The purple box. Tart cherry, saffron and B6 in a cranberry strip. No added melatonin.\n\n#DoMoreBeMore #DOCO #sleep #nightroutine #tartcherry' },
+  { f: 'sleep', title: 'Sleep · the bedtime strip', asset: 'box-sleep-sky.jpg', caption: 'Thirty nights in one box. Dissolves on your tongue, no glass of water on the nightstand.\n\n#DoMoreBeMore #DOCO #sleepstrips #winddown' },
+  { f: 'sleep', title: 'Sleep · meet the Relaxation Duo', asset: 'box-sleep-sky-2.jpg', caption: 'Calm for the day, Sleep for the night. The Relaxation Duo pairs the blue and purple boxes for $44.99 (save $15).\n\nShop at docostrips.com\n\n#DoMoreBeMore #DOCO #sleep #relaxationduo' },
+];
+export function buildSocialPlan(startIso, days = 60, platform = 'Instagram') {
+  const start = new Date(startIso);
+  if (Number.isNaN(start.getTime())) throw new Error('Pick a start date and time.');
+  days = Math.min(120, Math.max(1, parseInt(days, 10) || 60));
+  const out = [];
+  for (let i = 0; i < days; i++) {
+    const when = new Date(start.getTime() + i * 86400000).toISOString(), o = PLAN_OPENERS[i];
+    out.push(o
+      ? { planDay: i + 1, platform, status: 'planned', scheduledAt: when, title: `Day ${i + 1} · ${o.title}`, caption: o.caption, link: A + o.asset, notes: 'Opening sequence · ' + ({ sport: 'red', calm: 'blue', multi: 'orange', sleep: 'purple' }[o.f]) + ' box' }
+      : { planDay: i + 1, platform, status: 'idea', scheduledAt: when, title: `Day ${i + 1} · Open slot`, caption: '', link: '', notes: 'Open slot — tap Edit to plug in the post.' });
+  }
+  return out;
+}
+
+/* ---- influencer targets from research (verify every figure before outreach) ---- */
+export const INFLUENCER_TARGETS = [
+  { name: 'Raised to Flourish', handle: '@raisedtoflourish', platform: 'TikTok', followers: 61800, niche: 'Sleep', link: 'https://www.tiktok.com/@raisedtoflourish', status: 'prospect', commissionPct: 20, freeProduct: 'Sleep + Calm boxes (gift)', dealNotes: 'Gift Relaxation Duo + personal 15% code; offer 20% commission. Ask for one TikTok + story mention.', notes: 'Source: Feedspot sleep TikTok list (micro tier). Infant-sleep content leans parent audience; pitch Sleep for tired parents. Verify count and audience before outreach.' },
+  { name: 'Goodnight Sweethardt', handle: '@goodnight.sweethardt', platform: 'TikTok', followers: 60600, niche: 'Sleep', link: 'https://www.tiktok.com/@goodnight.sweethardt', status: 'prospect', commissionPct: 20, freeProduct: 'Sleep box (gift)', dealNotes: 'Gift + code first; paid reel ($150–$300) only if first post performs.', notes: 'Source: Feedspot sleep TikTok list. Verify before outreach.' },
+  { name: 'The Sleep Concierge', handle: '@thesleepconcierge', platform: 'TikTok', followers: 44200, niche: 'Sleep', link: 'https://www.tiktok.com/@thesleepconcierge', status: 'prospect', commissionPct: 20, freeProduct: 'Sleep box (gift)', dealNotes: 'Gift + 15% audience code + 20% commission.', notes: 'Source: Feedspot sleep TikTok list. Sleep-consultant positioning fits the no-melatonin story. Verify.' },
+  { name: 'Talkin Sleep', handle: '@talkin.sleep', platform: 'TikTok', followers: 40100, niche: 'Sleep', link: 'https://www.tiktok.com/@talkin.sleep', status: 'prospect', commissionPct: 20, freeProduct: 'Sleep box (gift)', dealNotes: 'Gift + code; no flat fee at first.', notes: 'Source: Feedspot sleep TikTok list. Verify.' },
+  { name: 'Cozy Baby Sleep', handle: '@cozybabysleep', platform: 'TikTok', followers: 33700, niche: 'Sleep (parents)', link: 'https://www.tiktok.com/@cozybabysleep', status: 'prospect', commissionPct: 20, freeProduct: 'Relaxation Duo (gift)', dealNotes: 'Pitch: Calm by day, Sleep by night for exhausted parents.', notes: 'Source: Feedspot sleep TikTok list. Verify.' },
+  { name: 'Official Sleeping Beauties', handle: '@officialsleepingbeauties', platform: 'TikTok', followers: 23500, niche: 'Sleep', link: 'https://www.tiktok.com/@officialsleepingbeauties', status: 'prospect', commissionPct: 20, freeProduct: 'Sleep box (gift)', dealNotes: 'Nano/micro gifting tier: product + code only.', notes: 'Source: Feedspot sleep TikTok list. Verify.' },
+  { name: 'Izabela (stress ASMR)', handle: '@izabelastress', platform: 'Instagram', followers: 48000, niche: 'Stress / ASMR', link: 'https://www.instagram.com/izabelastress', status: 'prospect', commissionPct: 20, freeProduct: 'Calm + Stress box (gift)', dealNotes: 'Gift Calm + Stress; ASMR unboxing of the strip dissolving is a natural format.', notes: 'Source: Orbitvibe ASMR micro list 2026. Verify handle and count.' },
+  { name: 'Novo Slimes', handle: '@novoslimes', platform: 'Instagram', followers: 63000, niche: 'Anxiety / stress relief', link: 'https://www.instagram.com/novoslimes', status: 'prospect', commissionPct: 20, freeProduct: 'Calm + Stress box (gift)', dealNotes: 'Gift + code. Audience is stress-relief focused; Calm is the pitch.', notes: 'Source: Orbitvibe ASMR micro list 2026. Verify.' },
+  { name: 'Emma Van Der Welle', handle: '@emmavanderwelle', platform: 'Instagram', followers: 50000, niche: 'Wellness (UK)', link: 'https://www.instagram.com/emmavanderwelle', status: 'prospect', commissionPct: 20, freeProduct: 'Variety Pack (gift)', dealNotes: 'Known to partner with supplement brands. UK-based: shipping is US-only, so treat as awareness, not conversions.', notes: 'Source: Afluencer top wellness influencers (dated). Verify handle, count and location.' },
+  { name: 'Dyshon Family Sleep', handle: '@dyshonfamilysleep', platform: 'TikTok', followers: 62700, niche: 'Sleep (family)', link: 'https://www.tiktok.com/@dyshonfamilysleep', status: 'prospect', commissionPct: 20, freeProduct: 'Sleep box (gift)', dealNotes: 'Gift + code. 9.2K on Instagram, 62.7K on TikTok.', notes: 'Source: Collabstr sleep influencer list. Verify.' },
+];
+export const DEAL_PLAYBOOK = [
+  { tier: 'Nano (1K–10K)', offer: 'Free box + personal 15% code + 20% commission. No flat fee.', why: 'Highest engagement per follower; cheap to test many at once. Expect 3–5% of gifted creators to post without being asked.' },
+  { tier: 'Micro (10K–100K)', offer: 'Free Variety Pack + code + 20% commission, plus $150–$400 per reel only after a first gifted post performs. Ask for 90-day usage rights for ads.', why: 'Industry benchmarks put micro Instagram/TikTok posts at roughly $100–$1,250. Paying after a proven post keeps spend tied to results.' },
+  { tier: 'Mid (100K–500K)', offer: '$500–$2,000 per deliverable or a revenue share; negotiate a 3-post package instead of single posts.', why: 'Only worth it for awareness pushes (launch week, Black Friday). Measure with their code, not likes.' },
+  { tier: 'Any tier', offer: 'Require #ad / #DOCOpartner disclosure in the caption AND spoken or on-screen in video.', why: 'FTC rules; a 2026 category review found brands disclosing in captions but not in the video itself.' },
+];

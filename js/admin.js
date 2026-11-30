@@ -72,7 +72,7 @@
       api('analytics?days=' + d).then(renderAnalytics).catch(note('#pagesList')),
       api('creators').then(function (r) { state.creators = r.applications || []; renderCreators(); }).catch(note('#creatorsList')),
       api('emails').then(function (r) { state.emails = r.emails || []; state.code = r.code; renderEmails(); }).catch(note('#emailsList')),
-      api('social').then(function (r) { state.social.posts = r.posts || []; state.social.platforms = r.platforms || []; state.social.statuses = r.statuses || []; renderSocial(); }).catch(note('#socialList')),
+      api('social').then(function (r) { state.social.posts = r.posts || []; state.social.platforms = r.platforms || []; state.social.statuses = r.statuses || []; state.social.planDays = r.planDays || 0; renderSocial(); }).catch(note('#socialList')),
       api('email').then(function (r) { state.email = r; renderEmailPortal(); }).catch(note('#autoList')),
       api('settings').then(function (r) { state.settings = r.settings; renderDesign(); fillSender(); }).catch(note('#driveCard')),
       api('influencers').then(function (r) { state.inf.list = r.influencers || []; state.inf.statuses = r.statuses || []; state.inf.platforms = r.platforms || []; renderInf(); }).catch(note('#infList'))
@@ -200,16 +200,18 @@
     var posted30 = posts.filter(function (p) { return p.status === 'posted' && new Date(p.postedAt || p.scheduledAt).getTime() >= t0 - 30 * 86400000; }).length;
     var overdue = posts.filter(function (p) { return live(p) && new Date(p.scheduledAt).getTime() < t0; }).length;
     $('#socialStats').innerHTML = tile('This week', week, week === 1 ? 'post planned' : 'posts planned', true) + tile('Queued', scheduled, 'from today on') + tile('Posted', posted30, 'last 30 days') + tile('Overdue', overdue, overdue ? 'move or mark posted' : 'nothing slipped');
-    var list = posts.filter(function (p) { if (f === 'all') return true; if (f === 'posted') return p.status === 'posted'; return live(p); });
+    var openSlots = posts.filter(function (p) { return p.status === 'idea' && p.planDay; }).length;
+    var pb = $('#socialPlanBtn'); if (pb) { pb.textContent = state.social.planDays ? 'Plan \u00b7 ' + openSlots + ' open slot' + (openSlots === 1 ? '' : 's') : 'Plan 60 days'; }
+    var list = posts.filter(function (p) { if (f === 'all') return true; if (f === 'posted') return p.status === 'posted'; if (f === 'open') return p.status === 'idea'; if (f === 'week') { var t = new Date(p.scheduledAt).getTime(); return t >= t0 && t < wk && live(p); } return live(p); });
     if (f === 'posted') list.reverse();
     var groups = []; list.forEach(function (p) { var k = dayStart(p.scheduledAt); var g = groups[groups.length - 1]; if (!g || g.k !== k) { g = { k: k, d: p.scheduledAt, items: [] }; groups.push(g); } g.items.push(p); });
     $('#socialList').innerHTML = groups.length ? groups.map(function (g) {
       var isToday = g.k === t0, late = g.k < t0;
       return '<div class="adm__day"><div class="adm__dayk' + (isToday ? ' is-today' : '') + '">' + dayLabel(g.d) + '<small>' + new Date(g.d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + (late && f !== 'posted' ? ' · overdue' : '') + '</small></div>' +
-        g.items.map(function (p) { return '<div class="adm__post' + (p.status === 'posted' ? ' is-posted' : '') + '" style="--c:' + (PCOLOR[p.platform] || '#6a4fc9') + '" data-id="' + esc(p.id) + '"><time>' + new Date(p.scheduledAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</time><div><b>' + esc(p.title) + '</b>' + (p.caption ? '<p>' + esc(p.caption) + '</p>' : '') + '</div>' +
+        g.items.map(function (p) { return '<div class="adm__post' + (p.status === 'posted' ? ' is-posted' : '') + (p.status === 'idea' && p.planDay ? ' is-open' : '') + '" style="--c:' + (PCOLOR[p.platform] || '#6a4fc9') + '" data-id="' + esc(p.id) + '"><time>' + new Date(p.scheduledAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</time><div><b>' + esc(p.title) + '</b>' + (p.caption ? '<p>' + esc(p.caption) + '</p>' : '') + '</div>' +
           '<div class="acts"><select class="adm__status" data-pstatus aria-label="Status">' + state.social.statuses.map(function (s) { return '<option' + (s === p.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select><button type="button" data-pedit>Edit</button></div>' +
-          '<div class="meta"><span class="adm__plat">' + esc(p.platform) + '</span>' + (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">Asset ↗</a>' : '') + (p.notes ? '<small>' + esc(p.notes) + '</small>' : '') + '</div></div>'; }).join('') + '</div>';
-    }).join('') : '<p class="adm__empty">' + (f === 'posted' ? 'Nothing marked posted yet.' : 'Nothing scheduled. Add your first post.') + '</p>';
+          '<div class="meta">' + (p.planDay ? '<span class="adm__pday">Day ' + p.planDay + '</span>' : '') + '<span class="adm__plat">' + esc(p.platform) + '</span>' + (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">Asset ↗</a>' : '') + (p.notes ? '<small>' + esc(p.notes) + '</small>' : '') + '</div></div>'; }).join('') + '</div>';
+    }).join('') : '<p class="adm__empty">' + (f === 'posted' ? 'Nothing marked posted yet.' : f === 'open' ? 'No open slots. Build the 60-day plan to create them.' : 'Nothing scheduled. Add a post or build the 60-day plan.') + '</p>';
   }
   var sf = $('#socialForm');
   function openSocialForm(p) {
@@ -225,6 +227,21 @@
   function countCaption() { $('#captionCount').textContent = sf.caption.value.length + ' / 2200'; }
   sf.caption.addEventListener('input', countCaption);
   $('#socialNew').addEventListener('click', function () { openSocialForm(null); });
+  var pf = $('#socialPlan');
+  $('#socialPlanBtn').addEventListener('click', function () {
+    var d = new Date(); d.setDate(d.getDate() + 1); d.setHours(12, 0, 0, 0); pf.start.value = toLocalInput(d.toISOString());
+    $('#planReplaceWrap').hidden = !state.social.planDays; pf.replace.checked = false; $('#planErr').hidden = true; sf.hidden = true;
+    pf.hidden = false; pf.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  pf.addEventListener('click', function (e) { if (e.target.closest('[data-plan-cancel]')) pf.hidden = true; });
+  pf.addEventListener('submit', function (e) {
+    e.preventDefault(); $('#planErr').hidden = true; var when_ = new Date(pf.start.value);
+    if (state.social.planDays && !pf.replace.checked) { $('#planErr').textContent = 'A plan already exists. Tick "replace" to rebuild it.'; $('#planErr').hidden = false; return; }
+    var btn = $('[type=submit]', pf); btn.disabled = true;
+    api('social/plan', { method: 'POST', body: JSON.stringify({ start: isNaN(when_) ? '' : when_.toISOString(), days: pf.days.value, platform: pf.platform.value, replace: pf.replace.checked }) })
+      .then(function (r) { pf.hidden = true; state.social.filter = 'upcoming'; $$('#socialChips button').forEach(function (x) { x.classList.toggle('is-on', x.dataset.sfilter === 'upcoming'); }); return reloadSocial(r.created + ' days planned'); })
+      .catch(function (ex) { $('#planErr').textContent = ex.message; $('#planErr').hidden = false; }).then(function () { btn.disabled = false; });
+  });
   sf.addEventListener('click', function (e) {
     if (e.target.closest('[data-social-cancel]')) { sf.hidden = true; return; }
     if (e.target.closest('[data-social-delete]') && state.social.editing) {
@@ -240,7 +257,7 @@
       .then(function () { sf.hidden = true; return reloadSocial(state.social.editing ? 'Post updated' : 'Post added to the schedule'); })
       .catch(function (ex) { $('#socialErr').textContent = ex.message; $('#socialErr').hidden = false; });
   });
-  function reloadSocial(msg) { return api('social').then(function (r) { state.social.posts = r.posts || []; renderSocial(); renderToday(); renderAttention(); if (msg) toast(msg); }); }
+  function reloadSocial(msg) { return api('social').then(function (r) { state.social.posts = r.posts || []; state.social.planDays = r.planDays || 0; renderSocial(); renderToday(); renderAttention(); if (msg) toast(msg); }); }
   $('#socialChips').addEventListener('click', function (e) { var b = e.target.closest('[data-sfilter]'); if (!b) return; state.social.filter = b.dataset.sfilter; $$('#socialChips button').forEach(function (x) { x.classList.toggle('is-on', x === b); }); renderSocial(); });
   $('#socialList').addEventListener('click', function (e) { var b = e.target.closest('[data-pedit]'); if (!b) return; var id = b.closest('[data-id]').dataset.id; var p = state.social.posts.filter(function (x) { return x.id === id; })[0]; if (p) openSocialForm(p); });
   $('#socialList').addEventListener('change', function (e) {
@@ -332,7 +349,7 @@
     $('#infList').innerHTML = list.length ? list.map(function (x) {
       var isDue = due.indexOf(x) > -1, deal = [];
       if (x.rate) deal.push('$' + Number(x.rate).toLocaleString() + ' flat'); if (x.commissionPct != null && x.commissionPct !== '') deal.push(x.commissionPct + '% commission'); if (x.code) deal.push('Code ' + x.code); if (x.freeProduct) deal.push(x.freeProduct);
-      return '<div class="adm__row adm__inf" data-id="' + esc(x.id) + '"><div><div class="who"><b>' + esc(x.name) + '</b><small>' + esc(x.handle || '') + (x.platform ? ' · ' + esc(x.platform) : '') + (x.followers ? ' · ' + fmtK(x.followers) : '') + (x.niche ? ' · ' + esc(x.niche) : '') + '</small></div><small>' + (x.email ? '<a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a>' : '') + (x.link ? (x.email ? ' · ' : '') + '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">Profile ↗</a>' : '') + (x.location ? ' · ' + esc(x.location) : '') + (x.lastContactAt ? ' · last contact ' + dateShort(x.lastContactAt) : '') + '</small></div>' +
+      return '<div class="adm__row adm__inf" data-id="' + esc(x.id) + '"><div><div class="who"><b>' + esc(x.name) + '</b>' + (x.source === 'research' ? '<span class="adm__tag adm__tag--research">verify</span>' : '') + '<small>' + esc(x.handle || '') + (x.platform ? ' · ' + esc(x.platform) : '') + (x.followers ? ' · ' + fmtK(x.followers) : '') + (x.niche ? ' · ' + esc(x.niche) : '') + '</small></div><small>' + (x.email ? '<a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a>' : '') + (x.link ? (x.email ? ' · ' : '') + '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">Profile ↗</a>' : '') + (x.location ? ' · ' + esc(x.location) : '') + (x.lastContactAt ? ' · last contact ' + dateShort(x.lastContactAt) : '') + '</small></div>' +
         '<div class="acts"><select class="adm__status" data-istatus aria-label="Status">' + state.inf.statuses.map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select><button type="button" data-iedit>Edit</button></div>' +
         (deal.length ? '<div class="deal">' + deal.map(function (d) { return '<span>' + esc(d) + '</span>'; }).join('') + '</div>' : '') +
         (x.nextAction || x.nextActionAt ? '<div class="next' + (isDue ? ' is-due' : '') + '"><i></i>' + esc(x.nextAction || 'Follow up') + (x.nextActionAt ? ' · ' + dateShort(x.nextActionAt) + (isDue ? ' · due' : '') : '') + '</div>' : '') + '</div>';
@@ -351,6 +368,16 @@
     inf.hidden = false; inf.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function () { inf.name.focus(); }, 300);
   }
   $('#infNew').addEventListener('click', function () { openInfForm(null); });
+  $('#infSeed').addEventListener('click', function () {
+    var b = this; b.disabled = true;
+    api('influencers/playbook').then(function (r) {
+      $('#infPlaybookBody').innerHTML = '<p class="adm__hint" style="margin-bottom:10px">Benchmarks from 2026 industry rate guides. Every target below came from third-party lists: verify the account, follower count and audience before you reach out.</p><div class="adm__play">' + r.playbook.map(function (x) { return '<div><b>' + esc(x.tier) + '</b><p>' + esc(x.offer) + '</p><p>' + esc(x.why) + '</p></div>'; }).join('') + '</div>';
+      $('#infPlaybook').hidden = false;
+      return api('influencers/seed', { method: 'POST' });
+    }).then(function (r) { return reloadInf(r.added ? r.added + ' target' + (r.added > 1 ? 's' : '') + ' added' + (r.skipped ? ' \u00b7 ' + r.skipped + ' already in' : '') : 'All targets are already in the list'); })
+      .catch(function (ex) { toast(ex.message, true); }).then(function () { b.disabled = false; });
+  });
+  $('#infPlaybook').addEventListener('click', function (e) { if (e.target.closest('[data-playbook-close]')) $('#infPlaybook').hidden = true; });
   $('#infSearch').addEventListener('input', renderInf);
   $('#infChips').addEventListener('click', function (e) { var b = e.target.closest('[data-ifilter]'); if (!b) return; state.inf.filter = b.dataset.ifilter; $$('#infChips button').forEach(function (x) { x.classList.toggle('is-on', x === b); }); renderInf(); });
   function reloadInf(msg) { return api('influencers').then(function (r) { state.inf.list = r.influencers || []; renderInf(); renderCreators(); renderToday(); renderAttention(); if (msg) toast(msg); }); }

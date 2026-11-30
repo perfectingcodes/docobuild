@@ -6,7 +6,7 @@ import { sessionToOrder } from './analytics-aggregate.mjs';
 import { resendConnected, resendSend } from './mailer.mjs';
 import { bf26Choice } from './bf26.mjs';
 import { offerPackingDetails } from './bf26-checkout.mjs';
-import { EMAIL_KINDS, DEFAULT_TEMPLATES, DEFAULT_SETTINGS, SAMPLE_VARS, PLATFORMS, POST_STATUSES, renderEmail, orderVars, ownerOrderVars, money, validateTemplate, validateSocialPost, validateSettings, validEmail, INF_STATUSES, validateInfluencer } from './studio-lib.mjs';
+import { EMAIL_KINDS, DEFAULT_TEMPLATES, DEFAULT_SETTINGS, SAMPLE_VARS, PLATFORMS, POST_STATUSES, renderEmail, orderVars, ownerOrderVars, money, validateTemplate, validateSocialPost, validateSettings, validEmail, INF_STATUSES, validateInfluencer, buildSocialPlan, INFLUENCER_TARGETS, DEAL_PLAYBOOK } from './studio-lib.mjs';
 
 export async function ensureStudioTables(pool) {
   await pool.query(`CREATE TABLE IF NOT EXISTS public.admin_settings (key text PRIMARY KEY, value jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now())`);
@@ -14,6 +14,7 @@ export async function ensureStudioTables(pool) {
     id uuid PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), scheduled_at timestamptz NOT NULL, platform text NOT NULL, title text NOT NULL,
     caption text, link text, notes text, status text NOT NULL DEFAULT 'planned', posted_at timestamptz)`);
   await pool.query('CREATE INDEX IF NOT EXISTS social_posts_sched_idx ON public.social_posts (scheduled_at)');
+  await pool.query('ALTER TABLE public.social_posts ADD COLUMN IF NOT EXISTS plan_day integer');
   await pool.query(`CREATE TABLE IF NOT EXISTS public.email_templates (kind text PRIMARY KEY, subject text NOT NULL, body text NOT NULL, enabled boolean NOT NULL DEFAULT true, updated_at timestamptz NOT NULL DEFAULT now())`);
   await pool.query(`CREATE TABLE IF NOT EXISTS public.email_log (
     id uuid PRIMARY KEY, ts timestamptz NOT NULL DEFAULT now(), kind text NOT NULL, to_email text NOT NULL, subject text, status text NOT NULL, ref text, provider_id text, error text)`);
@@ -151,8 +152,8 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
     /* ---- social schedule ---- */
     app.get('/api/admin/social', requireAdmin, async (_req, res, next) => {
       try {
-        const rows = (await pool.query('SELECT id, created_at, scheduled_at, platform, title, caption, link, notes, status, posted_at FROM public.social_posts ORDER BY scheduled_at ASC LIMIT 1000')).rows;
-        res.json({ posts: rows.map(r => ({ id: r.id, createdAt: r.created_at, scheduledAt: r.scheduled_at, platform: r.platform, title: r.title, caption: r.caption, link: r.link, notes: r.notes, status: r.status, postedAt: r.posted_at })), platforms: PLATFORMS, statuses: POST_STATUSES });
+        const rows = (await pool.query('SELECT id, created_at, scheduled_at, platform, title, caption, link, notes, status, posted_at, plan_day FROM public.social_posts ORDER BY scheduled_at ASC LIMIT 1000')).rows;
+        res.json({ posts: rows.map(r => ({ id: r.id, createdAt: r.created_at, scheduledAt: r.scheduled_at, platform: r.platform, title: r.title, caption: r.caption, link: r.link, notes: r.notes, status: r.status, postedAt: r.posted_at, planDay: r.plan_day })), platforms: PLATFORMS, statuses: POST_STATUSES, planDays: rows.filter(r => r.plan_day).length });
       } catch (error) { next(error); }
     });
     app.post('/api/admin/social', requireAdmin, json, async (req, res, next) => {
@@ -161,6 +162,16 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
         await pool.query('INSERT INTO public.social_posts(id,scheduled_at,platform,title,caption,link,notes,status,posted_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)', [id, p.scheduledAt, p.platform, p.title, p.caption, p.link, p.notes, p.status, p.status === 'posted' ? new Date() : null]);
         res.json({ ok: true, id });
       } catch (error) { if (/Pick|Give|Links/.test(error.message)) return res.status(400).json({ error: error.message }); next(error); }
+    });
+    app.post('/api/admin/social/plan', requireAdmin, json, async (req, res, next) => {
+      try {
+        const existing = Number((await pool.query('SELECT COUNT(*) AS n FROM public.social_posts WHERE plan_day IS NOT NULL')).rows[0].n);
+        if (existing && !req.body?.replace) return res.status(409).json({ error: 'A plan already exists. Tick "replace" to rebuild the open slots.', existing });
+        const plan = buildSocialPlan(req.body?.start, req.body?.days || 60, PLATFORMS.includes(req.body?.platform) ? req.body.platform : 'Instagram');
+        if (existing) await pool.query("DELETE FROM public.social_posts WHERE plan_day IS NOT NULL AND status IN ('idea','planned')");
+        for (const p of plan) await pool.query('INSERT INTO public.social_posts(id,scheduled_at,platform,title,caption,link,notes,status,plan_day) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)', [randomUUID(), p.scheduledAt, p.platform, p.title, p.caption, p.link, p.notes, p.status, p.planDay]);
+        res.json({ ok: true, created: plan.length, replaced: existing });
+      } catch (error) { if (/Pick/.test(error.message)) return res.status(400).json({ error: error.message }); next(error); }
     });
     app.post('/api/admin/social/:id', requireAdmin, json, async (req, res, next) => {
       if (!/^[0-9a-f-]{36}$/.test(req.params.id)) return res.status(400).json({ error: 'Invalid post.' });
@@ -232,6 +243,20 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
         await pool.query('INSERT INTO public.influencers(id,name,handle,platform,followers,niche,email,phone,link,location,status,rate_cents,commission_pct,code,free_product,deal_notes,notes,next_action,next_action_at,last_contact_at,source,application_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)', [id, ...infVals(v)]);
         res.json({ ok: true, id });
       } catch (error) { if (/name|valid|must/i.test(error.message)) return res.status(400).json({ error: error.message }); next(error); }
+    });
+    app.get('/api/admin/influencers/playbook', requireAdmin, (_req, res) => res.json({ playbook: DEAL_PLAYBOOK, targets: INFLUENCER_TARGETS.length }));
+    app.post('/api/admin/influencers/seed', requireAdmin, async (_req, res, next) => {
+      try {
+        const have = new Set((await pool.query('SELECT lower(handle) AS h FROM public.influencers WHERE handle IS NOT NULL')).rows.map(r => r.h));
+        let added = 0;
+        for (const tgt of INFLUENCER_TARGETS) {
+          if (have.has(tgt.handle.toLowerCase())) continue;
+          const v = validateInfluencer({ ...tgt, source: 'research', nextAction: 'Verify account, then send gifting DM', nextActionAt: new Date(Date.now() + 3 * 86400000).toISOString() });
+          await pool.query('INSERT INTO public.influencers(id,name,handle,platform,followers,niche,email,phone,link,location,status,rate_cents,commission_pct,code,free_product,deal_notes,notes,next_action,next_action_at,last_contact_at,source,application_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)', [randomUUID(), ...infVals(v)]);
+          added++;
+        }
+        res.json({ ok: true, added, skipped: INFLUENCER_TARGETS.length - added });
+      } catch (error) { next(error); }
     });
     app.post('/api/admin/influencers/:id', requireAdmin, json, async (req, res, next) => {
       if (!/^[0-9a-f-]{36}$/.test(req.params.id)) return res.status(400).json({ error: 'Invalid record.' });

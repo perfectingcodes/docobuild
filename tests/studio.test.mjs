@@ -46,3 +46,14 @@ test('revenue sums mapped order totals', () => {
   const s = summarizeOrders([{ total: 5998 }, { total: 2999 }]);
   assert.equal(s.revenue, 8997); assert.equal(s.orders, 2); assert.equal(s.aov, 4499);
 });
+import { buildSocialPlan, PLAN_OPENERS, INFLUENCER_TARGETS } from '../server/studio-lib.mjs';
+test('60-day plan opens red, blue, orange, purple then leaves open slots', () => {
+  const plan = buildSocialPlan('2026-12-01T15:00:00Z', 60);
+  assert.equal(plan.length, 60);
+  assert.deepEqual(PLAN_OPENERS.map(o => o.f), ['sport', 'sport', 'sport', 'calm', 'calm', 'calm', 'multi', 'multi', 'multi', 'sleep', 'sleep', 'sleep']);
+  assert.equal(plan[0].status, 'planned'); assert.match(plan[0].link, /box-sport/); assert.equal(plan[11].status, 'planned');
+  assert.equal(plan[12].status, 'idea'); assert.match(plan[12].title, /Day 13 · Open slot/); assert.equal(plan[12].caption, '');
+  assert.equal(new Date(plan[59].scheduledAt) - new Date(plan[0].scheduledAt), 59 * 86400000);
+  assert.throws(() => buildSocialPlan('nope'), /start/);
+  for (const t of INFLUENCER_TARGETS) { assert.ok(t.handle.startsWith('@')); assert.match(t.notes, /Verify/); }
+});
