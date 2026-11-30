@@ -52,7 +52,9 @@ test('60-day plan opens red, blue, orange, purple then leaves open slots', () =>
   assert.equal(plan.length, 60);
   assert.deepEqual(PLAN_OPENERS.map(o => o.f), ['sport', 'sport', 'sport', 'calm', 'calm', 'calm', 'multi', 'multi', 'multi', 'sleep', 'sleep', 'sleep']);
   assert.equal(plan[0].status, 'planned'); assert.match(plan[0].link, /art-sport-poster/); assert.equal(plan[11].status, 'planned');
-  assert.equal(plan[12].status, 'idea'); assert.match(plan[12].title, /Day 13 · Open slot/); assert.equal(plan[12].caption, '');
+  assert.match(plan[12].title, /12 days to Christmas/); assert.match(plan[12].notes, /SLEIGH/); assert.match(plan[23].title, /1 day to Christmas/);
+  assert.match(plan[24].title, /Merry Christmas/); assert.equal(plan[25].status, 'idea'); assert.match(plan[25].title, /Day 26 · Open slot/);
+  const jan = buildSocialPlan('2027-01-05T15:00:00Z', 20); assert.ok(jan.slice(12).every(p => p.status === 'idea'));
   assert.equal(new Date(plan[59].scheduledAt) - new Date(plan[0].scheduledAt), 59 * 86400000);
   assert.throws(() => buildSocialPlan('nope'), /start/);
   for (const t of INFLUENCER_TARGETS) { assert.ok(t.handle.startsWith('@')); assert.match(t.notes, /Verify/); }
