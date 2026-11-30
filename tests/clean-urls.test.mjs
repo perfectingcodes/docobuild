@@ -8,6 +8,7 @@ test('legacy .html page addresses redirect to clean paths, query preserved', () 
   assert.equal(cleanRedirect('/product.html?sku=multi'), '/product?sku=multi');
   assert.equal(cleanRedirect('/thanks.html?session_id=cs_live_x&proof=abc'), '/thanks?session_id=cs_live_x&proof=abc');
   assert.equal(cleanRedirect('/admin.html'), '/admin');
+  assert.equal(cleanRedirect('/christmas.html?x=1'), '/christmas?x=1');
 });
 test('non-page and already-clean addresses are left alone', () => {
   for (const u of ['/shop', '/', '/api/commerce', '/css/style.css', '/evil.html', '/nested/shop.html', '/shop.html/x']) assert.equal(cleanRedirect(u), null);

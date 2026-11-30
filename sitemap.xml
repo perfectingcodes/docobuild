@@ -11,4 +11,5 @@
   <url><loc>https://docostrips.com/product?sku=stack</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://docostrips.com/product?sku=sample</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://docostrips.com/creators</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://docostrips.com/christmas</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>

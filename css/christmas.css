@@ -1,0 +1,117 @@
+/* ---- 12 Days of DOCO Deals: festive page, brand bones ---- */
+.xmas{--xg:#0b2a1f;--xg2:#10392b;--xr:#b3202b;--xr2:#8f1622;--gold:#f2c66d;--cream:#fff8ec;position:relative;background:var(--xg);color:#fff;overflow:hidden}
+.xmas-gold{color:var(--gold)}
+.xmas__snow{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,.9),transparent 60%),radial-gradient(1.5px 1.5px at 70% 10%,rgba(255,255,255,.8),transparent 60%),radial-gradient(2.5px 2.5px at 40% 70%,rgba(255,255,255,.75),transparent 60%),radial-gradient(1.5px 1.5px at 85% 55%,rgba(255,255,255,.85),transparent 60%),radial-gradient(2px 2px at 55% 90%,rgba(255,255,255,.7),transparent 60%),radial-gradient(1.5px 1.5px at 10% 80%,rgba(255,255,255,.8),transparent 60%);
+  background-size:520px 620px;opacity:.55;animation:snow 38s linear infinite}
+@keyframes snow{to{background-position:0 620px}}
+@media(prefers-reduced-motion:reduce){.xmas__snow{animation:none}}
+.xmas section{position:relative;z-index:1}
+
+/* hero */
+.xmas-hero{padding:calc(var(--ticker-h) + var(--header-h) + clamp(34px,6vw,80px)) 0 clamp(50px,7vw,90px);background:radial-gradient(70% 60% at 85% 20%,rgba(179,32,43,.35),transparent 70%),radial-gradient(50% 50% at 10% 90%,rgba(242,198,109,.14),transparent 70%)}
+.xmas-hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,80px);align-items:center}
+.xmas-kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1.5px solid rgba(242,198,109,.45);border-radius:999px;padding:7px 14px;margin-bottom:18px}
+.xmas-kicker__dot{width:8px;height:8px;border-radius:50%;background:var(--xr);box-shadow:0 0 0 4px rgba(179,32,43,.3);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(179,32,43,.12)}}
+.xmas-hero__title{font-family:var(--anton);font-weight:var(--dw);text-transform:uppercase;font-size:clamp(2.8rem,6.4vw,5.6rem);line-height:.92;letter-spacing:var(--dls);margin:0 0 16px}
+.xmas-hero__title span{color:var(--gold)}
+.xmas-hero__sub{font-size:1.08rem;color:rgba(255,255,255,.82);max-width:46ch;margin:0 0 22px}
+.xmas-count{display:flex;gap:10px;margin:0 0 24px}
+.xmas-count__unit{flex:1;max-width:108px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 8px 10px;text-align:center;backdrop-filter:blur(6px)}
+.xmas-count__unit b{display:block;font-family:var(--anton);font-weight:var(--dw);font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1;letter-spacing:var(--dls);color:#fff;font-variant-numeric:tabular-nums}
+.xmas-count__unit span{display:block;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.xmas-count.is-live .xmas-count__unit{border-color:var(--gold)}
+.xmas-hero__cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.xmas-hero__cta .btn--light{--bg:transparent;--fg:#fff;border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+.xmas-hero__trust{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.62)}
+.xmas-hero__trust li::before{content:"\2713";color:var(--gold);margin-right:7px}
+.xmas-hero__art{margin:0;position:relative;max-width:440px;justify-self:center;width:100%;border-radius:26px;overflow:hidden;border:2px solid rgba(255,255,255,.9);box-shadow:10px 10px 0 var(--xr);transform:rotate(-2deg)}
+.xmas-hero__art img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.xmas-hero__art figcaption{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:3px 3px 0 var(--ink);font-size:.74rem;font-weight:700;line-height:1.15;transform:rotate(2deg)}
+.xmas-hero__art figcaption b{font-family:var(--anton);font-weight:var(--dw);font-size:1.8rem;line-height:1;color:var(--xr)}
+
+/* calendar */
+.xmas-cal{padding:clamp(60px,9vw,110px) 0;background:var(--xg2)}
+.xmas-head{margin-bottom:clamp(24px,4vw,40px);max-width:640px}
+.xmas-head__sub{color:rgba(255,255,255,.75);margin:14px 0 0;font-size:1rem}
+.xmas-doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.xmas-door{position:relative;aspect-ratio:1;border-radius:18px;background:linear-gradient(160deg,var(--xr) 0%,var(--xr2) 100%);border:2px solid rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:space-between;padding:14px;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s}
+.xmas-door::before{content:"";position:absolute;inset:0;background:url('../assets/tile-white.png') center/300px repeat;opacity:.06;pointer-events:none}
+.xmas-door::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.14)}
+.xmas-door:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(0,0,0,.35)}
+.xmas-door__n{font-family:var(--anton);font-weight:var(--dw);font-size:clamp(2rem,4vw,3.2rem);line-height:.9;letter-spacing:var(--dls);color:var(--gold);position:relative}
+.xmas-door__date{font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75);position:relative}
+.xmas-door__lock{position:absolute;right:12px;top:12px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:#fff}
+.xmas-door__lock svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xmas-door--today{background:linear-gradient(160deg,var(--gold),#d9a84c);border-color:#fff;color:var(--ink)}
+.xmas-door--today .xmas-door__n{color:var(--ink)}
+.xmas-door--today .xmas-door__date{color:rgba(17,17,17,.7)}
+.xmas-door--today .xmas-door__lock{background:var(--ink);color:var(--gold)}
+.xmas-door--today::after{display:none}
+.xmas-door--open{background:#fff;color:var(--ink);border-color:#fff}
+.xmas-door--open .xmas-door__n{color:var(--xr)}
+.xmas-door--open .xmas-door__date{color:var(--ink-soft)}
+.xmas-door--open .xmas-door__lock{background:#e3f4ea;color:#2f9e63}
+.xmas-door--open::after{display:none}
+.xmas-door__cta{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:var(--ink);color:#fff;font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.xmas-cal__note{margin:18px 0 0;font-size:.74rem;color:rgba(255,255,255,.55)}
+
+/* gift guide */
+.xmas-gift{padding:clamp(60px,9vw,110px) 0;background:var(--cream);color:var(--ink)}
+.xmas-gift__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.xmas-gcard{display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--c);color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.xmas-gcard:hover{transform:translate(-2px,-3px);box-shadow:9px 9px 0 var(--c)}
+.xmas-gcard img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.xmas-gcard__body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.xmas-gcard__k{font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin:0}
+.xmas-gcard h3{font-family:var(--anton);font-weight:var(--dw);text-transform:uppercase;font-size:1.5rem;line-height:1;letter-spacing:var(--dls);margin:0}
+.xmas-gcard p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.xmas-gcard .btn--chip{align-self:flex-start;margin-top:8px}
+
+/* email list */
+.xmas-list{padding:clamp(60px,9vw,110px) 0;background:var(--xr)}
+.xmas-list__card{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center;background:var(--xr2);border:2px solid rgba(255,255,255,.25);border-radius:28px;padding:clamp(24px,4vw,48px);box-shadow:10px 10px 0 var(--gold);max-width:1040px}
+.xmas-list__sub{color:rgba(255,255,255,.82);margin:14px 0 0}
+.xmas-form label{display:block;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.xmas-form__row{display:flex;gap:8px}
+.xmas-form input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:13px 16px;border-radius:999px;border:2px solid #fff;background:#fff;color:var(--ink)}
+.xmas-form input:focus{outline:none;box-shadow:0 0 0 3px rgba(242,198,109,.6)}
+.xmas-form__status{min-height:1.2em;margin:10px 0 0;font-weight:700;font-size:.86rem;color:var(--gold)}
+.xmas-form__status.is-err{color:#fff}
+.xmas-form__fine{margin:6px 0 0;font-size:.68rem;color:rgba(255,255,255,.6)}
+.xmas-form.is-done .xmas-form__row{display:none}
+
+@media(max-width:900px){
+  .xmas-hero__grid{grid-template-columns:1fr}
+  .xmas-hero__art{max-width:380px}
+  .xmas-doors{grid-template-columns:repeat(4,1fr)}
+  .xmas-gift__grid{grid-template-columns:1fr}
+  .xmas-list__card{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .xmas-hero{padding-top:calc(var(--ticker-h) + var(--header-h) + 22px);padding-bottom:40px}
+  .xmas-hero__title{font-size:clamp(2.5rem,13vw,3.4rem)}
+  .xmas-hero__sub{font-size:.95rem;margin-bottom:16px}
+  .xmas-count{gap:7px;margin-bottom:18px}
+  .xmas-count__unit{padding:10px 4px 8px;border-radius:12px}
+  .xmas-count__unit b{font-size:1.5rem}
+  .xmas-count__unit span{font-size:.52rem;margin-top:4px}
+  .xmas-hero__cta .btn{width:100%;justify-content:center}
+  .xmas-hero__trust{font-size:.68rem;gap:4px 12px;margin-top:16px}
+  .xmas-hero__art{max-width:300px;transform:none;box-shadow:6px 6px 0 var(--xr);border-radius:20px}
+  .xmas-hero__art img{aspect-ratio:1/1}
+  .xmas-hero__art figcaption{left:10px;bottom:10px;padding:8px 10px;font-size:.66rem}
+  .xmas-hero__art figcaption b{font-size:1.4rem}
+  .xmas-cal,.xmas-gift,.xmas-list{padding:44px 0 48px}
+  .xmas-doors{grid-template-columns:repeat(3,1fr);gap:8px}
+  .xmas-door{padding:10px;border-radius:14px}
+  .xmas-door__n{font-size:1.7rem}
+  .xmas-door__date{font-size:.52rem}
+  .xmas-door__lock{width:22px;height:22px;right:8px;top:8px}
+  .xmas-door__cta{font-size:.52rem;padding:6px 8px}
+  .xmas-gcard img{aspect-ratio:1/1}
+  .xmas-list__card{padding:22px 18px;border-radius:20px;box-shadow:6px 6px 0 var(--gold)}
+  .xmas-form__row{flex-direction:column}
+  .xmas-form__row .btn{width:100%;justify-content:center}
+}
