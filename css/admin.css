@@ -346,3 +346,11 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 .adm__play p{margin:0;font-size:.8rem;line-height:1.5;color:var(--ink2)}
 .adm__play p+p{margin-top:6px;color:var(--soft);font-size:.74rem}
 .adm__tag--research{background:#e3f0fa;color:var(--blue)}
+
+/* influencer fit score */
+.adm__fit{display:inline-flex;align-items:baseline;gap:3px;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--paper);color:var(--ink2);cursor:help}
+.adm__fit b{font-family:var(--disp);font-size:.95rem;letter-spacing:0}
+.adm__fit--hi{background:#e3f4ea;color:var(--green)}
+.adm__fit--mid{background:#fff1e0;color:#c46a00}
+.adm__fit--lo{background:var(--paper);color:var(--soft)}
+@media(max-width:760px){.adm__inf .acts{gap:8px}}

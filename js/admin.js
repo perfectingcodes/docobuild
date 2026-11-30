@@ -12,7 +12,7 @@
   var TITLES = { overview: 'Overview', orders: 'Orders', carts: 'Carts', analytics: 'Insights', people: 'People', social: 'Social', email: 'Email', design: 'Design', influencers: 'Influencers' };
   var STUDIO = { social: 1, email: 1, design: 1, influencers: 1 };
   var state = { tab: 'overview', sub: { orders: 'orders', people: 'creators', email: 'automations' }, days: 30, filter: 'all', open: null, orders: null, subs: null, creators: null, emails: null, carts: null, testMode: false,
-    social: { posts: [], filter: 'upcoming', platforms: [], statuses: [], editing: null }, email: null, settings: null, inf: { list: [], filter: 'all', statuses: [], platforms: [], editing: null } };
+    social: { posts: [], filter: 'upcoming', platforms: [], statuses: [], editing: null }, email: null, settings: null, inf: { list: [], filter: 'best', statuses: [], platforms: [], editing: null } };
 
   function api(path, opts) {
     return fetch('/api/admin/' + path, Object.assign({ credentials: 'same-origin', headers: { 'Content-Type': 'application/json' } }, opts || {})).then(function (r) {
@@ -332,13 +332,25 @@
   /* ---------- influencer deals ---------- */
   function fmtK(n) { n = Number(n || 0); return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n); }
   function dateShort(d) { return d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''; }
+  var GYM = /gym|fitness|lift|strength|athlet|train|crossfit|run|bodybuild|workout|sport|energy/i;
+  function fitScore(x) {
+    var n = Number(x.followers || 0), niche = String(x.niche || ''), s = 0, why = [];
+    if (GYM.test(niche)) { s += 4; why.push('gym / fitness audience'); } else if (/sleep|stress|calm|wellness|health|nutrition|mom|parent/i.test(niche)) { s += 3; why.push('wellness audience'); } else { s += 1; }
+    if (n >= 10000 && n <= 100000) { s += 3; why.push('micro size, best engagement per dollar'); } else if ((n >= 3000 && n < 10000) || (n > 100000 && n <= 300000)) { s += 2; why.push(n < 10000 ? 'nano, cheap to gift' : 'mid size, awareness play'); } else if (n) { s += 1; }
+    if (x.email || x.link) { s += 1; why.push('reachable'); }
+    if (x.code || x.rate || x.commissionPct) { s += 1; why.push('deal terms set'); }
+    if (x.status === 'active') { s += 1; why.push('already active'); }
+    return { score: Math.min(10, s), why: why };
+  }
   function renderInf() {
     var L = state.inf.list, f = state.inf.filter, q = ($('#infSearch').value || '').toLowerCase(), due = infDue();
-    var active = L.filter(function (x) { return x.status === 'active'; }), talks = L.filter(function (x) { return x.status === 'contacted' || x.status === 'negotiating'; }), prospects = L.filter(function (x) { return x.status === 'prospect'; });
+    var active = L.filter(function (x) { return x.status === 'active'; }), talks = L.filter(function (x) { return x.status === 'contacted' || x.status === 'negotiating'; }), gym = L.filter(function (x) { return GYM.test(x.niche || '') && x.status !== 'declined'; });
     var reach = active.reduce(function (a, x) { return a + Number(x.followers || 0); }, 0);
-    $('#infStats').innerHTML = tile('Active deals', active.length, reach ? fmtK(reach) + ' combined followers' : 'no live deals yet', true) + tile('In talks', talks.length, 'contacted or negotiating') + tile('Prospects', prospects.length, 'not reached out yet') + tile('Follow-ups due', due.length, due.length ? 'today or overdue' : 'nothing waiting');
+    $('#infStats').innerHTML = tile('Active deals', active.length, reach ? fmtK(reach) + ' combined followers' : 'no live deals yet', true) + tile('In talks', talks.length, 'contacted or negotiating') + tile('Gym & fitness', gym.length, gym.length ? 'priority targets' : 'add gym creators') + tile('Follow-ups due', due.length, due.length ? 'today or overdue' : 'nothing waiting');
     var list = L.filter(function (x) {
       if (q && (x.name + ' ' + x.handle + ' ' + x.niche + ' ' + x.code + ' ' + x.platform).toLowerCase().indexOf(q) === -1) return false;
+      if (f === 'gym') return GYM.test(x.niche || '') && x.status !== 'declined';
+      if (f === 'best') return x.status !== 'declined';
       if (f === 'pipeline') return x.status === 'contacted' || x.status === 'negotiating' || x.status === 'prospect';
       if (f === 'active') return x.status === 'active' || x.status === 'paused';
       if (f === 'due') return due.indexOf(x) > -1;
@@ -346,11 +358,12 @@
       return true;
     });
     if (f === 'due') list.sort(function (a, b) { return a.nextActionAt < b.nextActionAt ? -1 : 1; });
+    if (f === 'best' || f === 'gym') list.sort(function (a, b) { return fitScore(b).score - fitScore(a).score || Number(b.followers || 0) - Number(a.followers || 0); });
     $('#infList').innerHTML = list.length ? list.map(function (x) {
-      var isDue = due.indexOf(x) > -1, deal = [];
+      var isDue = due.indexOf(x) > -1, deal = [], fit = fitScore(x);
       if (x.rate) deal.push('$' + Number(x.rate).toLocaleString() + ' flat'); if (x.commissionPct != null && x.commissionPct !== '') deal.push(x.commissionPct + '% commission'); if (x.code) deal.push('Code ' + x.code); if (x.freeProduct) deal.push(x.freeProduct);
       return '<div class="adm__row adm__inf" data-id="' + esc(x.id) + '"><div><div class="who"><b>' + esc(x.name) + '</b>' + (x.source === 'research' ? '<span class="adm__tag adm__tag--research">verify</span>' : '') + '<small>' + esc(x.handle || '') + (x.platform ? ' · ' + esc(x.platform) : '') + (x.followers ? ' · ' + fmtK(x.followers) : '') + (x.niche ? ' · ' + esc(x.niche) : '') + '</small></div><small>' + (x.email ? '<a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a>' : '') + (x.link ? (x.email ? ' · ' : '') + '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">Profile ↗</a>' : '') + (x.location ? ' · ' + esc(x.location) : '') + (x.lastContactAt ? ' · last contact ' + dateShort(x.lastContactAt) : '') + '</small></div>' +
-        '<div class="acts"><select class="adm__status" data-istatus aria-label="Status">' + state.inf.statuses.map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select><button type="button" data-iedit>Edit</button></div>' +
+        '<div class="acts"><span class="adm__fit adm__fit--' + (fit.score >= 8 ? 'hi' : fit.score >= 6 ? 'mid' : 'lo') + '" title="' + esc(fit.why.join(' · ')) + '"><b>' + fit.score + '</b>fit</span><select class="adm__status" data-istatus aria-label="Status">' + state.inf.statuses.map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select><button type="button" data-iedit>Edit</button></div>' +
         (deal.length ? '<div class="deal">' + deal.map(function (d) { return '<span>' + esc(d) + '</span>'; }).join('') + '</div>' : '') +
         (x.nextAction || x.nextActionAt ? '<div class="next' + (isDue ? ' is-due' : '') + '"><i></i>' + esc(x.nextAction || 'Follow up') + (x.nextActionAt ? ' · ' + dateShort(x.nextActionAt) + (isDue ? ' · due' : '') : '') + '</div>' : '') + '</div>';
     }).join('') : '<p class="adm__empty">' + (L.length ? 'Nothing matches that filter.' : 'No influencers yet. Add the people you want to work with, or pull one in from a creator application.') + '</p>';
