@@ -179,21 +179,8 @@ export const PLAN_OPENERS = [
   { f: 'sleep', title: 'Sleep · the bedtime strip', asset: 'home/art-sleep-ribbon.webp', caption: 'Thirty nights in one box. Dissolves on your tongue, no glass of water on the nightstand.\n\n#DoMoreBeMore #DOCO #sleepstrips #winddown' },
   { f: 'sleep', title: 'Sleep · meet the Relaxation Duo', asset: 'home/art-sleep-lavender.webp', caption: 'Calm for the day, Sleep for the night. The Relaxation Duo pairs the blue and purple boxes for $44.99 (save $15).\n\nShop at docostrips.com\n\n#DoMoreBeMore #DOCO #sleep #relaxationduo' },
 ];
-/* Christmas countdown: one deal a day from 12 days out. Deals are suggestions — set each one up in Stripe before it posts. */
-export const COUNTDOWN_DEALS = [
-  { left: 12, title: 'Free shipping on everything', caption: 'Twelve days to Christmas and the sleigh is loaded: free US shipping on every order today, no minimum. Stock up for the stockings.\n\nToday only.', asset: 'home/art-four-sky.webp' },
-  { left: 11, title: '15% off Sleep', caption: 'Eleven days out and the purple box is on sale: 15% off Sleep. Tart cherry, saffron and B6, no added melatonin.\n\nToday only.', asset: 'home/art-sleep-poster.webp' },
-  { left: 10, title: 'Relaxation Duo deal', caption: 'Ten days. Calm by day, Sleep by night: the Relaxation Duo is $5 off today. Two boxes, sixty strips, one calmer December.\n\nToday only.', asset: 'home/art-calm-ribbon.webp' },
-  { left: 9, title: '15% off Calm + Stress', caption: 'Nine days to go and the holiday to-do list is long. Take 15% off Calm + Stress: L-theanine plus five botanicals in a lemon strip.\n\nToday only.', asset: 'home/art-calm-poster.webp' },
-  { left: 8, title: 'Free Sample Pack with any 2 boxes', caption: 'Eight days. Buy any two boxes today and we add a Sample Pack free: one strip of every formula, a stocking stuffer in itself.\n\nToday only.', asset: 'home/art-four-fan.webp' },
-  { left: 7, title: '15% off Sports Energy', caption: 'One week out. 15% off the red box: 80 mg natural caffeine + L-theanine, strawberry-mint, no drink to carry through the holiday rush.\n\nToday only.', asset: 'home/art-sport-poster.webp' },
-  { left: 6, title: 'Do More Duo deal', caption: 'Six days. Multivitamin + Sports Energy, the Do More Duo, is $5 off today. Daily foundation and a clean lift in one box.\n\nToday only.', asset: 'home/art-multi-ribbon.webp' },
-  { left: 5, title: '15% off Multivitamin', caption: 'Five days. 15% off the orange box: ten nutrients in one cranberry strip, no pills, no water. The gift that is actually used every morning.\n\nToday only.', asset: 'home/art-multi-poster.webp' },
-  { left: 4, title: 'Mix & Match 4 deal', caption: 'Four days, four boxes. Mix & Match 4 is $10 off today: pick any four, repeats welcome. One gift, everyone covered.\n\nToday only.', asset: 'home/art-four-sky.webp' },
-  { left: 3, title: 'Subscribe & save, first month 20% off', caption: 'Three days. Start a monthly subscription today and the first box is 20% off. Cancel anytime. The habit that lasts past January.\n\nToday only.', asset: 'home/art-sleep-ribbon.webp' },
-  { left: 2, title: 'Last shipping day for Christmas', caption: 'Two days. Order by tonight to land before Christmas (US). Free shipping on $30+ today.\n\nAfter today, it ships for the new year.', asset: 'home/art-sport-ribbon.webp' },
-  { left: 1, title: 'Christmas Eve · 15% off everything', caption: 'One day. Last call: 15% off every box and bundle today, including subscriptions. Treat yourself, the gifts are done.\n\nToday only.', asset: 'home/art-multi-woman.webp' },
-];
+/* Christmas countdown: twelve numbered posts before Dec 25. The deal for each day is decided separately and typed in by hand. */
+export const COUNTDOWN_ASSETS = ['home/art-four-sky.webp', 'home/art-sleep-poster.webp', 'home/art-calm-ribbon.webp', 'home/art-calm-poster.webp', 'home/art-four-fan.webp', 'home/art-sport-poster.webp', 'home/art-multi-ribbon.webp', 'home/art-multi-poster.webp', 'home/art-four-sky.webp', 'home/art-sleep-ribbon.webp', 'home/art-sport-ribbon.webp', 'home/art-multi-woman.webp'];
 export const CHRISTMAS_POST = { title: 'Merry Christmas from DOCO', caption: 'Merry Christmas from all of us at DOCO. Thank you for doing more with us this year. Rest up, we’ll see you in the new year.\n\n#DoMoreBeMore #DOCO #MerryChristmas', asset: 'home/art-four-sky.webp' };
 function daysToChristmas(d) {
   const y = d.getUTCFullYear(), today = Date.UTC(y, d.getUTCMonth(), d.getUTCDate());
@@ -207,9 +194,9 @@ export function buildSocialPlan(startIso, days = 60, platform = 'Instagram') {
   const out = [];
   for (let i = 0; i < days; i++) {
     const at = new Date(start.getTime() + i * 86400000), when = at.toISOString(), o = PLAN_OPENERS[i], left = daysToChristmas(at);
-    const deal = !o && left >= 1 && left <= 12 ? COUNTDOWN_DEALS.find(x => x.left === left) : null;
+    const countdown = !o && left >= 1 && left <= 12 ? 13 - left : 0;
     if (o) out.push({ planDay: i + 1, platform, status: 'planned', scheduledAt: when, title: `Day ${i + 1} · ${o.title}`, caption: o.caption, link: A + o.asset, notes: 'Opening sequence · ' + ({ sport: 'red', calm: 'blue', multi: 'orange', sleep: 'purple' }[o.f]) + ' box' });
-    else if (deal) out.push({ planDay: i + 1, platform, status: 'planned', scheduledAt: when, title: `Day ${i + 1} · 🎄 Christmas countdown day ${13 - left} · ${deal.title}`, caption: deal.caption, link: A + deal.asset, notes: `Christmas countdown day ${13 - left} of 12 · ${left} day${left === 1 ? '' : 's'} to Christmas · set the deal up in Stripe before this goes out.` });
+    else if (countdown) out.push({ planDay: i + 1, platform, status: 'planned', scheduledAt: when, title: `Day ${i + 1} · 🎄 Christmas countdown day ${countdown}`, caption: `Christmas countdown day ${countdown} of 12 · ${left} day${left === 1 ? '' : 's'} to Christmas.\n\n[Today’s deal goes here]\n\n#DoMoreBeMore #DOCO`, link: A + COUNTDOWN_ASSETS[countdown - 1], notes: 'Christmas countdown · add the deal for this day, then set it up in Stripe before it posts.' });
     else if (left === 0) out.push({ planDay: i + 1, platform, status: 'planned', scheduledAt: when, title: `Day ${i + 1} · 🎄 ${CHRISTMAS_POST.title}`, caption: CHRISTMAS_POST.caption, link: A + CHRISTMAS_POST.asset, notes: 'Christmas Day · no deal, just the thank-you.' });
     else out.push({ planDay: i + 1, platform, status: 'idea', scheduledAt: when, title: `Day ${i + 1} · Open slot`, caption: '', link: '', notes: 'Open slot — tap Edit to plug in the post.' });
   }

@@ -52,7 +52,7 @@ test('60-day plan opens red, blue, orange, purple then leaves open slots', () =>
   assert.equal(plan.length, 60);
   assert.deepEqual(PLAN_OPENERS.map(o => o.f), ['sport', 'sport', 'sport', 'calm', 'calm', 'calm', 'multi', 'multi', 'multi', 'sleep', 'sleep', 'sleep']);
   assert.equal(plan[0].status, 'planned'); assert.match(plan[0].link, /art-sport-poster/); assert.equal(plan[11].status, 'planned');
-  assert.match(plan[12].title, /Christmas countdown day 1 ·/); assert.doesNotMatch(plan[12].caption + plan[12].notes, /\bcode\b/i); assert.match(plan[23].title, /countdown day 12/);
+  assert.match(plan[12].title, /Christmas countdown day 1$/); assert.match(plan[12].caption, /deal goes here/); assert.doesNotMatch(plan[12].title + plan[12].caption, /off|free shipping/i); assert.match(plan[23].title, /countdown day 12$/);
   assert.match(plan[24].title, /Merry Christmas/); assert.equal(plan[25].status, 'idea'); assert.match(plan[25].title, /Day 26 · Open slot/);
   const jan = buildSocialPlan('2027-01-05T15:00:00Z', 20); assert.ok(jan.slice(12).every(p => p.status === 'idea'));
   assert.equal(new Date(plan[59].scheduledAt) - new Date(plan[0].scheduledAt), 59 * 86400000);
