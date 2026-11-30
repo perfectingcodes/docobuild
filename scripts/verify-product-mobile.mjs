@@ -42,7 +42,7 @@ try {
     assert.ok(!(await page.locator('body').innerText()).includes('Bundles are shopping options, not directions to use products together'));
     if (sku !== 'duo-domore') {
       await expect(page.locator('#pdpMain')).toBeVisible();
-      await expect(page.locator('#pdpMain')).toHaveAttribute('src', /assets\/box-/);
+      await expect(page.locator('#pdpMain')).toHaveAttribute('src', /assets\/(box-|home\/art-)/);
       await page.locator('[data-thumb="stage"]').click();
       await expect(page.locator('#pdpStage')).toBeVisible();
       await page.locator('.pdp__thumbs [data-thumb]').first().click();
