@@ -72,7 +72,7 @@
       api('analytics?days=' + d).then(renderAnalytics).catch(note('#pagesList')),
       api('creators').then(function (r) { state.creators = r.applications || []; renderCreators(); }).catch(note('#creatorsList')),
       api('emails').then(function (r) { state.emails = r.emails || []; state.code = r.code; renderEmails(); }).catch(note('#emailsList')),
-      api('social').then(function (r) { state.social.posts = r.posts || []; state.social.platforms = r.platforms || []; state.social.statuses = r.statuses || []; state.social.planDays = r.planDays || 0; renderSocial(); }).catch(note('#socialList')),
+      api('social').then(function (r) { state.social.posts = r.posts || []; state.social.platforms = r.platforms || []; state.social.statuses = r.statuses || []; state.social.planDays = r.planDays || 0; renderSocial(); if (!state.social.posts.length && !state.social.planDays && !state.social.autoPlanned) { state.social.autoPlanned = true; var d = new Date(); d.setDate(d.getDate() + 1); d.setHours(12, 0, 0, 0); return api('social/plan', { method: 'POST', body: JSON.stringify({ start: d.toISOString(), days: 60, platform: 'Instagram' }) }).then(function () { return reloadSocial('60-day schedule created — starts tomorrow at noon'); }).catch(function () {}); } }).catch(note('#socialList')),
       api('email').then(function (r) { state.email = r; renderEmailPortal(); }).catch(note('#autoList')),
       api('settings').then(function (r) { state.settings = r.settings; renderDesign(); fillSender(); }).catch(note('#driveCard')),
       api('influencers').then(function (r) { state.inf.list = r.influencers || []; state.inf.statuses = r.statuses || []; state.inf.platforms = r.platforms || []; renderInf(); }).catch(note('#infList'))
