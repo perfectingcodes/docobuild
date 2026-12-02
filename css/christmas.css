@@ -142,3 +142,26 @@
   .xmas-bow{width:44px;height:44px;right:-4px;top:-4px}
   .xmas-baubles{height:70px}
 }
+
+/* ---- gift cards: compact, photo beside the copy ---- */
+.xmas-gift__grid{grid-template-columns:repeat(3,1fr);gap:16px}
+.xmas-gcard{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:0}
+.xmas-gcard img{width:150px;height:200px;aspect-ratio:3/4;object-fit:cover;border-right:2px solid var(--ink)}
+.xmas-gcard__body{padding:14px 16px}
+.xmas-gcard h3{font-size:1.25rem}
+.xmas-gcard p{font-size:.82rem}
+.xmas-gcard .btn--chip{margin-top:6px;font-size:.6rem;padding:7px 11px}
+.xmas-hero__art{max-width:360px}
+@media(max-width:1100px){.xmas-gift__grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.xmas-gift__grid{grid-template-columns:1fr;max-width:560px}}
+@media(max-width:700px){
+  .xmas-gcard{grid-template-columns:120px 1fr}
+  .xmas-gcard img{width:120px;height:160px;aspect-ratio:3/4}
+  .xmas-gcard__body{padding:12px 14px}
+  .xmas-gcard h3{font-size:1.1rem}
+  .xmas-gcard p{font-size:.78rem}
+  .xmas-hero__art{max-width:250px}
+}
+.xmas-gcard{align-items:stretch}
+.xmas-gcard img{height:100%;min-height:200px;aspect-ratio:auto}
+@media(max-width:700px){.xmas-gcard img{min-height:160px;height:100%}}
