@@ -14,7 +14,7 @@ import { registerAdmin } from './admin.mjs';
 import { checkoutOrigin } from './checkout-origin.mjs';
 import { cleanUrls } from './clean-urls.mjs';
 import { createStudio } from './studio.mjs';
-import { registerNewsletter } from './newsletter.mjs';
+import { registerNewsletter, klaviyoSubscribe } from './newsletter.mjs';
 import { bf26State, checkoutAttribution, bf26Choice } from './bf26.mjs';
 import { validateOfferCheckout, buildOfferCheckout } from './bf26-checkout.mjs';
 import { createKlaviyoOrderHook, KLAVIYO_REVISION, stripeProfile } from './klaviyo.mjs';
@@ -177,7 +177,7 @@ app.get('/api/checkout-status', async (req, res, next) => {
         profile: stripeProfile(session) } : {}) });
   } catch (error) { next(error); }
 });
-registerNewsletter(app, { pool, notify: studio.notify });
+registerNewsletter(app, { pool, notify: studio.notify, subscribe: klaviyoSubscribe });
 registerAdmin(app, { pool, stripe, notify: studio.notify });
 studio.register(app);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));

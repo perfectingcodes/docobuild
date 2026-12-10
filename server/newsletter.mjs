@@ -3,8 +3,21 @@ import { rateLimit } from 'express-rate-limit';
 
 export const WELCOME_CODE = 'LETSGO10';
 
+// Adds a site signup to the Klaviyo list that starts the welcome emails. Returns true on success.
+export async function klaviyoSubscribe(email, source, env = process.env, fetchImpl = fetch) {
+  if (!env.KLAVIYO_PRIVATE_KEY || !env.KLAVIYO_LIST_ID) return false;
+  const res = await fetchImpl('https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs', {
+    method: 'POST',
+    headers: { Authorization: 'Klaviyo-API-Key ' + env.KLAVIYO_PRIVATE_KEY, revision: '2026-10-15', 'Content-Type': 'application/vnd.api+json', Accept: 'application/vnd.api+json' },
+    body: JSON.stringify({ data: { type: 'profile-subscription-bulk-create-job', attributes: { custom_source: 'docostrips.com ' + source + ' signup', profiles: { data: [{ type: 'profile', attributes: { email, subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } } } }] } }, relationships: { list: { data: { type: 'list', id: env.KLAVIYO_LIST_ID } } } } }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) console.error('Klaviyo subscribe failed:', res.status);
+  return res.ok;
+}
+
 // Both forms share the email uniqueness constraint, including concurrent requests.
-export function registerNewsletter(app, { pool, notify }) {
+export function registerNewsletter(app, { pool, notify, subscribe = async () => false }) {
   const limit = rateLimit({
     windowMs: 3600000, limit: 12, standardHeaders: 'draft-8', legacyHeaders: false,
   });
@@ -20,7 +33,10 @@ export function registerNewsletter(app, { pool, notify }) {
       );
       // Save first and await sending before responding (no background task lost
       // when an autoscaled instance stops). A mail failure never loses the signup.
-      if (inserted.rowCount) {
+      // Klaviyo first: when it succeeds, Klaviyo sends the welcome emails, so skip the site welcome email.
+      let inKlaviyo = false;
+      try { inKlaviyo = await subscribe(email, source); } catch (error) { console.error('Klaviyo subscribe failed:', error.code || error.name); }
+      if (inserted.rowCount && !inKlaviyo) {
         try {
           const result = await notify('welcome', { code: WELCOME_CODE }, { to: email, ref: email });
           if (result !== 'sent') console.error('Welcome email not sent:', result);
