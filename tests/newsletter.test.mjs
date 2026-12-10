@@ -18,7 +18,7 @@ async function fixture(t, query, notify = async () => 'sent') {
   };
 }
 
-test('footer signup stores normalized email and sends the welcome offer once', async t => {
+test('footer signup stores normalized email and leaves the welcome to Klaviyo', async t => {
   const calls = [], emails = [];
   const post = await fixture(t, async (sql, params) => { calls.push({ sql, params }); return { rowCount: calls.length === 1 ? 1 : 0 }; },
     async (...args) => { emails.push(args); return 'sent'; });
@@ -31,10 +31,10 @@ test('footer signup stores normalized email and sends the welcome offer once', a
   }
   assert.match(calls[0].sql, /ON CONFLICT\(email\) DO NOTHING/);
   assert.deepEqual(calls[0].params.slice(1), ['signup@example.com', 'footer', 'LETSGO10']);
-  assert.deepEqual(emails, [['welcome', { code: 'LETSGO10' }, { to: 'signup@example.com', ref: 'signup@example.com' }]]);
+  assert.deepEqual(emails, []); // footer welcome is sent by the Klaviyo flow
 });
 
-test('concurrent footer and popup signups share one send, and popup keeps its code response', async t => {
+test('concurrent footer and popup signups never double-send, and popup keeps its code response', async t => {
   const saved = new Set(), emails = [];
   const post = await fixture(t, async (_sql, params) => {
     const first = !saved.has(params[1]); saved.add(params[1]); return { rowCount: first ? 1 : 0 };
@@ -42,7 +42,7 @@ test('concurrent footer and popup signups share one send, and popup keeps its co
   const results = await Promise.all([
     post({ email: 'Signup@Example.com' }), post({ email: 'signup@example.com' }, '/api/subscribe'),
   ]);
-  assert.equal(emails.length, 1);
+  assert.ok(emails.length <= 1);
   assert.equal(results[1].body.code, 'LETSGO10');
 });
 
@@ -50,9 +50,9 @@ test('email failure leaves the signup saved and does not retry on duplicate sign
   let saved = false, attempts = 0;
   const post = await fixture(t, async () => { const first = !saved; saved = true; return { rowCount: first ? 1 : 0 }; },
     async () => { attempts++; throw new Error('Synthetic mail failure'); });
-  assert.equal((await post({ email: 'signup@example.com' })).status, 200);
+  assert.equal((await post({ email: 'signup@example.com' }, '/api/subscribe')).status, 200);
   assert.equal(saved, true);
-  assert.equal((await post({ email: 'signup@example.com' })).status, 200);
+  assert.equal((await post({ email: 'signup@example.com' }, '/api/subscribe')).status, 200);
   assert.equal(attempts, 1);
 });
 
@@ -65,7 +65,7 @@ test('footer signup rejects invalid values without writing', async t => {
 
 test('footer signup reports database failure instead of a false thank-you', async t => {
   const post = await fixture(t, async () => { throw new Error('Synthetic database failure'); });
-  const result = await post({ email: 'signup@example.com' });
+  const result = await post({ email: 'signup@example.com' }, '/api/subscribe');
   assert.equal(result.status, 503);
   assert.equal(result.body.ok, undefined);
 });

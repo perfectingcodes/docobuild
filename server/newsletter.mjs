@@ -36,7 +36,7 @@ export function registerNewsletter(app, { pool, notify, subscribe = async () => 
       // Klaviyo first: when it succeeds, Klaviyo sends the welcome emails, so skip the site welcome email.
       let inKlaviyo = false;
       try { inKlaviyo = await subscribe(email, source); } catch (error) { console.error('Klaviyo subscribe failed:', error.code || error.name); }
-      if (inserted.rowCount && !inKlaviyo) {
+      if (inserted.rowCount && !inKlaviyo && source !== 'footer') { // Footer: the browser-side Klaviyo signup sends the welcome emails
         try {
           const result = await notify('welcome', { code: WELCOME_CODE }, { to: email, ref: email });
           if (result !== 'sent') console.error('Welcome email not sent:', result);
