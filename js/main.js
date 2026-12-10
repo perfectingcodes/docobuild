@@ -763,6 +763,7 @@
 
   /* ---------- welcome offer popup: first visit to the home page ---------- */
   (function () {
+    return; // Site 'Let's go' popup turned off Dec 10 2026: replaced by the Klaviyo 'Find Your Formula' popup
     if (!$('.hero') || !$('.faq')) return;
     var seen = ''; try { seen = localStorage.getItem('doco_popup') || ''; } catch (_) {}
     if (seen) return;
