@@ -32,8 +32,8 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://connect.facebook.net', 'https://static.klaviyo.com', 'https://*.klaviyo.com'], scriptSrcAttr: ["'none'"],
-      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-      fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://static.klaviyo.com', 'https://*.klaviyo.com'],
+      fontSrc: ["'self'", 'https://fonts.gstatic.com', 'https://static.klaviyo.com', 'https://*.klaviyo.com'],
       imgSrc: ["'self'", 'data:', 'https://www.facebook.com', 'https://*.klaviyo.com', 'https://*.klaviyo-services.com'],
       connectSrc: ["'self'", 'https://www.facebook.com', 'https://connect.facebook.net', 'https://*.klaviyo.com', 'https://*.klaviyo-services.com'],
       formAction: ["'self'"], frameAncestors: ["'self'", 'https://*.replit.dev', 'https://replit.com'],
