@@ -40,7 +40,7 @@ test('all three offers use fixed server-owned prices, packing manifests and corr
   for (const [offer, formulas, subtotal, shipping, samples] of [
     ['mix5', { sleep: 2, sport: 1, calm: 1, multi: 1 }, 7999, 0, 1],
     ['buy2get1', { sleep: 1, sport: 2 }, 5998, 0, 0],
-    ['single20', { multi: 1 }, 2399, 599, 0],
+    ['single20', { multi: 1 }, 2399, 0, 0],
   ]) {
     const input = [{ ...selection(offer, formulas), unit_amount: 1, price: 'untrusted' }];
     const result = buildOfferCheckout(input, { ...urls, promoOptions: promo });

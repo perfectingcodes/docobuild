@@ -11,11 +11,11 @@ assert.notEqual(process.env.NODE_ENV, 'production', 'Never run against live Stri
 const pending = new Set();
 const cases = [
   ['one-time', { items: [{ sku: 'multi', mode: 'once', qty: 1 }] }],
+  ['Mix & Match 3', { items: [{ sku: 'mix3', mode: 'once', qty: 1, mix: { sleep: 1, sport: 1, calm: 1 } }] }],
   ['Mix & Match 4', { items: [{ sku: 'stack', mode: 'once', qty: 1, mix: { sleep: 2, sport: 1, calm: 1 } }] }],
   ['Sample Pack', { items: [{ sku: 'sample', mode: 'once', qty: 1 }] }],
   ['subscription', { items: [{ sku: 'multi', mode: 'sub', qty: 1 }] }],
-  ['mixed subscription with shipping coupon', { items: [{ sku: 'multi', mode: 'sub', qty: 1 }, { sku: 'sport', mode: 'once', qty: 1 }] }],
-  ['Black Friday', { preview: 'bf26', offers: [{ offer: 'mix5', quantity: 1, formulas: { sleep: 5 } }] }],
+  ['mixed subscription', { items: [{ sku: 'multi', mode: 'sub', qty: 1 }, { sku: 'sport', mode: 'once', qty: 1 }] }],
 ];
 try {
   for (const [name, body] of cases) {

@@ -77,8 +77,9 @@ app.get('/api/commerce', async (_req, res, next) => {
     });
   } catch (error) { next(error); }
 });
-app.get('/api/promo/bf26', (req, res) => {
-  res.json(bf26State({ preview: req.query.preview, production: process.env.NODE_ENV === 'production' }));
+app.get('/api/promo/bf26', (_req, res) => {
+  // Black Friday is offline until next year.
+  res.json({ phase: 'after', active: false, preview: false, offline: true, serverNow: Date.now() });
 });
 app.post('/api/create-checkout-session', async (req, res, next) => {
   const origin = approvedOrigin(req);
@@ -90,9 +91,7 @@ app.post('/api/create-checkout-session', async (req, res, next) => {
   const isOffer = Object.hasOwn(req.body || {}, 'offers');
   try {
     if (isOffer) {
-      if (req.body.items !== undefined) throw new Error('Sale offers and the regular bag must be checked out separately.');
-      const validated = validateOfferCheckout(req.body.offers, promoOptions);
-      offers = validated.offers; promotion = validated.state;
+      throw new Error('Black Friday offers are closed until next year.');
     } else cart = normalizeCart(req.body?.items);
   }
   catch (e) { return res.status(400).json({ error: e.message }); }
@@ -181,6 +180,7 @@ registerNewsletter(app, { pool, notify: studio.notify, subscribe: klaviyoSubscri
 registerAdmin(app, { pool, stripe, notify: studio.notify });
 studio.register(app);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
+app.get(['/black-friday', '/black-friday.html', '/bf26', '/bf26.html'], (_req, res) => res.redirect(302, '/shop'));
 app.use(cleanUrls);
 app.use(express.static(root, { dotfiles: 'deny', etag: true, extensions: ['html'], setHeaders(res, file) {
   if (/\.(html|js|css)$/.test(file)) res.set('Cache-Control', 'no-cache');

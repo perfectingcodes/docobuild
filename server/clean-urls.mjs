@@ -1,9 +1,17 @@
 // Clean page addresses: /shop instead of /shop.html. Old .html links keep working via a 301.
-export const PAGES = ['index', 'shop', 'product', 'thanks', 'creators', 'admin', 'black-friday', 'privacy', 'christmas'];
+export const PAGES = ['index', 'shop', 'product', 'thanks', 'creators', 'admin', 'privacy', 'christmas'];
 
 /** Returns the clean path for a legacy .html request path, or null when no redirect applies. */
 export function cleanRedirect(url) {
   const parsed = new URL(url, 'https://local.invalid');
+  if (['/black-friday', '/black-friday.html', '/bf26', '/bf26.html'].includes(parsed.pathname)) {
+    return '/shop';
+  }
+  if (['/mix-match-3', '/product/mix-match-3'].includes(parsed.pathname) ||
+      (['/product', '/product.html'].includes(parsed.pathname) && parsed.searchParams.get('sku') === 'mix3')) {
+    parsed.searchParams.set('sku', 'mix-match-3');
+    return '/product?' + parsed.searchParams.toString();
+  }
   if (['/variety-pack', '/mix-match-4', '/product/variety-pack', '/product/mix-match-4'].includes(parsed.pathname) ||
       (['/product', '/product.html'].includes(parsed.pathname) && ['stack', 'variety-pack'].includes(parsed.searchParams.get('sku')))) {
     parsed.searchParams.set('sku', 'mix-match-4');

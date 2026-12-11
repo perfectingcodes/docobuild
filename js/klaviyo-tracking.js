@@ -21,7 +21,7 @@
       ProductName: product.name, ProductID: sku, SKU: sku,
       Categories: [product.kind === 'bundle' ? 'Bundles' : 'Wellness Strips'],
       ImageURL: absolute(product.pouch || product.img),
-      URL: absolute('/product?sku=' + (sku === 'stack' ? 'mix-match-4' : sku)),
+      URL: absolute('/product?sku=' + (sku === 'stack' ? 'mix-match-4' : sku === 'mix3' ? 'mix-match-3' : sku)),
       Price: price, ItemPrice: price, Quantity: quantity,
       RowTotal: Math.round(price * quantity * 100) / 100
     }, extra || {});

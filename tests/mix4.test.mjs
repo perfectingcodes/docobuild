@@ -32,9 +32,22 @@ test('same mixes merge, different mixes stay separate and cannot inject prices',
   const cart = normalizeCart([line(), { ...line({ sport: 2, sleep: 2 }), price: 1 }, line({ calm: 4 })]);
   assert.equal(cart.length, 2);
   assert.equal(cart.find(item => item.mix.sleep).qty, 2);
-  assert.equal(cartTotals(cart).first, 23997);
+  assert.equal(cartTotals(cart).first, 31455);
   assert.equal(cartTotals(cart).firstShipping, 0);
   assert.throws(() => normalizeCart([line(mix, 'once', 20), line()]), /Maximum/);
+});
+test('Mix & Match 3 validates 3-box picks, builds checkout and outputs packing metadata', () => {
+  const mix3 = { sleep: 2, multi: 1 };
+  assert.deepEqual(normalizeMix(mix3, 3), mix3);
+  assert.throws(() => normalizeMix({ sleep: 2 }, 3), /Choose exactly 3/);
+  assert.throws(() => normalizeMix({ sleep: 4 }, 3), /Invalid Mix & Match 3/);
+  const cart = normalizeCart([{ sku: 'mix3', mode: 'once', qty: 1, mix: mix3 }]);
+  assert.equal(cartTotals(cart).first, 8485);
+  const params = buildCheckout(cart, prices, urls);
+  assert.deepEqual(params.line_items, [{ price: 'mix3-once', quantity: 1 }]);
+  assert.equal(params.metadata.mix3_count, '1');
+  assert.match(params.custom_text.submit.message, /Mix & Match 3 — per pack: 2x Sleep, 1x Multivitamin/);
+  assert.throws(() => normalizeCart([{ sku: 'mix3', mode: 'sub', qty: 1, mix: mix3 }]), /Invalid item/);
 });
 test('regular mix checkout retains approved prices, US free shipping and fulfillment metadata', () => {
   for (const mode of ['once']) {
@@ -74,12 +87,16 @@ test('other subscriptions still work and never recur the one-time four-box pack'
   assert.equal(monthlyFormula.metadata.mix4_count, '1');
   assert.equal(monthlyFormula.subscription_data.metadata.mix4_count, undefined);
 });
-test('old regular bundle links redirect to the picker without losing attribution', () => {
+test('old regular bundle links redirect to the picker without losing attribution and Black Friday redirects to /shop', () => {
   assert.equal(cleanRedirect('/product?sku=stack&utm_source=ad'), '/product?sku=mix-match-4&utm_source=ad');
   assert.equal(cleanRedirect('/product.html?sku=stack'), '/product?sku=mix-match-4');
   assert.equal(cleanRedirect('/variety-pack'), '/product?sku=mix-match-4');
   assert.equal(cleanRedirect('/product?sku=mix-match-4'), null);
-  assert.equal(cleanRedirect('/black-friday?preview=bf26'), null);
+  assert.equal(cleanRedirect('/mix-match-3'), '/product?sku=mix-match-3');
+  assert.equal(cleanRedirect('/product?sku=mix3&utm_source=meta'), '/product?sku=mix-match-3&utm_source=meta');
+  assert.equal(cleanRedirect('/product?sku=mix-match-3'), null);
+  assert.equal(cleanRedirect('/black-friday?preview=bf26'), '/shop');
+  assert.equal(cleanRedirect('/black-friday.html'), '/shop');
 });
 test('regular rendered HTML and schema use the new name and canonical links', () => {
   const result = mix4Page('<a href="/product?sku=stack">The Variety Pack</a><script type="application/ld+json">{"name":"DOCO The Variety Pack Strips"}</script>');

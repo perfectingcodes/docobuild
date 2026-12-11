@@ -13,12 +13,16 @@ const post = (body, key = randomUUID(), origin = base) => fetch(`${base}/api/cre
 });
 const cases = [
   ...Object.keys(CATALOG).flatMap(sku => purchaseModes(CATALOG[sku]).map(mode => {
-    const items = [{ sku, mode, qty: 1 }];
+    const items = [{
+      sku, mode, qty: 1,
+      ...(sku === 'mix3' ? { mix: { multi: 1, sport: 1, calm: 1 } } : {}),
+      ...(sku === 'stack' ? { mix: { multi: 1, sport: 1, calm: 1, sleep: 1 } } : {}),
+    }];
     const totals = cartTotals(items);
     return [`${sku}-${mode}`, items, totals.first + totals.firstShipping,
       mode === 'sub' ? 'subscription' : 'payment'];
   })),
-  ['mixed', [{ sku: 'multi', mode: 'sub', qty: 1 }, { sku: 'sport', mode: 'once', qty: 1 }], 5548, 'subscription'],
+  ['mixed', [{ sku: 'multi', mode: 'sub', qty: 1 }, { sku: 'sport', mode: 'once', qty: 1 }], 6044, 'subscription'],
   ['monthly-free-shipping', [{ sku: 'multi', mode: 'sub', qty: 2 }], 5098, 'subscription'],
 ];
 for (const [name, items, total, mode] of cases) {

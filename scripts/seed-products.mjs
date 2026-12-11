@@ -4,67 +4,73 @@ import { pathToFileURL } from 'node:url';
 import { findCatalogProduct } from '../server/catalog-matching.mjs';
 import { synchronizeCheckoutCatalog } from '../server/catalog-resolution.mjs';
 
-export async function ensureCatalog() {
+export async function ensureCatalog({ applyLive = false, dryRun = false } = {}) {
+  const isProduction = process.env.NODE_ENV === 'production';
   // Never auto-create live replacements on startup or an accidental seed run.
-  if (process.env.NODE_ENV === 'production') {
+  if (isProduction && !applyLive && !dryRun) {
     await synchronizeCheckoutCatalog({ stripe, sync: getStripeSync(), production: true });
-    console.log('Verified existing live catalog; no Stripe records were changed.');
+    console.log('Verified existing live catalog; no Stripe records were changed. Pass --plan to preview or --apply-live to create new live prices.');
     return;
   }
-  // Explicit sandbox setup only; server startup never calls this script.
   const products = await stripe.products.list({ active: true, limit: 100 }).autoPagingToArray({ limit: 10000 });
+  const createdLiveIds = {};
   for (const [sku, item] of Object.entries(CATALOG)) {
+    createdLiveIds[sku] = {};
     for (const mode of purchaseModes(item)) {
       let product = findCatalogProduct(products, sku, mode);
       if (!product) {
+        if (dryRun) {
+          console.log(`[PLAN] Create product: "${item.name}" (metadata.doco_sku="${sku}", shippable=true)`);
+          console.log(`[PLAN] Create ${mode} price on new "${item.name}": $${(item[mode] / 100).toFixed(2)} USD${mode === 'sub' ? '/month' : ''}`);
+          continue;
+        }
         product = await stripe.products.create({
           name: item.name, shippable: true, metadata: { doco_sku: sku },
         }, { idempotencyKey: `doco-product-${sku}` });
         products.push(product);
+        console.log(`Created product: ${item.name} (${product.id})`);
       } else if (product.metadata?.doco_sku !== sku || !product.shippable) {
-        product = await stripe.products.update(product.id, {
-          metadata: { doco_sku: sku }, shippable: true,
-        });
-        products[products.findIndex(p => p.id === product.id)] = product;
+        if (dryRun) {
+          console.log(`[PLAN] Update product ${product.id} ("${product.name}"): metadata.doco_sku="${sku}", shippable=true`);
+        } else {
+          product = await stripe.products.update(product.id, {
+            metadata: { doco_sku: sku }, shippable: true,
+          });
+          products[products.findIndex(p => p.id === product.id)] = product;
+        }
       }
-      // Incremental backfill follows creation time, not metadata updates.
-      await getStripeSync().syncSingleEntity(product.id);
+      if (!dryRun) {
+        // Incremental backfill follows creation time, not metadata updates.
+        await getStripeSync().syncSingleEntity(product.id);
+      }
       const prices = await stripe.prices.list({ product: product.id, active: true, limit: 100 })
         .autoPagingToArray({ limit: 10000 });
-      const found = prices.some(p => p.unit_amount === item[mode] && p.currency === 'usd' &&
+      const existing = prices.find(p => p.unit_amount === item[mode] && p.currency === 'usd' &&
         (mode === 'sub' ? p.recurring?.interval === 'month' && p.recurring.interval_count === 1 : !p.recurring));
-      if (!found) await stripe.prices.create({
-        product: product.id, currency: 'usd', unit_amount: item[mode],
-        ...(mode === 'sub' ? { recurring: { interval: 'month' } } : {}),
-        metadata: { doco_mode: mode },
-      }, { idempotencyKey: `doco-price-${sku}-${mode}-${item[mode]}` });
+      if (existing) {
+        createdLiveIds[sku][mode] = [product.id, existing.id];
+        if (dryRun) console.log(`[PLAN] Keep existing ${sku}/${mode} price ${existing.id} on ${product.id} ($${(item[mode] / 100).toFixed(2)})`);
+      } else if (dryRun) {
+        console.log(`[PLAN] Create ${sku}/${mode} price on ${product.id} ("${product.name}"): $${(item[mode] / 100).toFixed(2)} USD${mode === 'sub' ? '/month' : ''}`);
+      } else {
+        const price = await stripe.prices.create({
+          product: product.id, currency: 'usd', unit_amount: item[mode],
+          ...(mode === 'sub' ? { recurring: { interval: 'month' } } : {}),
+          metadata: { doco_mode: mode },
+        }, { idempotencyKey: `doco-price-${sku}-${mode}-${item[mode]}` });
+        createdLiveIds[sku][mode] = [product.id, price.id];
+        console.log(`Created ${sku}/${mode} price ${price.id} on ${product.id} ($${(item[mode] / 100).toFixed(2)})`);
+      }
+      // Note: Old subscription prices are NEVER archived so existing subscribers
+      // remain untouched. Old one-time prices are also left intact (checkout
+      // matches by exact unit_amount) so historical records stay intact.
     }
-    console.log(`Ready: ${item.name}, one-time and monthly`);
+    if (!dryRun) console.log(`Ready: ${item.name} (${purchaseModes(item).join(', ')})`);
   }
-  let shipping = products.find(p => p.metadata?.doco_sku === '_shipping');
-  if (!shipping) shipping = await stripe.products.create({
-    name: 'US shipping', metadata: { doco_sku: '_shipping' },
-  }, { idempotencyKey: 'doco-shipping-product' });
-  const shippingPrices = await stripe.prices.list({ product: shipping.id, active: true, limit: 100 });
-  for (const [mode, amount] of [['sub', 599], ['once', 599]]) {
-    if (shippingPrices.data.some(p => p.unit_amount === amount && p.currency === 'usd' &&
-        (mode === 'sub' ? p.recurring?.interval === 'month' : !p.recurring))) continue;
-    await stripe.prices.create({
-      product: shipping.id, currency: 'usd', unit_amount: amount,
-      ...(mode === 'sub' ? { recurring: { interval: 'month' } } : {}),
-    }, { idempotencyKey: `doco-shipping-${mode}-599` });
-  }
-  // Shipping on mixed carts is based on each shipment: initial shipment may
-  // qualify for free shipping while later subscription shipments do not.
-  // A one-use discount on the shipping product handles that initial difference.
-  try { await stripe.coupons.retrieve('doco-first-shipping-free'); }
-  catch (e) {
-    if (e.code !== 'resource_missing') throw e;
-    await stripe.coupons.create({
-      id: 'doco-first-shipping-free', name: 'First shipment shipping included',
-      amount_off: 599, currency: 'usd', duration: 'once',
-      applies_to: { products: [shipping.id] },
-    }, { idempotencyKey: 'doco-first-shipping-free' });
+  if (dryRun) {
+    console.log('[PLAN] No Stripe shipping product or shipping coupon is required (free US shipping on every order).');
+    console.log('[PLAN] No subscription prices are modified or archived; existing subscribers are untouched.');
+    return;
   }
   // Secure guest subscription management via Stripe's email-login portal.
   const configurations = await stripe.billingPortal.configurations.list({ active: true, limit: 100 });
@@ -88,12 +94,18 @@ export async function ensureCatalog() {
   console.log(`Subscription management ready: ${!!portal.login_page?.url}`);
   await getStripeSync().syncBackfill({ object: 'product' });
   await getStripeSync().syncBackfill({ object: 'price' });
+  if (isProduction && applyLive) {
+    console.log('Update server/live-catalog.mjs with these verified live IDs:');
+    console.log(JSON.stringify(createdLiveIds, null, 2));
+  }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
+    const applyLive = process.argv.includes('--apply-live');
+    const dryRun = process.argv.includes('--plan');
     const account = await initializeStripe();
-    console.log(`Preparing catalog in connected account ${account.id}`);
-    await ensureCatalog();
+    console.log(`Preparing catalog in connected account ${account.id}${dryRun ? ' (DRY RUN)' : ''}`);
+    await ensureCatalog({ applyLive, dryRun });
   } catch (error) {
     console.error('Catalog setup failed:', error.message);
     process.exitCode = 1;

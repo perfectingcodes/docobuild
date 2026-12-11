@@ -27,14 +27,15 @@ export const LIVE_CATALOG = {
     once: ['prod_VWHqRuzzK9AsG2', 'price_1UVFGxG2IwfaSIOPLfRLWL2k'],
     sub: ['prod_VWHrUYWq9G1MBP', 'price_1UVFHXG2IwfaSIOPIyDVkqBU'],
   },
+  // Pending live Stripe creation after owner review of scripts/seed-products.mjs.
+  // Replace one-time price IDs above and mix3 below after running the live script.
+  mix3: {
+    once: ['prod_PENDING_LIVE_MIX3', 'price_PENDING_LIVE_MIX3'],
+  },
   stack: {
     once: ['prod_VWHrGFwiXaFqy7', 'price_1UVFI4G2IwfaSIOPMIVR4cka'],
   },
   sample: {
     once: ['prod_Vd9W1Ov7iPqS0G', 'price_1UcHxvG2IwfaSIOPDdtVX9Jr'],
-  },
-  _shipping: {
-    once: ['prod_VWHu4YtaF5nqJo', 'price_1UVFKsG2IwfaSIOP4HJxdSjD'],
-    sub: ['prod_VWHu4YtaF5nqJo', 'price_1UVFKsG2IwfaSIOPVGmijRUA'],
   },
 };

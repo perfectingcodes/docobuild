@@ -27,10 +27,12 @@ function check(params) {
 test('all approved regular purchase modes, including bundles, sample and subscriptions, receive recovery without changing existing parameters', () => {
   for (const [sku, product] of Object.entries(CATALOG)) for (const mode of purchaseModes(product)) {
     check(buildCheckout([{ sku, mode, qty: 1,
+      ...(sku === 'mix3' ? { mix: { multi: 1, sport: 1, calm: 1 } } : {}),
       ...(sku === 'stack' ? { mix: { multi: 1, sport: 1, calm: 1, sleep: 1 } } : {}) }], prices, options));
   }
   const mixed = buildCheckout([{ sku: 'multi', mode: 'sub', qty: 1 }, { sku: 'sport', mode: 'once', qty: 1 }], prices, options);
-  assert.deepEqual(mixed.discounts, [{ coupon: 'doco-first-shipping-free' }]);
+  assert.equal(mixed.discounts, undefined);
+  assert.equal(mixed.allow_promotion_codes, true);
   check(mixed);
 });
 test('all three Black Friday checkouts retain exact prices, packing metadata and top-level promotion rules', () => {

@@ -13,13 +13,6 @@ export function buildCheckout(items, prices, { successUrl, cancelUrl, requestId,
     if (!price) throw new Error(`Checkout is not configured for ${CATALOG[item.sku].name}. Please contact us.`);
     return { price: price.id, quantity: item.qty };
   });
-  const shippingMode = totals.monthly ? 'sub' : 'once';
-  const shipping = totals.monthly ? totals.monthlyShipping : totals.firstShipping;
-  if (shipping) {
-    const price = prices.find(p => p.sku === '_shipping' && p.mode === shippingMode && p.unit_amount === 599);
-    if (!price) throw new Error('Shipping is not configured. Please contact us.');
-    line_items.push({ price: price.id, quantity: 1 });
-  }
   return {
     mode: totals.monthly ? 'subscription' : 'payment',
     line_items,
@@ -34,18 +27,13 @@ export function buildCheckout(items, prices, { successUrl, cancelUrl, requestId,
       subscription_data: { metadata: { doco_subscription: 'true', shipping_country: 'US',
         ...mix4Metadata(cart.filter(item => item.mode === 'sub')) } },
     } : { customer_creation: 'always' }),
-    ...(totals.monthlyShipping && !totals.firstShipping ? {
-      discounts: [{ coupon: 'doco-first-shipping-free' }],
-    } : {
-      // Lets customers enter the welcome code (e.g. LETSGO10) in Stripe Checkout.
-      // Stripe does not allow this together with a preset discount.
-      allow_promotion_codes: true,
-    }),
+    // Lets customers enter the welcome code (e.g. LETSGO10) in Stripe Checkout.
+    allow_promotion_codes: true,
     // No unapproved tax assumptions or tax-rate changes. Stripe totals are final.
     custom_text: {
       submit: { message: ((packingDetails ? packingDetails + '\n' : '') + (totals.monthly
-        ? `Subscriptions renew monthly until canceled. Monthly products: $${(totals.monthly / 100).toFixed(2)}; monthly shipping: $${(totals.monthlyShipping / 100).toFixed(2)}. Manage or cancel through our subscription management link.`
-        : 'Ships within the United States. Contact DOCO for shipping and returns questions.')).slice(0, 1200) },
+        ? `Subscriptions renew monthly until canceled. Monthly total: $${(totals.monthly / 100).toFixed(2)} with free US shipping. Manage or cancel through our subscription management link.`
+        : 'Free US shipping. Ships within the United States. Contact DOCO for shipping and returns questions.')).slice(0, 1200) },
     },
   };
 }

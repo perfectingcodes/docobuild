@@ -18,9 +18,9 @@ const cardFiles = ['card-no-pills', 'card-no-water', 'card-pocket']
 test('Black Friday display savings derive from canonical full-size single-box prices', () => {
   assert.deepEqual(bf26VisualData(), {
     offers: {
-      mix5: { boxes: 5, cents: 7999, savingsCents: 6996 },
-      buy2get1: { boxes: 3, cents: 5998, savingsCents: 2999 },
-      single20: { boxes: 1, cents: 2399, savingsCents: 600 },
+      mix5: { boxes: 5, cents: 7999, savingsCents: 9476 },
+      buy2get1: { boxes: 3, cents: 5998, savingsCents: 4487 },
+      single20: { boxes: 1, cents: 2399, savingsCents: 1096 },
     },
   });
 });

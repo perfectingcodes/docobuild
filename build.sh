@@ -2,15 +2,14 @@
 set -euo pipefail
 
 # Publish only the website, never repository metadata or workspace files.
+# Black Friday pages and banners are unlinked until next year (files kept in repo).
 cd "$(dirname "$0")"
 rm -rf dist
 mkdir dist
-cp index.html shop.html product.html thanks.html creators.html admin.html black-friday.html christmas.html 404.html robots.txt sitemap.xml llms.txt dist/
+cp index.html shop.html product.html thanks.html creators.html admin.html christmas.html 404.html robots.txt sitemap.xml llms.txt dist/
 cp -R assets css js dist/
 node scripts/build-shop-lineup.mjs
-node scripts/build-bf26-pages.mjs
 node scripts/build-content-schema.mjs
-node scripts/build-bf26-visuals.mjs
 node scripts/build-mix4-pages.mjs
 node scripts/build-privacy.mjs
 node scripts/build-klaviyo.mjs

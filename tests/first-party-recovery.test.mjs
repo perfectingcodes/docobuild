@@ -157,24 +157,24 @@ test('redirects are restricted to actual HTTPS Stripe Checkout, not customer-con
   }
 });
 
-test('recovery preserves mixed subscription mode and re-evaluates current shipping discounts', () => {
+test('recovery preserves mixed subscription mode with free shipping and no shipping coupon', () => {
   const session = expired({ mode: 'subscription', customer_details: null, customer_email: 'fallback@example.com' });
   const result = buildRecoveredCheckout(session, [line('multi', 1, 'sub'), line('sport', 1)], prices, options);
   assert.equal(result.mode, 'subscription');
   assert.equal(result.customer_email, 'fallback@example.com');
   assert.deepEqual(result.line_items, [
     { price: 'current_multi_sub', quantity: 1 }, { price: 'current_sport_once', quantity: 1 },
-    { price: 'current_shipping_sub', quantity: 1 },
   ]);
-  assert.deepEqual(result.discounts, [{ coupon: 'doco-first-shipping-free' }]);
+  assert.equal(result.discounts, undefined);
+  assert.equal(result.allow_promotion_codes, true);
   assert.equal(result.metadata.doco_checkout, 'true');
   assert.throws(() => buildRecoveredCheckout(session, [line()], prices, options), /subscription mode/);
 });
 
-test('recovery recalculates shipping and keeps Sample Pack shipping free', () => {
+test('recovery strips legacy shipping lines and keeps every order shipping free', () => {
   const result = buildRecoveredCheckout(expired(), [line('multi', 1), line('_shipping', 12)], prices, options);
   assert.deepEqual(result.line_items, [
-    { price: 'current_multi_once', quantity: 1 }, { price: 'current_shipping_once', quantity: 1 },
+    { price: 'current_multi_once', quantity: 1 },
   ]);
   const sample = buildRecoveredCheckout(expired(), [line('sample', 1), line('_shipping')], prices, options);
   assert.deepEqual(sample.line_items, [{ price: 'current_sample_once', quantity: 1 }]);

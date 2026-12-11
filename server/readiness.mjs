@@ -10,12 +10,9 @@ export function catalogReadiness(prices, { production = false } = {}) {
       prices.some(p => p.sku === sku && p.mode === mode &&
         p.unit_amount === item[mode] && p.livemode === expectedLive)])),
   }));
-  const shipping = Object.fromEntries(['once', 'sub'].map(mode => [mode,
-    prices.some(p => p.sku === '_shipping' && p.mode === mode &&
-      p.unit_amount === 599 && p.livemode === expectedLive)]));
   return {
-    ready: products.every(p => purchaseModes(CATALOG[p.sku]).every(mode => p[mode])) && shipping.once && shipping.sub,
-    products, shipping,
+    ready: products.every(p => purchaseModes(CATALOG[p.sku]).every(mode => p[mode])),
+    products, shipping: { free: true },
   };
 }
 

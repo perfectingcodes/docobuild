@@ -2,17 +2,18 @@
 
 > DOCO makes oral wellness strips. Place one strip on your tongue; it dissolves in about 15 seconds. No pills, no water. Tagline: "Do More. Be More." Ships within the United States only.
 
-## Full-size formulas (30 strips per box, $29.99 one-time or $25.49/month subscribed)
+## Full-size formulas (30 strips per box, $25.49/month subscribed or $34.95 one-time)
 - Multivitamin (cranberry): vitamins A 900 mcg, D3 800 IU, K2 120 mcg, B5 5 mg, B6 2 mg, biotin 300 mcg, folate 400 mcg, B12 1,500 mcg, iodine 150 mcg, manganese 2 mg. https://docostrips.com/product?sku=multi
 - Sports Energy (strawberry-mint): natural caffeine 80 mg, L-theanine 30 mg, vitamin B12 1,500 mcg. https://docostrips.com/product?sku=sport
 - Calm + Stress (lemon): SunTheanine L-theanine 50 mg, holy basil 30 mg, passionflower 10 mg, lemon balm 10 mg, ashwagandha 5 mg, Chamomile flower extract (Matricaria chamomilla) 5 mg. https://docostrips.com/product?sku=calm
 - Sleep (cranberry): tart cherry 50 mg, saffron 14 mg, vitamin B6 1.4 mg. No added melatonin. https://docostrips.com/product?sku=sleep
 
 ## Bundles
-- The Do More Duo (Multivitamin + Sports Energy), 60 strips, $44.99. https://docostrips.com/product?sku=duo-domore
-- The Relaxation Duo (Calm + Stress + Sleep), 60 strips, $44.99. https://docostrips.com/product?sku=duo-relax
-- Mix & Match 4 (choose any four boxes, repeats allowed), 120 strips, $79.99. https://docostrips.com/product?sku=mix-match-4
-- Sample Pack: four strips, one each of Multivitamin, Sports Energy, Calm + Stress and Sleep; $11.99, one-time only, always free US shipping. https://docostrips.com/product?sku=sample
+- The Do More Duo (Multivitamin + Sports Energy), 60 strips, $38.24/month subscribed or $59.90 one-time. https://docostrips.com/product?sku=duo-domore
+- The Relaxation Duo (Calm + Stress + Sleep), 60 strips, $38.24/month subscribed or $59.90 one-time. https://docostrips.com/product?sku=duo-relax
+- Mix & Match 3 (choose any three boxes, repeats allowed), 90 strips, $84.85 ($28.28/box, one-time). https://docostrips.com/product?sku=mix-match-3
+- Mix & Match 4 (choose any four boxes, repeats allowed), 120 strips, $104.85 ($26.21/box, 1 box free vs. 4 singles, one-time). https://docostrips.com/product?sku=mix-match-4
+- Sample Pack: four strips, one each of Multivitamin, Sports Energy, Calm + Stress and Sleep; $11.99, one-time only, free US shipping. https://docostrips.com/product?sku=sample
 
 ## Pages
 - Home: https://docostrips.com/
@@ -21,6 +22,6 @@
 
 ## Facts
 - Strips dissolve in about 15 seconds, with no water needed. This describes the format and convenience only, not a promised result or onset time. Follow each box's directions and warnings.
-- Shipping: $5.99 flat in the US, free on eligible product subtotals $44.99 and up. Sample Packs always ship free and do not count toward other products' shipping threshold. Secure checkout by Stripe.
+- Shipping: Free US shipping on every order (one-time, subscriptions, and Sample Packs). Secure checkout by Stripe.
 - Contact: joyce@docostrips.com · 401-217-9740
 - These statements have not been evaluated by the FDA. Products are not intended to diagnose, treat, cure or prevent any disease.

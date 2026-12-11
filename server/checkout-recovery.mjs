@@ -68,26 +68,28 @@ function regularCart(session, lines) {
       ...(sampleQty ? [{ sku: 'sample', qty: sampleQty, mode: 'once' }] : []),
     ]);
   }
-  const cart = [], stackQuantities = { once: 0, sub: 0 };
+  const cart = [];
+  const mixQuantities = { mix3: { once: 0, sub: 0 }, stack: { once: 0, sub: 0 } };
   for (const line of lines) {
     const sku = line.price?.product?.metadata?.doco_sku;
-    if (sku === '_shipping') continue; // Recalculate today's shipping threshold.
+    if (sku === '_shipping') continue; // Shipping is free on every order.
     const mode = line.price?.recurring || line.price?.type === 'recurring' ? 'sub' : 'once';
     if (mode === 'sub' && session.mode !== 'subscription') throw new Error('Inconsistent subscription');
     if (!Number.isInteger(line.quantity) || line.quantity < 1) throw new Error('Invalid item quantity');
-    if (sku === 'stack') stackQuantities[mode] += line.quantity;
+    if (sku === 'stack' || sku === 'mix3') mixQuantities[sku][mode] += line.quantity;
     else cart.push({ sku, mode, qty: line.quantity });
   }
-  if (stackQuantities.once || stackQuantities.sub) {
-    const count = Number(session.metadata.mix4_count);
+  for (const [sku, prefix] of [['mix3', 'mix3'], ['stack', 'mix4']]) {
+    if (!mixQuantities[sku].once && !mixQuantities[sku].sub) continue;
+    const count = Number(session.metadata[`${prefix}_count`]);
     if (!Number.isInteger(count) || count < 1 || count > 20) throw new Error('Missing Mix & Match selections');
-    const mixes = Array.from({ length: count }, (_, i) => JSON.parse(session.metadata[`mix4_${i}`]));
+    const mixes = Array.from({ length: count }, (_, i) => JSON.parse(session.metadata[`${prefix}_${i}`]));
     for (const mode of ['once', 'sub']) {
-      if (mixes.filter(mix => mix.mode === mode).reduce((sum, mix) => sum + mix.qty, 0) !== stackQuantities[mode]) {
+      if (mixes.filter(mix => mix.mode === mode).reduce((sum, mix) => sum + mix.qty, 0) !== mixQuantities[sku][mode]) {
         throw new Error('Mix & Match quantities do not match');
       }
     }
-    cart.push(...mixes.map(mix => ({ ...mix, sku: 'stack' })));
+    cart.push(...mixes.map(mix => ({ ...mix, sku })));
   }
   return normalizeCart(cart);
 }

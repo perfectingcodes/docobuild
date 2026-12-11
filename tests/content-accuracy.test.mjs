@@ -7,12 +7,21 @@ import { synchronizeFAQ, plainText } from '../scripts/build-content-schema.mjs';
 const main = readFileSync('js/main.js', 'utf8');
 const home = readFileSync('index.html', 'utf8');
 const catalog = vm.runInNewContext(`(${main.match(/var P = (\{[\s\S]*?\n  \});/)[1]})`);
-test('bundle upsells render one-time Mix & Match 4 without a monthly price', () => {
+test('bundle upsells render one-time Mix & Match 4 and Mix & Match 3 without a monthly price', () => {
   const declaration = main.match(/function dealHTML\(s, k\) \{[^\n]+/)[0];
-  const context = { P: catalog, money: n => '$' + n.toFixed(2), esc: String };
-  const once = vm.runInNewContext(declaration + ';dealHTML("stack", "Best value")', context);
-  assert.match(once, /\$79\.99/);
+  const context = {
+    P: catalog, money: n => '$' + n.toFixed(2), esc: String,
+    productUrl: sku => '/product?sku=' + (sku === 'stack' ? 'mix-match-4' : sku === 'mix3' ? 'mix-match-3' : sku),
+  };
+  const once = vm.runInNewContext(declaration + ';dealHTML("stack", "1 box free")', context);
+  assert.match(once, /\$104\.85/);
+  assert.match(once, /1 box free/);
+  assert.match(once, /\$26\.21\/box/);
   assert.doesNotMatch(once, /subscribed|71\.99/);
+  const mix3 = vm.runInNewContext(declaration + ';dealHTML("mix3", "Want 3 boxes?")', context);
+  assert.match(mix3, /\$84\.85/);
+  assert.match(mix3, /\$28\.28\/box/);
+  assert.doesNotMatch(mix3, /subscribed/);
   assert.match(vm.runInNewContext(declaration + ';dealHTML("duo-relax", "Pair")', context), /38\.24\/mo subscribed/);
 });
 const text = synchronizeFAQ(home);
@@ -119,17 +128,19 @@ test('every homepage formula panel lists exactly the product Supplement Facts na
     }
   }
 });
-test('catalog prices remain unchanged and Sleep does not claim melatonin is absent', () => {
+test('catalog prices match approved pricing and Sleep does not claim melatonin is absent', () => {
   for (const sku of ['multi', 'sport', 'calm', 'sleep']) {
-    assert.equal(catalog[sku].price, 29.99);
+    assert.equal(catalog[sku].price, 34.95);
     assert.equal(catalog[sku].sub, 25.49);
   }
   for (const sku of ['duo-domore', 'duo-relax']) {
-    assert.equal(catalog[sku].price, 44.99);
+    assert.equal(catalog[sku].price, 59.90);
     assert.equal(catalog[sku].sub, 38.24);
-    assert.ok(catalog[sku].pills.includes('Save $14.99'));
+    assert.ok(catalog[sku].pills.includes('Save $10.00'));
   }
-  assert.equal(catalog.stack.price, 79.99);
+  assert.equal(catalog.mix3.price, 84.85);
+  assert.equal(catalog.mix3.sub, undefined);
+  assert.equal(catalog.stack.price, 104.85);
   assert.equal(catalog.stack.sub, undefined);
   assert.equal(catalog.sample.price, 11.99);
   assert.ok(catalog.sleep.pills.includes('No added melatonin'));

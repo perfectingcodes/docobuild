@@ -21,8 +21,8 @@ window.DOCO_COMMERCE = {
   successUrl: '/thanks?session_id={CHECKOUT_SESSION_ID}',
   cancelUrl: '/shop?checkout=canceled',
   currency: 'usd',
-  freeShippingOver: 44.99,
-  shippingFee: 5.99,
+  freeShippingOver: 0,
+  shippingFee: 0,
   /* Retained for compatibility only. Checkout resolves approved Stripe Prices
      server-side; never trusts IDs or amounts from the browser. */
   prices: {
@@ -32,6 +32,8 @@ window.DOCO_COMMERCE = {
     'sleep':      { once: '', sub: '' },
     'duo-domore': { once: '', sub: '' },
     'duo-relax':  { once: '', sub: '' },
-    'stack':      { once: '' }
+    'mix3':       { once: '' },
+    'stack':      { once: '' },
+    'sample':     { once: '' }
   }
 };
