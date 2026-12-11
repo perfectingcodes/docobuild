@@ -23,7 +23,13 @@ try {
   assert.ok(prices.every(p => p.livemode === true));
   for (const [sku, item] of Object.entries(CATALOG)) {
     for (const mode of purchaseModes(item)) {
-      const cart = [{ sku, mode, qty: 1 }];
+      const cart = [{
+        sku,
+        mode,
+        qty: 1,
+        ...(sku === 'mix3' ? { mix: { multi: 1, sport: 1, calm: 1 } } : {}),
+        ...(sku === 'stack' ? { mix: { multi: 1, sport: 1, calm: 1, sleep: 1 } } : {}),
+      }];
       const params = buildCheckout(cart, prices, {
         successUrl: 'https://docobuild.replit.app/thanks.html',
         cancelUrl: 'https://docobuild.replit.app/shop.html',
@@ -36,27 +42,22 @@ try {
       assert.equal(params.mode, mode === 'sub' ? 'subscription' : 'payment');
       assert.deepEqual(params.shipping_address_collection.allowed_countries, ['US']);
       const totals = cartTotals(cart);
+      assert.equal(totals.firstShipping, 0);
+      assert.equal(totals.monthlyShipping, 0);
       const sum = params.line_items.reduce((sum, l) =>
         sum + prices.find(p => p.id === l.price).unit_amount * l.quantity, 0);
-      assert.equal(sum, totals.first + totals.firstShipping);
+      assert.equal(sum, totals.first);
     }
     console.log(`PASS live mapping: ${item.name}, ${purchaseModes(item).join(', ')}`);
   }
-  const shipping = prices.find(p => p.sku === '_shipping' && p.mode === 'sub');
-  const shippingPrice = await stripe.prices.retrieve(shipping.id);
-  const coupon = await stripe.coupons.retrieve('doco-first-shipping-free', { expand: ['applies_to'] });
-  assert.equal(coupon.livemode, true);
-  assert.equal(coupon.valid, true);
-  assert.equal(coupon.duration, 'once');
-  assert.equal(coupon.amount_off, 599);
-  assert.equal(coupon.currency, 'usd');
-  assert.deepEqual(coupon.applies_to.products, [shippingPrice.product]);
   const mixed = buildCheckout([
     { sku: 'multi', mode: 'sub', qty: 1 }, { sku: 'sport', mode: 'once', qty: 1 },
   ], prices, { successUrl: 'https://docobuild.replit.app/thanks.html',
     cancelUrl: 'https://docobuild.replit.app/shop.html', requestId: 'read-only-mixed' });
-  assert.deepEqual(mixed.discounts, [{ coupon: coupon.id }]);
-  console.log('PASS live shipping prices and first-shipment-only shipping discount');
+  assert.equal(mixed.discounts, undefined);
+  assert.equal(mixed.allow_promotion_codes, true);
+  assert.equal(mixed.line_items.length, 2);
+  console.log('PASS live free shipping on mixed subscription + one-time cart');
 
   // Test the production code against the real live account without publishing
   // or exposing a temporary server publicly.
