@@ -3,6 +3,19 @@ import { CATALOG, purchaseModes } from '../server/catalog.mjs';
 import { pathToFileURL } from 'node:url';
 import { findCatalogProduct } from '../server/catalog-matching.mjs';
 import { synchronizeCheckoutCatalog } from '../server/catalog-resolution.mjs';
+import { LIVE_CATALOG } from '../server/live-catalog.mjs';
+
+function resolveTargetProduct(products, sku, mode, isProduction) {
+  if (isProduction) {
+    const pinnedProductId = LIVE_CATALOG[sku]?.[mode]?.[0];
+    if (pinnedProductId && !pinnedProductId.startsWith('prod_PENDING_')) {
+      const pinned = products.find(p => p.id === pinnedProductId);
+      if (!pinned) throw new Error(`Pinned live product ${pinnedProductId} for ${sku}/${mode} was not found in active Stripe products.`);
+      return pinned;
+    }
+  }
+  return findCatalogProduct(products, sku, mode);
+}
 
 export async function ensureCatalog({ applyLive = false, dryRun = false } = {}) {
   const isProduction = process.env.NODE_ENV === 'production';
@@ -17,7 +30,7 @@ export async function ensureCatalog({ applyLive = false, dryRun = false } = {}) 
   for (const [sku, item] of Object.entries(CATALOG)) {
     createdLiveIds[sku] = {};
     for (const mode of purchaseModes(item)) {
-      let product = findCatalogProduct(products, sku, mode);
+      let product = resolveTargetProduct(products, sku, mode, isProduction);
       if (!product) {
         if (dryRun) {
           console.log(`[PLAN] Create product: "${item.name}" (metadata.doco_sku="${sku}", shippable=true)`);
