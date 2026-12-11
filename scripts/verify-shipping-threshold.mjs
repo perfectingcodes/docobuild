@@ -10,16 +10,17 @@ try {
   assert.equal(state.testMode, true, 'Shipping checks must only run in sandbox');
   for (const [label, items, total, shipping] of [
     ['one single box', [item('multi')], 3495, 0],
-    ['Do More Duo', [item('duo-domore')], 5990, 0],
-    ['Relaxation Duo', [item('duo-relax')], 5990, 0],
+    ['Mix & Match 2', [{ sku: 'mix2', qty: 1, mode: 'once', mix: { multi: 1, sport: 1 } }], 5990, 0],
     ['Mix & Match 3', [{ sku: 'mix3', qty: 1, mode: 'once', mix: { multi: 1, sport: 1, calm: 1 } }], 8485, 0],
     ['Mix & Match 4', [{ sku: 'stack', qty: 1, mode: 'once', mix: { multi: 1, sport: 1, calm: 1, sleep: 1 } }], 10485, 0],
     ['two single boxes', [item('multi', 2)], 6990, 0],
     ['Sample Pack alone', [item('sample')], 1199, 0],
     ['Sample Pack + one single', [item('sample'), item('multi')], 4694, 0],
-    ['Sample Pack + Duo', [item('sample'), item('duo-domore')], 7189, 0],
-    ['monthly single', [item('multi', 1, 'sub')], 2549, 0],
-    ['monthly Duo', [item('duo-domore', 1, 'sub')], 3824, 0],
+    ['Sample Pack + Mix & Match 2', [item('sample'), { sku: 'mix2', qty: 1, mode: 'once', mix: { multi: 1, sport: 1 } }], 7189, 0],
+    ['monthly single', [item('multi', 1, 'sub')], 2971, 0],
+    ['monthly Mix & Match 2', [{ sku: 'mix2', qty: 1, mode: 'sub', mix: { multi: 1, sport: 1 } }], 5092, 0],
+    ['monthly Mix & Match 3', [{ sku: 'mix3', qty: 1, mode: 'sub', mix: { multi: 1, sport: 1, calm: 1 } }], 7212, 0],
+    ['monthly Mix & Match 4', [{ sku: 'stack', qty: 1, mode: 'sub', mix: { multi: 1, sport: 1, calm: 1, sleep: 1 } }], 8912, 0],
   ]) {
     const response = await fetch(`${base}/api/create-checkout-session`, {
       method: 'POST',

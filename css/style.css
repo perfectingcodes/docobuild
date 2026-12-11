@@ -2201,12 +2201,12 @@ section[id]{scroll-margin-top:calc(var(--ticker-h) + var(--header-h))}
 }
 
 /* ---- Shop grid cards: Subscribe & Save lead + mix badges ---- */
-.pcard__top{align-items:flex-start}
-.pcard__prices{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:1px;flex-shrink:0}
-.pcard__price--sub{font-size:.96rem;line-height:1.15;color:var(--ink)}
+.pcard__top{flex-direction:column;align-items:flex-start;gap:4px}
+.pcard__prices{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}
+.pcard__price--sub{font-size:1.02rem;line-height:1.15;color:var(--ink)}
 .pcard__price--sub b{font-weight:900}
-.pcard__price--sub small{display:block;font-size:.68rem;font-weight:700;color:var(--c,#ef8120);letter-spacing:.01em}
-.pcard__once{font-size:.74rem;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+.pcard__price--sub small{display:block;font-size:.72rem;font-weight:700;color:var(--c,#ef8120);letter-spacing:.01em;margin-top:2px}
+.pcard__once{font-size:.74rem;font-weight:600;color:var(--ink-soft)}
 .pcard__perbox{font-size:.74rem;font-weight:700;color:var(--ink-soft);margin-left:4px}
 .pcard__badge{position:absolute;top:12px;right:12px;z-index:2;background:var(--ink);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 

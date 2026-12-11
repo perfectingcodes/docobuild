@@ -27,6 +27,7 @@ try {
         sku,
         mode,
         qty: 1,
+        ...(sku === 'mix2' ? { mix: { multi: 1, sport: 1 } } : {}),
         ...(sku === 'mix3' ? { mix: { multi: 1, sport: 1, calm: 1 } } : {}),
         ...(sku === 'stack' ? { mix: { multi: 1, sport: 1, calm: 1, sleep: 1 } } : {}),
       }];

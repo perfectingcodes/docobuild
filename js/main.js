@@ -10,9 +10,9 @@
   var money = function (n) { return '$' + n.toFixed(2); };
   var MIX4 = await import('/js/mix4.mjs');
   var selectedMix = null;
-  function productUrl(sku) { return '/product?sku=' + (sku === 'stack' ? 'mix-match-4' : sku === 'mix3' ? 'mix-match-3' : sku); }
+  function productUrl(sku) { return '/product?sku=' + (sku === 'stack' ? 'mix-match-4' : sku === 'mix3' ? 'mix-match-3' : sku === 'mix2' ? 'mix-match-2' : sku); }
   function validMix(mix, sku) { try { return MIX4.normalizeMix(mix, MIX4.mixTarget(sku || 'stack')); } catch (_) { return null; } }
-  function isMixSku(sku) { return sku === 'mix3' || sku === 'stack'; }
+  function isMixSku(sku) { return sku === 'mix2' || sku === 'mix3' || sku === 'stack'; }
   // The footer must work even while checkout readiness is still loading.
   bindNewsletter();
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,56 +88,52 @@
     list.setAttribute('aria-label', 'Active ingredients and amounts; scroll to see the complete list');
   });
   var P = {
-    multi: { kind: 'formula', name: 'Multivitamin', eyebrow: 'The daily foundation', tag: 'From someday to every day.', flavor: 'Cranberry', price: 34.95, sub: 25.49, color: '#ef8120', img: 'assets/multivitamin-tall.jpg', pouch: 'assets/pouch-multi.webp', strip: 'assets/strip-multi.webp',
+    multi: { kind: 'formula', name: 'Multivitamin', eyebrow: 'The daily foundation', tag: 'From someday to every day.', flavor: 'Cranberry', price: 34.95, sub: 29.71, color: '#ef8120', img: 'assets/multivitamin-tall.jpg', pouch: 'assets/pouch-multi.webp', strip: 'assets/strip-multi.webp',
       desc: 'Ten vitamins and minerals in one cranberry-flavored strip. 30 strips per full-size box.',
       pills: ['10 nutrients', '30 strips', 'Cranberry'], callouts: ['10 nutrients', 'D3 800 IU', 'B12 1,500 mcg'],
       benefits: ['Vitamins A, D3 and K2', 'Vitamin B5, vitamin B6, biotin, folate and vitamin B12', 'Iodine and manganese'],
       ingredients: [['Vitamin A', '900 mcg', 'Supports normal vision and immune function'], ['Vitamin D3', '800 IU', 'Helps calcium absorption'], ['Vitamin K2', '120 mcg', 'Supports normal bone health'], ['Vitamin B5', '5 mg', 'Energy metabolism'], ['Vitamin B6', '2 mg', 'Energy metabolism'], ['Biotin', '300 mcg', 'Energy metabolism'], ['Folate', '400 mcg', 'Supports DNA formation'], ['Vitamin B12', '1,500 mcg', 'Nerve function and red blood cell formation'], ['Iodine', '150 mcg', 'Helps make thyroid hormones'], ['Manganese', '2 mg', 'Cellular support']], other: 'Pullulan, cellulose, natural cranberry flavor, lecithin, mannitol, sorbitol syrup, erythritol, steviol glycosides.', chooseIf: 'you want an easy-to-carry vitamin habit with nutrients that support everyday functions.', strips: 30,
       inside: 'A daily blend of essential vitamins and minerals in a fast-dissolving oral strip. Cranberry flavored. The full panel is printed on every box.',
       gallery: ['assets/home/art-multi-poster.webp', 'assets/home/art-multi-woman.webp', 'assets/home/art-multi-ribbon.webp', 'assets/home/art-multi-portrait.webp'] },
-    sport: { kind: 'formula', name: 'Sports Energy', eyebrow: 'Caffeine + L-theanine', tag: '80 mg caffeine + L-theanine. No drink to carry.', flavor: 'Strawberry + mint', price: 34.95, sub: 25.49, color: '#d63a30', img: 'assets/sports-energy.jpg', pouch: 'assets/pouch-sport.webp', strip: 'assets/strip-sport.webp',
+    sport: { kind: 'formula', name: 'Sports Energy', eyebrow: 'Caffeine + L-theanine', tag: '80 mg caffeine + L-theanine. No drink to carry.', flavor: 'Strawberry + mint', price: 34.95, sub: 29.71, color: '#d63a30', img: 'assets/sports-energy.jpg', pouch: 'assets/pouch-sport.webp', strip: 'assets/strip-sport.webp',
       desc: 'A labeled 80 mg of natural caffeine with L-theanine and B12 — a measured option for the gym, the office, the next move. No drink to carry.',
       pills: ['80 mg caffeine', 'L-theanine', 'Strawberry-mint'], callouts: ['80 mg caffeine', 'L-theanine 30 mg', 'Vitamin B12'],
       benefits: ['Natural caffeine 80 mg per strip', 'L-theanine 30 mg per strip', 'Vitamin B12 1,500 mcg per strip'],
       ingredients: [['Natural caffeine', '80 mg', 'The formula’s stimulant for alertness'], ['L-theanine', '30 mg', 'A tea-associated amino acid included alongside caffeine'], ['Vitamin B12', '1,500 mcg', 'Supports normal nerves and red blood cells — not a stimulant']], other: 'Pullulan, cellulose, mannitol, monk fruit extract, erythritol, natural strawberry flavor, sunflower lecithin, menthol crystals, spearmint flavor, peppermint flavor, steviol glycosides.', chooseIf: 'you want a portable caffeine option for your active-day routine.', strips: 30,
       inside: '80 mg caffeine paired with 30 mg L-theanine and vitamin B12 in a strawberry + mint strip. Follow the directions and warnings on the box.',
       gallery: ['assets/home/art-sport-poster.webp', 'assets/home/art-sport-ribbon.webp', 'assets/box-sport-berries.jpg', 'assets/box-sport-sky.jpg'] },
-    calm: { kind: 'formula', name: 'Calm + Stress', eyebrow: 'L-theanine + botanicals', tag: '50 mg L-theanine + 5 botanicals.', flavor: 'Lemon', price: 34.95, sub: 25.49, color: '#2592c9', img: 'assets/calm-stress.jpg', pouch: 'assets/pouch-calm.webp', strip: 'assets/strip-calm.webp',
+    calm: { kind: 'formula', name: 'Calm + Stress', eyebrow: 'L-theanine + botanicals', tag: '50 mg L-theanine + 5 botanicals.', flavor: 'Lemon', price: 34.95, sub: 29.71, color: '#2592c9', img: 'assets/calm-stress.jpg', pouch: 'assets/pouch-calm.webp', strip: 'assets/strip-calm.webp',
       desc: 'A lemon strip with SunTheanine® L-theanine, holy basil, passionflower, lemon balm, ashwagandha and chamomile.',
       pills: ['L-theanine 50 mg', '5 botanicals', 'Lemon'], callouts: ['L-theanine 50 mg', 'Holy basil 30 mg', 'Lemon flavor'],
       benefits: ['SunTheanine® L-theanine 50 mg — a tea-associated amino acid', 'Holy basil 30 mg, passionflower 10 mg and lemon balm 10 mg per strip', 'Ashwagandha 5 mg and chamomile flower extract 5 mg per strip'],
       ingredients: [['SunTheanine® L-theanine', '50 mg', 'A tea-associated amino acid'], ['Holy basil', '30 mg', 'Botanical ingredient in this formula'], ['Passionflower', '10 mg', 'Botanical ingredient in this formula'], ['Lemon balm', '10 mg', 'Botanical ingredient in this formula'], ['Ashwagandha', '5 mg', 'Botanical ingredient in this formula'], ['Chamomile flower extract (Matricaria chamomilla)', '5 mg', 'Botanical ingredient in this formula']], other: 'Pullulan, cellulose, monk fruit extract, medium-chain triglycerides, pectin, natural lemon flavor, sunflower lecithin, steviol glycosides.', chooseIf: 'you want a portable addition to your pause-and-reset ritual.', strips: 30,
       inside: 'L-theanine and five botanicals in a lemon-flavored strip. Responses vary; follow the directions and warnings on the box.',
       gallery: ['assets/home/art-calm-poster.webp', 'assets/home/art-calm-woman.webp', 'assets/home/art-calm-lemon-ice.webp', 'assets/home/art-calm-ribbon.webp'] },
-    sleep: { kind: 'formula', name: 'Sleep', eyebrow: 'Tart cherry + saffron', tag: 'Tart cherry, saffron and B6. No added melatonin.', flavor: 'Cranberry', price: 34.95, sub: 25.49, color: '#6a4fc9', img: 'assets/sleep.jpg', pouch: 'assets/pouch-sleep.webp', strip: 'assets/strip-sleep.webp',
+    sleep: { kind: 'formula', name: 'Sleep', eyebrow: 'Tart cherry + saffron', tag: 'Tart cherry, saffron and B6. No added melatonin.', flavor: 'Cranberry', price: 34.95, sub: 29.71, color: '#6a4fc9', img: 'assets/sleep.jpg', pouch: 'assets/pouch-sleep.webp', strip: 'assets/strip-sleep.webp',
       desc: 'Tart cherry 50 mg, saffron 14 mg and vitamin B6 1.4 mg in a cranberry strip. No added melatonin.',
       pills: ['Tart cherry', 'Saffron', 'No added melatonin'], callouts: ['Tart cherry 50 mg', 'Saffron 14 mg', 'No added melatonin'],
       benefits: ['Tart cherry 50 mg per strip', 'Saffron 14 mg per strip', 'Vitamin B6 1.4 mg per strip — no added melatonin'],
       ingredients: [['Tart cherry', '50 mg', 'Botanical ingredient in this formula'], ['Saffron', '14 mg', 'Botanical ingredient in this formula'], ['Vitamin B6', '1.4 mg', 'Supports normal nervous system function and neurotransmitter production']], other: 'Pullulan, cellulose, mannitol, sunflower lecithin, pectin, natural cranberry flavor, steviol glycosides.', chooseIf: 'you want to make winding down a more intentional part of your day.', strips: 30, note: 'No added melatonin in the formula.',
       inside: 'Tart cherry, saffron and vitamin B6 in a cranberry strip. No added melatonin. Follow the directions and warnings on the box.',
       gallery: ['assets/home/art-sleep-poster.webp', 'assets/home/art-sleep-lavender.webp', 'assets/home/art-sleep-ribbon.webp', 'assets/box-sleep-sky.jpg'] },
-    'duo-domore': { kind: 'bundle', includes: ['multi', 'sport'], name: 'The Do More Duo', eyebrow: 'Two formulas', tag: 'Daily nutrients plus caffeine.', strips: 60, price: 59.90, sub: 38.24, color: '#ef8120', img: 'assets/pair-domore.jpg', pouch: 'assets/pouch-duo-domore.webp',
-      desc: 'Multivitamin for the baseline, Sports Energy for the push. The combo for getting after it.',
-      pills: ['Multivitamin', 'Sports Energy', 'Save $10.00'], benefits: ['Daily nutrients plus a portable caffeine option', 'Two formulas, one simple routine', 'Save $10.00 vs. buying separately'],
-      inside: 'One box of Multivitamin (cranberry) and one box of Sports Energy (strawberry + mint).', gallery: ['assets/home/art-four-fan.webp', 'assets/home/art-multi-ribbon.webp', 'assets/home/art-sport-ribbon.webp'] },
-    'duo-relax': { kind: 'bundle', includes: ['calm', 'sleep'], name: 'The Relaxation Duo', eyebrow: 'Perfect pair', tag: 'Calm for the day, deep rest for the night.', strips: 60, price: 59.90, sub: 38.24, color: '#2592c9', img: 'assets/pair-relax.jpg', pouch: 'assets/pouch-duo-relax.webp',
-      desc: 'Calm + Stress to stay composed, Sleep to recover fully. Wind down and come back stronger.',
-      pills: ['Calm + Stress', 'Sleep', 'Save $10.00'], benefits: ['Two formulas for your pause and evening routines', 'Two formulas, one simple routine', 'Save $10.00 vs. buying separately'],
-      inside: 'One box of Calm + Stress (lemon) and one box of Sleep (cranberry).', gallery: ['assets/home/art-four-fan.webp', 'assets/home/art-calm-ribbon.webp', 'assets/home/art-sleep-ribbon.webp'] },
-    mix3: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], boxes: 3, name: 'Mix & Match 3', eyebrow: '3-box bundle', tag: 'Three boxes. Your mix.', strips: 90, price: 84.85, color: '#ef8120', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
+    mix2: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], boxes: 2, name: 'Mix & Match 2', eyebrow: '2-box bundle', tag: 'Two boxes. Your mix.', strips: 60, price: 59.90, sub: 50.92, color: '#2592c9', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
+      desc: 'Choose any 2 full-size boxes in any combination of Sleep, Sports Energy, Calm + Stress and Multivitamin. Repeats welcome. 60 strips total.',
+      pills: ['Choose 2 boxes', '$29.95/box', '2 boxes · 60 strips'], benefits: ['Two full-size boxes in your chosen mix', '$29.95/box — save $10.00 vs. buying 2 singles', '2 boxes · 60 strips · Save 15% with Subscribe & Save'],
+      inside: 'Choose 2 boxes from Sleep, Sports Energy, Calm + Stress and Multivitamin. Choose any combination, including repeats.', gallery: ['assets/home/art-four-fan.webp', 'assets/home/art-four-sky.webp', 'assets/box-grass-four.jpg'] },
+    mix3: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], boxes: 3, name: 'Mix & Match 3', eyebrow: '3-box bundle', tag: 'Three boxes. Your mix.', strips: 90, price: 84.85, sub: 72.12, color: '#ef8120', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
       desc: 'Choose any 3 full-size boxes in any combination of Sleep, Sports Energy, Calm + Stress and Multivitamin. Repeats welcome. 90 strips total.',
-      pills: ['Choose 3 boxes', '$28.28/box', '3 boxes · 90 strips'], benefits: ['Three full-size boxes in your chosen mix', '$28.28/box — save $20.00 vs. buying 3 singles', '3 boxes · 90 strips · Free US shipping'],
+      pills: ['Choose 3 boxes', '$28.28/box', '3 boxes · 90 strips'], benefits: ['Three full-size boxes in your chosen mix', '$28.28/box — save $20.00 vs. buying 3 singles', '3 boxes · 90 strips · Save 15% with Subscribe & Save'],
       inside: 'Choose 3 boxes from Sleep, Sports Energy, Calm + Stress and Multivitamin. Choose any combination, including repeats.', gallery: ['assets/home/art-four-sky.webp', 'assets/home/art-four-fan.webp', 'assets/box-grass-four.jpg'] },
-    stack: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], boxes: 4, badge: '1 box free', name: 'Mix & Match 4', eyebrow: '4-box bundle', tag: 'Four boxes. Your mix.', strips: 120, price: 104.85, color: '#17130d', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
+    stack: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], boxes: 4, badge: '1 box free', name: 'Mix & Match 4', eyebrow: '4-box bundle', tag: 'Four boxes. Your mix.', strips: 120, price: 104.85, sub: 89.12, color: '#17130d', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
       desc: 'Choose exactly 4 full-size boxes in any combination of Sleep, Sports Energy, Calm + Stress and Multivitamin. Repeats welcome. 120 strips total.',
-      pills: ['1 box free', '$26.21/box', '4 boxes · 120 strips'], benefits: ['Four full-size boxes in your chosen mix', '1 box free vs. buying 4 singles ($26.21/box)', '4 boxes · 120 strips · Free US shipping'],
+      pills: ['1 box free', '$26.21/box', '4 boxes · 120 strips'], benefits: ['Four full-size boxes in your chosen mix', '1 box free vs. buying 4 singles ($26.21/box)', '4 boxes · 120 strips · Save 15% with Subscribe & Save'],
       inside: 'Choose 4 boxes from Sleep, Sports Energy, Calm + Stress and Multivitamin. Choose any combination, including repeats.', gallery: ['assets/home/art-four-sky.webp', 'assets/home/art-four-fan.webp', 'assets/box-grass-four.jpg'] },
     sample: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], name: 'Sample Pack', eyebrow: 'Try DOCO', tag: 'Start small. Find your favorites.', strips: 4, price: 11.99, color: '#ef8120', img: 'assets/pouch-stack.webp', pouch: 'assets/pouch-stack.webp',
       desc: 'Try DOCO with a 4-strip Sample Pack for $11.99. A simple way to explore the collection before choosing a full-size pack.',
       pills: ['4 strips', 'Sample size', 'One-time purchase'], benefits: ['Try DOCO before choosing a full-size pack', '4 strips per pack', 'One-time purchase — no subscription'],
       inside: '4 sample strips. This is a sample-size pack, not four full-size boxes.', gallery: ['assets/pouch-stack.webp'] }
   };
-  var ORDER = ['multi', 'sport', 'calm', 'sleep', 'duo-domore', 'duo-relax', 'mix3', 'stack', 'sample'];
+  var ORDER = ['multi', 'sport', 'calm', 'sleep', 'mix2', 'mix3', 'stack', 'sample'];
   var FREE_SHIP = (CFG.freeShippingOver != null ? CFG.freeShippingOver : 0), SHIP_FEE = (CFG.shippingFee != null ? CFG.shippingFee : 0);
 
   /* ---------- overlays (injected so every page has them) ---------- */
@@ -190,10 +186,9 @@
   initModes(document);
 
   /* ---------- cart ---------- */
-  var cart = [], mixNeedsSelection = false, removedMixSubscription = false; if (COMMERCE_ENABLED) { try {
+  var cart = [], mixNeedsSelection = false; if (COMMERCE_ENABLED) { try {
     var stored = JSON.parse(localStorage.getItem('doco_cart') || '[]');
     if (Array.isArray(stored)) cart = stored.filter(function (l) {
-      if (l && isMixSku(l.sku) && l.mode === 'sub') { removedMixSubscription = true; return false; }
       if (l && isMixSku(l.sku) && !validMix(l.mix, l.sku)) { mixNeedsSelection = true; return false; }
       return l && ORDER.indexOf(l.sku) >= 0 && ['once', 'sub'].indexOf(l.mode) >= 0 && (l.mode !== 'sub' || P[l.sku].sub != null) && Number.isInteger(l.qty) && l.qty > 0 && l.qty <= 20;
     }).slice(0, 20);
@@ -229,7 +224,7 @@
     bagItems.innerHTML = cart.map(function (l, i) {
       var p = P[l.sku];
       var upgradeBtn = (l.mode === 'once' && p.sub != null)
-        ? '<button type="button" class="line__sub-upgrade" data-line-sub="' + i + '">Switch to Subscribe &amp; Save (' + money(p.sub) + '/mo)</button>'
+        ? '<button type="button" class="line__sub-upgrade" data-line-sub="' + i + '">Switch to Subscribe &amp; Save — Save 15% (' + money(p.sub) + '/mo)</button>'
         : '';
       return '<div class="line" style="--c:' + p.color + '"><div class="line__img"><img src="' + p.img + '" alt=""></div><div class="line__body"><div class="line__top"><b>' + p.name + '</b><span class="line__price">' + money(linePrice(l) * l.qty) + '</span></div><p class="line__meta">' + (l.mode === 'sub' ? 'Subscribe &amp; Save · ' + money(p.sub) + '/mo' : 'One-time · ' + money(p.price)) + '</p>' + (isMixSku(l.sku) ? '<p class="line__mix">Per pack: ' + esc(MIX4.mixSummary(l.mix, MIX4.mixTarget(l.sku))) + '</p>' : '') + upgradeBtn + '<div class="line__ctl"><div class="qty"><button type="button" aria-label="Decrease" data-line-qty="-1" data-i="' + i + '">−</button><span>' + l.qty + '</span><button type="button" aria-label="Increase" data-line-qty="1" data-i="' + i + '">+</button></div><button type="button" class="line__rm" data-rm="' + i + '">Remove</button></div></div></div>';
     }).join('');
@@ -265,9 +260,9 @@
   bagScrim.addEventListener('click', closeBag);
   renderCart();
   document.addEventListener('doco:bf-cart', renderCart);
-  if (mixNeedsSelection || removedMixSubscription) {
+  if (mixNeedsSelection) {
     save();
-    toast('<div><b>' + (removedMixSubscription ? 'Mix &amp; Match 4 is one-time only' : 'Your four-box pack needs a mix') + '</b><span>Please choose your four boxes again.</span></div><a href="' + productUrl('stack') + '">Choose boxes</a>');
+    toast('<div><b>Your custom pack needs a mix</b><span>Please choose your boxes again.</span></div><a href="' + productUrl('stack') + '">Choose boxes</a>');
   }
 
   /* ---------- checkout (demo) ---------- */
@@ -344,6 +339,7 @@
     sport: 'assets/home/lineup-energy.webp',
     calm: 'assets/home/lineup-calm.webp',
     sleep: 'assets/home/lineup-sleep.webp',
+    mix2: 'assets/home/lineup-duo.webp',
     mix3: 'assets/home/lineup-variety.webp',
     stack: 'assets/home/lineup-variety.webp'
   };
@@ -354,10 +350,10 @@
     var hasSub = p.sub != null;
     var perBox = p.boxes ? money(p.price / p.boxes) + '/box' : '';
     var priceHtml = hasSub
-      ? '<span class="pcard__price pcard__price--sub"><b>' + money(p.sub) + '/mo</b> <small>with Subscribe &amp; Save</small></span><span class="pcard__once">or ' + money(p.price) + ' one-time</span>'
+      ? '<span class="pcard__price pcard__price--sub"><b>' + money(p.sub) + '/mo</b> <small>Subscribe &amp; Save · Save 15%</small></span><span class="pcard__once">or ' + money(p.price) + ' one-time' + (perBox ? ' (' + perBox + ')' : '') + '</span>'
       : '<span class="pcard__price">' + money(p.price) + (perBox ? ' <small class="pcard__perbox">' + perBox + '</small>' : '') + '</span>';
     var subText = !COMMERCE_ENABLED ? 'Checkout unavailable'
-      : hasSub ? 'Free US shipping · Cancel anytime'
+      : hasSub ? 'Save 15% · Free US shipping · Cancel anytime'
       : perBox ? 'One-time · ' + perBox
       : 'One-time purchase · Free shipping';
     var badgeHtml = p.badge ? '<span class="pcard__badge">' + esc(p.badge) + '</span>' : '';
@@ -453,12 +449,13 @@
     var sku = (new URLSearchParams(location.search).get('sku') || 'multi');
     if (sku === 'mix-match-4') sku = 'stack';
     if (sku === 'mix-match-3') sku = 'mix3';
+    if (sku === 'mix-match-2' || sku === 'duo-domore' || sku === 'duo-relax') sku = 'mix2';
     if (ORDER.indexOf(sku) < 0) sku = 'multi';
     var p = P[sku], isB = p.kind === 'bundle', isSample = sku === 'sample', isMix = isMixSku(sku), hasSub = p.sub != null;
     var boxCountPerUnit = p.boxes || (isB ? p.includes.length : 1);
     var perBoxText = p.boxes ? money(p.price / p.boxes) + '/box' : '';
-    var subPerDay = hasSub ? money(p.sub / 30) + '/day' : '';
-    var oncePerDay = hasSub ? money(p.price / 30) + '/day' : '';
+    var subUnitNote = hasSub ? (p.boxes ? money(p.sub / p.boxes) + '/box · ' + p.boxes + ' boxes (' + p.strips + ' strips)/month' : money(p.sub / 30) + '/day · ' + p.strips + ' strips/month') : '';
+    var onceUnitNote = hasSub ? (p.boxes ? money(p.price / p.boxes) + '/box · ' + p.boxes + ' boxes (' + p.strips + ' strips) · Free shipping' : money(p.price / 30) + '/day · ' + p.strips + ' strips · Free shipping') : '';
     document.title = 'DOCO ' + p.name + ' Strips — ' + money(hasSub ? p.sub : p.price) + (hasSub ? '/mo' : '') + ' · ' + p.strips + ' strips';
     seoProduct(sku, p);
     if (window.docoMeta) window.docoMeta('ViewContent', { content_ids: [sku], content_type: 'product', value: hasSub ? p.sub : p.price, currency: 'USD' });
@@ -466,7 +463,7 @@
      pdp.style.setProperty('--c', p.color); pdp.dataset.sku = sku; pdp.dataset.mode = hasSub ? 'sub' : 'once'; pdp.classList.toggle('pdp--sample', isSample); pdp.classList.toggle('pdp--buy-first', !isSample);
      var keys = isSample ? [] : isB ? [{ a: boxCountPerUnit, n: isMix ? 'boxes' : 'formulas' }, { a: p.strips, n: 'strips' }, { a: sku === 'stack' ? '1 box free' : 'Save ' + money(boxCountPerUnit * P.multi.price - p.price), n: 'vs. singles' }] : p.ingredients.slice(0, 3).map(function (r) { return { a: r[1], n: r[0] }; });
      var first = isB ? P[p.includes[0]] : p, timing = TIMING[isB ? p.includes[0] : sku];
-     var useBoxPhoto = !isSample && sku !== 'duo-domore';
+     var useBoxPhoto = !isSample;
      var galleryMarkup = '<div class="pdp__gallery"><div class="pdp__main"><div class="pstage' + (isB ? ' pstage--bundle' : '') + '" id="pdpStage"' + (useBoxPhoto ? ' hidden' : '') + '><div class="pstage__pattern"></div><img class="pstage__pouch" src="' + p.pouch + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">' + (p.strip ? '<img class="pstage__strip" src="' + p.strip + '" alt="" loading="lazy" decoding="async">' : '') +
        keys.map(function (k, i) { return '<span class="pstage__key pstage__key--' + (i + 1) + '"><b>' + esc(k.a) + '</b><span>' + esc(k.n) + '</span></span>'; }).join('') + '</div><img class="pdp__blur" id="pdpBlur" src="' + p.gallery[0] + '" alt="" hidden loading="lazy"><img id="pdpMain" src="' + p.gallery[0] + '" alt="' + esc(isSample ? p.name : p.name + ' retail box') + '" fetchpriority="high" decoding="async"' + (useBoxPhoto ? '' : ' hidden') + '></div>' +
        '<div class="pdp__thumbs">' + (useBoxPhoto
@@ -476,20 +473,20 @@
      var purchaseCardsHtml = hasSub
        ? '<div class="mode mode--cards" role="radiogroup" aria-label="Purchase option">' +
            '<button type="button" class="mode__opt mode__card mode__card--sub is-on" data-mode="sub" role="radio" aria-checked="true">' +
-             '<span class="mode__badge">Most popular</span>' +
+             '<span class="mode__badge">Most popular · Save 15%</span>' +
              '<span class="mode__head">' +
                '<span class="mode__title"><i class="mode__radio" aria-hidden="true"></i>Subscribe &amp; Save</span>' +
                '<span class="mode__price"><b class="mode__now">' + money(p.sub) + '<small>/mo</small></b><s class="mode__was">' + money(p.price) + '</s></span>' +
              '</span>' +
-             '<span class="mode__perday">' + subPerDay + ' · ' + p.strips + ' strips/month</span>' +
-             '<ul class="mode__checks"><li>Free shipping</li><li>Cancel or skip anytime</li></ul>' +
+             '<span class="mode__perday">' + subUnitNote + '</span>' +
+             '<ul class="mode__checks"><li>Save 15%</li><li>Free shipping</li><li>Cancel or skip anytime</li></ul>' +
            '</button>' +
            '<button type="button" class="mode__opt mode__card mode__card--once" data-mode="once" role="radio" aria-checked="false">' +
              '<span class="mode__head">' +
                '<span class="mode__title"><i class="mode__radio" aria-hidden="true"></i>One-Time Purchase</span>' +
                '<span class="mode__price"><b class="mode__now">' + money(p.price) + '</b></span>' +
              '</span>' +
-             '<span class="mode__perday">' + oncePerDay + ' · ' + p.strips + ' strips · Free shipping</span>' +
+             '<span class="mode__perday">' + onceUnitNote + '</span>' +
            '</button>' +
          '</div>'
        : '<div class="pdp__onetime-summary">' +
@@ -524,8 +521,8 @@
      function thumbOf(src) { return 'assets/thumbs/' + src.split('/').pop().replace(/\.(jpg|jpeg|png|webp)$/i, '') + '.webp'; }
     function chips(p) { var out = [], seen = {}; function add(c) { var k = String(c).toLowerCase().replace(/\s*flavor$/, ''); if (!c || seen[k]) return; seen[k] = 1; out.push(c); } if (p.flavor) add(p === P.sport ? 'Strawberry + Mint' : p.flavor + ' flavor'); add(p.strips + ' strips'); p.pills.forEach(function (x) { if (!/^\d+ strips$/i.test(x) && !(p === P.sport && x === 'Strawberry-mint')) add(x); }); return out; }
     function dealHTML(s, k) { var d = P[s], boxes = d.boxes || d.includes.length, full = boxes * P.multi.price, saveLabel = d.badge || ('Save ' + money(full - d.price)); return '<a class="deal" href="' + productUrl(s) + '" style="--c:' + d.color + '"><span class="deal__save">' + esc(saveLabel) + '</span><div class="deal__media"><img src="' + d.pouch + '" alt="" loading="lazy"></div><div><p class="deal__k">' + esc(k) + '</p><h3>' + esc(d.name) + '</h3><p class="deal__inc">' + (d.boxes ? 'Pick any ' + d.boxes + ' boxes · ' + money(d.price / d.boxes) + '/box' : d.includes.map(function (x) { return P[x].name; }).join(' + ')) + ' · ' + d.strips + ' strips</p><div class="deal__price"><b>' + money(d.price) + '</b><s>' + money(full) + '</s>' + (d.sub == null ? '' : '<small>or ' + money(d.sub) + '/mo subscribed</small>') + '</div><span class="btn btn--chip">View the deal →</span></div></a>'; }
-    var dealList = sku === 'stack' ? [['mix3', 'Want 3 boxes?'], ['duo-domore', 'Prefer a pair?']] : sku === 'mix3' ? [['stack', '1 box free'], ['duo-domore', 'Prefer a pair?']] : isB ? [[sku === 'duo-domore' ? 'duo-relax' : 'duo-domore', 'The other pair'], ['stack', '1 box free']] : [[(sku === 'multi' || sku === 'sport') ? 'duo-domore' : 'duo-relax', 'Pairs with ' + esc(p.name)], ['stack', '1 box free']];
-     if (!isSample) html += '<section class="psec"><div class="container"><div class="psec__head"><div><p class="eyebrow">Combo deals</p><h2 class="display">Pair it &amp; save</h2></div><p>Matched pairs come at a duo price. Build your own 3-box or 4-box pack — Mix &amp; Match 4 gives you 1 box free.</p></div><div class="deals">' + dealList.map(function (d) { return dealHTML(d[0], d[1]); }).join('') + '</div></div></section>';
+    var dealList = sku === 'stack' ? [['mix3', 'Want 3 boxes?'], ['mix2', 'Prefer 2 boxes?']] : sku === 'mix3' ? [['stack', '1 box free'], ['mix2', 'Prefer 2 boxes?']] : sku === 'mix2' ? [['mix3', 'Want 3 boxes?'], ['stack', '1 box free']] : [['mix2', 'Pick any 2 boxes'], ['stack', '1 box free']];
+     if (!isSample) html += '<section class="psec"><div class="container"><div class="psec__head"><div><p class="eyebrow">Combo deals</p><h2 class="display">Bundle &amp; save</h2></div><p>Build your own 2-box, 3-box or 4-box pack in any combination — Mix &amp; Match 4 gives you 1 box free, and Subscribe &amp; Save takes an extra 15% off.</p></div><div class="deals">' + dealList.map(function (d) { return dealHTML(d[0], d[1]); }).join('') + '</div></div></section>';
     /* compare the four */
     var F = ['multi', 'sport', 'calm', 'sleep'], cur = isB ? p.includes : [sku];
     function cell(s, v) { return '<td' + (cur.indexOf(s) > -1 ? ' class="is-cur"' : '') + '>' + v + '</td>'; }
@@ -542,7 +539,6 @@
      if (sku === 'sport') html += '<section class="pdp-creator"><div class="container"><p class="eyebrow">From our creators</p><figure class="pdp-creator__card"><blockquote>Gotten me through my day a thousand percent.</blockquote><figcaption>DOCO creator partner</figcaption></figure><p class="pdp-creator__disclaimer">Creators received DOCO product. Individual experiences vary.</p></div></section>';
      if (sku === 'sleep') html += '<section class="pdp-creator"><div class="container"><p class="eyebrow">From our creators</p><figure class="pdp-creator__card"><blockquote>Woke up without feeling groggy.</blockquote><figcaption>Jessica, DOCO creator partner</figcaption></figure><p class="pdp-creator__disclaimer">Creators received DOCO product. Individual experiences vary.</p></div></section>';
     pdp.innerHTML = html;
-     if (isMix) pdp.dataset.mode = 'once';
     if (!isSample) {
       var supporting = document.createElement('div');
       supporting.className = 'container pdp__supporting';
@@ -609,7 +605,8 @@
     var subUp = e.target.closest('[data-line-sub]'); if (subUp) {
       var idx = +subUp.dataset.lineSub, line = cart[idx];
       if (!line || P[line.sku].sub == null) return;
-      var existing = cart.findIndex(function (l, k) { return k !== idx && l.sku === line.sku && l.mode === 'sub'; });
+      var target = MIX4.mixTarget(line.sku);
+      var existing = cart.findIndex(function (l, k) { return k !== idx && l.sku === line.sku && l.mode === 'sub' && (!target || MIX4.mixKey(l.mix, target) === MIX4.mixKey(line.mix, target)); });
       if (existing > -1) { cart[existing].qty = Math.min(20, cart[existing].qty + line.qty); cart.splice(idx, 1); }
       else { line.mode = 'sub'; }
       save(); renderCart(); return;
@@ -647,8 +644,8 @@
     answers.forEach(function (a, k) { picked(k).forEach(function (i) { var o = QUESTIONS[k].opts[i]; for (var key in o.s) s[key] += o.s[key]; }); });
     var order = Object.keys(s).sort(function (a, b) { return s[b] - s[a]; }), top = order[0], topS = Math.max(1, s[top]);
     var picks = order.filter(function (k, i) { return i === 0 || (s[k] >= 3 && s[k] >= topS * 0.55); }).slice(0, 4);
-    var sku = null, key = picks.slice().sort().join();
-    if (picks.length === 4) sku = 'stack'; else if (picks.length === 3) sku = 'mix3'; else if (picks.length === 2) { if (key === 'multi,sport') sku = 'duo-domore'; else if (key === 'calm,sleep') sku = 'duo-relax'; } else sku = top;
+    var sku = null;
+    if (picks.length === 4) sku = 'stack'; else if (picks.length === 3) sku = 'mix3'; else if (picks.length === 2) sku = 'mix2'; else sku = top;
     if (sku === 'stack') picks = ['multi', 'sport', 'calm', 'sleep'].sort(function (a, b) { return s[b] - s[a]; });
     var full = picks.length * P.multi.price, price = sku ? P[sku].price : full, bundle = sku && P[sku].kind === 'bundle';
     var name = sku ? P[sku].name : picks.map(function (k) { return P[k].name; }).join(' + ');
@@ -661,7 +658,7 @@
       '<div class="result__head"><p class="q__kicker">' + (picks.length > 1 ? 'Your stack' : 'Your match') + '</p><h3 class="result__name">' + name + '</h3><p class="result__tag">' + line + '</p></div>' +
       '<ul class="rstack">' + picks.map(function (k, i) { var f = P[k]; return '<li style="--c:' + f.color + '"><img src="' + f.pouch + '" alt=""><div><b>' + f.name + '</b><small>' + QWHEN[k] + '</small></div><span class="rstack__badge">' + (i ? 'Support' : 'Lead') + '</span></li>'; }).join('') + '</ul>' +
       '<div class="result__price"><div class="result__pricebox"><span class="result__k">' + (bundle ? P[sku].strips + ' strips · bundle price' : picks.length * 30 + ' strips') + '</span><b data-price>' + money(canSub ? P[ctaSku].sub : price) + (canSub ? '<small>/mo</small>' : '') + '</b>' + (price < full ? '<s>' + money(full) + '</s><i>' + (sku === 'stack' ? '1 box free' : 'Save ' + money(full - price)) + '</i>' : '') + '</div>' +
-      (canSub ? '<div class="mode mode--light" role="radiogroup" aria-label="Purchase option"><button type="button" class="mode__opt is-on" data-mode="sub" role="radio" aria-checked="true">Subscribe &amp; Save <b>' + money(P[ctaSku].sub) + '/mo</b></button><button type="button" class="mode__opt" data-mode="once" role="radio" aria-checked="false">One-time <b>' + money(P[ctaSku].price) + '</b></button></div>' : '') + '</div>' +
+      (canSub ? '<div class="mode mode--light" role="radiogroup" aria-label="Purchase option"><button type="button" class="mode__opt is-on" data-mode="sub" role="radio" aria-checked="true">Subscribe &amp; Save (Save 15%) <b>' + money(P[ctaSku].sub) + '/mo</b></button><button type="button" class="mode__opt" data-mode="once" role="radio" aria-checked="false">One-time <b>' + money(P[ctaSku].price) + '</b></button></div>' : '') + '</div>' +
       '<ul class="result__why">' + lead.benefits.slice(0, 3).map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul>' +
       '<div class="result__cta">' + (COMMERCE_ENABLED ? isMixSku(sku) ? '<button type="button" class="btn btn--solid btn--lg" data-quiz-checkout>Choose your ' + MIX4.mixTarget(sku) + ' boxes <span class="arr">→</span></button>' : '<button type="button" class="btn btn--solid btn--lg" data-quiz-checkout>Checkout with ' + (picks.length > 1 ? 'this stack' : 'it') + ' <span class="arr">→</span></button><button type="button" class="btn btn--chip" data-quiz-add>Add to bag</button>' : '<a class="btn btn--solid btn--lg" href="' + productUrl(ctaSku) + '">View ' + (bundle ? P[sku].name : lead.name) + ' →</a>') + '<a class="btn btn--chip" href="' + productUrl(ctaSku) + '">Details</a>' + (picks.length > 1 ? '<a class="btn btn--chip" href="' + tweak + '">Tweak</a>' : '') + '</div>' +
       '<button type="button" class="result__retake" data-retake>Retake the quiz</button></div>';
@@ -752,7 +749,7 @@
     stage.addEventListener('pointerleave', function () { if (!drag.on) clearTilt(); });
   })();
 
-  /* ---------- build your stack: pick formulas → duo / variety pricing ---------- */
+  /* ---------- build your stack: pick formulas → Mix & Match pricing ---------- */
   (function () {
     var b = $('[data-builder]'); if (!b) return;
     var picks = $$('.pick', b), UNIT = P.multi.price;
@@ -761,7 +758,7 @@
       var on = picks.filter(function (p) { return p.classList.contains('is-on'); }).map(function (p) { return p.dataset.pick; }), n = on.length, sku = null;
       if (n === 4) sku = 'stack';
       else if (n === 3) sku = 'mix3';
-      else if (n === 2) { if (on.indexOf('multi') > -1 && on.indexOf('sport') > -1) sku = 'duo-domore'; else if (on.indexOf('calm') > -1 && on.indexOf('sleep') > -1) sku = 'duo-relax'; }
+      else if (n === 2) sku = 'mix2';
       else if (n === 1) sku = on[0];
       var full = n * UNIT, price = sku ? P[sku].price : full, bundle = sku && P[sku].kind === 'bundle';
       el.name.textContent = n === 0 ? 'Nothing picked yet' : sku ? P[sku].name : n + ' formulas, your way';
@@ -769,7 +766,7 @@
       el.price.textContent = n ? money(price) : '$0';
       el.was.hidden = !(price < full); el.was.textContent = money(full);
       el.save.hidden = !(price < full); el.save.textContent = sku === 'stack' ? '1 box free' : 'Save ' + money(full - price);
-      el.note.textContent = n === 0 ? 'tap a formula above' : sku === 'stack' ? '1 box free · $26.21/box' : sku === 'mix3' ? '$28.28/box · add a 4th for 1 box free' : bundle ? 'duo price unlocked' : n === 1 ? 'pair it to unlock a duo price' : 'pair Multivitamin + Sports Energy or Calm + Sleep for a duo price';
+      el.note.textContent = n === 0 ? 'tap a formula above' : sku === 'stack' ? '1 box free · $26.21/box · Save 15% with Subscribe & Save' : sku === 'mix3' ? '$28.28/box · add a 4th for 1 box free' : sku === 'mix2' ? '$29.95/box · Save 15% with Subscribe & Save' : 'pick 2+ boxes to unlock Mix & Match bundle savings';
       el.cta.href = sku ? productUrl(sku) : '/shop';
       var purchaseNote = $('.builder__launch', b);
       if (purchaseNote && COMMERCE_ENABLED) purchaseNote.textContent = 'Free US shipping on every order';
@@ -790,6 +787,9 @@
       });
       $$('a[href*="product?sku=mix3"]', root).forEach(function (link) {
         link.href = link.href.replace('product?sku=mix3', 'product?sku=mix-match-3');
+      });
+      $$('a[href*="product?sku=mix2"]', root).forEach(function (link) {
+        link.href = link.href.replace('product?sku=mix2', 'product?sku=mix-match-2');
       });
     }
     upgradeMixLinks(document);

@@ -2,14 +2,13 @@
 // Prices in the synced Stripe schema; client-supplied prices are never trusted.
 import { normalizeMix, mixKey, mixTarget } from '../js/mix4.mjs';
 export const CATALOG = {
-  multi: { name: 'Multivitamin DOCO Strips', once: 3495, sub: 2549 },
-  sport: { name: 'Sports Energy DOCO Strips', once: 3495, sub: 2549 },
-  calm: { name: 'Calm + Stress DOCO Strips', once: 3495, sub: 2549 },
-  sleep: { name: 'Sleep Strips', once: 3495, sub: 2549 },
-  'duo-domore': { name: 'The Do More Duo', once: 5990, sub: 3824 },
-  'duo-relax': { name: 'The Relaxation Duo', once: 5990, sub: 3824 },
-  mix3: { name: 'Mix & Match 3', once: 8485 },
-  stack: { name: 'Mix & Match 4', once: 10485 },
+  multi: { name: 'Multivitamin DOCO Strips', once: 3495, sub: 2971 },
+  sport: { name: 'Sports Energy DOCO Strips', once: 3495, sub: 2971 },
+  calm: { name: 'Calm + Stress DOCO Strips', once: 3495, sub: 2971 },
+  sleep: { name: 'Sleep Strips', once: 3495, sub: 2971 },
+  mix2: { name: 'Mix & Match 2', once: 5990, sub: 5092 },
+  mix3: { name: 'Mix & Match 3', once: 8485, sub: 7212 },
+  stack: { name: 'Mix & Match 4', once: 10485, sub: 8912 },
   sample: { name: 'Sample Pack', once: 1199 },
 };
 export function purchaseModes(item) {

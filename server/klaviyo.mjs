@@ -5,7 +5,7 @@ import { recoveryLink, validCheckoutSessionId } from './checkout-recovery.mjs';
 // Current stable revision, verified against Klaviyo's Events/Subscriptions docs.
 export const KLAVIYO_REVISION = '2026-10-15';
 const POUCHES = { multi: 'multi', sport: 'sport', calm: 'calm', sleep: 'sleep',
-  mix3: 'stack', stack: 'stack', 'duo-domore': 'duo-domore', 'duo-relax': 'duo-relax' };
+  mix2: 'stack', mix3: 'stack', stack: 'stack', 'duo-domore': 'duo-domore', 'duo-relax': 'duo-relax' };
 export function stripeProfile(session) {
   const details = session.customer_details || {};
   const customer = typeof session.customer === 'object' && session.customer || {};
@@ -33,7 +33,7 @@ function lineItems(lines, { withURL = false } = {}) {
         'https://docostrips.com/assets/pouch-stack.webp'),
       ...(withURL ? { URL: product.url || (product.metadata?.offer
         ? 'https://docostrips.com/black-friday'
-        : `https://docostrips.com/product?sku=${encodeURIComponent(sku === 'stack' ? 'mix-match-4' : sku === 'mix3' ? 'mix-match-3' : sku)}`) } : {})
+        : `https://docostrips.com/product?sku=${encodeURIComponent(sku === 'stack' ? 'mix-match-4' : sku === 'mix3' ? 'mix-match-3' : sku === 'mix2' || sku === 'duo-domore' || sku === 'duo-relax' ? 'mix-match-2' : sku)}`) } : {})
     };
   }).filter(Boolean);
 }

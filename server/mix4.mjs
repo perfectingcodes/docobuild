@@ -3,6 +3,7 @@ import { normalizeMix, mixSummary } from '../js/mix4.mjs';
 // Reuse approved Price IDs. Rename only their regular bundle Product when the
 // new picker actually checks out; never mutate campaign products or prices.
 const MIX_SPECS = [
+  { sku: 'mix2', prefix: 'mix2', target: 2, name: 'Mix & Match 2' },
   { sku: 'mix3', prefix: 'mix3', target: 3, name: 'Mix & Match 3' },
   { sku: 'stack', prefix: 'mix4', target: 4, name: 'Mix & Match 4' },
 ];

@@ -26,11 +26,10 @@ test('shipping is free on every order regardless of subtotal or mode', () => {
   assert.equal(shippingForSubtotal(3495), 0);
   assert.equal(shippingForSubtotal(4499), 0);
   assert.equal(cartTotals([{ sku: 'multi', mode: 'once', qty: 1 }]).firstShipping, 0);
-  for (const sku of ['duo-domore', 'duo-relax']) {
-    assert.equal(cartTotals([{ sku, mode: 'once', qty: 1 }]).firstShipping, 0);
-    assert.equal(buildCheckout([{ sku, mode: 'once', qty: 1 }], prices, urls).line_items.length, 1);
-    assert.equal(cartTotals([{ sku, mode: 'sub', qty: 1 }]).monthlyShipping, 0);
-  }
+  const mix2 = { sku: 'mix2', mode: 'once', qty: 1, mix: { multi: 1, sport: 1 } };
+  assert.equal(cartTotals([mix2]).firstShipping, 0);
+  assert.equal(buildCheckout([mix2], prices, urls).line_items.length, 1);
+  assert.equal(cartTotals([{ ...mix2, mode: 'sub' }]).monthlyShipping, 0);
   assert.equal(cartTotals([{ sku: 'multi', mode: 'once', qty: 2 }]).firstShipping, 0);
 });
 test('one-time checkout collects US address, uses approved Stripe Price IDs and adds no shipping fee', () => {
@@ -45,6 +44,7 @@ test('every product supports its approved purchase modes', () => {
   for (const sku of Object.keys(CATALOG)) for (const mode of purchaseModes(CATALOG[sku])) {
     const p = buildCheckout([{
       sku, mode, qty: 1,
+      ...(sku === 'mix2' ? { mix: { multi: 1, sport: 1 } } : {}),
       ...(sku === 'mix3' ? { mix: { multi: 1, sport: 1, calm: 1 } } : {}),
       ...(sku === 'stack' ? { mix: { multi: 1, sport: 1, calm: 1, sleep: 1 } } : {}),
     }], prices, urls);
@@ -66,11 +66,13 @@ test('Sample Pack is $11.99, one-time only, with free shipping', () => {
 test('Sample Packs and mixed carts have free shipping on initial and monthly shipments', () => {
   const sample = { sku: 'sample', mode: 'once', qty: 4 };
   assert.equal(cartTotals([sample]).firstShipping, 0);
-  for (const [sku, mode, qty] of [
-    ['multi', 'once', 1], ['duo-domore', 'once', 1],
-    ['multi', 'once', 2], ['multi', 'sub', 1], ['multi', 'sub', 2],
+  for (const other of [
+    { sku: 'multi', mode: 'once', qty: 1 },
+    { sku: 'mix2', mode: 'once', qty: 1, mix: { multi: 1, sport: 1 } },
+    { sku: 'multi', mode: 'once', qty: 2 },
+    { sku: 'multi', mode: 'sub', qty: 1 },
+    { sku: 'multi', mode: 'sub', qty: 2 },
   ]) {
-    const other = { sku, mode, qty };
     const before = cartTotals([other]), after = cartTotals([sample, other]);
     assert.equal(after.firstShipping, 0);
     assert.equal(after.monthlyShipping, 0);

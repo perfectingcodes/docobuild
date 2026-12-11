@@ -69,17 +69,17 @@ function regularCart(session, lines) {
     ]);
   }
   const cart = [];
-  const mixQuantities = { mix3: { once: 0, sub: 0 }, stack: { once: 0, sub: 0 } };
+  const mixQuantities = { mix2: { once: 0, sub: 0 }, mix3: { once: 0, sub: 0 }, stack: { once: 0, sub: 0 } };
   for (const line of lines) {
     const sku = line.price?.product?.metadata?.doco_sku;
     if (sku === '_shipping') continue; // Shipping is free on every order.
     const mode = line.price?.recurring || line.price?.type === 'recurring' ? 'sub' : 'once';
     if (mode === 'sub' && session.mode !== 'subscription') throw new Error('Inconsistent subscription');
     if (!Number.isInteger(line.quantity) || line.quantity < 1) throw new Error('Invalid item quantity');
-    if (sku === 'stack' || sku === 'mix3') mixQuantities[sku][mode] += line.quantity;
+    if (sku === 'stack' || sku === 'mix3' || sku === 'mix2') mixQuantities[sku][mode] += line.quantity;
     else cart.push({ sku, mode, qty: line.quantity });
   }
-  for (const [sku, prefix] of [['mix3', 'mix3'], ['stack', 'mix4']]) {
+  for (const [sku, prefix] of [['mix2', 'mix2'], ['mix3', 'mix3'], ['stack', 'mix4']]) {
     if (!mixQuantities[sku].once && !mixQuantities[sku].sub) continue;
     const count = Number(session.metadata[`${prefix}_count`]);
     if (!Number.isInteger(count) || count < 1 || count > 20) throw new Error('Missing Mix & Match selections');

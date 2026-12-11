@@ -189,8 +189,10 @@ test('current bundle prices and exact Mix & Match selections survive recovery', 
   assert.equal(result.metadata.checkout_request_id, 'fresh_request');
   assert.throws(() => buildRecoveredCheckout(expired({ metadata: old.metadata }), [line('stack', 1)], prices, options), /do not match/);
   assert.throws(() => buildRecoveredCheckout(expired(), [line('stack')], prices, options), /Missing Mix/);
-  const duo = buildRecoveredCheckout(expired(), [line('duo-domore', 1)], prices, options);
-  assert.deepEqual(duo.line_items, [{ price: 'current_duo-domore_once', quantity: 1 }]);
+  const mix2Old = buildCheckout([{ sku: 'mix2', mode: 'sub', qty: 1, mix: { multi: 1, sport: 1 } }], prices, options);
+  const mix2Res = buildRecoveredCheckout(expired({ mode: 'subscription', metadata: mix2Old.metadata }), [line('mix2', 1, 'sub')], prices, options);
+  assert.deepEqual(mix2Res.line_items, [{ price: 'current_mix2_sub', quantity: 1 }]);
+  assert.deepEqual(JSON.parse(mix2Res.metadata.mix2_0), JSON.parse(mix2Old.metadata.mix2_0));
 });
 
 function campaignSession(time = now) {
@@ -226,14 +228,13 @@ test('during an active sale, same offer selections use CURRENT offer definitions
   assert.equal(buildRecoveredCheckout(bad, [], prices, options).metadata.promo, undefined);
 });
 
-test('old promotions and removed subscription modes cannot revive unsupported checkout terms', async () => {
+test('old promotions and removed products cannot revive unsupported checkout terms', async () => {
   const legacy = fixture({ session: expired({ metadata: { doco_checkout: 'true', promo: 'bf26' } }) });
   assert.equal((await legacy.run()).url, RECOVERY_SHOP_URL);
   assert.equal(legacy.calls.create.length, 0);
-  const oldStackSub = fixture({ session: expired({ mode: 'subscription', metadata: {
-    doco_checkout: 'true', mix4_count: '1',
-    mix4_0: JSON.stringify({ mode: 'sub', qty: 1, mix: { multi: 1, sport: 1, calm: 1, sleep: 1 } }),
-  } }), lines: [line('stack', 1, 'sub')] });
-  assert.equal((await oldStackSub.run()).url, RECOVERY_SHOP_URL);
-  assert.equal(oldStackSub.calls.create.length, 0);
+  const removedDuo = fixture({ session: expired({ mode: 'subscription', metadata: {
+    doco_checkout: 'true',
+  } }), lines: [line('duo-domore', 1, 'sub')] });
+  assert.equal((await removedDuo.run()).url, RECOVERY_SHOP_URL);
+  assert.equal(removedDuo.calls.create.length, 0);
 });

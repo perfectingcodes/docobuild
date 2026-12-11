@@ -30,10 +30,9 @@ window.DOCO_COMMERCE = {
     'sport':      { once: '', sub: '' },
     'calm':       { once: '', sub: '' },
     'sleep':      { once: '', sub: '' },
-    'duo-domore': { once: '', sub: '' },
-    'duo-relax':  { once: '', sub: '' },
-    'mix3':       { once: '' },
-    'stack':      { once: '' },
+    'mix2':       { once: '', sub: '' },
+    'mix3':       { once: '', sub: '' },
+    'stack':      { once: '', sub: '' },
     'sample':     { once: '' }
   }
 };

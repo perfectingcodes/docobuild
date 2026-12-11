@@ -16,12 +16,11 @@ test('sandbox and live connections coexist and select only the intended environm
 });
 test('reuse merchant-created separate subscription products and existing bundle naming', () => {
   const products = [
-    { id: 'once', name: 'The More Duo', metadata: {} },
-    { id: 'monthly', name: 'The More Duo Subscription', metadata: {} },
+    { id: 'once', name: 'Sleep DOCO Strips', metadata: {} },
+    { id: 'monthly', name: 'Sleep DOCO Strips Subscription', metadata: {} },
   ];
-  assert.equal(findCatalogProduct(products, 'duo-domore', 'once').id, 'once');
-  assert.equal(findCatalogProduct(products, 'duo-domore', 'sub').id, 'monthly');
-  assert.equal(findCatalogProduct([{ name: 'Sleep DOCO Strips Subscription', id: 'sleep' }], 'sleep', 'sub').id, 'sleep');
+  assert.equal(findCatalogProduct(products, 'sleep', 'once').id, 'once');
+  assert.equal(findCatalogProduct(products, 'sleep', 'sub').id, 'monthly');
 });
 test('canonical sandbox products can continue holding both price modes', () => {
   const product = { id: 'multi', name: 'Multivitamin DOCO Strips', metadata: { doco_sku: 'multi' } };
@@ -29,6 +28,6 @@ test('canonical sandbox products can continue holding both price modes', () => {
   assert.equal(findCatalogProduct([product], 'multi', 'sub'), product);
 });
 test('duplicate matching products fail rather than choosing arbitrarily or creating more', () => {
-  const product = { name: 'The More Duo', metadata: {} };
-  assert.throws(() => findCatalogProduct([product, { ...product }], 'duo-domore', 'once'));
+  const product = { name: 'Sleep DOCO Strips', metadata: {} };
+  assert.throws(() => findCatalogProduct([product, { ...product }], 'sleep', 'once'));
 });

@@ -100,7 +100,7 @@ export function ownerOrderVars(session, order) {
 export const SAMPLE_VARS = {
   customer_name: 'Jordan Lee', customer_email: 'customer@example.com',
   name: 'Jordan', reference: 'A1B2C3D4', items: '1 × Multivitamin DOCO Strips — $29.99\n1 × Sleep DOCO Strips — $29.99', total: '$59.98', mode: 'one-time',
-  ship_to: 'Jordan Lee\n1 Main St\nProvidence RI 02903', code: 'LETSGO10', handle: '@jordan', renews_on: 'Nov 28', amount: '$25.49',
+  ship_to: 'Jordan Lee\n1 Main St\nProvidence RI 02903', code: 'LETSGO10', handle: '@jordan', renews_on: 'Nov 28', amount: '$29.71',
 };
 
 export function validateTemplate(input) {

@@ -3,7 +3,7 @@ export const FORMULAS = Object.freeze({
   sleep: 'Sleep', sport: 'Sports Energy', calm: 'Calm + Stress', multi: 'Multivitamin',
 });
 export function mixTarget(sku) {
-  return sku === 'mix3' ? 3 : sku === 'stack' ? 4 : null;
+  return sku === 'mix2' ? 2 : sku === 'mix3' ? 3 : sku === 'stack' ? 4 : null;
 }
 export function normalizeMix(mix, target = 4) {
   if (!Number.isInteger(target) || target < 1 || target > 12) {

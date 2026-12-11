@@ -7,6 +7,12 @@ export function cleanRedirect(url) {
   if (['/black-friday', '/black-friday.html', '/bf26', '/bf26.html'].includes(parsed.pathname)) {
     return '/shop';
   }
+  if (['/mix-match-2', '/product/mix-match-2'].includes(parsed.pathname) ||
+      (['/product', '/product.html'].includes(parsed.pathname) &&
+        ['mix2', 'duo-domore', 'duo-relax'].includes(parsed.searchParams.get('sku')))) {
+    parsed.searchParams.set('sku', 'mix-match-2');
+    return '/product?' + parsed.searchParams.toString();
+  }
   if (['/mix-match-3', '/product/mix-match-3'].includes(parsed.pathname) ||
       (['/product', '/product.html'].includes(parsed.pathname) && parsed.searchParams.get('sku') === 'mix3')) {
     parsed.searchParams.set('sku', 'mix-match-3');

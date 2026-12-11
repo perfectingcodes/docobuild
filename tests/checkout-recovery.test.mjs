@@ -27,6 +27,7 @@ function check(params) {
 test('all approved regular purchase modes, including bundles, sample and subscriptions, receive recovery without changing existing parameters', () => {
   for (const [sku, product] of Object.entries(CATALOG)) for (const mode of purchaseModes(product)) {
     check(buildCheckout([{ sku, mode, qty: 1,
+      ...(sku === 'mix2' ? { mix: { multi: 1, sport: 1 } } : {}),
       ...(sku === 'mix3' ? { mix: { multi: 1, sport: 1, calm: 1 } } : {}),
       ...(sku === 'stack' ? { mix: { multi: 1, sport: 1, calm: 1, sleep: 1 } } : {}) }], prices, options));
   }

@@ -7,7 +7,7 @@ import { LIVE_CATALOG } from '../server/live-catalog.mjs';
 
 function resolveTargetProduct(products, sku, mode, isProduction) {
   if (isProduction) {
-    const pinnedProductId = LIVE_CATALOG[sku]?.[mode]?.[0];
+    const pinnedProductId = LIVE_CATALOG[sku]?.[mode]?.[0] || LIVE_CATALOG[sku]?.once?.[0];
     if (pinnedProductId && !pinnedProductId.startsWith('prod_PENDING_')) {
       const pinned = products.find(p => p.id === pinnedProductId);
       if (!pinned) throw new Error(`Pinned live product ${pinnedProductId} for ${sku}/${mode} was not found in active Stripe products.`);

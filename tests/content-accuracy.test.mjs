@@ -7,22 +7,25 @@ import { synchronizeFAQ, plainText } from '../scripts/build-content-schema.mjs';
 const main = readFileSync('js/main.js', 'utf8');
 const home = readFileSync('index.html', 'utf8');
 const catalog = vm.runInNewContext(`(${main.match(/var P = (\{[\s\S]*?\n  \});/)[1]})`);
-test('bundle upsells render one-time Mix & Match 4 and Mix & Match 3 without a monthly price', () => {
+test('bundle upsells render Mix & Match 2, 3 and 4 with one-time and 15%-off monthly prices', () => {
   const declaration = main.match(/function dealHTML\(s, k\) \{[^\n]+/)[0];
   const context = {
     P: catalog, money: n => '$' + n.toFixed(2), esc: String,
-    productUrl: sku => '/product?sku=' + (sku === 'stack' ? 'mix-match-4' : sku === 'mix3' ? 'mix-match-3' : sku),
+    productUrl: sku => '/product?sku=' + (sku === 'stack' ? 'mix-match-4' : sku === 'mix3' ? 'mix-match-3' : sku === 'mix2' ? 'mix-match-2' : sku),
   };
-  const once = vm.runInNewContext(declaration + ';dealHTML("stack", "1 box free")', context);
-  assert.match(once, /\$104\.85/);
-  assert.match(once, /1 box free/);
-  assert.match(once, /\$26\.21\/box/);
-  assert.doesNotMatch(once, /subscribed|71\.99/);
+  const mix4 = vm.runInNewContext(declaration + ';dealHTML("stack", "1 box free")', context);
+  assert.match(mix4, /\$104\.85/);
+  assert.match(mix4, /1 box free/);
+  assert.match(mix4, /\$26\.21\/box/);
+  assert.match(mix4, /89\.12\/mo subscribed/);
   const mix3 = vm.runInNewContext(declaration + ';dealHTML("mix3", "Want 3 boxes?")', context);
   assert.match(mix3, /\$84\.85/);
   assert.match(mix3, /\$28\.28\/box/);
-  assert.doesNotMatch(mix3, /subscribed/);
-  assert.match(vm.runInNewContext(declaration + ';dealHTML("duo-relax", "Pair")', context), /38\.24\/mo subscribed/);
+  assert.match(mix3, /72\.12\/mo subscribed/);
+  const mix2 = vm.runInNewContext(declaration + ';dealHTML("mix2", "Pick any 2 boxes")', context);
+  assert.match(mix2, /\$59\.90/);
+  assert.match(mix2, /\$29\.95\/box/);
+  assert.match(mix2, /50\.92\/mo subscribed/);
 });
 const text = synchronizeFAQ(home);
 const forbidden = /Absorbs in seconds|absorbed in seconds|absorbs directly|delivers through the lining|no digestion to wait on|No crash later|Energy and Sleep are quick and noticeable|actives go to work fast|6 botanicals|★★★★★/i;
@@ -131,18 +134,18 @@ test('every homepage formula panel lists exactly the product Supplement Facts na
 test('catalog prices match approved pricing and Sleep does not claim melatonin is absent', () => {
   for (const sku of ['multi', 'sport', 'calm', 'sleep']) {
     assert.equal(catalog[sku].price, 34.95);
-    assert.equal(catalog[sku].sub, 25.49);
+    assert.equal(catalog[sku].sub, 29.71);
   }
-  for (const sku of ['duo-domore', 'duo-relax']) {
-    assert.equal(catalog[sku].price, 59.90);
-    assert.equal(catalog[sku].sub, 38.24);
-    assert.ok(catalog[sku].pills.includes('Save $10.00'));
-  }
+  assert.equal(catalog['duo-domore'], undefined);
+  assert.equal(catalog['duo-relax'], undefined);
+  assert.equal(catalog.mix2.price, 59.90);
+  assert.equal(catalog.mix2.sub, 50.92);
   assert.equal(catalog.mix3.price, 84.85);
-  assert.equal(catalog.mix3.sub, undefined);
+  assert.equal(catalog.mix3.sub, 72.12);
   assert.equal(catalog.stack.price, 104.85);
-  assert.equal(catalog.stack.sub, undefined);
+  assert.equal(catalog.stack.sub, 89.12);
   assert.equal(catalog.sample.price, 11.99);
+  assert.equal(catalog.sample.sub, undefined);
   assert.ok(catalog.sleep.pills.includes('No added melatonin'));
   assert.ok(catalog.sleep.callouts.includes('No added melatonin'));
   assert.doesNotMatch(main, /['"]No melatonin['"]/);

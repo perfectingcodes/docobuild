@@ -18,13 +18,13 @@ try {
   await expect(page.locator('.launch-notice')).toContainText('Free US shipping on every order', { timeout: 20000 });
   await expect(page.locator('#cartBtn')).toBeVisible();
   await expect(page.locator('.pdp__info [data-mode="sub"]')).toHaveClass(/is-on/);
-  await expect(page.locator('.pdp__info .mode__badge')).toContainText('Most popular');
-  await expect(page.locator('.pdp__info .pdp__renewal')).toContainText('Renews at $25.49 every month. Cancel anytime.');
+  await expect(page.locator('.pdp__info .mode__badge')).toContainText('Save 15%');
+  await expect(page.locator('.pdp__info .pdp__renewal')).toContainText('Renews at $29.71 every month. Cancel anytime.');
   await page.locator('.pdp__buy [data-add]').click();
   await page.locator('#cartBtn').click();
   await expect(page.locator('#bag')).toHaveClass(/open/);
   await expect(page.locator('.bag__note')).toContainText('Free US shipping on every order');
-  await expect(page.locator('.bag__note')).toContainText('$25.49/month');
+  await expect(page.locator('.bag__note')).toContainText('$29.71/month');
   await expect(page.locator('.line__meta')).toContainText('Subscribe');
   await page.screenshot({ path: 'generated-artifacts/monthly-cart-mobile.png', fullPage: true });
   await page.locator('#checkoutBtn').click();
@@ -39,7 +39,7 @@ try {
   await page.locator('#cartBtn').click();
   await expect(page.locator('.line__meta')).toContainText('Subscribe');
   await page.locator('[data-line-qty="1"]').click();
-  await expect(page.locator('#bagSub')).toHaveText('$50.98');
+  await expect(page.locator('#bagSub')).toHaveText('$59.42');
   await expect(page.locator('.bag__note')).toContainText('Free US shipping on every order');
   await page.locator('[data-rm]').click();
   await expect(page.locator('#checkoutBtn')).toBeDisabled();
