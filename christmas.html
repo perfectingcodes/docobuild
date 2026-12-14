@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preload" as="image" href="assets/home/xmas-santa.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css?v=74">
-<link rel="stylesheet" href="css/christmas.css?v=81">
+<link rel="stylesheet" href="css/christmas.css?v=83">
 </head>
 <body class="xmas-body">
 
@@ -92,6 +92,20 @@
   <section class="xmas-cal" id="deals">
     <div class="container">
       <div class="xmas-today" id="xmasToday"></div>
+      <div class="xmas-shop reveal" id="shopnow">
+        <div class="xmas-shop__head"><p class="eyebrow eyebrow--light">Add to bag in one tap</p><p class="xmas-shop__sub">Every deal applies at checkout to anything in your bag. Mix formulas freely.</p></div>
+        <ul class="xmas-tiles">
+        <li class="xmas-tile" style="--c:#ef8120"><img src="assets/thumbs/pouch-multi.webp" alt="" width="60" height="96" loading="lazy" decoding="async"><div class="xmas-tile__body"><b>Multivitamin</b><span>$34.95 · 30 strips</span></div><button type="button" class="xmas-tile__add" data-add="multi" data-mode="once" aria-label="Add Multivitamin to bag">+ Add</button></li>
+        <li class="xmas-tile" style="--c:#d63a30"><img src="assets/thumbs/pouch-sport.webp" alt="" width="60" height="96" loading="lazy" decoding="async"><div class="xmas-tile__body"><b>Sports Energy</b><span>$34.95 · 30 strips</span></div><button type="button" class="xmas-tile__add" data-add="sport" data-mode="once" aria-label="Add Sports Energy to bag">+ Add</button></li>
+        <li class="xmas-tile" style="--c:#2592c9"><img src="assets/thumbs/pouch-calm.webp" alt="" width="60" height="96" loading="lazy" decoding="async"><div class="xmas-tile__body"><b>Calm + Stress</b><span>$34.95 · 30 strips</span></div><button type="button" class="xmas-tile__add" data-add="calm" data-mode="once" aria-label="Add Calm + Stress to bag">+ Add</button></li>
+        <li class="xmas-tile" style="--c:#6a4fc9"><img src="assets/thumbs/pouch-sleep.webp" alt="" width="60" height="96" loading="lazy" decoding="async"><div class="xmas-tile__body"><b>Sleep</b><span>$34.95 · 30 strips</span></div><button type="button" class="xmas-tile__add" data-add="sleep" data-mode="once" aria-label="Add Sleep to bag">+ Add</button></li>
+        </ul>
+        <div class="xmas-shop__more">
+          <a class="xmas-more" href="/product?sku=mix-match-4"><b>Mix &amp; Match 4</b><span>Any four boxes · $104.85</span><i>Build it →</i></a>
+          <a class="xmas-more" href="/product?sku=sample"><b>Sample Pack</b><span>One strip of each · $11.99</span><i>Try it →</i></a>
+          <button type="button" class="xmas-more xmas-more--bag" data-bag-open><b>Your bag</b><span>Review and check out</span><i>Open →</i></button>
+        </div>
+      </div>
       <div class="xmas-head reveal">
         <p class="eyebrow eyebrow--light">The calendar</p>
         <h2 class="display display--light">Twelve doors.<br><span class="xmas-gold">One opens each day.</span></h2>
@@ -181,6 +195,6 @@
 
 <script src="js/commerce-config.js?v=66"></script>
 <script src="js/main.js?v=74"></script>
-<script src="js/christmas.js?v=80"></script>
+<script src="js/christmas.js?v=82"></script>
 </body>
 </html>

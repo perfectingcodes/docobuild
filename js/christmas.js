@@ -37,7 +37,7 @@
         var href = live.deal.link || '/shop';
         today.hidden = false;
         today.classList.remove('xmas-today--wait'); today.classList.toggle('has-img', !!live.deal.image); today.innerHTML = (live.deal.image ? '<img class="xmas-today__img" src="' + esc(live.deal.image) + '" alt="" width="880" height="1168">' : '') + '<div class="xmas-today__body"><p class="xmas-today__k">Today’s deal · Day ' + live.day + ' of 12</p><h2 class="xmas-today__t">' + esc(live.deal.title) + '</h2>' + (live.deal.text ? '<p class="xmas-today__p">' + esc(live.deal.text) + '</p>' : '') + '<a class="btn btn--solid btn--lg" href="' + esc(href) + '">' + esc(live.deal.cta || 'Shop today’s deal') + ' <span class="arr">→</span></a><p class="xmas-today__ends">Ends when the next door opens, 9am ET.</p></div>';
-        if (bar) { bar.hidden = false; bar.querySelector('b').textContent = 'Day ' + live.day + ': ' + live.deal.title; bar.href = href; }
+        if (bar) { bar.hidden = false; bar.querySelector('b').textContent = 'Day ' + live.day + ': ' + live.deal.title; bar.href = '#shopnow'; }
       } else if (live) {
         today.hidden = false; today.classList.remove('has-img', 'xmas-today--wait'); today.innerHTML = '<p class="xmas-today__k">Day ' + live.day + ' of 12</p><h2 class="xmas-today__t">Today’s deal drops this morning.</h2><p class="xmas-today__p">We post it here, on Instagram and by email the moment it opens.</p><a class="btn btn--solid btn--lg" href="/shop">Shop the formulas <span class="arr">→</span></a>';
       } else {
