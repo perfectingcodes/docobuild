@@ -23,8 +23,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" as="image" href="assets/home/xmas-santa.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css?v=74">
-<link rel="stylesheet" href="css/christmas.css?v=78">
+<link rel="stylesheet" href="css/christmas.css?v=81">
 </head>
 <body class="xmas-body">
 
@@ -72,41 +73,32 @@
 
   <section class="xmas-hero">
     <div class="xmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="container xmas-hero__grid">
-      <div class="xmas-hero__text reveal">
-        <p class="xmas-kicker"><span class="xmas-kicker__dot"></span><span id="xmasKicker">Holiday 2026 · Day 1 opens tomorrow</span></p>
-        <h1 class="xmas-hero__title">12 Days of<br><span>DOCO Deals.</span></h1>
-        <p class="xmas-hero__sub">One new deal every day, December 15 to 26. A different formula, a different offer, 24 hours each, then it’s gone. <span id="xmasLead">Day 1 opens in</span></p>
-        <div class="xmas-count" id="xmasCount" role="timer" aria-live="polite">
-          <div class="xmas-count__unit"><b data-u="d">00</b><span>Days</span></div>
-          <div class="xmas-count__unit"><b data-u="h">00</b><span>Hours</span></div>
-          <div class="xmas-count__unit"><b data-u="m">00</b><span>Min</span></div>
-          <div class="xmas-count__unit"><b data-u="s">00</b><span>Sec</span></div>
-        </div>
-        <div class="xmas-today" id="xmasToday" hidden></div>
-        <div class="xmas-hero__cta">
-          <a class="btn btn--solid btn--lg" href="#list">Get each deal first <span class="arr">→</span></a>
-          <a class="btn btn--light" href="/shop">Shop the formulas</a>
-        </div>
-        <ul class="xmas-hero__trust"><li>Ships in 1 business day from Fort Myers, FL</li><li>Free US shipping on every order</li><li>Secure Stripe checkout</li></ul>
+    <div class="container xmas-hero__inner">
+      <p class="xmas-kicker"><span class="xmas-kicker__dot"></span><span id="xmasKicker">Holiday 2026 · Day 1 opens tomorrow</span></p>
+      <h1 class="xmas-hero__title">12 Days of<br><span>DOCO Deals.</span></h1>
+      <p class="xmas-hero__sub">A new deal on the whole range every day, December 15 to 26. Twenty-four hours each, then it’s gone.</p>
+      <p class="xmas-hero__lead" id="xmasLead">Day 1 opens in</p>
+      <div class="xmas-count" id="xmasCount" role="timer" aria-live="polite">
+        <div class="xmas-count__unit"><b data-u="d">00</b><span>Days</span></div>
+        <div class="xmas-count__unit"><b data-u="h">00</b><span>Hours</span></div>
+        <div class="xmas-count__unit"><b data-u="m">00</b><span>Min</span></div>
+        <div class="xmas-count__unit"><b data-u="s">00</b><span>Sec</span></div>
       </div>
-      <figure class="xmas-hero__art reveal" data-delay="1">
-        <img src="assets/home/xmas-reindeer-sport.webp" alt="A reindeer in a red scarf beside a box of DOCO Sports Energy" width="880" height="1168" fetchpriority="high" decoding="async">
-        <figcaption><b>Day 1</b><span>Sports Energy leads off.<br>12% off, one day only.</span></figcaption>
-        <span class="xmas-bow" aria-hidden="true"></span>
-      </figure>
+      <ul class="xmas-hero__trust"><li>Free US shipping on every order</li><li>Ships in 1 business day</li><li>Secure Stripe checkout</li></ul>
     </div>
+    <figure class="xmas-santa" aria-hidden="true"><img src="assets/home/xmas-santa.webp" alt="" width="1060" height="880" fetchpriority="high" decoding="async"></figure>
   </section>
 
   <section class="xmas-cal" id="deals">
     <div class="container">
+      <div class="xmas-today" id="xmasToday"></div>
       <div class="xmas-head reveal">
         <p class="eyebrow eyebrow--light">The calendar</p>
         <h2 class="display display--light">Twelve doors.<br><span class="xmas-gold">One opens each day.</span></h2>
-        <p class="xmas-head__sub">A door opens at 9am ET each day from December 15 and stays open until the next one. The deal shows right here, on Instagram and in your inbox.</p>
+        <p class="xmas-head__sub">A door opens at 9am ET each day from December 15 and stays open until the next one. Every deal applies to all four formulas and the bundles.</p>
       </div>
       <ol class="xmas-doors reveal" id="xmasDoors" data-delay="1"></ol>
-      <p class="xmas-cal__note">Each deal runs for its day only, US orders, while supplies last. Ships in 1 business day from Fort Myers, FL.</p>
+      <p class="xmas-cal__note">Each deal runs for its day only, US orders, while supplies last.</p>
     </div>
   </section>
 
@@ -189,6 +181,6 @@
 
 <script src="js/commerce-config.js?v=66"></script>
 <script src="js/main.js?v=74"></script>
-<script src="js/christmas.js?v=79"></script>
+<script src="js/christmas.js?v=80"></script>
 </body>
 </html>

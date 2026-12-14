@@ -64,7 +64,7 @@ export const DEFAULT_SETTINGS = {
   driveUrl: '', designLinks: [],
   email: { fromName: 'DOCO', fromEmail: '', replyTo: 'joyce@docostrips.com' },
   reminders: { renewalDays: 3, reorderDays: 24 },
-  christmas: { deals: [{ title: '12% off everything', text: 'Day 1 only: 12% off every box and bundle, one-time or subscription. Ends when Day 2 opens at 9am ET.', link: '/shop', cta: 'Shop 12% off', image: '/assets/home/xmas-reindeer-sport.webp' }] },
+  christmas: { deals: [{ title: '12% off everything', text: 'Day 1 only: 12% off every box and bundle, one-time or subscription. Ends when Day 2 opens at 9am ET.', link: '/shop', cta: 'Shop 12% off', image: '/assets/home/xmas-tree-four.webp' }] },
 };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
