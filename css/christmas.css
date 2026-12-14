@@ -283,3 +283,10 @@
   .xmas-santa{width:124%;margin-top:-6px}
   .xmas-santa img{transform:translateY(4%)}
 }
+/* ---- desktop: no timer in the hero, Santa rises right under the title ---- */
+@media(min-width:701px){
+  .xmas-hero .xmas-count,.xmas-hero__lead{display:none}
+  .xmas-hero__sub{margin-bottom:0}
+  .xmas-santa{width:min(100%,900px);margin-top:-28px}
+  .xmas-santa img{transform:translateY(4%)}
+}
