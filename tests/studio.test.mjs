@@ -52,10 +52,23 @@ test('60-day plan opens red, blue, orange, purple then leaves open slots', () =>
   assert.equal(plan.length, 60);
   assert.deepEqual(PLAN_OPENERS.map(o => o.f), ['sport', 'sport', 'sport', 'calm', 'calm', 'calm', 'multi', 'multi', 'multi', 'sleep', 'sleep', 'sleep']);
   assert.equal(plan[0].status, 'planned'); assert.match(plan[0].link, /art-sport-poster/); assert.equal(plan[11].status, 'planned');
-  assert.match(plan[12].title, /Christmas countdown day 1$/); assert.match(plan[12].caption, /deal goes here/); assert.doesNotMatch(plan[12].title + plan[12].caption, /off|free shipping/i); assert.match(plan[23].title, /countdown day 12$/);
-  assert.match(plan[24].title, /Merry Christmas/); assert.equal(plan[25].status, 'idea'); assert.match(plan[25].title, /Day 26 · Open slot/);
+  assert.match(plan[14].title, /Christmas countdown day 1$/); assert.match(plan[14].caption, /deal goes here/); assert.doesNotMatch(plan[14].title + plan[14].caption, /off|free shipping/i); assert.match(plan[25].title, /countdown day 12$/);
+  assert.equal(plan[12].status, 'idea'); assert.equal(plan[26].status, 'idea'); assert.match(plan[26].title, /Day 27 · Open slot/);
   const jan = buildSocialPlan('2027-01-05T15:00:00Z', 20); assert.ok(jan.slice(12).every(p => p.status === 'idea'));
   assert.equal(new Date(plan[59].scheduledAt) - new Date(plan[0].scheduledAt), 59 * 86400000);
   assert.throws(() => buildSocialPlan('nope'), /start/);
   for (const t of INFLUENCER_TARGETS) { assert.ok(t.handle.startsWith('@')); assert.match(t.notes, /Verify/); }
+});
+
+import { christmasSchedule, validateChristmasDeals, publicChristmas, CHRISTMAS } from '../server/studio-lib.mjs';
+test('christmas doors open one a day at 9am ET and never leak future deals', () => {
+  const before = Date.UTC(2026, 11, 14, 12), day1 = Date.UTC(2026, 11, 15, 15), day3 = Date.UTC(2026, 11, 17, 15);
+  assert.equal(CHRISTMAS.start, '2026-12-15');
+  assert.ok(christmasSchedule(before).every(d => d.state === 'locked'));
+  const s = christmasSchedule(day3); assert.deepEqual(s.slice(0, 4).map(d => d.state), ['past', 'past', 'today', 'locked']); assert.equal(s[0].date, '2026-12-15'); assert.equal(s[11].date, '2026-12-26');
+  const deals = validateChristmasDeals([{ title: 'Free shipping', text: 'On everything', link: '/shop' }, {}, { title: 'Sleep day', link: 'https://docostrips.com/product?sku=sleep' }, { title: 'Secret', text: 'future' }]);
+  assert.equal(deals.length, 12); assert.throws(() => validateChristmasDeals([{ title: 'x', link: 'http://insecure' }]), /https/);
+  const pub = publicChristmas(deals, day3);
+  assert.equal(pub.doors[0].deal.title, 'Free shipping'); assert.equal(pub.doors[1].deal, null); assert.equal(pub.doors[2].deal.title, 'Sleep day'); assert.equal(pub.doors[3].deal, null); assert.equal(pub.doors[3].hasDeal, undefined);
+  assert.equal(publicChristmas(deals, day1).doors[0].state, 'today');
 });

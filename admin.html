@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=72">
+<link rel="stylesheet" href="css/admin.css?v=73">
 </head>
 <body class="adm">
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1743915574010251&amp;ev=PageView&amp;noscript=1"></noscript>
@@ -157,6 +157,14 @@
         <div class="adm__factions"><button type="submit" class="adm__btn adm__btn--solid">Save post</button><button type="button" class="adm__btn adm__btn--danger" data-social-delete hidden>Delete</button></div>
         <p class="adm__err" id="socialErr" hidden></p>
       </form>
+      <div class="adm__card" id="xmasCard">
+        <div class="adm__cardhead"><h2>12 Days of DOCO Deals</h2><span>Shown on docostrips.com/christmas the morning each door opens (9am ET). Future days stay hidden.</span></div>
+        <form class="adm__form" id="xmasForm" autocomplete="off">
+          <div id="xmasRows" class="adm__xrows"></div>
+          <div class="adm__factions"><button type="submit" class="adm__btn adm__btn--solid">Save deals</button><a class="adm__btn" href="/christmas" target="_blank" rel="noopener">Open the page ↗</a></div>
+          <p class="adm__err" id="xmasErr" hidden></p>
+        </form>
+      </div>
       <div id="socialList" class="adm__agenda"></div>
     </section>
 
@@ -276,6 +284,6 @@
   </div>
   <div class="adm__toast" id="admToast" hidden></div>
 </div>
-<script src="js/admin.js?v=72"></script>
+<script src="js/admin.js?v=73"></script>
 </body>
 </html>

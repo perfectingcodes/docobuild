@@ -165,3 +165,32 @@
 .xmas-gcard{align-items:stretch}
 .xmas-gcard img{height:100%;min-height:200px;aspect-ratio:auto}
 @media(max-width:700px){.xmas-gcard img{min-height:160px;height:100%}}
+
+/* ---- live deal of the day + quieter decoration ---- */
+.xmas-ribbon{display:none}
+.xmas-door--today .xmas-door__n::after{content:none}
+.xmas-today{margin:0 0 22px;padding:20px 22px;border-radius:20px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--gold);position:relative}
+.xmas-today::before{content:"";position:absolute;left:18px;right:18px;top:-2px;height:6px;border-radius:0 0 6px 6px;background:repeating-linear-gradient(135deg,#fff 0 8px,#d63a30 8px 16px)}
+.xmas-today__k{margin:0 0 6px;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--xr)}
+.xmas-today__t{margin:0 0 6px;font-family:var(--anton);font-weight:var(--dw);text-transform:uppercase;font-size:clamp(1.5rem,3vw,2.2rem);line-height:.98;letter-spacing:var(--dls)}
+.xmas-today__p{margin:0 0 14px;font-size:.95rem;color:var(--ink-2)}
+.xmas-today__ends{margin:10px 0 0;font-size:.7rem;color:var(--ink-soft);font-weight:700}
+.xmas-door__deal{display:block;font-size:.7rem;font-weight:800;line-height:1.2;margin-top:auto;position:relative;color:var(--ink)}
+.xmas-door--open .xmas-door__deal{color:var(--ink-2)}
+.xmas-door--today .xmas-door__deal{color:var(--ink)}
+.xmas-door{justify-content:flex-start;gap:4px}
+.xmas-door__n{margin-bottom:auto}
+.xmas-door--today,.xmas-door--open{padding-bottom:36px}
+.xmas-bar{display:none}
+@media(max-width:700px){
+  .xmas-today{padding:16px;margin-bottom:16px;box-shadow:4px 4px 0 var(--gold)}
+  .xmas-today .btn{width:100%;justify-content:center}
+  .xmas-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:180;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 14px 10px 16px;box-shadow:0 12px 30px rgba(0,0,0,.35);text-decoration:none}
+  .xmas-bar[hidden]{display:none}
+  .xmas-bar__k{font-size:.58rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .xmas-bar b{font-size:.8rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .xmas-bar__go{font-size:.7rem;font-weight:800;background:var(--accent);color:var(--ink);border-radius:999px;padding:7px 12px}
+  .xmas-body .mcta{display:none}
+  .xmas-door--today,.xmas-door--open{padding-bottom:30px}
+  .xmas-door__deal{font-size:.6rem}
+}

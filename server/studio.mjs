@@ -6,7 +6,7 @@ import { sessionToOrder } from './analytics-aggregate.mjs';
 import { resendConnected, resendSend } from './mailer.mjs';
 import { bf26Choice } from './bf26.mjs';
 import { offerPackingDetails } from './bf26-checkout.mjs';
-import { EMAIL_KINDS, DEFAULT_TEMPLATES, DEFAULT_SETTINGS, SAMPLE_VARS, PLATFORMS, POST_STATUSES, renderEmail, orderVars, ownerOrderVars, money, validateTemplate, validateSocialPost, validateSettings, validEmail, INF_STATUSES, validateInfluencer, buildSocialPlan, INFLUENCER_TARGETS, DEAL_PLAYBOOK } from './studio-lib.mjs';
+import { EMAIL_KINDS, DEFAULT_TEMPLATES, DEFAULT_SETTINGS, SAMPLE_VARS, PLATFORMS, POST_STATUSES, renderEmail, orderVars, ownerOrderVars, money, validateTemplate, validateSocialPost, validateSettings, validEmail, INF_STATUSES, validateInfluencer, buildSocialPlan, INFLUENCER_TARGETS, DEAL_PLAYBOOK, publicChristmas } from './studio-lib.mjs';
 
 export async function ensureStudioTables(pool) {
   await pool.query(`CREATE TABLE IF NOT EXISTS public.admin_settings (key text PRIMARY KEY, value jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now())`);
@@ -140,6 +140,10 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
 
   function register(app) {
     const json = express.json({ limit: '64kb' });
+    /* ---- public: 12 Days of DOCO Deals (only opened days carry a deal) ---- */
+    app.get('/api/christmas', async (_req, res, next) => {
+      try { const s = await getSettings(); res.set('Cache-Control', 'no-store'); res.json(publicChristmas(s.christmas ? s.christmas.deals : [])); } catch (error) { next(error); }
+    });
     /* ---- settings (design links + sender + reminder timing) ---- */
     app.get('/api/admin/settings', requireAdmin, async (_req, res, next) => {
       try { res.json({ settings: await getSettings(), resendConnected: resendConnected(), testMode: !production() }); } catch (error) { next(error); }

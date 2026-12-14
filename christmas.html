@@ -6,25 +6,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b2a1f">
 <title>12 Days of DOCO Deals — Christmas 2026</title>
-<meta name="description" content="A new DOCO deal every day from December 13 to 24. Multivitamin, Sports Energy, Calm + Stress and Sleep strips for everyone on your list. Get the deals by email first.">
+<meta name="description" content="A new DOCO deal every day from December 15 to 26. Multivitamin, Sports Energy, Calm + Stress and Sleep strips for everyone on your list. Get the deals by email first.">
 <link rel="canonical" href="https://docostrips.com/christmas" id="canon">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DOCO — The Do Company">
 <meta property="og:title" content="12 Days of DOCO Deals — Christmas 2026" id="ogTitle">
-<meta property="og:description" content="A new DOCO deal every day from December 13 to 24. Get the deals by email first." id="ogDesc">
+<meta property="og:description" content="A new DOCO deal every day from December 15 to 26. Get the deals by email first." id="ogDesc">
 <meta property="og:url" content="https://docostrips.com/christmas" id="ogUrl">
 <meta property="og:image" content="https://docostrips.com/assets/home/xmas-tree-four.webp" id="ogImg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="12 Days of DOCO Deals — Christmas 2026">
-<meta name="twitter:description" content="A new DOCO deal every day from December 13 to 24. Get the deals by email first.">
+<meta name="twitter:description" content="A new DOCO deal every day from December 15 to 26. Get the deals by email first.">
 <meta name="twitter:image" content="https://docostrips.com/assets/home/xmas-tree-four.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"12 Days of DOCO Deals","url":"https://docostrips.com/christmas","isPartOf":{"@id":"https://docostrips.com/#site"},"about":{"@id":"https://docostrips.com/#org"}},{"@type":"Event","name":"12 Days of DOCO Deals","startDate":"2026-12-13","endDate":"2026-12-24","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","location":{"@type":"VirtualLocation","url":"https://docostrips.com/christmas"},"organizer":{"@id":"https://docostrips.com/#org"},"description":"A new DOCO deal every day from December 13 to 24."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"12 Days of DOCO Deals","url":"https://docostrips.com/christmas","isPartOf":{"@id":"https://docostrips.com/#site"},"about":{"@id":"https://docostrips.com/#org"}},{"@type":"Event","name":"12 Days of DOCO Deals","startDate":"2026-12-15","endDate":"2026-12-26","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","location":{"@type":"VirtualLocation","url":"https://docostrips.com/christmas"},"organizer":{"@id":"https://docostrips.com/#org"},"description":"A new DOCO deal every day from December 15 to 26."}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=73">
-<link rel="stylesheet" href="css/christmas.css?v=76">
+<link rel="stylesheet" href="css/style.css?v=74">
+<link rel="stylesheet" href="css/christmas.css?v=77">
 </head>
 <body class="xmas-body">
 
@@ -74,16 +74,16 @@
     <div class="xmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="container xmas-hero__grid">
       <div class="xmas-hero__text reveal">
-        <p class="xmas-kicker"><span class="xmas-kicker__dot"></span>Holiday 2026 · Coming soon</p>
-        <p class="xmas-ribbon" aria-hidden="true">Ho ho ho &middot; Dec 13 to 24</p>
+        <p class="xmas-kicker"><span class="xmas-kicker__dot"></span><span id="xmasKicker">Holiday 2026 · Day 1 opens tomorrow</span></p>
         <h1 class="xmas-hero__title">12 Days of<br><span>DOCO Deals.</span></h1>
-        <p class="xmas-hero__sub">One new deal every day, December 13 to 24. Different formula, different offer, 24 hours each. The first door opens in:</p>
+        <p class="xmas-hero__sub">One new deal every day, December 15 to 26. A different formula, a different offer, 24 hours each, then it’s gone. <span id="xmasLead">Day 1 opens in</span></p>
         <div class="xmas-count" id="xmasCount" role="timer" aria-live="polite">
           <div class="xmas-count__unit"><b data-u="d">00</b><span>Days</span></div>
           <div class="xmas-count__unit"><b data-u="h">00</b><span>Hours</span></div>
           <div class="xmas-count__unit"><b data-u="m">00</b><span>Min</span></div>
           <div class="xmas-count__unit"><b data-u="s">00</b><span>Sec</span></div>
         </div>
+        <div class="xmas-today" id="xmasToday" hidden></div>
         <div class="xmas-hero__cta">
           <a class="btn btn--solid btn--lg" href="#list">Get each deal first <span class="arr">→</span></a>
           <a class="btn btn--light" href="/shop">Shop the formulas</a>
@@ -103,10 +103,10 @@
       <div class="xmas-head reveal">
         <p class="eyebrow eyebrow--light">The calendar</p>
         <h2 class="display display--light">Twelve doors.<br><span class="xmas-gold">One opens each day.</span></h2>
-        <p class="xmas-head__sub">Each door unlocks at 9am ET on its day and stays open for 24 hours. We will post every deal here, on Instagram and by email.</p>
+        <p class="xmas-head__sub">A door opens at 9am ET each day from December 15 and stays open until the next one. The deal shows right here, on Instagram and in your inbox.</p>
       </div>
       <ol class="xmas-doors reveal" id="xmasDoors" data-delay="1"></ol>
-      <p class="xmas-cal__note">Deals are announced on the day. Each one runs for that day only, US orders, while supplies last.</p>
+      <p class="xmas-cal__note">Each deal runs for its day only, US orders, while supplies last. Ships in 1 business day from Fort Myers, FL.</p>
     </div>
   </section>
 
@@ -149,6 +149,7 @@
       </form>
     </div>
   </section>
+  <a class="xmas-bar" id="xmasBar" href="/shop" hidden><span class="xmas-bar__k">Today’s deal</span><b></b><span class="xmas-bar__go">Shop →</span></a>
 </main>
 
 <footer class="footer">
@@ -183,7 +184,7 @@
 </footer>
 
 <script src="js/commerce-config.js?v=66"></script>
-<script src="js/main.js?v=73"></script>
-<script src="js/christmas.js?v=73"></script>
+<script src="js/main.js?v=74"></script>
+<script src="js/christmas.js?v=77"></script>
 </body>
 </html>

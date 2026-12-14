@@ -1,39 +1,69 @@
-/* 12 Days of DOCO Deals: countdown, calendar doors, email list. Door times are 9:00 AM Eastern (UTC-5). */
+/* 12 Days of DOCO Deals: live schedule from /api/christmas, countdown, doors, today's deal, email list. */
 (function () {
   'use strict';
-  var FIRST = Date.UTC(2026, 11, 13, 14, 0, 0); // Dec 13, 9am ET
-  var DAY = 86400000, YEAR = 2026;
-  var count = document.getElementById('xmasCount'), doors = document.getElementById('xmasDoors');
+  var FALLBACK_FIRST = Date.UTC(2026, 11, 15, 14, 0, 0), DAY = 86400000;
+  var count = document.getElementById('xmasCount'), doors = document.getElementById('xmasDoors'), today = document.getElementById('xmasToday'), kicker = document.getElementById('xmasKicker'), lead = document.getElementById('xmasLead'), bar = document.getElementById('xmasBar');
+  var data = null, offset = 0;
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function now() { return Date.now() + offset; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function dateLabel(iso) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); }
+  function units(ms) { ms = Math.max(0, ms); return { d: Math.floor(ms / DAY), h: Math.floor(ms % DAY / 3600000), m: Math.floor(ms % 3600000 / 60000), s: Math.floor(ms % 60000 / 1000) }; }
+  function setCount(ms, label) {
+    if (!count) return; var u = units(ms);
+    count.querySelector('[data-u="d"]').textContent = pad(u.d); count.querySelector('[data-u="h"]').textContent = pad(u.h);
+    count.querySelector('[data-u="m"]').textContent = pad(u.m); count.querySelector('[data-u="s"]').textContent = pad(u.s);
+    if (lead) lead.textContent = label;
+  }
+  function current() {
+    var list = data ? data.doors : [], t = now();
+    for (var i = 0; i < list.length; i++) if (t >= list[i].opensAt && t < list[i].closesAt) return list[i];
+    return null;
+  }
   function tick() {
-    if (!count) return;
-    var left = FIRST - Date.now();
-    if (left <= 0) {
-      count.classList.add('is-live');
-      var liveDay = Math.min(12, Math.floor((Date.now() - FIRST) / DAY) + 1);
-      count.innerHTML = '<div class="xmas-count__unit" style="max-width:none;flex:none;padding:12px 18px"><b>Day ' + liveDay + '</b><span>' + (liveDay >= 12 ? 'Final deal is live' : 'Deal ' + liveDay + ' is live today') + '</span></div>';
-      return;
-    }
-    var d = Math.floor(left / DAY), h = Math.floor(left % DAY / 3600000), m = Math.floor(left % 3600000 / 60000), s = Math.floor(left % 60000 / 1000);
-    count.querySelector('[data-u="d"]').textContent = pad(d); count.querySelector('[data-u="h"]').textContent = pad(h);
-    count.querySelector('[data-u="m"]').textContent = pad(m); count.querySelector('[data-u="s"]').textContent = pad(s);
+    var t = now(), list = data ? data.doors : null;
+    if (!list) { setCount(FALLBACK_FIRST - t, 'The first door opens in'); return; }
+    var live = current();
+    if (live) { setCount(live.closesAt - t, 'Day ' + live.day + ' is open. Next door opens in'); return; }
+    var next = null; for (var i = 0; i < list.length; i++) if (t < list[i].opensAt) { next = list[i]; break; }
+    if (next) setCount(next.opensAt - t, next.day === 1 ? 'Day 1 opens in' : 'Day ' + next.day + ' opens in');
+    else { setCount(0, 'The twelve days are done. Thank you.'); }
   }
-  tick(); setInterval(tick, 1000);
-
-  if (doors) {
-    var now = Date.now(), html = '';
-    for (var i = 1; i <= 12; i++) {
-      var opens = FIRST + (i - 1) * DAY, closes = opens + DAY, date = new Date(Date.UTC(YEAR, 11, 12 + i));
-      var label = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-      var state = now >= opens && now < closes ? 'today' : now >= closes ? 'open' : 'locked';
-      var icon = state === 'locked'
-        ? '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
-        : '<svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>';
-      html += '<li class="xmas-door xmas-door--' + state + '"><span class="xmas-door__lock" aria-hidden="true">' + icon + '</span><span class="xmas-door__n">' + i + '</span><span class="xmas-door__date">' + (state === 'today' ? 'Open now' : state === 'open' ? 'Opened ' + label : label) + '</span>' +
-        (state === 'today' ? '<a class="xmas-door__cta" href="/shop">See today’s deal →</a>' : '') + '</li>';
+  function render() {
+    var list = data.doors, live = current(), t = now();
+    if (kicker) kicker.textContent = live ? 'Holiday 2026 · Day ' + live.day + ' of 12 is live' : t < list[0].opensAt ? 'Holiday 2026 · Day 1 opens ' + (list[0].opensAt - t < DAY ? 'tomorrow, 9am ET' : dateLabel(list[0].date)) : 'Holiday 2026';
+    if (today) {
+      if (live && live.deal) {
+        var href = live.deal.link || '/shop';
+        today.hidden = false;
+        today.innerHTML = '<p class="xmas-today__k">Today’s deal · Day ' + live.day + '</p><h2 class="xmas-today__t">' + esc(live.deal.title) + '</h2>' + (live.deal.text ? '<p class="xmas-today__p">' + esc(live.deal.text) + '</p>' : '') + '<a class="btn btn--solid btn--lg" href="' + esc(href) + '">' + esc(live.deal.cta || 'Shop today’s deal') + ' <span class="arr">→</span></a><p class="xmas-today__ends">Ends when the next door opens, 9am ET.</p>';
+        if (bar) { bar.hidden = false; bar.querySelector('b').textContent = 'Day ' + live.day + ': ' + live.deal.title; bar.querySelector('a').href = href; }
+      } else if (live) {
+        today.hidden = false; today.innerHTML = '<p class="xmas-today__k">Day ' + live.day + ' of 12</p><h2 class="xmas-today__t">Today’s deal drops this morning.</h2><p class="xmas-today__p">We post it here, on Instagram and by email the moment it opens.</p><a class="btn btn--solid btn--lg" href="/shop">Shop the formulas <span class="arr">→</span></a>';
+      } else today.hidden = true;
     }
-    doors.innerHTML = html;
+    if (doors) {
+      doors.innerHTML = list.map(function (x) {
+        var lock = x.state === 'locked', isToday = x.state === 'today';
+        var icon = lock ? '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' : '<svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>';
+        var body = lock ? '<span class="xmas-door__date">' + dateLabel(x.date) + '</span>'
+          : x.deal ? '<span class="xmas-door__deal">' + esc(x.deal.title) + '</span><span class="xmas-door__date">' + (isToday ? 'Open now' : 'Closed ' + dateLabel(x.date)) + '</span>'
+          : '<span class="xmas-door__date">' + (isToday ? 'Open now' : 'Opened ' + dateLabel(x.date)) + '</span>';
+        var cta = isToday ? '<a class="xmas-door__cta" href="' + esc(x.deal && x.deal.link ? x.deal.link : '#today') + '">' + (x.deal ? 'Get it →' : 'See today’s deal →') + '</a>' : '';
+        return '<li class="xmas-door xmas-door--' + x.state + '"><span class="xmas-door__lock" aria-hidden="true">' + icon + '</span><span class="xmas-door__n">' + x.day + '</span>' + body + cta + '</li>';
+      }).join('');
+    }
   }
+  function load() {
+    fetch('/api/christmas', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.doors) throw new Error('no data');
+      data = d; if (d.now) offset = d.now - Date.now(); render(); tick();
+    }).catch(function () {
+      data = { doors: Array.apply(null, Array(12)).map(function (_, i) { var o = FALLBACK_FIRST + i * DAY, t = Date.now(); return { day: i + 1, date: new Date(Date.UTC(2026, 11, 15 + i)).toISOString().slice(0, 10), opensAt: o, closesAt: o + DAY, state: t >= o + DAY ? 'past' : t >= o ? 'today' : 'locked', deal: null }; }) };
+      render(); tick();
+    });
+  }
+  tick(); setInterval(tick, 1000); load(); setInterval(load, 5 * 60000);
 
   var form = document.getElementById('xmasForm');
   if (form) {
@@ -46,7 +76,7 @@
       var btn = form.querySelector('button'); btn.disabled = true; status.textContent = 'Adding you…';
       fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, source: 'christmas' }) })
         .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Something went wrong'); return d; }); })
-        .then(function (d) { form.classList.add('is-done'); status.textContent = 'You’re on the list. Every deal lands in your inbox the morning it opens' + (d.code ? ', and ' + d.code + ' takes 10% off your first box today.' : '.'); })
+        .then(function (d) { form.classList.add('is-done'); status.textContent = 'You’re on the list. Each deal lands in your inbox the morning it opens' + (d.code ? ', and ' + d.code + ' takes 10% off your first box today.' : '.'); })
         .catch(function (ex) { status.textContent = ex.message; status.classList.add('is-err'); btn.disabled = false; });
     });
   }

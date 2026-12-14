@@ -31,10 +31,39 @@ export const DEFAULT_TEMPLATES = {
     body: 'Hi {{name}},\n\nIt has been about three weeks since your order #{{reference}}, so your box is probably getting light.\n\n{{items}}\n\nRestock here: ' + SITE + '/shop\nOr subscribe and save 15% every month.\n\nDo more. Be more.\nThe DOCO team\n\nReply to this email if you would rather not get restock reminders.' },
 };
 
+
+/* ---- 12 Days of DOCO Deals: dates, schedule and the owner-entered deals ---- */
+export const CHRISTMAS = { start: '2026-12-15', days: 12, openHourUTC: 14 }; // doors open 9am ET
+export function christmasSchedule(now = Date.now()) {
+  const [y, m, d] = CHRISTMAS.start.split('-').map(Number);
+  const first = Date.UTC(y, m - 1, d, CHRISTMAS.openHourUTC);
+  return Array.from({ length: CHRISTMAS.days }, (_, i) => {
+    const opensAt = first + i * 86400000, closesAt = opensAt + 86400000;
+    const date = new Date(Date.UTC(y, m - 1, d + i));
+    return { day: i + 1, date: date.toISOString().slice(0, 10), opensAt, closesAt, state: now >= closesAt ? 'past' : now >= opensAt ? 'today' : 'locked' };
+  });
+}
+export function validateChristmasDeals(input) {
+  const str = (v, max) => String(v ?? '').trim().slice(0, max);
+  const list = Array.isArray(input) ? input : [];
+  return Array.from({ length: CHRISTMAS.days }, (_, i) => {
+    const d = list[i] || {};
+    const link = str(d.link, 300);
+    if (link && !/^(https:\/\/|\/)/.test(link)) throw new Error('Deal links must start with https:// or /');
+    return { title: str(d.title, 80), text: str(d.text, 280), link, cta: str(d.cta, 40) };
+  });
+}
+export function publicChristmas(deals, now = Date.now()) {
+  const sched = christmasSchedule(now);
+  return { start: CHRISTMAS.start, days: CHRISTMAS.days, now, days_: undefined,
+    doors: sched.map((x, i) => { const deal = deals && deals[i]; const open = x.state !== 'locked';
+      return { day: x.day, date: x.date, opensAt: x.opensAt, closesAt: x.closesAt, state: x.state, deal: open && deal && deal.title ? deal : null, hasDeal: open ? !!(deal && deal.title) : undefined }; }) };
+}
 export const DEFAULT_SETTINGS = {
   driveUrl: '', designLinks: [],
   email: { fromName: 'DOCO', fromEmail: '', replyTo: 'joyce@docostrips.com' },
   reminders: { renewalDays: 3, reorderDays: 24 },
+  christmas: { deals: [] },
 };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -134,6 +163,8 @@ export function validateSettings(input, current) {
     if (e.fromEmail !== undefined) { const v = String(e.fromEmail).trim().toLowerCase().slice(0, 120); if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) throw new Error('From email is not valid.'); out.email.fromEmail = v; }
     if (e.replyTo !== undefined) { const v = String(e.replyTo).trim().toLowerCase().slice(0, 120); if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) throw new Error('Reply-to email is not valid.'); out.email.replyTo = v; }
   }
+  if (input.christmas && input.christmas.deals !== undefined) out.christmas = { deals: validateChristmasDeals(input.christmas.deals) };
+  if (!out.christmas) out.christmas = { deals: [] };
   if (input.reminders) {
     const r = input.reminders, n = (v, lo, hi, d) => { const x = parseInt(v, 10); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : d; };
     if (r.renewalDays !== undefined) out.reminders.renewalDays = n(r.renewalDays, 1, 14, 3);
@@ -182,10 +213,10 @@ export const PLAN_OPENERS = [
 /* Christmas countdown: twelve numbered posts before Dec 25. The deal for each day is decided separately and typed in by hand. */
 export const COUNTDOWN_ASSETS = ['home/art-four-sky.webp', 'home/art-sleep-poster.webp', 'home/art-calm-ribbon.webp', 'home/art-calm-poster.webp', 'home/art-four-fan.webp', 'home/art-sport-poster.webp', 'home/art-multi-ribbon.webp', 'home/art-multi-poster.webp', 'home/art-four-sky.webp', 'home/art-sleep-ribbon.webp', 'home/art-sport-ribbon.webp', 'home/art-multi-woman.webp'];
 export const CHRISTMAS_POST = { title: 'Merry Christmas from DOCO', caption: 'Merry Christmas from all of us at DOCO. Thank you for doing more with us this year. Rest up, we’ll see you in the new year.\n\n#DoMoreBeMore #DOCO #MerryChristmas', asset: 'home/art-four-sky.webp' };
-function daysToChristmas(d) {
-  const y = d.getUTCFullYear(), today = Date.UTC(y, d.getUTCMonth(), d.getUTCDate());
-  let xmas = Date.UTC(y, 11, 25); if (today > xmas) xmas = Date.UTC(y + 1, 11, 25);
-  return Math.round((xmas - today) / 86400000);
+function countdownDay(d) {
+  const [y, m, dd] = CHRISTMAS.start.split('-').map(Number);
+  const n = Math.round((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(y, m - 1, dd)) / 86400000) + 1;
+  return n >= 1 && n <= CHRISTMAS.days ? n : 0;
 }
 export function buildSocialPlan(startIso, days = 60, platform = 'Instagram') {
   const start = new Date(startIso);
@@ -193,11 +224,11 @@ export function buildSocialPlan(startIso, days = 60, platform = 'Instagram') {
   days = Math.min(120, Math.max(1, parseInt(days, 10) || 60));
   const out = [];
   for (let i = 0; i < days; i++) {
-    const at = new Date(start.getTime() + i * 86400000), when = at.toISOString(), o = PLAN_OPENERS[i], left = daysToChristmas(at);
-    const countdown = !o && left >= 1 && left <= 12 ? 13 - left : 0;
+    const at = new Date(start.getTime() + i * 86400000), when = at.toISOString(), o = PLAN_OPENERS[i], left = 0;
+    const countdown = !o ? countdownDay(at) : 0;
     if (o) out.push({ planDay: i + 1, platform, status: 'planned', scheduledAt: when, title: `Day ${i + 1} · ${o.title}`, caption: o.caption, link: A + o.asset, notes: 'Opening sequence · ' + ({ sport: 'red', calm: 'blue', multi: 'orange', sleep: 'purple' }[o.f]) + ' box' });
-    else if (countdown) out.push({ planDay: i + 1, platform, status: 'planned', scheduledAt: when, title: `Day ${i + 1} · 🎄 Christmas countdown day ${countdown}`, caption: `Christmas countdown day ${countdown} of 12 · ${left} day${left === 1 ? '' : 's'} to Christmas.\n\n[Today’s deal goes here]\n\n#DoMoreBeMore #DOCO`, link: A + COUNTDOWN_ASSETS[countdown - 1], notes: 'Christmas countdown · add the deal for this day, then set it up in Stripe before it posts.' });
-    else if (left === 0) out.push({ planDay: i + 1, platform, status: 'planned', scheduledAt: when, title: `Day ${i + 1} · 🎄 ${CHRISTMAS_POST.title}`, caption: CHRISTMAS_POST.caption, link: A + CHRISTMAS_POST.asset, notes: 'Christmas Day · no deal, just the thank-you.' });
+    else if (countdown) out.push({ planDay: i + 1, platform, status: 'planned', scheduledAt: when, title: `Day ${i + 1} · 🎄 Christmas countdown day ${countdown}`, caption: `12 Days of DOCO Deals · day ${countdown} of ${CHRISTMAS.days}.\n\n[Today’s deal goes here]\n\n#DoMoreBeMore #DOCO`, link: A + COUNTDOWN_ASSETS[countdown - 1], notes: 'Christmas countdown · add the deal for this day, then set it up in Stripe before it posts.' });
+    else if (countdown === 0 && at.toISOString().slice(5, 10) === '12-25') out.push({ planDay: i + 1, platform, status: 'planned', scheduledAt: when, title: `Day ${i + 1} · 🎄 ${CHRISTMAS_POST.title}`, caption: CHRISTMAS_POST.caption, link: A + CHRISTMAS_POST.asset, notes: 'Christmas Day · no deal, just the thank-you.' });
     else out.push({ planDay: i + 1, platform, status: 'idea', scheduledAt: when, title: `Day ${i + 1} · Open slot`, caption: '', link: '', notes: 'Open slot — tap Edit to plug in the post.' });
   }
   return out;

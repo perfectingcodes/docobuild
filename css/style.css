@@ -2213,3 +2213,12 @@ section[id]{scroll-margin-top:calc(var(--ticker-h) + var(--header-h))}
 /* ---- Cart drawer: one-click Subscribe & Save upgrade ---- */
 .line__sub-upgrade{display:inline-block;margin-top:6px;padding:4px 9px;border-radius:999px;border:1.5px solid var(--c,#ef8120);background:color-mix(in srgb,var(--c,#ef8120) 8%,#fff);color:var(--ink);font-size:.72rem;font-weight:800;cursor:pointer;transition:background .15s,color .15s}
 .line__sub-upgrade:hover{background:var(--c,#ef8120);color:#fff}
+
+/* ---- holiday pill (home + shop) ---- */
+.holiday-pill{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:8px 14px 8px 10px;border-radius:999px;background:#0b2a1f;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.04em;border:1.5px solid #0b2a1f;box-shadow:3px 3px 0 var(--accent);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.holiday-pill:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--accent)}
+.holiday-pill__dot{width:8px;height:8px;border-radius:50%;background:#d63a30;box-shadow:0 0 0 3px rgba(214,58,48,.25)}
+.holiday-pill__sub{font-weight:600;color:#f2c66d;letter-spacing:0}
+.holiday-pill .arr{color:#f2c66d}
+.holiday-pill--dark{margin-bottom:12px}
+@media(max-width:700px){.holiday-pill{font-size:.66rem;padding:7px 12px 7px 9px;gap:6px;margin-bottom:12px}.holiday-pill__sub{display:none}}

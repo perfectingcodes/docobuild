@@ -74,7 +74,7 @@
       api('emails').then(function (r) { state.emails = r.emails || []; state.code = r.code; renderEmails(); }).catch(note('#emailsList')),
       api('social').then(function (r) { state.social.posts = r.posts || []; state.social.platforms = r.platforms || []; state.social.statuses = r.statuses || []; state.social.planDays = r.planDays || 0; renderSocial(); if (!state.social.posts.length && !state.social.planDays && !state.social.autoPlanned) { state.social.autoPlanned = true; var d = new Date(); d.setDate(d.getDate() + 1); d.setHours(12, 0, 0, 0); return api('social/plan', { method: 'POST', body: JSON.stringify({ start: d.toISOString(), days: 60, platform: 'Instagram' }) }).then(function () { return reloadSocial('60-day schedule created — starts tomorrow at noon'); }).catch(function () {}); } }).catch(note('#socialList')),
       api('email').then(function (r) { state.email = r; renderEmailPortal(); }).catch(note('#autoList')),
-      api('settings').then(function (r) { state.settings = r.settings; renderDesign(); fillSender(); }).catch(note('#driveCard')),
+      api('settings').then(function (r) { state.settings = r.settings; renderDesign(); fillSender(); renderXmas(); }).catch(note('#driveCard')),
       api('influencers').then(function (r) { state.inf.list = r.influencers || []; state.inf.statuses = r.statuses || []; state.inf.platforms = r.platforms || []; renderInf(); }).catch(note('#infList'))
     ]).then(function () { spin(false); renderToday(); renderAttention(); $('#admUpdated').textContent = 'Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); });
   }
@@ -287,6 +287,23 @@
     $('#logNote').textContent = (cnt.sent || 0) + ' sent · ' + (cnt.failed || 0) + ' failed · ' + (cnt.skipped || 0) + ' skipped in the last 30 days';
     $('#emailLog').innerHTML = E.log.length ? E.log.map(function (l) { return '<div class="adm__row adm__log"><div><b>' + esc(E.kinds[l.kind] ? E.kinds[l.kind].name : l.kind) + '</b><small>' + esc(l.to) + ' · ' + whenIso(l.ts) + (l.subject ? ' · ' + esc(l.subject) : '') + '</small>' + (l.error ? '<small class="err">' + esc(l.error) + '</small>' : '') + '</div><span class="adm__tag adm__tag--' + esc(l.status) + '">' + esc(l.status) + '</span></div>'; }).join('') : '<p class="adm__empty">No email activity yet.</p>';
   }
+  function renderXmas() {
+    var s = state.settings; if (!s) return; var deals = (s.christmas && s.christmas.deals) || [];
+    var start = Date.UTC(2026, 11, 15, 14), now = Date.now(), rows = '';
+    for (var i = 0; i < 12; i++) {
+      var d = deals[i] || {}, opens = start + i * 86400000, st = now >= opens + 86400000 ? 'past' : now >= opens ? 'today' : 'locked';
+      var date = new Date(Date.UTC(2026, 11, 15 + i)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+      rows += '<div class="adm__xrow is-' + st + '"><div class="d"><b>Day ' + (i + 1) + '</b><small>' + date + (st === 'today' ? ' · live' : st === 'past' ? ' · done' : '') + '</small></div><input data-k="title" value="' + esc(d.title || '') + '" maxlength="80" placeholder="Deal title (e.g. 15% off Sleep)"><input data-k="text" value="' + esc(d.text || '') + '" maxlength="280" placeholder="One line: what it is, how to get it"><input data-k="link" value="' + esc(d.link || '') + '" maxlength="300" placeholder="/product?sku=sleep or /shop"></div>';
+    }
+    $('#xmasRows').innerHTML = rows;
+  }
+  $('#xmasForm').addEventListener('submit', function (e) {
+    e.preventDefault(); $('#xmasErr').hidden = true;
+    var deals = $$('.adm__xrow').map(function (r) { return { title: $('[data-k=title]', r).value.trim(), text: $('[data-k=text]', r).value.trim(), link: $('[data-k=link]', r).value.trim() }; });
+    api('settings', { method: 'POST', body: JSON.stringify({ christmas: { deals: deals } }) })
+      .then(function (r) { state.settings = r.settings; renderXmas(); toast('Deals saved \u2014 the page updates the moment each door opens'); })
+      .catch(function (ex) { $('#xmasErr').textContent = ex.message; $('#xmasErr').hidden = false; });
+  });
   function fillSender() {
     var s = state.settings; if (!s) return; var f = $('#senderForm');
     f.fromName.value = s.email.fromName || ''; f.fromEmail.value = s.email.fromEmail || ''; f.replyTo.value = s.email.replyTo || '';
