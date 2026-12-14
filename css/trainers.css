@@ -383,10 +383,8 @@ body[data-tab=dashboard] .ts-prev{display:none}
 }
 
 /* ---- neutral trainer profile: black, white and gray, the DOCO box is the only color ---- */
-#trainerRoot .tp-hero__img,#trainerRoot .tp-about__img,#trainerRoot .tl__screen img,.tr-card img,.tr-phone__top img{filter:grayscale(1) contrast(1.06)}
-#trainerRoot .tl__screen img{filter:grayscale(1) brightness(.72)}
-#trainerRoot.is-color .tp-hero__img,#trainerRoot.is-color .tp-about__img{filter:none}
-#trainerRoot.is-color .tl__screen img{filter:brightness(.72)}
+#trainerRoot.is-mono :is(.tp-hero__img,.tp-about__img,.tl__screen img){filter:grayscale(1) contrast(1.06)}
+#trainerRoot .tl__screen img{filter:brightness(.78)}
 .tp-hero{position:relative;overflow:hidden}
 .tp-hero::before{content:"";position:absolute;inset:0;background:url('../assets/tile-black.png') center/420px repeat;opacity:.035;pointer-events:none}
 [data-theme=black]>.tp-hero::before{background-image:url('../assets/tile-white.png');opacity:.06}
@@ -410,3 +408,99 @@ body[data-tab=dashboard] .ts-prev{display:none}
 .ts-switch input{width:22px;height:22px;accent-color:var(--ink)}
 .ts-colors i{border:1.5px solid rgba(17,17,17,.3)}
 @media(max-width:600px){.tp-pick__img{padding:8px}}
+
+/* ---- athletic profile: slanted heavy type, angled cuts, scoreboard. Color photos. ---- */
+#trainerRoot,.tr-dialog,.tr-phone,.tr-card{--anton:'Barlow Condensed','Arial Narrow',sans-serif;--dw:900}
+#trainerRoot :is(.tr-h2,h3,.tp-buy__price,.tl__title),.tr-dialog h2,.tr-phone__top b,.tr-card .tr-card__body b{font-family:var(--anton);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;line-height:.9}
+#trainerRoot .tr-h2{font-size:clamp(3rem,6.4vw,5.6rem);line-height:.86}
+.tp-hero{min-height:clamp(600px,50vw,760px);display:flex;align-items:center}
+.tp-hero>.container{width:100%;position:relative}
+.tp-hero__text{width:50%;padding:44px 0}
+.tp-hero__photo{position:absolute;right:0;top:calc(var(--ticker-h) + var(--header-h));bottom:0;width:49%;clip-path:polygon(20% 0,100% 0,100% 100%,0 100%)}
+.tp-hero__img{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0;object-position:50% 22%}
+.tp-hero__who{font:italic 700 1.35rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 14px}
+.tp-hero__name{font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.025em;line-height:.79;margin:0 0 26px -4px;font-size:min(15.5rem,calc(84vw / var(--len)));overflow-wrap:normal}
+.tp-hero__name span{display:block;white-space:nowrap}
+.tp-hero__line{font-size:clamp(1.15rem,1.7vw,1.4rem);margin-bottom:26px}
+.tp-tags{margin:30px 0 0;gap:6px 22px}
+.tp-tags li{border:0;padding:0;font:italic 700 1.2rem/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.tp-tags li+li::before{content:"/";margin-right:22px;opacity:.55}
+#trainerRoot .btn,.tr-dialog .btn{border-radius:0;border:0;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);font:italic 900 1.2rem/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;box-shadow:none;padding:15px 30px}
+#trainerRoot .btn--lg,.tr-dialog .btn--lg{font-size:1.5rem;padding:20px 40px}
+#trainerRoot .btn:hover,.tr-dialog .btn:hover{transform:translateX(4px);box-shadow:none}
+#trainerRoot .btn:focus-visible,.tr-dialog .btn:focus-visible{outline:3px solid #1f82b8;outline-offset:-6px}
+#trainerRoot .btn--light{--bg:#dcdcd9}
+.tp-score{background:var(--ink);color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+.tp-score dl{display:grid;grid-template-columns:repeat(3,auto) 1.5fr;margin-top:0;margin-bottom:0}
+.tp-score dl>div{display:flex;align-items:baseline;gap:12px;padding:24px 0;position:relative}
+.tp-score dl>div+div{padding-left:44px}
+.tp-score dl>div+div::before{content:"";position:absolute;left:16px;top:22px;bottom:22px;width:2px;background:rgba(255,255,255,.4);transform:skewX(-12deg)}
+.tp-score dd{margin:0;font:italic 900 clamp(2.8rem,5vw,4.4rem)/.8 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.tp-score dt{font-weight:600;font-size:.95rem;color:rgba(255,255,255,.8)}
+.tp-score__lvl dt{order:0}
+.tp-course__blurb{font-size:1.15rem;margin-bottom:34px}
+.tp-mods summary{padding:20px 0}
+.tp-mods summary span{font:italic 900 1.75rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.tp-mods details,.tp-mods details:last-child{border-width:3px}
+.tp-buy__card{border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%);padding:32px 30px 40px}
+#trainerRoot .tp-buy__price{font-size:clamp(3rem,5.4vw,4.8rem);line-height:.86}
+#trainerRoot[data-word] .tp-buy__price{font-size:clamp(2.6rem,4vw,3.4rem)}
+.tp-buy .btn{padding-left:20px;padding-right:20px}
+.tp-picks{background:var(--black);color:#fff;position:relative}
+.tp-picks__head p,.tp-disclose{color:rgba(255,255,255,.78)}
+.tp-picks__list li{background:#1b1b1b;border-radius:0;grid-template-columns:46% 1fr;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%)}
+.tp-pick__img{background:#2a2a2a;clip-path:polygon(0 0,100% 0,84% 100%,0 100%);padding:26px 40px 26px 22px;min-height:300px}
+.tp-pick__body{padding:28px 30px 34px 14px}
+.tp-pick__body h3{font-size:clamp(2rem,3.2vw,2.9rem)}
+.tp-pick__fact{color:rgba(255,255,255,.75);margin-top:10px}
+.tp-pick__buy b{font:italic 900 2rem/1 'Barlow Condensed',sans-serif}
+#trainerRoot .tp-picks .btn{--bg:#fff;--fg:var(--ink);background:#fff;color:var(--ink)}
+.tp-about__grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+.tp-about__img{aspect-ratio:1/1;border-radius:0;clip-path:polygon(0 0,100% 0,86% 100%,0 100%);object-position:50% 18%}
+.tp-about p{font-size:1.15rem}
+.tl__screen{border-radius:0}
+#trainerRoot .tl__title{font-size:clamp(2.2rem,4vw,3.4rem)}
+.tl__play{border-radius:0;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%);width:110px}
+.tl__list,.tl__pick,.tl__list li button{border-radius:0}
+.tl__list h2{font:italic 900 1.35rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase;padding-bottom:8px}
+.tl__list li i{border-radius:0;border:0;font:italic 900 1.25rem/26px 'Barlow Condensed',sans-serif}
+.tl__list li .is-done i{color:#fff}
+.tr-dialog{border-radius:0}.tr-dialog h2{font-size:2.3rem}
+.tp-dlg__x,.tp-dlg__boxes span{border-radius:0}
+.tr-phone__top{padding:0 0 18px}
+.tr-phone__top img{border-radius:0;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.tr-phone__top b{font-size:3rem;margin:8px 18px 8px;line-height:.82}
+.tr-phone__top span{display:block;margin:0 18px}
+.tr-card .tr-card__body b{font-size:2.3rem}
+@media(max-width:900px){
+  .tp-hero{display:block;min-height:0}
+  .tp-hero__photo{position:relative;top:auto;width:100%;height:min(104vw,560px);clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}
+  .tp-hero__img{aspect-ratio:auto;object-position:50% 14%}
+  .tp-hero__text{width:100%;padding:0 0 34px;margin-top:-18px;position:relative}
+  .tp-hero__who{font-size:1.2rem;margin-top:0;padding-top:18px}
+  .tp-hero__name{font-size:min(11rem,calc(172vw / var(--len)));line-height:.8;margin-bottom:20px}
+  .tp-score dl{grid-template-columns:1fr 1fr;padding-top:8px;padding-bottom:8px}
+  .tp-score dl>div{flex-direction:column;gap:8px;padding:18px 0}
+  .tp-score dl>div:nth-child(3){padding-left:0}
+  .tp-score dl>div:nth-child(3)::before{display:none}
+  .tp-course__grid{gap:22px}
+}
+@media(max-width:600px){
+  #trainerRoot .tp-cta{width:100%}
+  .tp-picks__list li{grid-template-columns:42% 1fr}
+  .tp-pick__img{padding:8px 24px 8px 10px;min-height:250px}
+  .tp-pick__body{padding:22px 16px 34px 8px}
+  .tp-pick__body h3{font-size:2rem}
+  .tp-pick__buy b{font-size:1.7rem}
+  .tp-about__grid{grid-template-columns:minmax(0,1fr)}
+  .tp-about__img{width:100%;aspect-ratio:5/4}
+  #trainerRoot .tl__pick .btn,#trainerRoot .tl__row .btn{width:100%}
+}
+@media(max-width:900px){
+  .tp-hero__photo{height:min(82vw,520px)}
+  .tp-hero__img{object-position:50% 12%}
+  .tp-hero__name{font-size:min(9rem,calc(150vw / var(--len)));margin-bottom:16px}
+  .tp-hero__line{margin-bottom:20px}
+  .tp-hero__who{padding-top:12px;margin-bottom:10px}
+  .tp-score .tp-score__lvl dd{font-size:1.9rem;line-height:1.18}
+}

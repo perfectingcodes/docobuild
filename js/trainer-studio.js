@@ -25,7 +25,7 @@
         field('Bio', 'bio', d.bio, { area: 4, ph: 'Who you coach, how you work, and what a new client can expect.', max: 500 }) +
         field('Instagram', 'instagram', d.instagram, { ph: '@yourhandle', max: 40 }) +
         '<fieldset class="ts-set"><legend>Photo</legend><div class="ts-photos"><label class="ts-upload"><input type="file" accept="image/*" id="tsUpload"><span>Upload yours</span></label>' + PHOTOS.map(function (x, i) { return '<button type="button" data-photo="' + x + '" aria-label="Use sample photo ' + (i + 1) + '" aria-pressed="' + (d.photo === x) + '"><img src="' + x + '" alt=""></button>'; }).join('') + '</div></fieldset>' +
-        '<label class="ts-switch"><input type="checkbox" id="tsMono"' + (d.mono === false ? '' : ' checked') + '>Show my photo in black and white</label>' +
+        '<label class="ts-switch"><input type="checkbox" id="tsMono"' + (d.mono === true ? ' checked' : '') + '>Show my photo in black and white</label>' +
         '<fieldset class="ts-set"><legend>Page color</legend><div class="ts-colors">' + Object.keys(T.THEMES).map(function (k) { return '<button type="button" data-theme="' + k + '" aria-pressed="' + (T.theme(d) === k) + '" style="--c:' + T.THEMES[k].bg + '"><i></i>' + T.THEMES[k].name + '</button>'; }).join('') + '</div></fieldset>' +
         '<fieldset class="ts-set"><legend>Specialties, up to four</legend><div class="ts-chips">' + T.SPECIALTIES.map(function (s) { return '<button type="button" data-spec="' + s + '" aria-pressed="' + (d.specialties.indexOf(s) > -1) + '">' + s + '</button>'; }).join('') + '</div></fieldset>' + next('course', 'Next: your course');
     },

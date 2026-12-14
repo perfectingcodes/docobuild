@@ -14,18 +14,19 @@
   function profile() {
     var c = p.course, ls = T.lessons(c), n = 0, th = T.THEMES[T.theme(p)];
     var picks = Object.keys(T.PRODUCTS).filter(function (k) { return k in p.picks; });
+    var words = (p.name || 'Your name').trim().split(/\s+/);
     document.title = (p.name || 'Your name') + ' · DOCO Trainer';
-    root.dataset.theme = T.theme(p); root.classList.toggle('is-color', p.mono === false); root.style.setProperty('--c', th.bg); root.style.setProperty('--on', th.fg);
+    root.dataset.theme = T.theme(p); if (p.course.access === 'box') root.dataset.word = '1'; else delete root.dataset.word; root.classList.toggle('is-mono', p.mono === true); root.style.setProperty('--c', th.bg); root.style.setProperty('--on', th.fg);
     root.innerHTML =
-      '<section class="tp-hero"><div class="container tp-hero__grid"><div class="tp-hero__photo">' + photo('tp-hero__img') + '</div><div class="tp-hero__text">' +
-      '<p class="tp-hero__who">DOCO Trainer' + (p.city ? ' in ' + esc(p.city) : '') + '</p>' +
-      '<h1 class="tp-hero__name">' + esc(p.name || 'Your name') + '</h1><p class="tp-hero__line">' + esc(p.headline || 'Your one line promise goes here.') + '</p>' +
-      (p.specialties.length ? '<ul class="tp-tags">' + p.specialties.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '') +
-      '<div class="tp-hero__cta"><button type="button" class="btn btn--lg tp-cta" data-access>' + ctaLabel() + ' <span class="arr">→</span></button>' + (picks.length ? '<a class="tp-link" href="#picks">See my DOCO picks</a>' : '') + '</div></div></div></section>' +
+      '<section class="tp-hero"><div class="tp-hero__photo">' + photo('tp-hero__img') + '</div><div class="container"><div class="tp-hero__text">' +
+      '<p class="tp-hero__who">DOCO Trainer' + (p.city ? ' / ' + esc(p.city) : '') + '</p>' +
+      '<h1 class="tp-hero__name" style="--len:' + Math.max(4, Math.max.apply(null, words.map(function (w) { return w.length; }))) + '">' + words.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' ') + '</h1><p class="tp-hero__line">' + esc(p.headline || 'Your one line promise goes here.') + '</p>' +
+      '<div class="tp-hero__cta"><button type="button" class="btn btn--lg tp-cta" data-access>' + ctaLabel() + ' <span class="arr">→</span></button>' + (picks.length ? '<a class="tp-link" href="#picks">See my DOCO picks</a>' : '') + '</div>' +
+      (p.specialties.length ? '<ul class="tp-tags">' + p.specialties.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '') + '</div></div></section>' +
+      '<section class="tp-score" aria-label="Course at a glance"><dl class="container"><div><dd>' + esc(c.weeks) + '</dd><dt>' + (Number(c.weeks) === 1 ? 'Week' : 'Weeks') + '</dt></div><div><dd>' + ls.length + '</dd><dt>' + (ls.length === 1 ? 'Lesson' : 'Lessons') + '</dt></div><div><dd>' + T.minutes(c) + '</dd><dt>Minutes of video</dt></div><div class="tp-score__lvl"><dd>' + esc(c.level) + '</dd><dt>Level</dt></div></dl></section>' +
 
       '<section class="tp-course" id="course"><div class="container tp-course__grid"><div class="tp-course__main"><h2 class="tr-h2">' + esc(c.title || 'Your course title') + '</h2>' +
       '<p class="tp-course__blurb">' + esc(c.blurb || 'Describe who the course is for and what they will be able to do at the end.') + '</p>' +
-      '<dl class="tp-facts"><div><dt>Length</dt><dd>' + esc(c.weeks) + (Number(c.weeks) === 1 ? ' week' : ' weeks') + '</dd></div><div><dt>Lessons</dt><dd>' + ls.length + '</dd></div><div><dt>Video</dt><dd>' + T.minutes(c) + ' min</dd></div><div><dt>Level</dt><dd>' + esc(c.level) + '</dd></div></dl>' +
       '<div class="tp-mods">' + c.modules.map(function (m, i) {
         return '<details' + (i === 0 ? ' open' : '') + '><summary><span>' + esc(m.title || 'Untitled section') + '</span><small>' + m.lessons.length + (m.lessons.length === 1 ? ' lesson' : ' lessons') + '</small></summary><ol>' + m.lessons.map(function (l) {
           var free = n++ === 0; return '<li><span>' + esc(l.t || 'Untitled lesson') + '</span>' + (free ? '<button type="button" class="tp-peek" data-peek>Watch free</button>' : '<small>' + esc(l.m) + ' min</small>') + '</li>'; }).join('') + '</ol></details>'; }).join('') + '</div></div>' +
@@ -45,7 +46,7 @@
     lesson = Math.min(lesson, ls.length - 1);
     var got = done.filter(function (i) { return i < ls.length; }).length, pct = Math.round(got / ls.length * 100), n = 0, pick = Object.keys(p.picks)[0], x = T.PRODUCTS[pick];
     document.title = (c.title || 'Course') + ' · ' + (p.name || 'DOCO Trainer');
-    root.dataset.theme = T.theme(p); root.classList.toggle('is-color', p.mono === false); root.style.setProperty('--c', th.bg); root.style.setProperty('--on', th.fg);
+    root.dataset.theme = T.theme(p); if (p.course.access === 'box') root.dataset.word = '1'; else delete root.dataset.word; root.classList.toggle('is-mono', p.mono === true); root.style.setProperty('--c', th.bg); root.style.setProperty('--on', th.fg);
     root.innerHTML = '<section class="tl"><div class="container"><div class="tl__top"><a class="tp-link" href="#course">← ' + esc(first()) + '’s page</a><div class="tl__prog"><span>' + got + ' of ' + ls.length + ' lessons done</span><i role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><b style="width:' + pct + '%"></b></i></div></div>' +
       '<div class="tl__grid"><div><div class="tl__screen' + (playing ? ' is-playing' : '') + '">' + (T.photo(p.photo) ? '<img src="' + esc(T.photo(p.photo)) + '" alt="">' : '') + '<button type="button" class="tl__play" data-play aria-label="' + (playing ? 'Pause' : 'Play') + ' lesson">' + (playing ? '<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M8 4.5v15l12-7.5z"/></svg>') + '</button><span class="tl__cap">' + (playing ? 'Playing sample. Your lesson video goes here.' : esc(ls[lesson].m) + ' min lesson') + '</span></div>' +
       '<div class="tl__row"><h1 class="tl__title">' + esc(ls[lesson].t || 'Untitled lesson') + '</h1><button type="button" class="btn ' + (done.indexOf(lesson) > -1 ? 'btn--light' : 'btn--ink') + '" data-done>' + (done.indexOf(lesson) > -1 ? 'Done ✓' : lesson < ls.length - 1 ? 'Mark done, next lesson' : 'Finish the course') + '</button></div>' +
