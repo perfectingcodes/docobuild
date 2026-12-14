@@ -290,3 +290,14 @@
   .xmas-santa{width:min(100%,900px);margin-top:-28px}
   .xmas-santa img{transform:translateY(4%)}
 }
+
+/* ---- desktop: Shop now under the boxes ---- */
+.xmas-hero{position:relative}
+.xmas-hero__shop{display:none}
+@media(min-width:701px){
+  .xmas-hero{padding-bottom:0}
+  .xmas-santa{margin-bottom:0}
+  .xmas-hero__shop{display:inline-flex;position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;padding:15px 30px;font-size:.86rem;box-shadow:4px 4px 0 var(--ink)}
+  .xmas-hero__shop:hover{transform:translate(-50%,-2px)}
+  .xmas-santa img{transform:translateY(2%)}
+}
