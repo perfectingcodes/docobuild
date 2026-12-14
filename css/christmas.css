@@ -327,3 +327,18 @@
 .xmas-list h2{font-size:clamp(1.9rem,3.4vw,2.9rem)}
 .xmas-list__card{align-items:center}
 @media(min-width:901px){.xmas-list__card{grid-template-columns:1.05fr 1fr}}
+/* ---- today's deal on phones: photo banner, day badge, big headline, full-width button ---- */
+@media(max-width:700px){
+  .xmas-today,.xmas-today.has-img{display:block;padding:22px 18px 18px;border-radius:22px;text-align:center;box-shadow:0 5px 0 var(--gold)}
+  .xmas-today[hidden]{display:none}
+  .xmas-today.has-img{padding:0}
+  .xmas-today.has-img::before{display:none}
+  .xmas-today__img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;object-position:50% 56%;border:0;border-bottom:2px solid var(--ink);border-radius:20px 20px 0 0}
+  .xmas-today.has-img .xmas-today__body{padding:0 18px 18px}
+  .xmas-today__k{display:inline-block;margin:0 0 12px;padding:8px 14px;border-radius:999px;background:var(--xr);color:#fff;font-size:.66rem;line-height:1.2;letter-spacing:.1em}
+  .xmas-today.has-img .xmas-today__k{position:relative;margin-top:-16px;border:2px solid var(--ink)}
+  .xmas-today__t{font-size:clamp(2rem,10.4vw,2.7rem);line-height:.95;margin:0 0 10px;text-wrap:balance;overflow-wrap:break-word}
+  .xmas-today__p{font-size:.92rem;line-height:1.5;margin:0 auto 16px;max-width:34ch;text-wrap:pretty}
+  .xmas-today .btn{width:100%;justify-content:center}
+  .xmas-today__ends{margin:14px 0 0;font-size:.74rem}
+}
