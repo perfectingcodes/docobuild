@@ -381,3 +381,32 @@ body[data-tab=dashboard] .ts-prev{display:none}
   .tr-mock{left:10px;bottom:10px;padding:5px 11px;font-size:.66rem}
   #tsSaved{font-size:.7rem;line-height:1.25;max-width:84px;text-align:right}
 }
+
+/* ---- neutral trainer profile: black, white and gray, the DOCO box is the only color ---- */
+#trainerRoot .tp-hero__img,#trainerRoot .tp-about__img,#trainerRoot .tl__screen img,.tr-card img,.tr-phone__top img{filter:grayscale(1) contrast(1.06)}
+#trainerRoot .tl__screen img{filter:grayscale(1) brightness(.72)}
+#trainerRoot.is-color .tp-hero__img,#trainerRoot.is-color .tp-about__img{filter:none}
+#trainerRoot.is-color .tl__screen img{filter:brightness(.72)}
+.tp-hero{position:relative;overflow:hidden}
+.tp-hero::before{content:"";position:absolute;inset:0;background:url('../assets/tile-black.png') center/420px repeat;opacity:.035;pointer-events:none}
+[data-theme=black]>.tp-hero::before{background-image:url('../assets/tile-white.png');opacity:.06}
+.tp-hero__grid{position:relative}
+[data-theme=white]>.tp-hero{border-bottom:1px solid var(--line)}
+.tp-cta{--bg:var(--on);--fg:var(--c);--sh:transparent;border-color:var(--on)}
+.tp-cta:hover{--bg:var(--on)}
+#trainerRoot .btn--ink,.tr-dialog .btn--ink{--sh:transparent}
+#trainerRoot .btn--light{--sh:transparent}
+.tp-peek{color:var(--ink)}
+.tp-buy li::before{color:var(--ink)}
+.tp-pick__img{background:#e4e4e1;display:grid;place-items:center;padding:18px}
+.tp-pick__img img{height:auto;object-fit:contain}
+.tp-dlg__boxes input:checked+span{background:#fff}
+.tl__prog b,.tl__list li .is-done i{background:var(--ink);border-color:var(--ink)}
+.tl__list li .is-on.is-done i{border-color:#fff}
+.tl__pick{background:var(--paper-2)}
+.tr-card{border:1.5px solid var(--ink)}
+.tr-phone__top{background:var(--black);color:#fff}
+.ts-switch{display:flex;align-items:center;gap:12px;font-weight:600;font-size:.95rem;cursor:pointer}
+.ts-switch input{width:22px;height:22px;accent-color:var(--ink)}
+.ts-colors i{border:1.5px solid rgba(17,17,17,.3)}
+@media(max-width:600px){.tp-pick__img{padding:8px}}

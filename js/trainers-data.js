@@ -3,22 +3,21 @@
   'use strict';
   var KEY = 'doco_trainer_mock', UNLOCK = 'doco_trainer_unlocked', DONE = 'doco_trainer_done';
   var PRODUCTS = {
-    sport: { name: 'Sports Energy', flavor: 'Strawberry + mint', fact: '80 mg caffeine + L-theanine', price: 34.95, color: '#d63a30', img: 'assets/home/art-sport-poster.webp', box: 'assets/pouch-sport.webp' },
-    multi: { name: 'Multivitamin', flavor: 'Cranberry', fact: 'Ten nutrients in one strip', price: 34.95, color: '#ef8120', img: 'assets/home/art-multi-poster.webp', box: 'assets/pouch-multi.webp' },
-    calm: { name: 'Calm + Stress', flavor: 'Lemon', fact: '50 mg L-theanine + 5 botanicals', price: 34.95, color: '#1f82b8', img: 'assets/home/art-calm-poster.webp', box: 'assets/pouch-calm.webp' },
-    sleep: { name: 'Sleep', flavor: 'Cranberry', fact: 'Tart cherry, saffron and B6', price: 34.95, color: '#6a4fc4', img: 'assets/home/art-sleep-poster.webp', box: 'assets/pouch-sleep.webp' }
+    sport: { name: 'Sports Energy', flavor: 'Strawberry + mint', fact: '80 mg caffeine + L-theanine', price: 34.95, color: '#d63a30', img: 'assets/bf-box-energy.webp', box: 'assets/pouch-sport.webp' },
+    multi: { name: 'Multivitamin', flavor: 'Cranberry', fact: 'Ten nutrients in one strip', price: 34.95, color: '#ef8120', img: 'assets/bf-box-multivitamin.webp', box: 'assets/pouch-multi.webp' },
+    calm: { name: 'Calm + Stress', flavor: 'Lemon', fact: '50 mg L-theanine + 5 botanicals', price: 34.95, color: '#1f82b8', img: 'assets/bf-box-calm.webp', box: 'assets/pouch-calm.webp' },
+    sleep: { name: 'Sleep', flavor: 'Cranberry', fact: 'Tart cherry, saffron and B6', price: 34.95, color: '#6a4fc4', img: 'assets/bf-box-sleep.webp', box: 'assets/pouch-sleep.webp' }
   };
   var THEMES = {
-    orange: { name: 'Orange', bg: '#f7941d', fg: '#111111' },
-    red: { name: 'Red', bg: '#c8322a', fg: '#ffffff' },
-    blue: { name: 'Blue', bg: '#1a6f9e', fg: '#ffffff' },
-    purple: { name: 'Purple', bg: '#5d43b5', fg: '#ffffff' },
-    black: { name: 'Black', bg: '#111111', fg: '#ffffff' }
+    black: { name: 'Black', bg: '#0b0b0b', fg: '#ffffff' },
+    white: { name: 'White', bg: '#ffffff', fg: '#111111' },
+    gray: { name: 'Gray', bg: '#e9e9e7', fg: '#111111' },
+    orange: { name: 'DOCO orange', bg: '#f7941d', fg: '#111111' }
   };
   var SPECIALTIES = ['Strength', 'Fat loss', 'Mobility', 'Running', 'HIIT', 'Beginners', 'Over 50', 'Pre and postnatal', 'Yoga', 'Sport performance'];
   var SAMPLES = {
     maya: {
-      sample: true, slug: 'maya', name: 'Maya Reyes', headline: 'Strong in three sessions a week.', city: 'Miami, FL', theme: 'orange', photo: 'assets/hero-lifestyle.webp',
+      sample: true, slug: 'maya', name: 'Maya Reyes', headline: 'Strong in three sessions a week.', city: 'Miami, FL', theme: 'black', photo: 'assets/hero-lifestyle.webp',
       bio: 'I coach busy people who want to lift without living in the gym. Every plan I write fits in three sessions, uses equipment most gyms have, and tells you exactly what to do when you walk in.',
       specialties: ['Strength', 'Beginners', 'HIIT'], instagram: '@maya.sample', code: 'MAYA15',
       course: { title: 'Three Day Strong', blurb: 'A six week strength plan built around three full body sessions. You get the lifts, the sets, and a short video for every movement.', level: 'Beginner', weeks: 6, access: 'paid', price: 79,
@@ -31,7 +30,7 @@
       picks: { sport: 'In my gym bag for early sessions.', multi: 'My first strip of the day, right after water.' }
     },
     jordan: {
-      sample: true, slug: 'jordan', name: 'Jordan Cole', headline: 'Move better. Then move more.', city: 'Austin, TX', theme: 'blue', photo: 'assets/home/art-multi-portrait.webp',
+      sample: true, slug: 'jordan', name: 'Jordan Cole', headline: 'Move better. Then move more.', city: 'Austin, TX', theme: 'gray', photo: 'assets/home/art-multi-portrait.webp',
       bio: 'I work with desk workers and weekend athletes on mobility that carries over to real training. Short sessions, no equipment, and a plan you can do on the living room floor.',
       specialties: ['Mobility', 'Yoga', 'Running'], instagram: '@jordan.sample', code: 'JORDAN15',
       course: { title: 'The Fifteen Minute Reset', blurb: 'Four weeks of daily mobility sessions, fifteen minutes each. Follow along on your phone, no equipment needed.', level: 'All levels', weeks: 4, access: 'box', price: 0,
@@ -44,7 +43,7 @@
       picks: { calm: 'Lives in my desk drawer.', sleep: 'Part of how I wind down at night.' }
     },
     ray: {
-      sample: true, slug: 'ray', name: 'Ray Alvarez', headline: 'Fit at fifty, and then some.', city: 'San Diego, CA', theme: 'red', photo: 'assets/lifestyle-desk.webp',
+      sample: true, slug: 'ray', name: 'Ray Alvarez', headline: 'Fit at fifty, and then some.', city: 'San Diego, CA', theme: 'white', photo: 'assets/lifestyle-desk.webp',
       bio: 'I started coaching at fifty two. My clients are over forty five, want to stay strong, and would rather train smart than train sore.',
       specialties: ['Over 50', 'Strength', 'Mobility'], instagram: '@ray.sample', code: 'RAY15',
       course: { title: 'Strong After Fifty', blurb: 'A free two week starter. Four short strength sessions with options for every level, so you can see how I coach.', level: 'Beginner', weeks: 2, access: 'free', price: 0,
@@ -57,7 +56,7 @@
     }
   };
   var BLANK = {
-    slug: 'me', name: '', headline: '', city: '', theme: 'orange', photo: '', bio: '', specialties: [], instagram: '', code: '', published: false,
+    slug: 'me', name: '', headline: '', city: '', theme: 'black', photo: '', bio: '', specialties: [], instagram: '', code: '', published: false,
     course: { title: '', blurb: '', level: 'Beginner', weeks: 4, access: 'paid', price: 49, includes: ['Video for every session'],
       modules: [{ title: 'Start here', lessons: [{ t: 'Welcome', m: 3 }, { t: 'How to use this course', m: 5 }] }, { title: 'Week 1', lessons: [{ t: 'Session one', m: 20 }, { t: 'Session two', m: 20 }] }] },
     picks: { sport: '' }
@@ -70,6 +69,7 @@
     clone: clone,
     esc: function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); },
     money: function (n) { n = Number(n) || 0; return '$' + (n % 1 ? n.toFixed(2) : n.toLocaleString('en-US')); },
+    theme: function (p) { return THEMES[p.theme] ? p.theme : 'black'; },
     photo: function (p) { return /^(assets\/|data:image\/)/.test(p || '') ? p : ''; },
     initials: function (n) { return (n || 'You').trim().split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase(); },
     slugify: function (n) { return (n || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'your-name'; },
