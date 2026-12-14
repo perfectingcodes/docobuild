@@ -265,3 +265,5 @@
   .xmas-shop__more{grid-template-columns:1fr;gap:8px}
 }
 @media(max-width:700px){.xmas-tiles{grid-template-columns:1fr}.xmas-tile{grid-template-columns:40px 1fr auto}.xmas-tile__body b{font-size:.92rem}.xmas-tile__body span{font-size:.7rem}}
+
+@media(min-width:1100px){.xmas-gift__grid{grid-template-columns:repeat(3,1fr);max-width:none}.xmas-gcard{grid-template-columns:130px 1fr}.xmas-gcard img{width:130px;min-height:190px}}

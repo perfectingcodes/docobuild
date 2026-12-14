@@ -94,32 +94,32 @@
       benefits: ['Vitamins A, D3 and K2', 'Vitamin B5, vitamin B6, biotin, folate and vitamin B12', 'Iodine and manganese'],
       ingredients: [['Vitamin A', '900 mcg', 'Supports normal vision and immune function'], ['Vitamin D3', '800 IU', 'Helps calcium absorption'], ['Vitamin K2', '120 mcg', 'Supports normal bone health'], ['Vitamin B5', '5 mg', 'Energy metabolism'], ['Vitamin B6', '2 mg', 'Energy metabolism'], ['Biotin', '300 mcg', 'Energy metabolism'], ['Folate', '400 mcg', 'Supports DNA formation'], ['Vitamin B12', '1,500 mcg', 'Nerve function and red blood cell formation'], ['Iodine', '150 mcg', 'Helps make thyroid hormones'], ['Manganese', '2 mg', 'Cellular support']], other: 'Pullulan, cellulose, natural cranberry flavor, lecithin, mannitol, sorbitol syrup, erythritol, steviol glycosides.', chooseIf: 'you want an easy-to-carry vitamin habit with nutrients that support everyday functions.', strips: 30,
       inside: 'A daily blend of essential vitamins and minerals in a fast-dissolving oral strip. Cranberry flavored. The full panel is printed on every box.',
-      gallery: ['assets/home/art-multi-poster.webp', 'assets/home/art-multi-sky.webp', 'assets/home/art-multi-woman.webp', 'assets/home/art-multi-ribbon.webp', 'assets/home/art-multi-portrait.webp'] },
+      gallery: ['assets/home/art-multi-poster.webp', 'assets/home/xmas-grinch-multi.webp', 'assets/home/art-multi-sky.webp', 'assets/home/art-multi-woman.webp', 'assets/home/art-multi-ribbon.webp', 'assets/home/art-multi-portrait.webp'] },
     sport: { kind: 'formula', name: 'Sports Energy', eyebrow: 'Caffeine + L-theanine', tag: '80 mg caffeine + L-theanine. No drink to carry.', flavor: 'Strawberry + mint', price: 34.95, sub: 29.71, color: '#d63a30', img: 'assets/sports-energy.jpg', pouch: 'assets/pouch-sport.webp', strip: 'assets/strip-sport.webp',
       desc: 'A labeled 80 mg of natural caffeine with L-theanine and B12 — a measured option for the gym, the office, the next move. No drink to carry.',
       pills: ['80 mg caffeine', 'L-theanine', 'Strawberry-mint'], callouts: ['80 mg caffeine', 'L-theanine 30 mg', 'Vitamin B12'],
       benefits: ['Natural caffeine 80 mg per strip', 'L-theanine 30 mg per strip', 'Vitamin B12 1,500 mcg per strip'],
       ingredients: [['Natural caffeine', '80 mg', 'The formula’s stimulant for alertness'], ['L-theanine', '30 mg', 'A tea-associated amino acid included alongside caffeine'], ['Vitamin B12', '1,500 mcg', 'Supports normal nerves and red blood cells — not a stimulant']], other: 'Pullulan, cellulose, mannitol, monk fruit extract, erythritol, natural strawberry flavor, sunflower lecithin, menthol crystals, spearmint flavor, peppermint flavor, steviol glycosides.', chooseIf: 'you want a portable caffeine option for your active-day routine.', strips: 30,
       inside: '80 mg caffeine paired with 30 mg L-theanine and vitamin B12 in a strawberry + mint strip. Follow the directions and warnings on the box.',
-      gallery: ['assets/home/art-sport-poster.webp', 'assets/home/art-sport-sky.webp', 'assets/home/art-sport-ribbon.webp', 'assets/box-sport-berries.jpg', 'assets/box-sport-sky.jpg'] },
+      gallery: ['assets/home/art-sport-poster.webp', 'assets/home/xmas-reindeer-sport.webp', 'assets/home/art-sport-sky.webp', 'assets/home/art-sport-ribbon.webp', 'assets/box-sport-berries.jpg', 'assets/box-sport-sky.jpg'] },
     calm: { kind: 'formula', name: 'Calm + Stress', eyebrow: 'L-theanine + botanicals', tag: '50 mg L-theanine + 5 botanicals.', flavor: 'Lemon', price: 34.95, sub: 29.71, color: '#2592c9', img: 'assets/calm-stress.jpg', pouch: 'assets/pouch-calm.webp', strip: 'assets/strip-calm.webp',
       desc: 'A lemon strip with SunTheanine® L-theanine, holy basil, passionflower, lemon balm, ashwagandha and chamomile.',
       pills: ['L-theanine 50 mg', '5 botanicals', 'Lemon'], callouts: ['L-theanine 50 mg', 'Holy basil 30 mg', 'Lemon flavor'],
       benefits: ['SunTheanine® L-theanine 50 mg — a tea-associated amino acid', 'Holy basil 30 mg, passionflower 10 mg and lemon balm 10 mg per strip', 'Ashwagandha 5 mg and chamomile flower extract 5 mg per strip'],
       ingredients: [['SunTheanine® L-theanine', '50 mg', 'A tea-associated amino acid'], ['Holy basil', '30 mg', 'Botanical ingredient in this formula'], ['Passionflower', '10 mg', 'Botanical ingredient in this formula'], ['Lemon balm', '10 mg', 'Botanical ingredient in this formula'], ['Ashwagandha', '5 mg', 'Botanical ingredient in this formula'], ['Chamomile flower extract (Matricaria chamomilla)', '5 mg', 'Botanical ingredient in this formula']], other: 'Pullulan, cellulose, monk fruit extract, medium-chain triglycerides, pectin, natural lemon flavor, sunflower lecithin, steviol glycosides.', chooseIf: 'you want a portable addition to your pause-and-reset ritual.', strips: 30,
       inside: 'L-theanine and five botanicals in a lemon-flavored strip. Responses vary; follow the directions and warnings on the box.',
-      gallery: ['assets/home/art-calm-poster.webp', 'assets/home/art-calm-sky.webp', 'assets/home/art-calm-woman.webp', 'assets/home/art-calm-lemon-ice.webp', 'assets/home/art-calm-ribbon.webp'] },
+      gallery: ['assets/home/art-calm-poster.webp', 'assets/home/xmas-stocking-calm.webp', 'assets/home/art-calm-sky.webp', 'assets/home/art-calm-woman.webp', 'assets/home/art-calm-lemon-ice.webp', 'assets/home/art-calm-ribbon.webp'] },
     sleep: { kind: 'formula', name: 'Sleep', eyebrow: 'Tart cherry + saffron', tag: 'Tart cherry, saffron and B6. No added melatonin.', flavor: 'Cranberry', price: 34.95, sub: 29.71, color: '#6a4fc9', img: 'assets/sleep.jpg', pouch: 'assets/pouch-sleep.webp', strip: 'assets/strip-sleep.webp',
       desc: 'Tart cherry 50 mg, saffron 14 mg and vitamin B6 1.4 mg in a cranberry strip. No added melatonin.',
       pills: ['Tart cherry', 'Saffron', 'No added melatonin'], callouts: ['Tart cherry 50 mg', 'Saffron 14 mg', 'No added melatonin'],
       benefits: ['Tart cherry 50 mg per strip', 'Saffron 14 mg per strip', 'Vitamin B6 1.4 mg per strip — no added melatonin'],
       ingredients: [['Tart cherry', '50 mg', 'Botanical ingredient in this formula'], ['Saffron', '14 mg', 'Botanical ingredient in this formula'], ['Vitamin B6', '1.4 mg', 'Supports normal nervous system function and neurotransmitter production']], other: 'Pullulan, cellulose, mannitol, sunflower lecithin, pectin, natural cranberry flavor, steviol glycosides.', chooseIf: 'you want to make winding down a more intentional part of your day.', strips: 30, note: 'No added melatonin in the formula.',
       inside: 'Tart cherry, saffron and vitamin B6 in a cranberry strip. No added melatonin. Follow the directions and warnings on the box.',
-      gallery: ['assets/home/art-sleep-poster.webp', 'assets/home/art-sleep-sky.webp', 'assets/home/art-sleep-lavender.webp', 'assets/home/art-sleep-ribbon.webp', 'assets/box-sleep-sky.jpg'] },
+      gallery: ['assets/home/art-sleep-poster.webp', 'assets/home/xmas-santa-sleep.webp', 'assets/home/art-sleep-sky.webp', 'assets/home/art-sleep-lavender.webp', 'assets/home/art-sleep-ribbon.webp', 'assets/box-sleep-sky.jpg'] },
     mix2: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], boxes: 2, name: 'Mix & Match 2', eyebrow: '2-box bundle', tag: 'Two boxes. Your mix.', strips: 60, price: 59.90, sub: 50.92, color: '#2592c9', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
       desc: 'Choose any 2 full-size boxes in any combination of Sleep, Sports Energy, Calm + Stress and Multivitamin. Repeats welcome. 60 strips total.',
       pills: ['Choose 2 boxes', '$29.95/box', '2 boxes · 60 strips'], benefits: ['Two full-size boxes in your chosen mix', '$29.95/box — save $10.00 vs. buying 2 singles', '2 boxes · 60 strips · Save 15% with Subscribe & Save'],
-      inside: 'Choose 2 boxes from Sleep, Sports Energy, Calm + Stress and Multivitamin. Choose any combination, including repeats.', gallery: ['assets/home/art-four-fan.webp', 'assets/home/art-four-sky.webp', 'assets/box-grass-four.jpg'] },
+      inside: 'Choose 2 boxes from Sleep, Sports Energy, Calm + Stress and Multivitamin. Choose any combination, including repeats.', gallery: ['assets/home/art-four-fan.webp', 'assets/home/xmas-tree-four.webp', 'assets/home/art-four-sky.webp', 'assets/box-grass-four.jpg'] },
     mix3: { kind: 'bundle', includes: ['multi', 'sport', 'calm', 'sleep'], boxes: 3, name: 'Mix & Match 3', eyebrow: '3-box bundle', tag: 'Three boxes. Your mix.', strips: 90, price: 84.85, sub: 72.12, color: '#ef8120', img: 'assets/crew-mockup.jpg', pouch: 'assets/pouch-stack.webp',
       desc: 'Choose any 3 full-size boxes in any combination of Sleep, Sports Energy, Calm + Stress and Multivitamin. Repeats welcome. 90 strips total.',
       pills: ['Choose 3 boxes', '$28.28/box', '3 boxes · 90 strips'], benefits: ['Three full-size boxes in your chosen mix', '$28.28/box — save $20.00 vs. buying 3 singles', '3 boxes · 90 strips · Save 15% with Subscribe & Save'],
@@ -223,10 +223,10 @@
     if (!cart.length) { bagItems.innerHTML = '<div class="bag__empty"><img src="assets/mark-orange.png" alt=""><h4>Your bag is empty</h4><p>Pick a formula and start doing more.</p><a class="btn btn--solid btn--sm" href="/shop">Shop the formulas →</a></div>'; return; }
     bagItems.innerHTML = cart.map(function (l, i) {
       var p = P[l.sku];
-      var upgradeBtn = (l.mode === 'once' && p.sub != null)
-        ? '<button type="button" class="line__sub-upgrade" data-line-sub="' + i + '">Switch to Subscribe &amp; Save — Save 15% (' + money(p.sub) + '/mo)</button>'
+      var upgradeBtn = p.sub != null
+        ? '<div class="line__plan" role="group" aria-label="Plan"><button type="button" class="line__plan-opt' + (l.mode === 'once' ? ' is-on' : '') + '"' + (l.mode === 'once' ? ' aria-pressed="true"' : ' data-line-once="' + i + '"') + '><b>One-time</b><span>' + money(p.price) + '</span></button><button type="button" class="line__plan-opt' + (l.mode === 'sub' ? ' is-on' : '') + '"' + (l.mode === 'sub' ? ' aria-pressed="true"' : ' data-line-sub="' + i + '"') + '><b>Subscribe &amp; Save</b><span>' + money(p.sub) + '/mo · 15% off</span></button></div>'
         : '';
-      return '<div class="line" style="--c:' + p.color + '"><div class="line__img"><img src="' + p.img + '" alt=""></div><div class="line__body"><div class="line__top"><b>' + p.name + '</b><span class="line__price">' + money(linePrice(l) * l.qty) + '</span></div><p class="line__meta">' + (l.mode === 'sub' ? 'Subscribe &amp; Save · ' + money(p.sub) + '/mo' : 'One-time · ' + money(p.price)) + '</p>' + (isMixSku(l.sku) ? '<p class="line__mix">Per pack: ' + esc(MIX4.mixSummary(l.mix, MIX4.mixTarget(l.sku))) + '</p>' : '') + upgradeBtn + '<div class="line__ctl"><div class="qty"><button type="button" aria-label="Decrease" data-line-qty="-1" data-i="' + i + '">−</button><span>' + l.qty + '</span><button type="button" aria-label="Increase" data-line-qty="1" data-i="' + i + '">+</button></div><button type="button" class="line__rm" data-rm="' + i + '">Remove</button></div></div></div>';
+      return '<div class="line" style="--c:' + p.color + '"><div class="line__img"><img src="' + p.img + '" alt=""></div><div class="line__body"><div class="line__top"><b>' + p.name + '</b><span class="line__price">' + money(linePrice(l) * l.qty) + '</span></div><p class="line__meta">' + (l.mode === 'sub' ? 'Renews monthly · cancel anytime' : p.strips + ' strips · ships once') + '</p>' + (isMixSku(l.sku) ? '<p class="line__mix">Per pack: ' + esc(MIX4.mixSummary(l.mix, MIX4.mixTarget(l.sku))) + '</p>' : '') + upgradeBtn + '<div class="line__ctl"><div class="qty"><button type="button" aria-label="Decrease" data-line-qty="-1" data-i="' + i + '">−</button><span>' + l.qty + '</span><button type="button" aria-label="Increase" data-line-qty="1" data-i="' + i + '">+</button></div><button type="button" class="line__rm" data-rm="' + i + '">Remove</button></div></div></div>';
     }).join('');
   }
   function addToCart(sku, mode, qty, quiet, mix) {
@@ -571,7 +571,7 @@
          if (event.target.closest('.mode__opt') || event.target.closest('[data-qty-step]')) updatePdpPurchase();
        });
        document.addEventListener('click', function (event) {
-         if (event.target.closest('[data-add], [data-line-qty], [data-rm], [data-line-sub]')) {
+         if (event.target.closest('[data-add], [data-line-qty], [data-rm], [data-line-sub], [data-line-once]')) {
            setTimeout(updatePdpPurchase, 0);
          }
        });
@@ -602,6 +602,13 @@
     if (e.target.closest('[data-bag-open], [data-regular-bag-open]')) { e.preventDefault(); closeDrawer(); openBag(); return; }
     if (e.target.closest('[data-bag-close]')) { e.preventDefault(); closeBag(); return; }
     var q = e.target.closest('[data-line-qty]'); if (q) { var i = +q.dataset.i; if (!cart[i]) return; cart[i].qty = Math.min(20, Math.max(0, cart[i].qty + Number(q.dataset.lineQty))); if (!cart[i].qty) cart.splice(i, 1); save(); renderCart(); return; }
+    var subDown = e.target.closest('[data-line-once]'); if (subDown) {
+      var di = +subDown.dataset.lineOnce, dl = cart[di]; if (!dl) return;
+      var dt = MIX4.mixTarget(dl.sku);
+      var dex = cart.findIndex(function (l, k) { return k !== di && l.sku === dl.sku && l.mode === 'once' && (!dt || MIX4.mixKey(l.mix, dt) === MIX4.mixKey(dl.mix, dt)); });
+      if (dex > -1) { cart[dex].qty = Math.min(20, cart[dex].qty + dl.qty); cart.splice(di, 1); } else { dl.mode = 'once'; }
+      save(); renderCart(); return;
+    }
     var subUp = e.target.closest('[data-line-sub]'); if (subUp) {
       var idx = +subUp.dataset.lineSub, line = cart[idx];
       if (!line || P[line.sku].sub == null) return;
