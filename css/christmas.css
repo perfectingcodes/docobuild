@@ -342,3 +342,15 @@
   .xmas-today .btn{width:100%;justify-content:center}
   .xmas-today__ends{margin:14px 0 0;font-size:.74rem}
 }
+/* ---- today's deal: live "ends in" timer, richer finish on phones ---- */
+.xmas-today__ends b{font-variant-numeric:tabular-nums;color:var(--ink)}
+@media(max-width:700px){
+  .xmas-today.has-img{border:2px solid var(--gold);border-radius:26px;overflow:hidden;background:radial-gradient(90% 60% at 50% 35%,#fff 0%,var(--cream) 75%);box-shadow:0 0 0 5px var(--xg),0 0 0 6.5px rgba(242,198,109,.5),0 22px 44px rgba(0,0,0,.45)}
+  .xmas-today__img{border-radius:0;border-bottom:3px solid var(--gold)}
+  .xmas-today.has-img .xmas-today__body{padding:0 20px}
+  .xmas-today.has-img .xmas-today__k{margin:-19px 0 16px;padding:10px 18px;border:2px solid var(--gold);background:linear-gradient(180deg,var(--xr),var(--xr2));box-shadow:0 6px 16px rgba(60,10,14,.35)}
+  .xmas-today.has-img .xmas-today__t{font-size:clamp(2.2rem,11.6vw,3rem);line-height:.92;margin-bottom:12px}
+  .xmas-today.has-img .xmas-today__p{margin-bottom:18px}
+  .xmas-today.has-img .xmas-today__ends{display:flex;justify-content:center;align-items:baseline;gap:8px;margin:22px -20px 0;padding:13px 16px;background:var(--xg2);border-top:2px solid var(--gold);color:rgba(255,255,255,.8);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+  .xmas-today.has-img .xmas-today__ends b{color:var(--gold);font-size:1.05rem;letter-spacing:.02em;text-transform:none}
+}

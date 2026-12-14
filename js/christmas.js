@@ -3,7 +3,7 @@
   'use strict';
   var FALLBACK_FIRST = Date.UTC(2026, 11, 15, 14, 0, 0), DAY = 86400000;
   var count = document.getElementById('xmasCount'), doors = document.getElementById('xmasDoors'), today = document.getElementById('xmasToday'), kicker = document.getElementById('xmasKicker'), lead = document.getElementById('xmasLead'), bar = document.getElementById('xmasBar');
-  var data = null, offset = 0;
+  var data = null, offset = 0, shownDay = null;
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function now() { return Date.now() + offset; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -23,7 +23,10 @@
   function tick() {
     var t = now(), list = data ? data.doors : null;
     if (!list) { setCount(FALLBACK_FIRST - t, 'The first door opens in'); return; }
-    var live = current();
+    var live = current(), day = live ? live.day : 0;
+    if (shownDay !== null && shownDay !== day) { shownDay = day; load(); }
+    var left = live && today ? today.querySelector('[data-left]') : null;
+    if (left) { var u = units(live.closesAt - t); left.textContent = u.h + 'h ' + pad(u.m) + 'm ' + pad(u.s) + 's'; }
     if (live) { setCount(live.closesAt - t, 'Day ' + live.day + ' is open. Next door opens in'); return; }
     var next = null; for (var i = 0; i < list.length; i++) if (t < list[i].opensAt) { next = list[i]; break; }
     if (next) setCount(next.opensAt - t, next.day === 1 ? 'Day 1 opens in' : 'Day ' + next.day + ' opens in');
@@ -31,12 +34,13 @@
   }
   function render() {
     var list = data.doors, live = current(), t = now();
+    shownDay = live ? live.day : 0;
     if (kicker) kicker.textContent = live ? 'Holiday 2026 · Day ' + live.day + ' of 12 is live' : t < list[0].opensAt ? 'Holiday 2026 · Day 1 opens ' + (list[0].opensAt - t < DAY ? 'tomorrow, 9am ET' : dateLabel(list[0].date)) : 'Holiday 2026';
     if (today) {
       if (live && live.deal) {
         var href = live.deal.link || '/shop';
         today.hidden = false;
-        today.classList.remove('xmas-today--wait'); today.classList.toggle('has-img', !!live.deal.image); today.innerHTML = (live.deal.image ? '<img class="xmas-today__img" src="' + esc(live.deal.image) + '" alt="" width="880" height="1168">' : '') + '<div class="xmas-today__body"><p class="xmas-today__k">Today’s deal · Day ' + live.day + ' of 12</p><h2 class="xmas-today__t">' + esc(live.deal.title) + '</h2>' + (live.deal.text ? '<p class="xmas-today__p">' + esc(live.deal.text) + '</p>' : '') + '<a class="btn btn--solid btn--lg" href="' + esc(href) + '">' + esc(live.deal.cta || 'Shop today’s deal') + ' <span class="arr">→</span></a><p class="xmas-today__ends">Ends when the next door opens, 9am ET.</p></div>';
+        today.classList.remove('xmas-today--wait'); today.classList.toggle('has-img', !!live.deal.image); today.innerHTML = (live.deal.image ? '<img class="xmas-today__img" src="' + esc(live.deal.image) + '" alt="" width="880" height="1168">' : '') + '<div class="xmas-today__body"><p class="xmas-today__k">Today’s deal · Day ' + live.day + ' of 12</p><h2 class="xmas-today__t">' + esc(live.deal.title) + '</h2>' + (live.deal.text ? '<p class="xmas-today__p">' + esc(live.deal.text) + '</p>' : '') + '<a class="btn btn--solid btn--lg" href="' + esc(href) + '">' + esc(live.deal.cta || 'Shop today’s deal') + ' <span class="arr">→</span></a><p class="xmas-today__ends"><span>Ends in</span> <b data-left></b></p></div>';
         if (bar) { bar.hidden = false; bar.querySelector('b').textContent = 'Day ' + live.day + ': ' + live.deal.title; bar.href = '#shopnow'; }
       } else if (live) {
         today.hidden = false; today.classList.remove('has-img', 'xmas-today--wait'); today.innerHTML = '<p class="xmas-today__k">Day ' + live.day + ' of 12</p><h2 class="xmas-today__t">Today’s deal drops this morning.</h2><p class="xmas-today__p">We post it here, on Instagram and by email the moment it opens.</p><a class="btn btn--solid btn--lg" href="/shop">Shop the formulas <span class="arr">→</span></a>';
