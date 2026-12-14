@@ -301,3 +301,29 @@
   .xmas-hero__shop:hover{transform:translate(-50%,-2px)}
   .xmas-santa img{transform:translateY(2%)}
 }
+
+/* ---- polish pass: gift grid, chips, doors, email card ---- */
+.xmas-gcard .btn--chip{white-space:nowrap;font-size:.6rem;letter-spacing:.06em;margin-top:2px}
+.xmas-gcard__price{display:block;margin-top:6px;font-size:.78rem;font-weight:800;color:var(--ink)}
+.xmas-gcard__body{min-width:0}
+.xmas-gcard__k{font-size:.6rem;letter-spacing:.1em;line-height:1.35}
+@media(min-width:1100px){
+  .xmas-gcard--wide{grid-column:span 2;grid-template-columns:260px 1fr}
+  .xmas-gcard--wide img{width:260px}
+  .xmas-gcard--wide h3{font-size:1.6rem}
+  .xmas-gcard--wide p{font-size:.9rem;max-width:46ch}
+}
+@media(max-width:700px){
+  .xmas-gcard{grid-template-columns:112px 1fr}
+  .xmas-gcard img{width:112px;min-height:150px}
+  .xmas-gcard__body{padding:12px 12px 12px 14px;gap:4px}
+  .xmas-gcard__k{font-size:.56rem;letter-spacing:.08em}
+  .xmas-gcard h3{font-size:1.15rem}
+  .xmas-gcard p{font-size:.76rem;line-height:1.45}
+  .xmas-gcard .btn--chip{font-size:.54rem;padding:6px 10px;margin-top:4px}
+  .xmas-door__deal{font-size:.66rem}
+  .xmas-cal p.lead{font-size:.95rem}
+}
+.xmas-list h2{font-size:clamp(1.9rem,3.4vw,2.9rem)}
+.xmas-list__card{align-items:center}
+@media(min-width:901px){.xmas-list__card{grid-template-columns:1.05fr 1fr}}
