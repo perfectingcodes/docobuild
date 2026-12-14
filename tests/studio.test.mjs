@@ -66,8 +66,8 @@ test('christmas doors open one a day at 9am ET and never leak future deals', () 
   assert.equal(CHRISTMAS.start, '2026-12-15');
   assert.ok(christmasSchedule(before).every(d => d.state === 'locked'));
   const s = christmasSchedule(day3); assert.deepEqual(s.slice(0, 4).map(d => d.state), ['past', 'past', 'today', 'locked']); assert.equal(s[0].date, '2026-12-15'); assert.equal(s[11].date, '2026-12-26');
-  const deals = validateChristmasDeals([{ title: 'Free shipping', text: 'On everything', link: '/shop' }, {}, { title: 'Sleep day', link: 'https://docostrips.com/product?sku=sleep' }, { title: 'Secret', text: 'future' }]);
-  assert.equal(deals.length, 12); assert.throws(() => validateChristmasDeals([{ title: 'x', link: 'http://insecure' }]), /https/);
+  const deals = validateChristmasDeals([{ title: 'Free shipping', text: 'On everything', link: '/shop', image: '/assets/home/xmas-reindeer-sport.webp' }, {}, { title: 'Sleep day', link: 'https://docostrips.com/product?sku=sleep' }, { title: 'Secret', text: 'future' }]);
+  assert.equal(deals.length, 12); assert.throws(() => validateChristmasDeals([{ title: 'x', link: 'http://insecure' }]), /https/); assert.throws(() => validateChristmasDeals([{ title: 'x', image: 'https://evil/x.png' }]), /site path/); assert.equal(deals[0].image, '/assets/home/xmas-reindeer-sport.webp');
   const pub = publicChristmas(deals, day3);
   assert.equal(pub.doors[0].deal.title, 'Free shipping'); assert.equal(pub.doors[1].deal, null); assert.equal(pub.doors[2].deal.title, 'Sleep day'); assert.equal(pub.doors[3].deal, null); assert.equal(pub.doors[3].hasDeal, undefined);
   assert.equal(publicChristmas(deals, day1).doors[0].state, 'today');

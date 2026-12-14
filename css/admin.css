@@ -357,7 +357,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 
 /* 12 days of deals editor */
 .adm__xrows{display:flex;flex-direction:column;gap:8px}
-.adm__xrow{display:grid;grid-template-columns:86px 1.2fr 2fr 1.4fr;gap:8px;align-items:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px}
+.adm__xrow{display:grid;grid-template-columns:86px 1.1fr 1.8fr 1.1fr 1.2fr;gap:8px;align-items:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px}
 .adm__xrow.is-today{border-color:var(--accent);background:#fff8ee}
 .adm__xrow.is-past{opacity:.7}
 .adm__xrow .d{display:flex;flex-direction:column;line-height:1.1}
@@ -366,3 +366,4 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 .adm__xrow input{font:inherit;font-size:.84rem;border:1.5px solid rgba(17,17,17,.15);border-radius:10px;padding:8px 10px;background:#fff;width:100%}
 .adm__xrow input:focus{outline:none;border-color:var(--ink)}
 @media(max-width:760px){.adm__xrow{grid-template-columns:70px 1fr}.adm__xrow input:nth-child(3),.adm__xrow input:nth-child(4){grid-column:1/-1}}
+@media(max-width:760px){.adm__xrow input:nth-child(5){grid-column:1/-1}}

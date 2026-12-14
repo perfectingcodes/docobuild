@@ -50,7 +50,8 @@ export function validateChristmasDeals(input) {
     const d = list[i] || {};
     const link = str(d.link, 300);
     if (link && !/^(https:\/\/|\/)/.test(link)) throw new Error('Deal links must start with https:// or /');
-    return { title: str(d.title, 80), text: str(d.text, 280), link, cta: str(d.cta, 40) };
+    const image = str(d.image, 200); if (image && !/^\/assets\/[\w\-\/.]+\.(webp|jpg|png)$/i.test(image)) throw new Error('Deal images must be a site path under /assets/');
+    return { title: str(d.title, 80), text: str(d.text, 280), link, cta: str(d.cta, 40), image };
   });
 }
 export function publicChristmas(deals, now = Date.now()) {
@@ -63,7 +64,7 @@ export const DEFAULT_SETTINGS = {
   driveUrl: '', designLinks: [],
   email: { fromName: 'DOCO', fromEmail: '', replyTo: 'joyce@docostrips.com' },
   reminders: { renewalDays: 3, reorderDays: 24 },
-  christmas: { deals: [] },
+  christmas: { deals: [{ title: '12% off everything', text: 'Day 1 only: 12% off every box and bundle, one-time or subscription. Ends when Day 2 opens at 9am ET.', link: '/shop', cta: 'Shop 12% off', image: '/assets/home/xmas-reindeer-sport.webp' }] },
 };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

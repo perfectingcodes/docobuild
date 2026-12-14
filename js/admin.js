@@ -293,13 +293,13 @@
     for (var i = 0; i < 12; i++) {
       var d = deals[i] || {}, opens = start + i * 86400000, st = now >= opens + 86400000 ? 'past' : now >= opens ? 'today' : 'locked';
       var date = new Date(Date.UTC(2026, 11, 15 + i)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-      rows += '<div class="adm__xrow is-' + st + '"><div class="d"><b>Day ' + (i + 1) + '</b><small>' + date + (st === 'today' ? ' · live' : st === 'past' ? ' · done' : '') + '</small></div><input data-k="title" value="' + esc(d.title || '') + '" maxlength="80" placeholder="Deal title (e.g. 15% off Sleep)"><input data-k="text" value="' + esc(d.text || '') + '" maxlength="280" placeholder="One line: what it is, how to get it"><input data-k="link" value="' + esc(d.link || '') + '" maxlength="300" placeholder="/product?sku=sleep or /shop"></div>';
+      rows += '<div class="adm__xrow is-' + st + '"><div class="d"><b>Day ' + (i + 1) + '</b><small>' + date + (st === 'today' ? ' · live' : st === 'past' ? ' · done' : '') + '</small></div><input data-k="title" value="' + esc(d.title || '') + '" maxlength="80" placeholder="Deal title (e.g. 15% off Sleep)"><input data-k="text" value="' + esc(d.text || '') + '" maxlength="280" placeholder="One line: what it is, how to get it"><input data-k="link" value="' + esc(d.link || '') + '" maxlength="300" placeholder="/product?sku=sleep or /shop"><input data-k="image" value="' + esc(d.image || '') + '" maxlength="200" placeholder="/assets/home/xmas-….webp (optional photo)"></div>';
     }
     $('#xmasRows').innerHTML = rows;
   }
   $('#xmasForm').addEventListener('submit', function (e) {
     e.preventDefault(); $('#xmasErr').hidden = true;
-    var deals = $$('.adm__xrow').map(function (r) { return { title: $('[data-k=title]', r).value.trim(), text: $('[data-k=text]', r).value.trim(), link: $('[data-k=link]', r).value.trim() }; });
+    var deals = $$('.adm__xrow').map(function (r) { return { title: $('[data-k=title]', r).value.trim(), text: $('[data-k=text]', r).value.trim(), link: $('[data-k=link]', r).value.trim(), image: $('[data-k=image]', r).value.trim() }; });
     api('settings', { method: 'POST', body: JSON.stringify({ christmas: { deals: deals } }) })
       .then(function (r) { state.settings = r.settings; renderXmas(); toast('Deals saved \u2014 the page updates the moment each door opens'); })
       .catch(function (ex) { $('#xmasErr').textContent = ex.message; $('#xmasErr').hidden = false; });
