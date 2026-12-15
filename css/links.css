@@ -9,12 +9,12 @@ body.lk-body::before{content:"";position:fixed;inset:0;background:url(../assets/
 .lk{position:relative}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.lk{width:100%;max-width:500px;margin:0 auto;padding:28px 18px calc(36px + env(safe-area-inset-bottom))}
+.lk{width:100%;max-width:500px;margin:0 auto;padding:18px 18px calc(36px + env(safe-area-inset-bottom))}
 
-.lk-head{text-align:center;margin-bottom:22px}
+.lk-head{text-align:center;margin-bottom:16px}
 .lk-logo{display:inline-block;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:12px 24px;box-shadow:4px 4px 0 var(--ink)}
-.lk-logo img{height:38px;width:auto}
-.lk-tag{margin-top:16px;font-weight:600;font-size:15px}
+.lk-logo img{height:32px;width:auto}
+.lk-tag{margin-top:10px;font-weight:600;font-size:13.5px}
 .lk-social{display:flex;justify-content:center;gap:10px;margin-top:14px}
 .lk-social a{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--ink);transition:transform .15s}
 .lk-social a:hover{transform:translateY(-2px)}
@@ -25,22 +25,25 @@ img{display:block;max-width:100%}
 .lk-deal{position:relative;overflow:hidden;margin-bottom:16px;border-radius:26px;border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
   background:var(--xg);color:#fff}
 .lk-deal::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(242,198,109,.55);border-radius:19px;pointer-events:none;z-index:2}
-.lk-deal__img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:50% 62%}
-.lk-deal__badge{position:absolute;top:18px;left:18px;z-index:3;background:var(--red);color:#fff;font:800 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
-  padding:8px 12px;border-radius:999px;border:2px solid var(--gold)}
-.lk-deal__body{padding:18px 22px 22px;position:relative;z-index:3}
+.lk-deal__top{display:grid;grid-template-columns:44% 1fr;gap:14px;padding:18px 18px 0;position:relative;z-index:3;align-items:center}
+.lk-deal__top.no-img{grid-template-columns:1fr}
+.lk-deal__pic{position:relative;display:block;border-radius:14px;overflow:hidden;border:2px solid var(--gold)}
+.lk-deal__pic img{width:100%;height:auto;aspect-ratio:880/1168;object-fit:cover}
+.lk-deal__badge{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--red);color:#fff;font:800 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 8px;border-radius:999px;border:1.5px solid var(--gold)}
+.lk-deal__body{padding:14px 18px 20px;position:relative;z-index:3}
 .lk-deal__k{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.lk-deal__t{font:800 clamp(28px,8.4vw,38px)/1 var(--display);letter-spacing:-.02em;margin:8px 0 8px}
-.lk-deal__p{font-size:15px;color:rgba(255,255,255,.85)}
-.lk-code{display:flex;align-items:center;gap:10px;margin-top:14px;background:rgba(255,255,255,.08);border:2px dashed var(--gold);border-radius:14px;padding:8px 8px 8px 16px}
+.lk-deal__t{font:800 clamp(24px,7vw,34px)/1 var(--display);letter-spacing:-.02em;margin:8px 0 10px}
+.lk-deal__p{font-size:13px;color:rgba(255,255,255,.7);margin-top:12px;text-align:center}
+.lk-code{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:2px dashed var(--gold);border-radius:14px;padding:8px 8px 8px 16px}
 .lk-code span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .lk-code b{font:800 22px/1 var(--display);letter-spacing:.06em;color:var(--gold);flex:1}
 .lk-code button{font:800 13px/1 var(--sans);background:var(--gold);color:var(--ink);border:0;border-radius:10px;padding:11px 14px;cursor:pointer}
 .lk-deal__cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;background:#fff;color:var(--ink);font:800 16px/1 var(--sans);
   padding:16px;border-radius:999px;border:2.5px solid var(--ink);transition:transform .15s}
 .lk-deal__cta:hover{transform:translateY(-2px)}
-.lk-deal__ends{margin-top:12px;text-align:center;font-size:13px;color:rgba(255,255,255,.75)}
-.lk-deal__ends b{color:#fff;font-variant-numeric:tabular-nums}
+.lk-deal__ends{font-size:12px;color:rgba(255,255,255,.75)}
+.lk-deal__ends b{display:block;color:#fff;font:800 17px/1.2 var(--sans);font-variant-numeric:tabular-nums}
 
 /* link buttons */
 .lk-list{list-style:none;display:grid;gap:12px}
@@ -69,3 +72,4 @@ img{display:block;max-width:100%}
 .lk-foot a{display:inline-block;margin-top:4px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:360px){.lk-products{grid-template-columns:repeat(2,1fr)}.lk-btn{padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.lk-foot .lk-social{margin:0 0 14px}

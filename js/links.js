@@ -8,12 +8,14 @@
   function left(ms) { ms = Math.max(0, ms); var h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000), s = Math.floor(ms % 60000 / 1000); return h + 'h ' + (m < 10 ? '0' : '') + m + 'm ' + (s < 10 ? '0' : '') + s + 's'; }
   function show(door) {
     var d = door.deal, code = (/\bcode\s+([A-Z0-9]{3,20})\b/.exec(d.text || '') || [])[1] || '';
-    box.innerHTML = (d.image ? '<img class="lk-deal__img" src="' + esc(d.image) + '" alt="" width="880" height="550">' : '') +
-      '<span class="lk-deal__badge">Today only</span><div class="lk-deal__body"><p class="lk-deal__k">Today’s deal · Day ' + door.day + ' of 12</p>' +
-      '<h1 class="lk-deal__t">' + esc(d.title) + '</h1>' + (d.text ? '<p class="lk-deal__p">' + esc(d.text) + '</p>' : '') +
+    var href = esc(tag(d.link));
+    box.innerHTML = '<div class="lk-deal__top' + (d.image ? '' : ' no-img') + '">' +
+      (d.image ? '<a class="lk-deal__pic" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + esc(d.image) + '" alt="" width="880" height="1168"><span class="lk-deal__badge">Today only</span></a>' : '') +
+      '<div class="lk-deal__head"><p class="lk-deal__k">Today\u2019s deal<br>Day ' + door.day + ' of 12</p><h1 class="lk-deal__t">' + esc(d.title) + '</h1>' +
+      '<p class="lk-deal__ends">Ends in <b data-left></b></p></div></div><div class="lk-deal__body">' +
       (code ? '<div class="lk-code"><span>Code</span><b>' + esc(code) + '</b><button type="button" data-copy="' + esc(code) + '">Copy</button></div>' : '') +
-      '<a class="lk-deal__cta" href="' + esc(tag(d.link)) + '">' + esc(d.cta || 'Shop today’s deal') + ' <span aria-hidden="true">→</span></a>' +
-      '<p class="lk-deal__ends">Ends in <b data-left></b></p></div>';
+      '<a class="lk-deal__cta" href="' + href + '">' + esc(d.cta || 'Shop today\u2019s deal') + ' <span aria-hidden="true">\u2192</span></a>' +
+      (d.text ? '<p class="lk-deal__p">' + esc(d.text) + '</p>' : '') + '</div>';
     box.hidden = false;
     var out = box.querySelector('[data-left]'), btn = box.querySelector('[data-copy]');
     clearInterval(timer);
