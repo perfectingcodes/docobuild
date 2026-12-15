@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf dist
 mkdir dist
-cp index.html shop.html product.html thanks.html creators.html admin.html christmas.html trainers.html trainer.html trainer-studio.html 404.html robots.txt sitemap.xml llms.txt dist/
+cp index.html shop.html product.html thanks.html creators.html admin.html christmas.html trainers.html trainer.html trainer-studio.html our-story.html 404.html robots.txt sitemap.xml llms.txt dist/
 cp -R assets css js dist/
 node scripts/build-shop-lineup.mjs
 node scripts/build-content-schema.mjs
