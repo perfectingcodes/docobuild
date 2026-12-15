@@ -135,12 +135,13 @@ test('checkout opt_in subscribes buyer to list XkDgci alongside Placed Order and
       type: 'profile-subscription-bulk-create-job',
       attributes: {
         custom_source: 'Checkout opt-in',
+        historical_import: true,
         profiles: {
           data: [{
             type: 'profile',
             attributes: {
               email: 'buyer@example.com',
-              subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } }
+              subscriptions: { email: { marketing: { consent: 'SUBSCRIBED', consented_at: new Date(f.event.data.object.created * 1000).toISOString() } } }
             }
           }]
         }

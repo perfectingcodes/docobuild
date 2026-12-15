@@ -50,18 +50,19 @@ function klaviyoEvent(session, profile, name, id, value, properties, time = sess
 function promoConsent(session) {
   return ['opt_in', 'opt_out'].includes(session.consent?.promotions) ? session.consent.promotions : null;
 }
-function buildCheckoutSubscribePayload(email) {
+function buildCheckoutSubscribePayload(email, created) {
   return {
     data: {
       type: 'profile-subscription-bulk-create-job',
       attributes: {
         custom_source: 'Checkout opt-in',
+        historical_import: true,
         profiles: {
           data: [{
             type: 'profile',
             attributes: {
               email,
-              subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } }
+              subscriptions: { email: { marketing: { consent: 'SUBSCRIBED', consented_at: new Date(created * 1000).toISOString() } } }
             }
           }]
         }
@@ -153,7 +154,7 @@ export function createKlaviyoOrderHook({ stripe, fetchImpl = fetch, env = proces
         try {
           const response = await fetchImpl('https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs', {
             method: 'POST', signal: AbortSignal.timeout(8000), headers,
-            body: JSON.stringify(buildCheckoutSubscribePayload(subscribeEmail))
+            body: JSON.stringify(buildCheckoutSubscribePayload(subscribeEmail, session.created))
           });
           if (!response.ok) logger.error('Klaviyo subscribe rejected:', response.status);
         } catch (error) { logger.error('Klaviyo subscribe failed:', error.name); }
