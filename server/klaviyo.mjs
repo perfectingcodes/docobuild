@@ -4,6 +4,7 @@ import { recoveryLink, validCheckoutSessionId } from './checkout-recovery.mjs';
 
 // Current stable revision, verified against Klaviyo's Events/Subscriptions docs.
 export const KLAVIYO_REVISION = '2026-10-15';
+const CHECKOUT_OPT_IN_LIST_ID = 'XkDgci';
 const POUCHES = { multi: 'multi', sport: 'sport', calm: 'calm', sleep: 'sleep',
   mix2: 'stack', mix3: 'stack', stack: 'stack', 'duo-domore': 'duo-domore', 'duo-relax': 'duo-relax' };
 export function stripeProfile(session) {
@@ -48,6 +49,26 @@ function klaviyoEvent(session, profile, name, id, value, properties, time = sess
 }
 function promoConsent(session) {
   return ['opt_in', 'opt_out'].includes(session.consent?.promotions) ? session.consent.promotions : null;
+}
+function buildCheckoutSubscribePayload(email) {
+  return {
+    data: {
+      type: 'profile-subscription-bulk-create-job',
+      attributes: {
+        custom_source: 'Checkout opt-in',
+        profiles: {
+          data: [{
+            type: 'profile',
+            attributes: {
+              email,
+              subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } }
+            }
+          }]
+        }
+      },
+      relationships: { list: { data: { type: 'list', id: CHECKOUT_OPT_IN_LIST_ID } } }
+    }
+  };
 }
 export function buildOrderEvents(session, lines = session.line_items?.data || []) {
   const profile = stripeProfile(session);
@@ -112,12 +133,12 @@ export function createKlaviyoOrderHook({ stripe, fetchImpl = fetch, env = proces
         limit: 100, expand: ['data.price.product']
       }).autoPagingToArray({ limit: 1000 });
       const payloads = abandoned ? [buildAbandonedCheckoutEvent(session, lines)].filter(Boolean) : buildOrderEvents(session, lines);
+      const headers = { Authorization: `Klaviyo-API-Key ${env.KLAVIYO_PRIVATE_KEY}`,
+        revision: KLAVIYO_REVISION, 'Content-Type': 'application/vnd.api+json', accept: 'application/vnd.api+json' };
       const results = await Promise.all(payloads.map(async payload => {
         try {
           const response = await fetchImpl('https://a.klaviyo.com/api/events', {
-            method: 'POST', signal: AbortSignal.timeout(8000),
-            headers: { Authorization: `Klaviyo-API-Key ${env.KLAVIYO_PRIVATE_KEY}`,
-              revision: KLAVIYO_REVISION, 'Content-Type': 'application/vnd.api+json', accept: 'application/vnd.api+json' },
+            method: 'POST', signal: AbortSignal.timeout(8000), headers,
             body: JSON.stringify(payload)
           });
           if (!response.ok) {
@@ -127,6 +148,16 @@ export function createKlaviyoOrderHook({ stripe, fetchImpl = fetch, env = proces
           return true;
         } catch (error) { logger.error('Klaviyo event failed:', error.name); return false; }
       }));
+      const subscribeEmail = !abandoned && payloads.length && promoConsent(session) === 'opt_in' ? stripeProfile(session).email : null;
+      if (subscribeEmail) {
+        try {
+          const response = await fetchImpl('https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs', {
+            method: 'POST', signal: AbortSignal.timeout(8000), headers,
+            body: JSON.stringify(buildCheckoutSubscribePayload(subscribeEmail))
+          });
+          if (!response.ok) logger.error('Klaviyo subscribe rejected:', response.status);
+        } catch (error) { logger.error('Klaviyo subscribe failed:', error.name); }
+      }
       return results.every(Boolean) ? 'sent' : 'failed';
     } catch (error) { logger.error('Klaviyo order hook failed:', error.name); return 'failed'; }
   };

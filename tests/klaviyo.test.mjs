@@ -76,9 +76,9 @@ test('unpaid or missing-email sessions never become orders; customer fallback an
   assert.deepEqual(stripeProfile({ customer: { email: 'buyer@example.com', name: 'Buyer', phone: 'invalid' } }),
     { email: 'buyer@example.com', first_name: 'Buyer' });
 });
-function hookFixture({ env = { KLAVIYO_PRIVATE_KEY: 'test-only-key' }, fetchImpl } = {}) {
+function hookFixture({ env = { KLAVIYO_PRIVATE_KEY: 'test-only-key' }, fetchImpl, sessionPatch = {} } = {}) {
   const requests = [], logs = [], retrievals = [];
-  const order = session();
+  const order = session(sessionPatch);
   const stripe = { checkout: { sessions: {
     retrieve: async (...args) => { retrievals.push(args); return order; },
     listLineItems: () => ({ autoPagingToArray: async () => order.line_items.data })
@@ -117,5 +117,64 @@ test('HTTP and network failures are caught per event without logging customer da
     assert.equal(await f.hook(f.event), 'failed');
     assert.equal(f.logs.length, 2);
     assert.doesNotMatch(JSON.stringify(f.logs), /buyer@example|test-only-key|sensitive provider body/);
+  }
+});
+test('checkout opt_in subscribes buyer to list XkDgci alongside Placed Order and is safe on webhook retry', async () => {
+  const f = hookFixture({ sessionPatch: { consent: { promotions: 'opt_in' } } });
+  assert.equal(await f.hook(f.event), 'sent');
+  assert.equal(f.requests.length, 3);
+  assert.equal(f.requests[0].url, 'https://a.klaviyo.com/api/events');
+  assert.equal(JSON.parse(f.requests[0].options.body).data.attributes.properties.PromoConsent, 'opt_in');
+  const sub = f.requests[2];
+  assert.equal(sub.url, 'https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs');
+  assert.equal(sub.options.method, 'POST');
+  assert.equal(sub.options.headers.Authorization, 'Klaviyo-API-Key test-only-key');
+  assert.equal(sub.options.headers.revision, KLAVIYO_REVISION);
+  assert.deepEqual(JSON.parse(sub.options.body), {
+    data: {
+      type: 'profile-subscription-bulk-create-job',
+      attributes: {
+        custom_source: 'Checkout opt-in',
+        profiles: {
+          data: [{
+            type: 'profile',
+            attributes: {
+              email: 'buyer@example.com',
+              subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } }
+            }
+          }]
+        }
+      },
+      relationships: { list: { data: { type: 'list', id: 'XkDgci' } } }
+    }
+  });
+  // Webhook retry sends the same idempotent requests without failing.
+  assert.equal(await f.hook(f.event), 'sent');
+  assert.equal(f.requests.length, 6);
+  assert.equal(f.requests[5].options.body, sub.options.body);
+});
+test('checkout opt_out and missing consent send Placed Order without subscribing or unsubscribing', async () => {
+  for (const consent of [{ promotions: 'opt_out' }, undefined, null, {}, { promotions: null }]) {
+    const f = hookFixture({ sessionPatch: { consent } });
+    assert.equal(await f.hook(f.event), 'sent');
+    assert.equal(f.requests.length, 2);
+    assert.ok(f.requests.every(r => r.url === 'https://a.klaviyo.com/api/events'));
+  }
+});
+test('checkout subscribe failure does not break Placed Order or log customer details', async () => {
+  for (const failSub of [async () => ({ ok: false, status: 500 }), async () => { throw new Error('buyer@example.com secret'); }]) {
+    const calls = [];
+    const f = hookFixture({
+      sessionPatch: { consent: { promotions: 'opt_in' } },
+      fetchImpl: async (url, options) => {
+        calls.push(url);
+        if (url.includes('profile-subscription-bulk-create-jobs')) return failSub();
+        return { ok: true };
+      }
+    });
+    assert.equal(await f.hook(f.event), 'sent');
+    assert.equal(calls.length, 3);
+    assert.equal(f.logs.length, 1);
+    assert.doesNotMatch(JSON.stringify(f.logs), /buyer@example|test-only-key|secret/);
   }
 });
