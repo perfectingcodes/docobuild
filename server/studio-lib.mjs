@@ -57,15 +57,15 @@ export function validateChristmasDeals(input) {
 export function publicChristmas(deals, now = Date.now(), fallback = []) {
   const sched = christmasSchedule(now);
   return { start: CHRISTMAS.start, days: CHRISTMAS.days, now, days_: undefined,
-    doors: sched.map((x, i) => { const deal = deals && deals[i] && deals[i].title ? deals[i] : fallback[i]; const open = x.state !== 'locked';
+    doors: sched.map((x, i) => { const fb = fallback[i], pick = fb && fb.pinned ? fb : deals && deals[i] && deals[i].title ? deals[i] : fb, deal = pick && { ...pick, pinned: undefined }; const open = x.state !== 'locked';
       return { day: x.day, date: x.date, opensAt: x.opensAt, closesAt: x.closesAt, state: x.state, deal: open && deal && deal.title ? deal : null, hasDeal: open ? !!(deal && deal.title) : undefined }; }) };
 }
 export const DEFAULT_SETTINGS = {
   driveUrl: '', designLinks: [],
   email: { fromName: 'DOCO', fromEmail: '', replyTo: 'joyce@docostrips.com' },
   reminders: { renewalDays: 3, reorderDays: 24 },
-  christmas: { deals: [{ title: '12% off everything', text: 'Day 1 only: 12% off every box and bundle, one-time or subscription. Ends when Day 2 opens at 9am ET.', link: '#shopnow', cta: 'Add to bag below', image: '/assets/home/xmas-tree-four.webp' },
-    { title: '20% off Sports Energy', text: 'Day 2 only: use code FUEL20 at checkout for 20% off Sports Energy strips. Ends when Day 3 opens at 9am ET.', link: '/product?sku=sport', cta: 'Shop Sports Energy', image: '/assets/home/xmas-reindeer-sport.webp' }] },
+  // pinned: shows on the live page even if the studio has its own text saved for that day
+  christmas: { deals: [{ pinned: true, title: '20% off Sports Energy', text: 'Today only: use code FUEL20 at checkout for 20% off Sports Energy strips. Ends when Day 2 opens at 9am ET.', link: '/product?sku=sport', cta: 'Shop Sports Energy', image: '/assets/home/xmas-reindeer-sport.webp' }] },
 };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
