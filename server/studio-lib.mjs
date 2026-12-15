@@ -33,7 +33,7 @@ export const DEFAULT_TEMPLATES = {
 
 
 /* ---- 12 Days of DOCO Deals: dates, schedule and the owner-entered deals ---- */
-export const CHRISTMAS = { start: '2026-12-15', days: 12, openHourUTC: 14 }; // doors open 9am ET
+export const CHRISTMAS = { start: '2026-12-14', days: 12, openHourUTC: 14 }; // doors open 9am ET
 export function christmasSchedule(now = Date.now()) {
   const [y, m, d] = CHRISTMAS.start.split('-').map(Number);
   const first = Date.UTC(y, m - 1, d, CHRISTMAS.openHourUTC);
@@ -65,7 +65,8 @@ export const DEFAULT_SETTINGS = {
   email: { fromName: 'DOCO', fromEmail: '', replyTo: 'joyce@docostrips.com' },
   reminders: { renewalDays: 3, reorderDays: 24 },
   // pinned: shows on the live page even if the studio has its own text saved for that day
-  christmas: { deals: [{ pinned: true, title: '20% off Sports Energy', text: 'Today only: use code FUEL20 at checkout for 20% off Sports Energy strips. Ends when Day 2 opens at 9am ET.', link: '/product?sku=sport', cta: 'Shop Sports Energy', image: '/assets/home/xmas-reindeer-sport.webp' }] },
+  christmas: { deals: [{ title: '12% off everything', text: 'Day 1 only: 12% off every box and bundle.', link: '/shop', image: '/assets/home/xmas-tree-four.webp' },
+    { pinned: true, title: '20% off Sports Energy', text: 'Today only: use code FUEL20 at checkout for 20% off Sports Energy strips. Ends when Day 3 opens at 9am ET.', link: '/product?sku=sport', cta: 'Shop Sports Energy', image: '/assets/home/xmas-reindeer-sport.webp' }] },
 };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

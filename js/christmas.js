@@ -1,7 +1,7 @@
 /* 12 Days of DOCO Deals: live schedule from /api/christmas, countdown, doors, today's deal, email list. */
 (function () {
   'use strict';
-  var FALLBACK_FIRST = Date.UTC(2026, 11, 15, 14, 0, 0), DAY = 86400000;
+  var FALLBACK_FIRST = Date.UTC(2026, 11, 14, 14, 0, 0), DAY = 86400000;
   var count = document.getElementById('xmasCount'), doors = document.getElementById('xmasDoors'), today = document.getElementById('xmasToday'), kicker = document.getElementById('xmasKicker'), lead = document.getElementById('xmasLead'), bar = document.getElementById('xmasBar');
   var data = null, offset = 0, shownDay = null;
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -69,7 +69,7 @@
       if (!d || !d.doors) throw new Error('no data');
       data = d; if (d.now) offset = d.now - Date.now(); render(); tick();
     }).catch(function () {
-      data = { doors: Array.apply(null, Array(12)).map(function (_, i) { var o = FALLBACK_FIRST + i * DAY, t = Date.now(); return { day: i + 1, date: new Date(Date.UTC(2026, 11, 15 + i)).toISOString().slice(0, 10), opensAt: o, closesAt: o + DAY, state: t >= o + DAY ? 'past' : t >= o ? 'today' : 'locked', deal: null }; }) };
+      data = { doors: Array.apply(null, Array(12)).map(function (_, i) { var o = FALLBACK_FIRST + i * DAY, t = Date.now(); return { day: i + 1, date: new Date(Date.UTC(2026, 11, 14 + i)).toISOString().slice(0, 10), opensAt: o, closesAt: o + DAY, state: t >= o + DAY ? 'past' : t >= o ? 'today' : 'locked', deal: null }; }) };
       render(); tick();
     });
   }
