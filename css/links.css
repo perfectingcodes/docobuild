@@ -4,8 +4,8 @@
   --display:'Bricolage Grotesque','Inter',system-ui,sans-serif;--sans:'Inter',system-ui,-apple-system,sans-serif}
 html{-webkit-text-size-adjust:100%}
 body.lk-body{min-height:100vh;font-family:var(--sans);color:var(--ink);line-height:1.4;
-  background:var(--orange);position:relative}
-body.lk-body::before{content:"";position:fixed;inset:0;background:url(../assets/pattern-black.png) center/300px repeat;opacity:.07;pointer-events:none}
+  background:#fff;position:relative}
+body.lk-body::before{content:"";position:fixed;inset:0;background:url(../assets/pattern-black.png) center/300px repeat;opacity:.035;pointer-events:none}
 .lk{position:relative}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
