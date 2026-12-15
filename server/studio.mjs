@@ -142,7 +142,7 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
     const json = express.json({ limit: '64kb' });
     /* ---- public: 12 Days of DOCO Deals (only opened days carry a deal) ---- */
     app.get('/api/christmas', async (_req, res, next) => {
-      try { const s = await getSettings(); res.set('Cache-Control', 'no-store'); res.json(publicChristmas(s.christmas ? s.christmas.deals : [])); } catch (error) { next(error); }
+      try { const s = await getSettings(); res.set('Cache-Control', 'no-store'); res.json(publicChristmas(s.christmas ? s.christmas.deals : [], Date.now(), DEFAULT_SETTINGS.christmas.deals)); } catch (error) { next(error); }
     });
     /* ---- settings (design links + sender + reminder timing) ---- */
     app.get('/api/admin/settings', requireAdmin, async (_req, res, next) => {

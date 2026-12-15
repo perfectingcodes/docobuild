@@ -72,3 +72,11 @@ test('christmas doors open one a day at 9am ET and never leak future deals', () 
   assert.equal(pub.doors[0].deal.title, 'Free shipping'); assert.equal(pub.doors[1].deal, null); assert.equal(pub.doors[2].deal.title, 'Sleep day'); assert.equal(pub.doors[3].deal, null); assert.equal(pub.doors[3].hasDeal, undefined);
   assert.equal(publicChristmas(deals, day1).doors[0].state, 'today');
 });
+test('christmas day 2 falls back to the built-in FUEL20 energy deal when the studio left it blank', async () => {
+  const { DEFAULT_SETTINGS } = await import('../server/studio-lib.mjs');
+  const day2 = Date.UTC(2026, 11, 16, 15), saved = validateChristmasDeals([{ title: 'Saved day 1' }]);
+  const pub = publicChristmas(saved, day2, DEFAULT_SETTINGS.christmas.deals);
+  assert.equal(pub.doors[0].deal.title, 'Saved day 1'); assert.equal(pub.doors[1].state, 'today');
+  assert.match(pub.doors[1].deal.text, /FUEL20/); assert.equal(pub.doors[1].deal.link, '/product?sku=sport'); assert.equal(pub.doors[2].deal, null);
+  assert.equal(publicChristmas(saved, Date.UTC(2026, 11, 16, 13), DEFAULT_SETTINGS.christmas.deals).doors[1].deal, null);
+});
