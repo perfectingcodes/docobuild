@@ -40,8 +40,8 @@
       if (live && live.deal) {
         var href = live.deal.link || '/shop';
         today.hidden = false;
-        today.classList.remove('xmas-today--wait'); today.classList.toggle('has-img', !!live.deal.image); today.innerHTML = (live.deal.image ? '<img class="xmas-today__img" src="' + esc(live.deal.image) + '" alt="" width="880" height="1168">' : '') + '<div class="xmas-today__body"><p class="xmas-today__k">Today’s deal · Day ' + live.day + ' of 12</p><h2 class="xmas-today__t">' + esc(live.deal.title) + '</h2>' + (live.deal.text ? '<p class="xmas-today__p">' + esc(live.deal.text) + '</p>' : '') + '<a class="btn btn--solid btn--lg" href="' + esc(href) + '">' + esc(live.deal.cta || 'Shop today’s deal') + ' <span class="arr">→</span></a><p class="xmas-today__ends"><span>Ends in</span> <b data-left></b></p></div>';
-        if (bar) { bar.hidden = false; bar.querySelector('b').textContent = 'Day ' + live.day + ': ' + live.deal.title; bar.href = '#shopnow'; }
+        today.classList.remove('xmas-today--wait'); today.classList.toggle('has-img', !!live.deal.image); today.innerHTML = (live.deal.image ? '<img class="xmas-today__img" src="' + esc(live.deal.image) + '" alt="" width="880" height="1168">' : '') + '<div class="xmas-today__body"><p class="xmas-today__k">Today’s deal · Day ' + live.day + ' of 12</p><h2 class="xmas-today__t">' + esc(live.deal.title) + '</h2>' + (live.deal.text ? '<p class="xmas-today__p">' + esc(live.deal.text) + '</p>' : '') + '<a class="btn btn--solid btn--lg" href="' + esc(href) + '"' + (href === '#quiz' ? ' data-quiz-open' : '') + '>' + esc(live.deal.cta || 'Shop today’s deal') + ' <span class="arr">→</span></a><p class="xmas-today__ends"><span>Ends in</span> <b data-left></b></p></div>';
+        if (bar) { bar.hidden = false; bar.querySelector('b').textContent = live.deal.title; bar.href = href; if (href === '#quiz') bar.setAttribute('data-quiz-open', ''); else bar.removeAttribute('data-quiz-open'); }
       } else if (live) {
         today.hidden = false; today.classList.remove('has-img', 'xmas-today--wait'); today.innerHTML = '<p class="xmas-today__k">Day ' + live.day + ' of 12</p><h2 class="xmas-today__t">Today’s deal drops this morning.</h2><p class="xmas-today__p">We post it here, on Instagram and by email the moment it opens.</p><a class="btn btn--solid btn--lg" href="/shop">Shop the formulas <span class="arr">→</span></a>';
       } else {
@@ -59,7 +59,8 @@
         var body = lock ? '<span class="xmas-door__date">' + dateLabel(x.date) + '</span>'
           : x.deal ? '<span class="xmas-door__deal">' + esc(x.deal.title) + '</span><span class="xmas-door__date">' + (isToday ? 'Open now' : 'Closed ' + dateLabel(x.date)) + '</span>'
           : '<span class="xmas-door__date">' + (isToday ? 'Open now' : 'Opened ' + dateLabel(x.date)) + '</span>';
-        var cta = isToday ? '<a class="xmas-door__cta" href="' + esc(x.deal && x.deal.link ? x.deal.link : '#today') + '">' + (x.deal ? 'Get it →' : 'See today’s deal →') + '</a>' : '';
+        var doorHref = x.deal && x.deal.link ? x.deal.link : '#today';
+        var cta = isToday ? '<a class="xmas-door__cta" href="' + esc(doorHref) + '"' + (doorHref === '#quiz' ? ' data-quiz-open' : '') + '>' + (x.deal ? 'Get it →' : 'See today’s deal →') + '</a>' : '';
         return '<li class="xmas-door xmas-door--' + x.state + '"><span class="xmas-door__lock" aria-hidden="true">' + icon + '</span><span class="xmas-door__n">' + x.day + '</span>' + body + cta + '</li>';
       }).join('');
     }

@@ -663,8 +663,13 @@
     var ctaSku = sku || top, tweak = '/?stack=' + picks.join(',') + '#stack';
     var canSub = P[ctaSku].sub != null, defaultMode = canSub ? 'sub' : 'once';
     track('quiz_complete', { sku: ctaSku, picks: picks });
+    var nowMs = Date.now();
+    var quizPromoHtml = (nowMs >= Date.UTC(2026, 11, 24, 14, 0, 0) && nowMs < Date.UTC(2026, 11, 25, 14, 0, 0))
+      ? '<p class="result__promo"><b>Code MATCH12</b> — 12% off your match — $30.76 instead of $34.95. Ends 9am tomorrow.</p>'
+      : '';
     qStep.innerHTML = '<div class="q q--in result" style="--c:' + lead.color + '" data-sku="' + ctaSku + '" data-mode="' + defaultMode + '">' +
       '<div class="result__head"><p class="q__kicker">' + (picks.length > 1 ? 'Your stack' : 'Your match') + '</p><h3 class="result__name">' + name + '</h3><p class="result__tag">' + line + '</p></div>' +
+      quizPromoHtml +
       '<ul class="rstack">' + picks.map(function (k, i) { var f = P[k]; return '<li style="--c:' + f.color + '"><img src="' + f.pouch + '" alt=""><div><b>' + f.name + '</b><small>' + QWHEN[k] + '</small></div><span class="rstack__badge">' + (i ? 'Support' : 'Lead') + '</span></li>'; }).join('') + '</ul>' +
       '<div class="result__price"><div class="result__pricebox"><span class="result__k">' + (bundle ? P[sku].strips + ' strips · bundle price' : picks.length * 30 + ' strips') + '</span><b data-price>' + money(canSub ? P[ctaSku].sub : price) + (canSub ? '<small>/mo</small>' : '') + '</b>' + (price < full ? '<s>' + money(full) + '</s><i>' + (sku === 'stack' ? '1 box free' : 'Save ' + money(full - price)) + '</i>' : '') + '</div>' +
       (canSub ? '<div class="mode mode--light" role="radiogroup" aria-label="Purchase option"><button type="button" class="mode__opt is-on" data-mode="sub" role="radio" aria-checked="true">Subscribe &amp; Save (Save 15%) <b>' + money(P[ctaSku].sub) + '/mo</b></button><button type="button" class="mode__opt" data-mode="once" role="radio" aria-checked="false">One-time <b>' + money(P[ctaSku].price) + '</b></button></div>' : '') + '</div>' +
@@ -677,7 +682,20 @@
   }
   var quizSkus = [];
   function advance() { if (qi < QUESTIONS.length - 1) { qi++; renderQ('in'); } else renderResult(); }
-  $$('[data-quiz-open]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); closeDrawer(); qi = 0; answers = []; renderQ(); openModal(quiz); }); });
+  document.addEventListener('click', function (e) {
+    var qo = e.target.closest('[data-quiz-open]');
+    if (qo && quiz) { e.preventDefault(); closeDrawer(); qi = 0; answers = []; renderQ(); openModal(quiz); }
+  });
+  var holidayPill = $('.holiday-pill');
+  if (holidayPill) {
+    fetch('/api/christmas', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var live = d && d.doors && d.doors.find(function (x) { return x.state === 'today' && x.deal; });
+      if (!live) return;
+      holidayPill.href = live.deal.link || '/christmas';
+      if (live.deal.link === '#quiz') holidayPill.setAttribute('data-quiz-open', '');
+      holidayPill.innerHTML = '<span class="holiday-pill__dot"></span>' + esc(live.deal.title) + '<span class="arr">→</span>';
+    }).catch(function () {});
+  }
   qStep.addEventListener('click', function (e) {
     var o = e.target.closest('[data-opt]');
     if (o) {

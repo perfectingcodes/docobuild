@@ -1151,6 +1151,7 @@ section[id]{scroll-margin-top:calc(var(--ticker-h) + var(--header-h))}
 .result{display:block}
 .result__head{margin-bottom:16px}
 .result__tag{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--ink-2);margin:6px 0 0}
+.result__promo{margin:12px 0 0;padding:10px 14px;border-radius:12px;border:1.5px solid var(--ink);background:var(--yellow);color:var(--ink);font-size:.82rem;line-height:1.4}
 .rstack{list-style:none;display:grid;gap:8px;margin-bottom:16px}
 .rstack li{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:10px 12px;background:#fff}
 .rstack img{width:34px;height:auto;flex:none;transform:rotate(-6deg)}

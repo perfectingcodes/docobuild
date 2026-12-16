@@ -51,7 +51,7 @@ export function validateChristmasDeals(input) {
     const link = str(d.link, 300);
     if (link && !/^(https:\/\/|\/|#)/.test(link)) throw new Error('Deal links must start with https://, / or #');
     const image = str(d.image, 200); if (image && !/^\/assets\/[\w\-\/.]+\.(webp|jpg|png)$/i.test(image)) throw new Error('Deal images must be a site path under /assets/');
-    return { title: str(d.title, 80), text: str(d.text, 280), link, cta: str(d.cta, 40), image };
+    return { title: str(d.title, 120), text: str(d.text, 280), link, cta: str(d.cta, 40), image };
   });
 }
 export function publicChristmas(deals, now = Date.now(), fallback = []) {
@@ -65,11 +65,20 @@ export const DEFAULT_SETTINGS = {
   email: { fromName: 'DOCO', fromEmail: '', replyTo: 'joyce@docostrips.com' },
   reminders: { renewalDays: 3, reorderDays: 24 },
   // pinned: shows on the live page even if the studio has its own text saved for that day
-  christmas: { deals: [{ title: '12% off everything', text: 'Day 1 only: 12% off every box and bundle.', link: '/shop', image: '/assets/home/xmas-tree-four.webp' },
+  christmas: { deals: [
+    { title: '12% off everything', text: 'Day 1 only: 12% off every box and bundle.', link: '/shop', image: '/assets/home/xmas-tree-four.webp' },
     { title: '20% off Sports Energy', text: 'Today only: use code FUEL20 at checkout for 20% off Sports Energy strips. Ends when Day 3 opens at 9am ET.', link: '/product?sku=sport', cta: 'Shop Sports Energy', image: '/assets/home/xmas-reindeer-sport.webp' },
-    { pinned: true, title: 'Any 3 boxes, $26.21 each', text: 'Today only: use code STOCKING at checkout and get any 3 boxes for $78.63, just $26.21 a box. Ends when Day 4 opens at 9am ET.', link: '/product?sku=mix-match-3', cta: 'Pick your 3 boxes', image: '/assets/home/xmas-stocking-calm.webp' },
-    { title: '20% off Calm + Stress', text: '20% off Calm + Stress single boxes: $27.96 instead of $34.95. Code PAUSE20. Ends 9am tomorrow.', link: '/product?sku=calm', cta: 'Shop Calm + Stress', image: '/assets/home/xmas-stocking-calm.webp' },
-    { title: 'Mix & Match 4 + a free Sample Pack', text: '7 days left, and today is the last day to order for under the tree. All four formulas, 120 strips, $104.85. Use code GIFTSTACK and we’ll add a Sample Pack and write your gift note by hand. Ends 9am ET tomorrow.', link: '/product?sku=mix-match-4', cta: 'Get the Mix & Match 4', image: '/assets/home/xmas-tree-four.webp' }] },
+    { pinned: true, title: '9 days left · Any 3 boxes at $26.21 each · Code STOCKING', text: '25% off when 3 or more single full-size boxes are in your bag — $78.63 for three instead of $104.85. Code STOCKING. Ends 9am tomorrow.', link: '/shop', cta: 'Shop single boxes', image: '/assets/home/xmas-stocking-calm.webp' },
+    { pinned: true, title: '8 days left · 20% off Calm + Stress · $27.96 · Code PAUSE20', text: '20% off Calm + Stress single boxes — $27.96 instead of $34.95. Code PAUSE20. Ends 9am tomorrow.', link: '/product?sku=calm', cta: 'Shop Calm + Stress', image: '/assets/home/xmas-stocking-calm.webp' },
+    { pinned: true, title: '7 days left · Mix & Match 4 + free Sample Pack + gift note · Last order day for Christmas', text: 'Add Mix & Match 4 and a Sample Pack to your bag and code GIFTSTACK makes the Sample Pack free; we’ll write your gift note by hand. Ends 9am tomorrow.', link: '/product?sku=mix-match-4', cta: 'Build Mix & Match 4', image: '/assets/home/xmas-tree-four.webp' },
+    { pinned: true, title: '6 days left · 20% off any two boxes · $55.92 · Code DUO20', text: '20% off 2 or more single boxes — $55.92 for two instead of $69.90. Code DUO20. Ends 9am tomorrow.', link: '/shop', cta: 'Shop single boxes', image: '/assets/home/xmas-grinch-multi.webp' },
+    { pinned: true, title: '5 days left · Tag your doer to win · Details on Instagram', text: 'Tag the person who does more than anyone you know; one of you wins a Mix & Match 4, so do they. Follow to enter, winner drawn tomorrow, no purchase necessary.', link: 'https://www.instagram.com/docostrips/', cta: 'Details on Instagram', image: '/assets/home/xmas-reindeer-sport.webp' },
+    { pinned: true, title: '4 days left · 20% off Sleep · $27.96 · Code REST20', text: '20% off Sleep single boxes — $27.96 instead of $34.95. Code REST20. Ends 9am tomorrow.', link: '/product?sku=sleep', cta: 'Shop Sleep', image: '/assets/home/xmas-santa-sleep.webp' },
+    { pinned: true, title: '3 days left · $5 from every order goes to a Southwest Florida charity', text: 'For every order placed before 9am tomorrow we send $5 to a Southwest Florida charity; we’ll post the total in the morning.', link: '/shop', cta: 'Shop DOCO', image: '/assets/home/xmas-tree-four.webp' },
+    { pinned: true, title: '2 days left · 25% off your first subscription month · $22.28 · Code START25', text: '25% off first month of a single-box subscription ($22.28), renews at $29.71, skip or cancel anytime. Code START25. Ends 9am tomorrow.', link: '/shop', cta: 'Shop subscriptions', image: '/assets/home/xmas-grinch-multi.webp' },
+    { pinned: true, title: '1 day left · Take the quiz, get 12% off your match · $30.76', text: 'Take the 60-second quiz to reveal your code for 12% off your match ($30.76 instead of $34.95). Ends 9am tomorrow.', link: '#quiz', cta: 'Take the quiz', image: '/assets/home/xmas-santa-sleep.webp' },
+    { pinned: true, title: 'Christmas Day · 25% off every box · $26.21 · Code DOMORE25', text: '25% off every single box ($26.21 instead of $34.95); bundles stay at everyday price. Code DOMORE25. Ends 9am Dec 26.', link: '/shop', cta: 'Shop single boxes', image: '/assets/home/xmas-tree-four.webp' },
+  ] },
 };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
