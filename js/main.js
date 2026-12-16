@@ -34,8 +34,12 @@
   var notice = $('.launch-notice');
   if (!notice) {
     notice = document.createElement('p'); notice.className = 'launch-notice';
+    notice.textContent = 'Free US shipping on every order';
     document.body.prepend(notice);
   }
+  var slowNoticeTimer = setTimeout(function () {
+    if (!COMMERCE_READY) notice.textContent = 'Checking secure checkout availability.';
+  }, 1500);
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
 
   /* ---------- first-party analytics: anonymous session id, no personal data ---------- */
@@ -478,13 +482,14 @@
            '<p class="pdp__selected-price"><span data-price>' + money(p.price) + '</span><small>USD</small>' + (p.badge ? ' <span class="pdp__badge">' + esc(p.badge) + '</span>' : '') + '</p>' +
            (perBoxText ? '<p class="pdp__perbox">' + perBoxText + ' · ' + boxCountPerUnit + ' boxes (' + p.strips + ' strips) · One-time purchase</p>' : '') +
          '</div>';
+    var trustHtml = '<ul class="sample-trust"><li>Free US shipping</li><li>Ships in 1 business day from Fort Myers, FL</li><li>Not for you? Email us within 30 days for a refund.</li><li>Questions? Call or text 401-217-9740</li></ul>';
     var html =
       '<div class="pdp__hero"><div class="container pdp__crumbs"><a href="/">Home</a> / <a href="/shop">Shop</a> / <span>' + esc(p.name) + '</span></div>' +
       '<div class="container pdp__grid">' + galleryMarkup +
        '<div class="pdp__info"><p class="eyebrow">' + esc(p.eyebrow) + '</p><h1 class="display">' + esc(p.name) + '</h1>' + (isSample ? '' : '<p class="serif-accent">' + esc(p.tag) + '</p>') +
-        (isSample ? '<p class="pdp__desc sample-price"><b>$11.99</b> · free shipping</p><p class="sample-inventory">1 strip of each: Multivitamin, Sports Energy, Calm + Stress, Sleep</p><p class="sample-reassure">Dissolves on your tongue in ~15 seconds. No pills, no water. One-time purchase &mdash; no subscription.</p>' : '<div class="pdp__purchase-first">' + purchaseCardsHtml + '<p class="pdp__shipping" aria-live="polite">Free US shipping on every order</p><div class="pdp__buy"><div class="qty qty--lg"><button type="button" data-qty-step="-1" aria-label="Decrease">−</button><span data-qty-val>1</span><button type="button" data-qty-step="1" aria-label="Increase">+</button></div><button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">ADD TO BAG</button></div>' + (hasSub ? '<p class="pdp__renewal" aria-live="polite">Renews at ' + money(p.sub) + ' every month. Cancel anytime.</p>' : '') + '<ul class="sample-trust"><li>Ships in 1 business day from Fort Myers, FL</li><li>Questions? Call or text 401-217-9740</li><li>Not for you? Email us within 30 days for a refund.</li></ul></div>') +
+        (isSample ? '<p class="pdp__desc sample-price"><b>$11.99</b></p><p class="sample-inventory">1 strip of each: Multivitamin, Sports Energy, Calm + Stress, Sleep</p><p class="sample-reassure">Dissolves on your tongue in ~15 seconds. No pills, no water. One-time purchase &mdash; no subscription.</p>' : '<div class="pdp__purchase-first">' + purchaseCardsHtml + '<div class="pdp__buy"><div class="qty qty--lg"><button type="button" data-qty-step="-1" aria-label="Decrease">−</button><span data-qty-val>1</span><button type="button" data-qty-step="1" aria-label="Increase">+</button></div><button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">ADD TO BAG</button></div>' + (hasSub ? '<p class="pdp__renewal" aria-live="polite">Renews at ' + money(p.sub) + ' every month. Cancel anytime.</p>' : '') + trustHtml + '</div>') +
        (isSample ? '' : '<div class="pdp__details"><ul class="pdp__chips">' + chips(p).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p class="pdp__desc">' + p.desc + '</p><div class="pdp__keys">' + keys.map(function (k) { return '<div class="pdp__key"><b>' + esc(k.a) + '</b><span>' + esc(k.n) + '</span></div>'; }).join('') + '</div><a class="pdp__more" href="#inside">See the full panel ↓</a></div>') +
-       (isSample ? '<div class="pdp__buy"><button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">ADD TO BAG</button></div><ul class="sample-trust"><li>Ships in 1 business day from Fort Myers, FL</li><li>Questions? Call or text 401-217-9740</li><li>Not for you? Email us within 30 days for a refund.</li></ul>' : '<ul class="pdp__perks"><li>Dissolves in ~15 seconds</li><li>No water needed</li><li>' + (isMix ? boxCountPerUnit + ' boxes · ' + p.strips + ' strips' : p.strips + ' strips per box') + '</li></ul>') + '</div></div></div>';
+       (isSample ? '<div class="pdp__buy"><button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">ADD TO BAG</button></div>' + trustHtml : '<ul class="pdp__perks"><li>Dissolves in ~15 seconds</li><li>No water needed</li><li>' + (isMix ? boxCountPerUnit + ' boxes · ' + p.strips + ' strips' : p.strips + ' strips per box') + '</li></ul>') + '</div></div></div>';
     /* inside your strip */
     if (!isB) {
       html += '<section class="psec psec--tint" id="inside"><div class="container"><div class="psec__head"><div><p class="eyebrow">Inside your strip</p><h2 class="display">What’s in ' + esc(p.name) + '</h2></div><p>' + esc(p.inside) + '</p></div>' +
@@ -533,7 +538,7 @@
       $('.pdp__hero', pdp).appendChild(supporting);
     }
     initModes(pdp);
-      var bar = document.createElement('div'); bar.className = 'pdp__sticky' + (isSample ? ' pdp__sticky--sample is-on' : ' pdp__sticky--purchase'); bar.innerHTML = '<img src="' + thumbOf(p.pouch) + '" alt="" width="34" height="54"><div><b>' + esc(p.name) + '</b>' + (isSample ? '<small>$11.99 · free shipping</small>' : '<small class="pdp__sticky-price">' + money(hasSub ? p.sub : p.price) + (hasSub ? '/mo' : '') + ' · ' + p.strips + ' strips</small>') + '</div><button type="button" class="btn btn--solid btn--sm" data-add="' + sku + '"' + (isSample ? '' : ' data-mode="' + (hasSub ? 'sub' : 'once') + '" data-qty="1"') + '>ADD TO BAG</button>'; document.body.appendChild(bar);
+      var bar = document.createElement('div'); bar.className = 'pdp__sticky' + (isSample ? ' pdp__sticky--sample' : ' pdp__sticky--purchase'); bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<img src="' + thumbOf(p.pouch) + '" alt="" width="34" height="54"><div><b>' + esc(p.name) + '</b>' + (isSample ? '<small>$11.99 · free shipping</small>' : '<small class="pdp__sticky-price">' + money(hasSub ? p.sub : p.price) + (hasSub ? '/mo' : '') + ' · ' + p.strips + ' strips</small>') + '</div><button type="button" class="btn btn--solid btn--sm" data-add="' + sku + '"' + (isSample ? '' : ' data-mode="' + (hasSub ? 'sub' : 'once') + '" data-qty="1"') + '>ADD TO BAG</button>'; document.body.appendChild(bar);
      function updatePdpPurchase() {
        if (isSample) return;
        var mode = pdp.dataset.mode || (hasSub ? 'sub' : 'once'), qty = Math.max(1, +(pdp.dataset.qty || 1));
@@ -569,7 +574,19 @@
          $$('[data-add="' + sku + '"]').forEach(function (button) { button.disabled = !mix || !COMMERCE_ENABLED; });
        }, MIX4.mixTarget(sku));
      }
-     var buyBox = $('.pdp__buy', pdp); if (!isSample && buyBox && 'IntersectionObserver' in window) { new IntersectionObserver(function (es) { bar.classList.toggle('is-on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(buyBox); }
+     var buyBox = $('.pdp__buy', pdp), pastBuy = false, nearFooter = false;
+     function paintSticky() {
+       var show = pastBuy && !nearFooter && !document.body.classList.contains('is-locked');
+       bar.classList.toggle('is-on', show);
+       bar.setAttribute('aria-hidden', String(!show));
+     }
+     paintSticky();
+     if (buyBox && 'IntersectionObserver' in window) {
+       new IntersectionObserver(function (es) { pastBuy = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; paintSticky(); }).observe(buyBox);
+       var pageFoot = $('.footer');
+       if (pageFoot) new IntersectionObserver(function (es) { nearFooter = es[0].isIntersecting; paintSticky(); }).observe(pageFoot);
+     }
+     document.addEventListener('doco:lock', paintSticky);
     var rail = $('.pdp__rail-track', pdp);
     if (rail && 'IntersectionObserver' in window) { var dots = $$('.pdp__rail-dots i', pdp), slides = $$('li', rail); var railIo = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { var i = slides.indexOf(en.target); dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); }); } }); }, { root: rail, threshold: 0.6 }); slides.forEach(function (s) { railIo.observe(s); }); }
     pdp.addEventListener('click', function (e) { var t = e.target.closest('[data-thumb]'); if (!t) return; var st = t.dataset.thumb === 'stage', m = $('#pdpMain'), bl = $('#pdpBlur'); $('#pdpStage').hidden = !st; m.hidden = st; bl.hidden = st; if (!st) { m.src = t.dataset.thumb; bl.src = t.dataset.thumb; } $$('[data-thumb]', pdp).forEach(function (x) { x.classList.toggle('is-on', x === t); }); });
@@ -935,6 +952,7 @@
   }
   setCheckingState(document);
   await readinessPromise;
+  clearTimeout(slowNoticeTimer);
   COMMERCE_READY = true;
   COMMERCE_ENABLED = !!(CFG.enabled && CFG.checkoutEndpoint && commerce.enabled);
   notice.textContent = COMMERCE_ENABLED
