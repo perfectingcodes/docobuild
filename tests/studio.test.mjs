@@ -72,13 +72,13 @@ test('christmas doors open one a day at 9am ET and never leak future deals', () 
   assert.equal(pub.doors[0].deal.title, 'Free shipping'); assert.equal(pub.doors[1].deal, null); assert.equal(pub.doors[2].deal.title, 'Sleep day'); assert.equal(pub.doors[3].deal, null); assert.equal(pub.doors[3].hasDeal, undefined);
   assert.equal(publicChristmas(deals, day1).doors[0].state, 'today');
 });
-test('christmas day 2 (Dec 15) shows the pinned FUEL20 energy deal over saved studio text, and only once it opens', async () => {
+test('christmas day 3 (Dec 16) shows the pinned STOCKING 3-box deal over saved studio text, and only once it opens', async () => {
   const { DEFAULT_SETTINGS } = await import('../server/studio-lib.mjs');
-  const fb = DEFAULT_SETTINGS.christmas.deals, saved = validateChristmasDeals([{}, { title: 'Saved day 2' }, { title: 'Saved day 3' }]);
-  const pub = publicChristmas(saved, Date.UTC(2026, 11, 15, 18), fb);
-  assert.equal(pub.doors[0].state, 'past'); assert.equal(pub.doors[0].deal.title, '12% off everything');
-  assert.equal(pub.doors[1].state, 'today'); assert.equal(pub.doors[1].day, 2); assert.match(pub.doors[1].deal.text, /FUEL20/); assert.equal(pub.doors[1].deal.link, '/product?sku=sport'); assert.equal(pub.doors[1].deal.pinned, undefined);
-  assert.equal(pub.doors[2].deal, null);
-  assert.equal(publicChristmas(saved, Date.UTC(2026, 11, 16, 15), fb).doors[2].deal.title, 'Saved day 3');
-  assert.equal(publicChristmas(saved, Date.UTC(2026, 11, 15, 13), fb).doors[1].deal, null);
+  const fb = DEFAULT_SETTINGS.christmas.deals, saved = validateChristmasDeals([{}, {}, { title: 'Saved day 3' }, { title: 'Saved day 4' }]);
+  const pub = publicChristmas(saved, Date.UTC(2026, 11, 16, 17), fb);
+  assert.equal(pub.doors[0].deal.title, '12% off everything'); assert.equal(pub.doors[1].state, 'past'); assert.match(pub.doors[1].deal.text, /FUEL20/);
+  assert.equal(pub.doors[2].state, 'today'); assert.equal(pub.doors[2].day, 3); assert.match(pub.doors[2].deal.text, /STOCKING/); assert.match(pub.doors[2].deal.text, /\$78\.63/);
+  assert.equal(pub.doors[2].deal.link, '/product?sku=mix-match-3'); assert.equal(pub.doors[2].deal.pinned, undefined); assert.equal(pub.doors[3].deal, null);
+  assert.equal(publicChristmas(saved, Date.UTC(2026, 11, 17, 15), fb).doors[3].deal.title, 'Saved day 4');
+  assert.equal(publicChristmas(saved, Date.UTC(2026, 11, 16, 13), fb).doors[2].deal, null);
 });

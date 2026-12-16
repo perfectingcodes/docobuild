@@ -66,7 +66,8 @@ export const DEFAULT_SETTINGS = {
   reminders: { renewalDays: 3, reorderDays: 24 },
   // pinned: shows on the live page even if the studio has its own text saved for that day
   christmas: { deals: [{ title: '12% off everything', text: 'Day 1 only: 12% off every box and bundle.', link: '/shop', image: '/assets/home/xmas-tree-four.webp' },
-    { pinned: true, title: '20% off Sports Energy', text: 'Today only: use code FUEL20 at checkout for 20% off Sports Energy strips. Ends when Day 3 opens at 9am ET.', link: '/product?sku=sport', cta: 'Shop Sports Energy', image: '/assets/home/xmas-reindeer-sport.webp' }] },
+    { title: '20% off Sports Energy', text: 'Today only: use code FUEL20 at checkout for 20% off Sports Energy strips. Ends when Day 3 opens at 9am ET.', link: '/product?sku=sport', cta: 'Shop Sports Energy', image: '/assets/home/xmas-reindeer-sport.webp' },
+    { pinned: true, title: 'Any 3 boxes, $26.21 each', text: 'Today only: use code STOCKING at checkout and get any 3 boxes for $78.63, just $26.21 a box. Ends when Day 4 opens at 9am ET.', link: '/product?sku=mix-match-3', cta: 'Pick your 3 boxes', image: '/assets/home/xmas-stocking-calm.webp' }] },
 };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
