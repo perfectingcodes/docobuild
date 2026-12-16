@@ -1289,6 +1289,8 @@ section[id]{scroll-margin-top:calc(var(--ticker-h) + var(--header-h))}
   .pdp__sticky b{font-size:.8rem}
   .pdp__sticky small{white-space:nowrap}
   .pdp__sticky .btn{padding:10px 12px;font-size:.64rem;letter-spacing:.04em}
+  body:has(.pdp__sticky.is-on) [class*="kl-teaser"],
+  body:has(.pdp__sticky.is-on) [data-testid="klaviyo-form-teaser"]{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
 }
 /* ---- QUIZ band v2 ---- */
 .quiz{position:relative;background:var(--accent);color:var(--ink);padding:clamp(70px,10vw,120px) 0;overflow:hidden;border-top:2px solid var(--ink)}
