@@ -618,11 +618,16 @@ section[id]{scroll-margin-top:calc(var(--ticker-h) + var(--header-h))}
 .line__rm{background:none;border:none;font-weight:700;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
 .line__rm:hover{color:var(--sport)}
 .bag__foot{padding:16px 24px 22px;border-top:2px solid var(--ink);background:var(--card)}
+.bag__totals{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
 .bag__row{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;margin-bottom:6px}
+.bag__totals .bag__row{margin-bottom:0}
+.bag__row--meta{font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.bag__row--total{padding-top:8px;margin-top:4px;border-top:1px solid var(--line)}
 .bag__row b{font-family:var(--anton);font-weight:var(--dw);font-size:1.8rem;letter-spacing:var(--dls)}
 .bag__note{font-size:.76rem;color:var(--ink-soft);margin-bottom:14px}
 .bag__foot .btn--text{margin-top:6px}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none !important;box-shadow:4px 4px 0 var(--sh) !important}
+.btn.is-checking:disabled,.pcard__add.is-checking:disabled{opacity:.68;cursor:wait}
 
 /* =====================================================================
    MODALS: checkout · quiz
@@ -1663,7 +1668,8 @@ section[id]{scroll-margin-top:calc(var(--ticker-h) + var(--header-h))}
 .pdp--sample .pstage--bundle .pstage__pouch{width:70%}
 .pdp--sample .sample-price{font-size:1.16rem;font-weight:700;margin:8px 0 10px;color:var(--ink)}
 .pdp--sample .sample-price b{font-family:var(--anton);font-size:1.48em;font-weight:var(--dw);letter-spacing:var(--dls)}
-.pdp--sample .sample-inventory{max-width:38ch;font-weight:700;font-size:.96rem;line-height:1.4;color:var(--ink-2);margin:0 0 16px}
+.pdp--sample .sample-inventory{max-width:38ch;font-weight:700;font-size:.96rem;line-height:1.4;color:var(--ink-2);margin:0 0 6px}
+.pdp--sample .sample-reassure{max-width:44ch;font-size:.86rem;line-height:1.42;color:var(--ink-soft);margin:0 0 14px}
 .pdp--sample .pdp__buy{margin:0 0 12px}
 .pdp--sample .pdp__buy .btn{flex:1;min-height:54px}
 .sample-trust{list-style:none;display:flex;flex-direction:column;gap:5px;margin:0;color:var(--ink-2);font-size:.78rem;line-height:1.35}
@@ -1705,7 +1711,8 @@ section[id]{scroll-margin-top:calc(var(--ticker-h) + var(--header-h))}
   .pdp--sample .pdp__info .display{font-size:clamp(2.1rem,9vw,2.6rem);line-height:.92}
   .pdp--sample .sample-price{font-size:1rem;margin:6px 0 8px}
   .pdp--sample .sample-price b{font-size:1.4em}
-  .pdp--sample .sample-inventory{font-size:.86rem;max-width:38ch;margin-bottom:12px}
+  .pdp--sample .sample-inventory{font-size:.86rem;max-width:38ch;margin-bottom:5px}
+  .pdp--sample .sample-reassure{font-size:.78rem;max-width:42ch;margin-bottom:10px}
   .pdp--sample .pdp__buy .btn{width:100%;font-size:.82rem;min-height:48px}
   .sample-trust{gap:4px;font-size:.7rem}
   .pdp__sticky--sample img{display:none}

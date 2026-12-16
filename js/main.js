@@ -8,6 +8,14 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var money = function (n) { return '$' + n.toFixed(2); };
+  var CFG = window.DOCO_COMMERCE || {};
+  // Start checkout readiness check immediately without blocking initial page render.
+  var commerce = { enabled: false, testMode: false };
+  var COMMERCE_READY = false, COMMERCE_ENABLED = false;
+  var readinessPromise = fetch('/api/commerce', { signal: AbortSignal.timeout(12000) })
+    .then(function (r) { if (!r.ok) throw new Error('Checkout is unavailable'); return r.json(); })
+    .then(function (data) { commerce = data || commerce; })
+    .catch(function () { /* Fail closed: keep the catalog usable when checkout is down. */ });
   var MIX4 = await import('/js/mix4.mjs');
   var selectedMix = null;
   function productUrl(sku) { return '/product?sku=' + (sku === 'stack' ? 'mix-match-4' : sku === 'mix3' ? 'mix-match-3' : sku === 'mix2' ? 'mix-match-2' : sku); }
@@ -16,7 +24,6 @@
   // The footer must work even while checkout readiness is still loading.
   bindNewsletter();
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CFG = window.DOCO_COMMERCE || {};
   var promoQuery = new URLSearchParams(location.search);
   var attribution = {};
   try { attribution = JSON.parse(sessionStorage.getItem('doco_attribution') || '{}') || {}; } catch (_) {}
@@ -24,37 +31,10 @@
     if (/^utm_[a-z0-9_]{1,40}$/.test(key) && value) attribution[key] = value.slice(0, 200);
   });
   try { sessionStorage.setItem('doco_attribution', JSON.stringify(attribution)); } catch (_) {}
-  var commerce = { enabled: false, testMode: false };
-  try {
-    var readiness = await fetch('/api/commerce', { signal: AbortSignal.timeout(12000) });
-    if (!readiness.ok) throw new Error('Checkout is unavailable');
-    commerce = await readiness.json();
-  } catch (_) { /* Fail closed: keep the catalog usable when checkout is down. */ }
-  var COMMERCE_ENABLED = !!(CFG.enabled && CFG.checkoutEndpoint && commerce.enabled);
   var notice = $('.launch-notice');
   if (!notice) {
     notice = document.createElement('p'); notice.className = 'launch-notice';
     document.body.prepend(notice);
-  }
-  notice.textContent = COMMERCE_ENABLED
-    ? 'Free US shipping on every order'
-    : 'Checkout is currently unavailable. Browse the collection or contact us.';
-  if (COMMERCE_ENABLED) {
-    var actions = $('.site-header__actions');
-    if ($('#cartBtn')) $('#cartBtn').hidden = false;
-    if (actions && !$('#cartBtn')) actions.insertAdjacentHTML('beforeend',
-      '<button type="button" class="btn btn--chip btn--sm" id="cartBtn" data-bag-open aria-label="Open your bag">Bag (<span id="cartCount">0</span>)</button>');
-    $$('.slide[data-sku]').forEach(function (slide) {
-      var button = $('.slide__foot button', slide);
-      if (button) { button.disabled = false; button.dataset.add = slide.dataset.sku; button.textContent = 'Add to bag →'; }
-    });
-    $$('.builder__launch').forEach(function (el) { el.textContent = 'Free US shipping on every order'; });
-    $$('.shophero .serif-accent').forEach(function (el) { el.textContent = 'Pick your edge. Free US shipping on every order.'; });
-    if (commerce.portalUrl && /^https:\/\/billing\.stripe\.com\//.test(commerce.portalUrl)) {
-      $$('.footer__col').filter(function (el) { return $('h5', el)?.textContent === 'Support'; }).forEach(function (el) {
-        var link = document.createElement('a'); link.href = commerce.portalUrl; link.textContent = 'Manage subscriptions'; el.appendChild(link);
-      });
-    }
   }
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
 
@@ -143,8 +123,11 @@
       '<div class="bag__head"><h3>Your bag <span class="bag__count" id="bagCount">0</span></h3><button type="button" class="bag__close" data-bag-close aria-label="Close bag">&times;</button></div>' +
       '<div class="bag__ship"><div class="bag__shipbar"><i id="shipBar"></i></div><p id="shipMsg"></p></div>' +
       '<div class="bag__items" id="bagItems"></div>' +
-      '<div class="bag__foot"><div class="bag__row"><span>Subtotal</span><b id="bagSub">$0.00</b></div>' +
-      '<p class="bag__note">Shipping &amp; taxes calculated at checkout. Subscriptions ship monthly &mdash; cancel anytime.</p>' +
+      '<div class="bag__foot"><div class="bag__totals">' +
+      '<div class="bag__row bag__row--meta"><span>Subtotal</span><span id="bagSub">$0.00</span></div>' +
+      '<div class="bag__row bag__row--meta"><span>Shipping</span><span>Free</span></div>' +
+      '<div class="bag__row bag__row--total"><span>Total</span><b id="bagTotal">$0.00</b></div></div>' +
+      '<p class="bag__note">Free US shipping on every order. Subscriptions ship monthly &mdash; cancel anytime.</p>' +
       '<button type="button" class="btn btn--solid btn--block btn--lg" id="checkoutBtn">Checkout <span class="arr">&rarr;</span></button>' +
       '<button type="button" class="btn btn--text btn--block" data-bag-close>Continue shopping</button></div></aside>' +
     '<div class="modal modal--quiz" id="quiz-modal" aria-hidden="true" role="dialog" aria-label="Find your formula"><div class="modal__scrim"></div><div class="modal__panel modal__panel--quiz">' +
@@ -186,14 +169,19 @@
   initModes(document);
 
   /* ---------- cart ---------- */
-  var cart = [], mixNeedsSelection = false; if (COMMERCE_ENABLED) { try {
-    var stored = JSON.parse(localStorage.getItem('doco_cart') || '[]');
-    if (Array.isArray(stored)) cart = stored.filter(function (l) {
-      if (l && isMixSku(l.sku) && !validMix(l.mix, l.sku)) { mixNeedsSelection = true; return false; }
-      return l && ORDER.indexOf(l.sku) >= 0 && ['once', 'sub'].indexOf(l.mode) >= 0 && (l.mode !== 'sub' || P[l.sku].sub != null) && Number.isInteger(l.qty) && l.qty > 0 && l.qty <= 20;
-    }).slice(0, 20);
-  } catch (e) {} }
-  var bag = $('#bag'), bagScrim = $('#bagScrim'), bagItems = $('#bagItems'), bagSub = $('#bagSub'), bagCount = $('#bagCount'), headCount = $('#cartCount'), shipBar = $('#shipBar'), shipMsg = $('#shipMsg'), checkoutBtn = $('#checkoutBtn');
+  var cart = [], mixNeedsSelection = false;
+  function loadCart() {
+    cart = []; mixNeedsSelection = false;
+    if (!COMMERCE_ENABLED) return;
+    try {
+      var stored = JSON.parse(localStorage.getItem('doco_cart') || '[]');
+      if (Array.isArray(stored)) cart = stored.filter(function (l) {
+        if (l && isMixSku(l.sku) && !validMix(l.mix, l.sku)) { mixNeedsSelection = true; return false; }
+        return l && ORDER.indexOf(l.sku) >= 0 && ['once', 'sub'].indexOf(l.mode) >= 0 && (l.mode !== 'sub' || P[l.sku].sub != null) && Number.isInteger(l.qty) && l.qty > 0 && l.qty <= 20;
+      }).slice(0, 20);
+    } catch (e) {}
+  }
+  var bag = $('#bag'), bagScrim = $('#bagScrim'), bagItems = $('#bagItems'), bagSub = $('#bagSub'), bagTotal = $('#bagTotal'), bagCount = $('#bagCount'), headCount = $('#cartCount'), shipBar = $('#shipBar'), shipMsg = $('#shipMsg'), checkoutBtn = $('#checkoutBtn');
   function save() { try { localStorage.setItem('doco_cart', JSON.stringify(cart)); } catch (e) {} track('cart_update', { items: cart.map(function (l) { return { sku: l.sku, mode: l.mode, qty: l.qty }; }) }); }
   function linePrice(l) { return l.mode === 'sub' ? P[l.sku].sub : P[l.sku].price; }
   function subtotal() { return cart.reduce(function (s, l) { return s + linePrice(l) * l.qty; }, 0); }
@@ -212,7 +200,7 @@
     if (headCount) { headCount.textContent = c; headCount.classList.toggle('has', c > 0); }
     var cartButton = $('#cartBtn');
     if (cartButton) cartButton.setAttribute('aria-label', 'Open your bag');
-    bagCount.textContent = c; bagSub.textContent = money(sub);
+    bagCount.textContent = c; bagSub.textContent = money(sub); if (bagTotal) bagTotal.textContent = money(sub);
     shipBar.style.width = '100%';
     shipMsg.innerHTML = '<b>Free US shipping on every order.</b>';
     var recurring = cart.reduce(function (sum, l) { return sum + (l.mode === 'sub' ? Math.round(linePrice(l) * 100) * l.qty : 0); }, 0);
@@ -251,7 +239,7 @@
     track('add_to_cart', { sku: sku, mode: mode, qty: qty });
     if (window.docoMeta) window.docoMeta('AddToCart', { content_ids: [sku], content_type: 'product', value: (mode === 'sub' ? P[sku].sub : P[sku].price) * qty, currency: 'USD' });
     save(); renderCart();
-    if (!quiet) toast('<img src="' + P[sku].img + '" alt=""><div><b>Added to your bag</b><span>' + P[sku].name + (qty > 1 ? ' × ' + qty : '') + (mode === 'sub' ? ' · Subscribe &amp; Save' : '') + '</span></div><button type="button" data-bag-open>View bag</button>');
+    if (!quiet) { closeDrawer(); openBag(); }
     if (headCount) { headCount.classList.remove('pop'); void headCount.offsetWidth; headCount.classList.add('pop'); }
     return true;
   }
@@ -260,10 +248,6 @@
   bagScrim.addEventListener('click', closeBag);
   renderCart();
   document.addEventListener('doco:bf-cart', renderCart);
-  if (mixNeedsSelection) {
-    save();
-    toast('<div><b>Your custom pack needs a mix</b><span>Please choose your boxes again.</span></div><a href="' + productUrl('stack') + '">Choose boxes</a>');
-  }
 
   /* ---------- checkout (demo) ---------- */
   function openModal(m) { m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); lock(true); var f = $('input, button', m); if (f) setTimeout(function () { f.focus(); }, 50); }
@@ -352,16 +336,17 @@
     var priceHtml = hasSub
       ? '<span class="pcard__price pcard__price--sub"><b>' + money(p.sub) + '/mo</b> <small>Subscribe &amp; Save · Save 15%</small></span><span class="pcard__once">or ' + money(p.price) + ' one-time' + (perBox ? ' (' + perBox + ')' : '') + '</span>'
       : '<span class="pcard__price">' + money(p.price) + (perBox ? ' <small class="pcard__perbox">' + perBox + '</small>' : '') + '</span>';
-    var subText = !COMMERCE_ENABLED ? 'Checkout unavailable'
+    var subText = (COMMERCE_READY && !COMMERCE_ENABLED) ? 'Checkout unavailable'
       : hasSub ? 'Save 15% · Free US shipping · Cancel anytime'
       : perBox ? 'One-time · ' + perBox
       : 'One-time purchase · Free shipping';
     var badgeHtml = p.badge ? '<span class="pcard__badge">' + esc(p.badge) + '</span>' : '';
+    var showAdd = !COMMERCE_READY || COMMERCE_ENABLED;
     return '<article class="pcard pcard--' + p.kind + (hoverPhoto ? ' pcard--photo-hover' : '') + '" data-kind="' + p.kind + '" style="--c:' + p.color + '">' +
       '<a class="pcard__media" href="' + url + '">' + media + '<span class="pcard__tag">' + esc(p.eyebrow) + '</span>' + badgeHtml + '</a>' +
       '<div class="pcard__body"><div class="pcard__top"><h3><a href="' + url + '">' + esc(p.name) + '</a></h3><div class="pcard__prices">' + priceHtml + '</div></div>' +
       '<p class="pcard__tagline">' + esc(typeof tagline === 'string' && tagline ? tagline : p.tag) + '</p>' + panelLinks +
-      '<div class="pcard__foot"><span class="pcard__sub">' + subText + '</span><span class="pcard__acts">' + (COMMERCE_ENABLED ? isMixSku(sku) ? '<a class="pcard__add" href="' + url + '">Choose boxes</a>' : '<button type="button" class="pcard__add" data-add="' + sku + '" data-mode="' + (hasSub ? 'sub' : 'once') + '">Add to bag</button>' : '') + '<a class="pcard__link" href="' + url + '">View &rarr;</a></span></div></div></article>';
+      '<div class="pcard__foot"><span class="pcard__sub">' + subText + '</span><span class="pcard__acts">' + (showAdd ? isMixSku(sku) ? '<a class="pcard__add" href="' + url + '">Choose boxes</a>' : '<button type="button" class="pcard__add' + (COMMERCE_READY ? '' : ' is-checking') + '" data-add="' + sku + '" data-mode="' + (hasSub ? 'sub' : 'once') + '"' + (COMMERCE_READY ? '' : ' disabled aria-busy="true"') + '>Add to bag</button>' : '') + '<a class="pcard__link" href="' + url + '">View &rarr;</a></span></div></div></article>';
   }
   $$('[data-product-grid]').forEach(function (g) {
     var list = ORDER.filter(function (s) { return (!g.dataset.kind || P[s].kind === g.dataset.kind) && s !== g.dataset.exclude; });
@@ -437,7 +422,7 @@
     var imgs = [SITE + '/' + p.pouch].concat((p.gallery || []).map(function (g) { return SITE + '/' + g; }));
     ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
       { '@type': 'Product', name: 'DOCO ' + p.name + ' Strips', sku: sku, url: url, image: imgs, description: desc, brand: { '@type': 'Brand', name: 'DOCO' },
-        offers: [{ '@type': 'Offer', url: url, priceCurrency: 'USD', price: p.price.toFixed(2), availability: COMMERCE_ENABLED ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder', itemCondition: 'https://schema.org/NewCondition', shippingDetails: { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' } } }] },
+        offers: [{ '@type': 'Offer', url: url, priceCurrency: 'USD', price: p.price.toFixed(2), availability: (!COMMERCE_READY || COMMERCE_ENABLED) ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder', itemCondition: 'https://schema.org/NewCondition', shippingDetails: { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' } } }] },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Shop', item: SITE + '/shop' }, { '@type': 'ListItem', position: 3, name: p.name, item: url }] }
     ] });
   }
@@ -497,7 +482,7 @@
       '<div class="pdp__hero"><div class="container pdp__crumbs"><a href="/">Home</a> / <a href="/shop">Shop</a> / <span>' + esc(p.name) + '</span></div>' +
       '<div class="container pdp__grid">' + galleryMarkup +
        '<div class="pdp__info"><p class="eyebrow">' + esc(p.eyebrow) + '</p><h1 class="display">' + esc(p.name) + '</h1>' + (isSample ? '' : '<p class="serif-accent">' + esc(p.tag) + '</p>') +
-       (isSample ? '<p class="pdp__desc sample-price"><b>$11.99</b> · free shipping</p><p class="sample-inventory">1 strip of each: Multivitamin, Sports Energy, Calm + Stress, Sleep</p>' : '<div class="pdp__purchase-first">' + purchaseCardsHtml + '<p class="pdp__shipping" aria-live="polite">Free US shipping on every order</p><div class="pdp__buy"><div class="qty qty--lg"><button type="button" data-qty-step="-1" aria-label="Decrease">−</button><span data-qty-val>1</span><button type="button" data-qty-step="1" aria-label="Increase">+</button></div><button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">ADD TO BAG</button></div>' + (hasSub ? '<p class="pdp__renewal" aria-live="polite">Renews at ' + money(p.sub) + ' every month. Cancel anytime.</p>' : '') + '<ul class="sample-trust"><li>Ships in 1 business day from Fort Myers, FL</li><li>Questions? Call or text 401-217-9740</li><li>Not for you? Email us within 30 days for a refund.</li></ul></div>') +
+        (isSample ? '<p class="pdp__desc sample-price"><b>$11.99</b> · free shipping</p><p class="sample-inventory">1 strip of each: Multivitamin, Sports Energy, Calm + Stress, Sleep</p><p class="sample-reassure">Dissolves on your tongue in ~15 seconds. No pills, no water. One-time purchase &mdash; no subscription.</p>' : '<div class="pdp__purchase-first">' + purchaseCardsHtml + '<p class="pdp__shipping" aria-live="polite">Free US shipping on every order</p><div class="pdp__buy"><div class="qty qty--lg"><button type="button" data-qty-step="-1" aria-label="Decrease">−</button><span data-qty-val>1</span><button type="button" data-qty-step="1" aria-label="Increase">+</button></div><button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">ADD TO BAG</button></div>' + (hasSub ? '<p class="pdp__renewal" aria-live="polite">Renews at ' + money(p.sub) + ' every month. Cancel anytime.</p>' : '') + '<ul class="sample-trust"><li>Ships in 1 business day from Fort Myers, FL</li><li>Questions? Call or text 401-217-9740</li><li>Not for you? Email us within 30 days for a refund.</li></ul></div>') +
        (isSample ? '' : '<div class="pdp__details"><ul class="pdp__chips">' + chips(p).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p class="pdp__desc">' + p.desc + '</p><div class="pdp__keys">' + keys.map(function (k) { return '<div class="pdp__key"><b>' + esc(k.a) + '</b><span>' + esc(k.n) + '</span></div>'; }).join('') + '</div><a class="pdp__more" href="#inside">See the full panel ↓</a></div>') +
        (isSample ? '<div class="pdp__buy"><button type="button" class="btn btn--solid btn--lg" data-add="' + sku + '">ADD TO BAG</button></div><ul class="sample-trust"><li>Ships in 1 business day from Fort Myers, FL</li><li>Questions? Call or text 401-217-9740</li><li>Not for you? Email us within 30 days for a refund.</li></ul>' : '<ul class="pdp__perks"><li>Dissolves in ~15 seconds</li><li>No water needed</li><li>' + (isMix ? boxCountPerUnit + ' boxes · ' + p.strips + ' strips' : p.strips + ' strips per box') + '</li></ul>') + '</div></div></div>';
     /* inside your strip */
@@ -924,17 +909,67 @@
   if ('IntersectionObserver' in window && reveals.length && !reduced) { var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }); reveals.forEach(function (el) { io.observe(el); }); }
   else reveals.forEach(function (el) { el.classList.add('in'); });
 
-  /* Keep purchase controls unavailable until checkout is ready. */
+  /* Gate purchase buttons with a subtle loading state while checkout availability is checked. */
+  function setCheckingState(root) {
+    $$('[data-add]', root).forEach(function (el) {
+      el.disabled = true;
+      el.classList.add('is-checking');
+      el.setAttribute('aria-busy', 'true');
+    });
+    if (checkoutBtn) checkoutBtn.disabled = true;
+  }
+  /* Keep purchase controls unavailable when checkout is genuinely down. */
   function applyCatalogMode(root) {
     if (COMMERCE_ENABLED) return;
     $$('[data-add]', root).forEach(function (el) {
       var sku = el.dataset.add;
       el.removeAttribute('data-add');
+      el.classList.remove('is-checking');
+      el.removeAttribute('aria-busy');
       el.disabled = true;
       el.textContent = sku === 'sample' || el.closest('.pdp--sample') ? 'ADD TO BAG' : 'Temporarily unavailable';
       el.setAttribute('aria-label', sku === 'sample' ? 'Add to bag; checkout is currently unavailable' : 'Temporarily unavailable');
     });
+    $$('.pcard__sub', root).forEach(function (el) { el.textContent = 'Checkout unavailable'; });
     $$('.mode, .qty, [data-bag-open], #bag, #bagScrim, #checkout', root).forEach(function (el) { el.remove(); });
   }
-  applyCatalogMode(document);
+  setCheckingState(document);
+  await readinessPromise;
+  COMMERCE_READY = true;
+  COMMERCE_ENABLED = !!(CFG.enabled && CFG.checkoutEndpoint && commerce.enabled);
+  notice.textContent = COMMERCE_ENABLED
+    ? 'Free US shipping on every order'
+    : 'Checkout is currently unavailable. Browse the collection or contact us.';
+  if (COMMERCE_ENABLED) {
+    var actions = $('.site-header__actions');
+    if ($('#cartBtn')) $('#cartBtn').hidden = false;
+    if (actions && !$('#cartBtn')) actions.insertAdjacentHTML('beforeend',
+      '<button type="button" class="btn btn--chip btn--sm" id="cartBtn" data-bag-open aria-label="Open your bag">Bag (<span id="cartCount">0</span>)</button>');
+    headCount = $('#cartCount');
+    $$('.slide[data-sku]').forEach(function (slide) {
+      var button = $('.slide__foot button', slide);
+      if (button) { button.disabled = false; button.dataset.add = slide.dataset.sku; button.textContent = 'Add to bag →'; }
+    });
+    $$('.builder__launch').forEach(function (el) { el.textContent = 'Free US shipping on every order'; });
+    $$('.shophero .serif-accent').forEach(function (el) { el.textContent = 'Pick your edge. Free US shipping on every order.'; });
+    if (commerce.portalUrl && /^https:\/\/billing\.stripe\.com\//.test(commerce.portalUrl)) {
+      $$('.footer__col').filter(function (el) { return $('h5', el)?.textContent === 'Support'; }).forEach(function (el) {
+        var link = document.createElement('a'); link.href = commerce.portalUrl; link.textContent = 'Manage subscriptions'; el.appendChild(link);
+      });
+    }
+    $$('[data-add]').forEach(function (el) {
+      el.classList.remove('is-checking');
+      el.removeAttribute('aria-busy');
+      el.disabled = isMixSku(el.dataset.add) && !selectedMix;
+    });
+    loadCart();
+    renderCart();
+    if (mixNeedsSelection) {
+      save();
+      toast('<div><b>Your custom pack needs a mix</b><span>Please choose your boxes again.</span></div><a href="' + productUrl('stack') + '">Choose boxes</a>');
+    }
+  } else {
+    applyCatalogMode(document);
+    if (pdp && pdp.dataset.sku && P[pdp.dataset.sku]) seoProduct(pdp.dataset.sku, P[pdp.dataset.sku]);
+  }
 })();
