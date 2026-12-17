@@ -2,7 +2,7 @@ import { CATALOG, normalizeCart, cartTotals } from './catalog.mjs';
 import { checkoutAttribution } from './bf26.mjs';
 import { mix4Metadata, mix4PackingDetails } from './mix4.mjs';
 
-export function buildCheckout(items, prices, { successUrl, cancelUrl, requestId, promoOptions, attribution }) {
+export function buildCheckout(items, prices, { successUrl, cancelUrl, requestId, promoOptions, attribution, metaMetadata } = {}) {
   const cart = normalizeCart(items);
   const totals = cartTotals(cart);
   const packingMetadata = mix4Metadata(cart);
@@ -21,7 +21,7 @@ export function buildCheckout(items, prices, { successUrl, cancelUrl, requestId,
     phone_number_collection: { enabled: true },
     success_url: successUrl, cancel_url: cancelUrl,
     metadata: { doco_checkout: 'true', checkout_request_id: requestId, content_ids: JSON.stringify([...new Set(cart.map(item => item.sku))]),
-      ...checkoutAttribution(attribution), ...packingMetadata,
+      ...checkoutAttribution(attribution), ...packingMetadata, ...(metaMetadata || {}),
     },
     ...(totals.monthly ? {
       subscription_data: { metadata: { doco_subscription: 'true', shipping_country: 'US',

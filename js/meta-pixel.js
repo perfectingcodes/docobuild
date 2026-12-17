@@ -13,6 +13,23 @@ fbq('track', 'PageView');
 window.docoMeta = function (event, data, options) {
   if (typeof window.fbq === 'function') window.fbq('track', event, data, options);
 };
+window.docoMetaContext = function () {
+  function readCookie(name) {
+    try {
+      var parts = String(document.cookie || '').split(';');
+      for (var i = 0; i < parts.length; i++) {
+        var part = parts[i].trim();
+        if (part.indexOf(name + '=') === 0) return decodeURIComponent(part.slice(name.length + 1));
+      }
+    } catch (_) {}
+    return '';
+  }
+  var fbp = readCookie('_fbp'), fbc = readCookie('_fbc');
+  var out = {};
+  if (fbp) out.fbp = fbp;
+  if (fbc) out.fbc = fbc;
+  return out;
+};
 window.docoMetaPurchase = function (status) {
   if (!status.paid || !status.sessionId || !Number.isInteger(status.amount_total) ||
       status.currency !== 'usd') return;

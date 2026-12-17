@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildOrderEvents, createKlaviyoOrderHook, KLAVIYO_REVISION, stripeProfile } from '../server/klaviyo.mjs';
+import {
+  buildOrderEvents,
+  buildStartedCheckoutEvent,
+  createKlaviyoCheckoutTracker,
+  createKlaviyoOrderHook,
+  KLAVIYO_REVISION,
+  stripeProfile,
+} from '../server/klaviyo.mjs';
 import { mix4Metadata } from '../server/mix4.mjs';
 import { buildOfferCheckout } from '../server/bf26-checkout.mjs';
 
@@ -178,4 +185,54 @@ test('checkout subscribe failure does not break Placed Order or log customer det
     assert.equal(f.logs.length, 1);
     assert.doesNotMatch(JSON.stringify(f.logs), /buyer@example|test-only-key|secret/);
   }
+});
+test('Placed Order uses webhook/payment time rather than session.created', async () => {
+  const webhookCreated = 1795811800; // 30 minutes after session.created (1795810000)
+  const f = hookFixture();
+  f.event.created = webhookCreated;
+  assert.equal(await f.hook(f.event), 'sent');
+  const placed = JSON.parse(f.requests[0].options.body).data.attributes;
+  const ordered = JSON.parse(f.requests[1].options.body).data.attributes;
+  assert.equal(placed.time, new Date(webhookCreated * 1000).toISOString());
+  assert.equal(ordered.time, new Date(webhookCreated * 1000).toISOString());
+  assert.notEqual(placed.time, new Date(f.event.data.object.created * 1000).toISOString());
+});
+test('server Started Checkout builds Klaviyo payload from email or __kla_id and skips gracefully when neither is present', async () => {
+  const klaCookie = Buffer.from(JSON.stringify({ cid: 'anon-cid-123', $email: 'cookie@example.com' })).toString('base64');
+  const session = { id: 'cs_test_started_1', url: 'https://checkout.stripe.com/c/pay/cs_test_started_1', amount_total: 5990, currency: 'usd' };
+  const cart = [{ sku: 'mix2', mode: 'once', qty: 1, mix: { multi: 1, sleep: 1 } }];
+  const payload = buildStartedCheckoutEvent({ session, cart, klaId: klaCookie, eventTime: 1795812000 });
+  const attrs = payload.data.attributes;
+  assert.equal(attrs.metric.data.attributes.name, 'Started Checkout');
+  assert.equal(attrs.unique_id, session.id);
+  assert.equal(attrs.value, 59.9);
+  assert.equal(attrs.value_currency, 'USD');
+  assert.deepEqual(attrs.profile.data.attributes, { email: 'cookie@example.com', anonymous_id: 'anon-cid-123' });
+  assert.equal(attrs.properties.$event_id, session.id);
+  assert.equal(attrs.properties.$value, 59.9);
+  assert.equal(attrs.properties.CheckoutURL, session.url);
+  assert.equal(attrs.properties.Items[0].SKU, 'mix2');
+  assert.equal(attrs.properties.Items[0].RowTotal, 59.9);
+
+  // No email and no __kla_id skips cleanly with log and no fetch call.
+  const requests = [], logs = [];
+  const track = createKlaviyoCheckoutTracker({
+    env: { KLAVIYO_PRIVATE_KEY: 'test-only-key' },
+    logger: { info: (...a) => logs.push(a.join(' ')), error: (...a) => logs.push(a.join(' ')) },
+    fetchImpl: async (url, options) => { requests.push({ url, options }); return { ok: true }; },
+  });
+  assert.equal(await track({ session, cart }), 'skipped');
+  assert.equal(requests.length, 0);
+  assert.ok(logs.some(line => line.includes('no email or __kla_id')));
+
+  // With anonymous_id only, posts once with session.id dedup key.
+  assert.equal(await track({ session, cart, klaId: 'raw-anon-id' }), 'sent');
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url, 'https://a.klaviyo.com/api/events');
+  assert.deepEqual(JSON.parse(requests[0].options.body).data.attributes.profile.data.attributes, { anonymous_id: 'raw-anon-id' });
+});
+test('client checkout paths no longer double-fire client docoKlaviyo.started()', async () => {
+  const { readFileSync } = await import('node:fs');
+  assert.equal(readFileSync('js/main.js', 'utf8').includes('docoKlaviyo.started('), false);
+  assert.equal(readFileSync('js/black-friday.js', 'utf8').includes('docoKlaviyo.started('), false);
 });

@@ -57,15 +57,27 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
 
   /** Send one automation email. Never throws; returns a status string. */
   async function notify(kind, vars, { to, ref } = {}) {
+    const isOrderKind = ['order_confirmation', 'owner_order'].includes(kind);
     try {
-      if (!EMAIL_KINDS[kind] || !validEmail(to)) return 'skipped';
+      if (!EMAIL_KINDS[kind] || !validEmail(to)) {
+        if (isOrderKind) console.error('email skipped:', kind, `ref=${ref || ''}`, !EMAIL_KINDS[kind] ? 'unknown_kind' : 'invalid_or_missing_recipient');
+        return 'skipped';
+      }
       const [settings, templates] = await Promise.all([getSettings(), getTemplates()]);
       // Welcome offers have a fixed, approved subject/code/sender, independent
       // of saved test/custom templates. Other automations retain their settings.
       const tpl = kind === 'welcome' ? DEFAULT_TEMPLATES.welcome : templates[kind];
-      if (!tpl.enabled) return 'disabled';
+      if (!tpl.enabled) {
+        if (isOrderKind) console.error('email skipped:', kind, `ref=${ref || ''}`, 'template_disabled');
+        return 'disabled';
+      }
       const from = kind === 'welcome' ? 'DOCO <joyce@docostrips.com>' : senderFrom(settings);
-      if (!mailConnected() || !from) { await log({ kind, to, status: 'skipped', ref, error: mailConnected() ? 'No sender address set' : 'Resend not connected' }); return 'not-connected'; }
+      if (!mailConnected() || !from) {
+        const reason = mailConnected() ? 'No sender address set' : 'Resend not connected';
+        await log({ kind, to, status: 'skipped', ref, error: reason });
+        if (isOrderKind) console.error('email skipped:', kind, `ref=${ref || ''}`, reason);
+        return 'not-connected';
+      }
       if (ref) { const dup = (await pool.query("SELECT 1 FROM public.email_log WHERE kind=$1 AND ref=$2 AND status='sent' LIMIT 1", [kind, ref])).rows[0]; if (dup) return 'duplicate'; }
       let mail = renderEmail(tpl, kind === 'welcome' ? { code: 'LETSGO10' } : vars);
       // Packing details must survive customized order templates too.
@@ -75,15 +87,20 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
       if (['owner_order', 'order_confirmation'].includes(kind) && vars.mix4 && !mail.text.includes(vars.mix4)) {
         mail = renderEmail({ ...tpl, body: tpl.body + '\n\n' + vars.mix4 }, vars);
       }
+      const idempotencyKey =
+        kind === 'order_confirmation' && ref ? `order_confirmation:${ref}` :
+        kind === 'owner_order' && ref ? `doco-owner-order-${ref}` :
+        kind === 'welcome' && ref ? `doco-welcome-${createHash('sha256').update(to.toLowerCase()).digest('hex')}` :
+        ['reorder', 'renewal_reminder'].includes(kind) && ref ? `${kind}:${ref}` : undefined;
       const providerId = await sendEmail({ from, to, subject: mail.subject, html: mail.html, text: mail.text,
         replyTo: kind === 'welcome' ? 'joyce@docostrips.com' : settings.email.replyTo || undefined,
-        ...(kind === 'owner_order' && ref ? { idempotencyKey: `doco-owner-order-${ref}` } : {}),
-        ...(kind === 'welcome' && ref ? { idempotencyKey: `doco-welcome-${createHash('sha256').update(to.toLowerCase()).digest('hex')}` } : {}) });
+        ...(idempotencyKey ? { idempotencyKey } : {}) });
       await log({ kind, to, subject: mail.subject, status: 'sent', ref, providerId });
       return 'sent';
     } catch (error) {
-      await log({ kind, to: to || '', status: 'failed', ref, error: error.message });
-      console.error('email failed:', kind, error.message);
+      const reason = error?.message || error?.name || String(error);
+      await log({ kind, to: to || '', status: 'failed', ref, error: reason });
+      console.error('email failed:', kind, ref ? `ref=${ref}` : '', reason);
       return 'failed';
     }
   }
@@ -105,9 +122,15 @@ export function createStudio({ pool, stripe, sendEmail = resendSend, mailConnect
         await stripe.checkout.sessions.update(session.id, { metadata: { free_box: bf26Choice(session) } });
       }
       const order = sessionToOrder(session);
-      await notify('order_confirmation', { ...orderVars(order), bf26: packingLine, mix4: order.packing }, { to: order.email, ref: session.id });
-      await notify('owner_order', { ...ownerOrderVars(session, order), bf26: packingLine, mix4: order.packing }, { to: 'joyce@docostrips.com', ref: session.id });
-    } catch (error) { console.error('order email hook failed:', error.message); }
+      const confirmStatus = await notify('order_confirmation', { ...orderVars(order), bf26: packingLine, mix4: order.packing }, { to: order.email, ref: session.id });
+      if (!['sent', 'duplicate'].includes(confirmStatus)) {
+        console.error('order_confirmation not sent:', `ref=${session.id}`, `status=${confirmStatus}`);
+      }
+      const ownerStatus = await notify('owner_order', { ...ownerOrderVars(session, order), bf26: packingLine, mix4: order.packing }, { to: 'joyce@docostrips.com', ref: session.id });
+      if (!['sent', 'duplicate'].includes(ownerStatus)) {
+        console.error('owner_order not sent:', `ref=${session.id}`, `status=${ownerStatus}`);
+      }
+    } catch (error) { console.error('order email hook failed:', error?.message || error?.name || String(error)); }
   }
 
   async function runReminders() {

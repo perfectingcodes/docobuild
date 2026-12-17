@@ -81,6 +81,7 @@ test('paid checkout sends separate customer and owner emails, with real order de
   await f.studio.onStripeEvent(f.event());
   assert.equal(f.sent.length, 2);
   assert.equal(f.sent[0].to, 'customer@example.com');
+  assert.equal(f.sent[0].idempotencyKey, `order_confirmation:${f.session.id}`);
   const owner = f.sent[1];
   assert.equal(owner.to, 'joyce@docostrips.com');
   assert.match(owner.subject, /New paid DOCO order/);
@@ -138,10 +139,12 @@ test('owner email is independent of a failed customer email, and failed owner se
   assert.equal(failed.sent.filter(mail => mail.to === 'joyce@docostrips.com').length, 1);
 });
 
-test('a disconnected email provider sends nothing', async () => {
+test('a disconnected email provider sends nothing and records skip reasons in email_log', async () => {
   const f = fixture({ connected: false });
   await f.studio.onStripeEvent(f.event());
   assert.equal(f.sent.length, 0);
+  assert.ok(f.logs.some(l => l.kind === 'order_confirmation' && l.status === 'skipped'));
+  assert.ok(f.logs.some(l => l.kind === 'owner_order' && l.status === 'skipped'));
 });
 
 test('BF26 choice is saved to Stripe metadata and both emails include required packing line', async () => {

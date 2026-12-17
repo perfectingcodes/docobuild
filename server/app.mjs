@@ -17,7 +17,8 @@ import { createStudio } from './studio.mjs';
 import { registerNewsletter, klaviyoSubscribe } from './newsletter.mjs';
 import { bf26State, checkoutAttribution, bf26Choice } from './bf26.mjs';
 import { validateOfferCheckout, buildOfferCheckout } from './bf26-checkout.mjs';
-import { createKlaviyoOrderHook, KLAVIYO_REVISION, stripeProfile } from './klaviyo.mjs';
+import { createKlaviyoOrderHook, createKlaviyoCheckoutTracker, KLAVIYO_REVISION, stripeProfile } from './klaviyo.mjs';
+import { createMetaPurchaseHook, metaCheckoutMetadata } from './meta-capi.mjs';
 import { createStripeWebhookHandler } from './stripe-webhook.mjs';
 import { withCheckoutRecovery, createCheckoutRecoveryHandler } from './checkout-recovery.mjs';
 
@@ -43,9 +44,11 @@ app.use(helmet({
   crossOriginEmbedderPolicy: false,
   frameguard: false,
 }));
+const trackStartedCheckout = createKlaviyoCheckoutTracker();
 app.post('/api/stripe/webhook', express.raw({ type: 'application/json', limit: '1mb' }),
   createStripeWebhookHandler({ stripe, getSync: getStripeSync, fulfill: studio.onStripeEvent,
-    trackOrder: createKlaviyoOrderHook({ stripe }) }));
+    trackOrder: createKlaviyoOrderHook({ stripe }),
+    trackMetaPurchase: createMetaPurchaseHook({ stripe }) }));
 app.use('/api', rateLimit({ windowMs: 60000, limit: 100, standardHeaders: 'draft-8', legacyHeaders: false }));
 app.use(express.json({ limit: '16kb' }));
 app.use('/api', (_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
@@ -115,10 +118,11 @@ app.post('/api/create-checkout-session', async (req, res, next) => {
       return res.status(409).json({ error: 'That checkout has finished or expired. Start a new checkout.' });
     }
     const utmQuery = new URLSearchParams(attribution).toString();
+    const metaMetadata = metaCheckoutMetadata(req, req.body?.meta);
     const checkoutOptions = {
       successUrl: `${process.env.NODE_ENV === 'production' ? 'https://docostrips.com' : origin}/thanks.html?session_id={CHECKOUT_SESSION_ID}&proof=${proof(requestId)}${utmQuery ? '&' + utmQuery : ''}`,
       cancelUrl: `${origin}/${promotion ? 'black-friday' : 'shop.html'}?checkout=canceled${promotion?.preview ? '&preview=' + promotion.preview : ''}${utmQuery ? '&' + utmQuery : ''}`,
-      requestId, promoOptions, attribution,
+      requestId, promoOptions, attribution, metaMetadata,
     };
     // Keep expiration stable across retries with the same Stripe idempotency key.
     const params = withCheckoutRecovery(isOffer ? buildOfferCheckout(offers, checkoutOptions) : buildCheckout(cart, prices, checkoutOptions),
@@ -129,6 +133,13 @@ app.post('/api/create-checkout-session', async (req, res, next) => {
     if (!isOffer) await ensureMix4Label(stripe, cart, prices);
     const session = await stripe.checkout.sessions.create(params, { idempotencyKey: `doco-${requestId}` });
     await pool.query('UPDATE public.checkout_requests SET session_id=$1 WHERE id=$2', [session.id, requestId]);
+    // Fire-and-forget server-side Started Checkout so tracking latency/failure never blocks redirect.
+    const cookieKlaId = String(req.headers.cookie || '').split(';').map(s => s.trim()).find(s => s.startsWith('__kla_id='))?.slice('__kla_id='.length);
+    Promise.resolve().then(() => trackStartedCheckout({
+      session, cart,
+      email: req.body?.klaviyo?.email,
+      klaId: req.body?.klaviyo?.kla_id || cookieKlaId,
+    })).catch(error => console.error('Klaviyo Started Checkout hook failed:', error?.message || error?.name || String(error)));
     res.json({ url: session.url, total: session.amount_total / 100 });
   } catch (error) { next(error); }
 });

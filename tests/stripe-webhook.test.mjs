@@ -21,7 +21,8 @@ async function fixture(t, { explicit = true, hooks = {}, type = 'checkout.sessio
     createStripeWebhookHandler({
       stripe, getSync: () => sync, env: explicit ? { STRIPE_WEBHOOK_SECRET: secret } : {},
       fulfill: hooks.fulfill || (async event => calls.push(['fulfill', event.id])),
-      trackOrder: hooks.trackOrder || (async event => calls.push(['klaviyo', event.id]))
+      trackOrder: hooks.trackOrder || (async event => calls.push(['klaviyo', event.id])),
+      trackMetaPurchase: hooks.trackMetaPurchase || (async event => calls.push(['meta', event.id]))
     }));
   const server = app.listen(0, '127.0.0.1');
   await new Promise(resolve => server.once('listening', resolve));
@@ -36,7 +37,7 @@ test('explicit STRIPE_WEBHOOK_SECRET verifies raw bytes and runs existing sync, 
   const f = await fixture(t);
   assert.equal((await f.post()).status, 200);
   await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(f.calls, [['sync', 'evt_fixture'], ['fulfill', 'evt_fixture'], ['klaviyo', 'evt_fixture']]);
+  assert.deepEqual(f.calls, [['sync', 'evt_fixture'], ['fulfill', 'evt_fixture'], ['klaviyo', 'evt_fixture'], ['meta', 'evt_fixture']]);
 });
 test('managed destination remains valid with or without an explicit dashboard secret', async t => {
   for (const explicit of [true, false]) {

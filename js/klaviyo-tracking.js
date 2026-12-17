@@ -13,8 +13,32 @@
     } catch (_) { console.warn('Klaviyo tracking unavailable'); }
   }
   function absolute(path) { return new URL(path, location.origin + '/').href; }
+  var lastEmail = '';
+  function readCookie(name) {
+    try {
+      var parts = String(document.cookie || '').split(';');
+      for (var i = 0; i < parts.length; i++) {
+        var part = parts[i].trim();
+        if (part.indexOf(name + '=') === 0) return decodeURIComponent(part.slice(name.length + 1));
+      }
+    } catch (_) {}
+    return '';
+  }
   function identify(profile) {
-    if (profile && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email || '')) call('identify', [profile]);
+    if (profile && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email || '')) {
+      lastEmail = String(profile.email).trim().toLowerCase();
+      try { sessionStorage.setItem('doco_klaviyo_email', lastEmail); } catch (_) {}
+      call('identify', [profile]);
+    }
+  }
+  function context() {
+    var email = lastEmail;
+    if (!email) { try { email = sessionStorage.getItem('doco_klaviyo_email') || ''; } catch (_) {} }
+    var klaId = readCookie('__kla_id');
+    return {
+      ...(klaId ? { kla_id: klaId } : {}),
+      ...(email ? { email: email } : {})
+    };
   }
   function item(sku, product, quantity, price, extra) {
     return Object.assign({
@@ -47,7 +71,7 @@
     return Promise.race([Promise.resolve(result), new Promise(function (resolve) { setTimeout(resolve, 500); })]);
   }
   window.docoKlaviyo = {
-    identify: identify, item: item, added: added, started: started,
+    identify: identify, context: context, item: item, added: added, started: started,
     viewed: function (product) {
       track('Viewed Product', product);
       call('trackViewedItem', [Object.assign({}, product, {

@@ -424,7 +424,9 @@
         };
       }),
       preview: promoState && promoState.preview ? promoState.preview : undefined,
-      attribution: attribution()
+      attribution: attribution(),
+      klaviyo: window.docoKlaviyo && typeof window.docoKlaviyo.context === "function" ? window.docoKlaviyo.context() : undefined,
+      meta: typeof window.docoMetaContext === "function" ? window.docoMetaContext() : undefined
     };
   }
 
@@ -473,7 +475,6 @@
         content_type: "product",
         num_items: products.boxes
       });
-      if (window.docoKlaviyo) await window.docoKlaviyo.started(klaviyoItems(), result.url, Number(result.total), retryKey);
       window.location.assign(result.url);
     } catch (error) {
       checkoutBusy = false;

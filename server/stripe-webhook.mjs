@@ -1,6 +1,6 @@
 // Preserve managed Stripe sync and fulfillment; optional explicitly configured
 // dashboard endpoints may use STRIPE_WEBHOOK_SECRET on the same URL.
-export function createStripeWebhookHandler({ stripe, getSync, fulfill, trackOrder, env = process.env }) {
+export function createStripeWebhookHandler({ stripe, getSync, fulfill, trackOrder, trackMetaPurchase, env = process.env }) {
   return async (req, res) => {
     const signature = req.headers['stripe-signature'];
     if (!signature) return res.status(400).json({ error: 'Missing signature' });
@@ -21,8 +21,8 @@ export function createStripeWebhookHandler({ stripe, getSync, fulfill, trackOrde
     }
     res.json({ received: true });
     // Neither marketing nor email provider latency/failure holds up Stripe.
-    for (const hook of [fulfill, trackOrder]) {
-      Promise.resolve().then(() => hook(event)).catch(error => console.error('Stripe post-processing failed:', error.name));
+    for (const hook of [fulfill, trackOrder, trackMetaPurchase].filter(Boolean)) {
+      Promise.resolve().then(() => hook(event)).catch(error => console.error('Stripe post-processing failed:', error?.message || error?.name || String(error)));
     }
   };
 }

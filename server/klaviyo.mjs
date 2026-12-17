@@ -1,6 +1,7 @@
 import { mix4PackingDetails } from './mix4.mjs';
 import { offerPackingDetails } from './bf26-checkout.mjs';
 import { recoveryLink, validCheckoutSessionId } from './checkout-recovery.mjs';
+import { CATALOG, cartTotals } from './catalog.mjs';
 
 // Current stable revision, verified against Klaviyo's Events/Subscriptions docs.
 export const KLAVIYO_REVISION = '2026-10-15';
@@ -71,7 +72,7 @@ function buildCheckoutSubscribePayload(email, created) {
     }
   };
 }
-export function buildOrderEvents(session, lines = session.line_items?.data || []) {
+export function buildOrderEvents(session, lines = session.line_items?.data || [], { eventTime } = {}) {
   const profile = stripeProfile(session);
   if (!profile.email || session.payment_status !== 'paid') return [];
   const items = lineItems(lines);
@@ -83,8 +84,9 @@ export function buildOrderEvents(session, lines = session.line_items?.data || []
     PromoConsent: promoConsent(session),
     ...(packing ? { PackingDetails: packing } : {})
   };
+  const occurredAt = Number.isFinite(eventTime) ? eventTime : Math.floor(Date.now() / 1000);
   function event(name, id, value, props) {
-    return klaviyoEvent(session, profile, name, id, value, props);
+    return klaviyoEvent(session, profile, name, id, value, props, occurredAt);
   }
   return [
     event('Placed Order', session.id, session.amount_total / 100, properties),
@@ -96,6 +98,105 @@ export function buildOrderEvents(session, lines = session.line_items?.data || []
         item.RowTotal, { ...properties, ...item });
     })
   ];
+}
+
+export function parseKlaviyoIdentity({ email, klaId } = {}) {
+  const cleanEmail = v => {
+    const s = String(v || '').trim().toLowerCase();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) ? s : '';
+  };
+  let resolvedEmail = cleanEmail(email);
+  let anonymousId = '';
+  const rawKla = String(klaId || '').trim();
+  if (rawKla) {
+    let decoded = null;
+    try {
+      const text = Buffer.from(decodeURIComponent(rawKla), 'base64').toString('utf8');
+      if (text.startsWith('{')) decoded = JSON.parse(text);
+    } catch { /* treat raw value as anonymous_id */ }
+    if (decoded && typeof decoded === 'object') {
+      if (!resolvedEmail && decoded.$email) resolvedEmail = cleanEmail(decoded.$email);
+      const id = decoded.cid || decoded.$exchange_id || decoded.id;
+      if (id) anonymousId = String(id).trim().slice(0, 200);
+    }
+    if (!anonymousId && !decoded) anonymousId = rawKla.slice(0, 200);
+  }
+  if (!resolvedEmail && !anonymousId) return null;
+  return {
+    ...(resolvedEmail ? { email: resolvedEmail } : {}),
+    ...(anonymousId ? { anonymous_id: anonymousId } : {}),
+  };
+}
+
+export function buildStartedCheckoutEvent({ session, cart = [], email, klaId, eventTime } = {}) {
+  if (!session?.id || !session?.url) return null;
+  const profile = parseKlaviyoIdentity({ email, klaId });
+  if (!profile) return null;
+  const items = cart.filter(item => item && Object.hasOwn(CATALOG, item.sku)).map(item => {
+    const product = CATALOG[item.sku];
+    const unitCents = product[item.mode] ?? product.once;
+    const price = unitCents / 100;
+    const slug = item.sku === 'stack' ? 'mix-match-4' : item.sku === 'mix3' ? 'mix-match-3' : item.sku === 'mix2' ? 'mix-match-2' : item.sku;
+    return {
+      ProductName: product.name,
+      ProductID: item.sku,
+      SKU: item.sku,
+      Categories: [['mix2', 'mix3', 'stack'].includes(item.sku) ? 'Bundles' : 'Wellness Strips'],
+      ImageURL: POUCHES[item.sku] ? `https://docostrips.com/assets/pouch-${POUCHES[item.sku]}.webp` : 'https://docostrips.com/assets/pouch-stack.webp',
+      URL: `https://docostrips.com/product?sku=${encodeURIComponent(slug)}`,
+      Price: price,
+      ItemPrice: price,
+      Quantity: item.qty,
+      RowTotal: Math.round(unitCents * item.qty) / 100,
+      IsSubscription: item.mode === 'sub',
+      ...(item.mix ? { Mix: item.mix } : {}),
+    };
+  });
+  const totalCents = Number.isInteger(session.amount_total) ? session.amount_total : cartTotals(cart).first;
+  const value = Math.round(totalCents) / 100;
+  const currency = (session.currency || 'usd').toUpperCase();
+  const occurredAt = Number.isFinite(eventTime) ? eventTime : Math.floor(Date.now() / 1000);
+  return klaviyoEvent(session, profile, 'Started Checkout', session.id, value, {
+    $event_id: session.id,
+    $value: value,
+    Currency: currency,
+    CheckoutURL: session.url,
+    ItemNames: items.map(i => i.ProductName),
+    Items: items,
+  }, occurredAt);
+}
+
+export function createKlaviyoCheckoutTracker({ fetchImpl = fetch, env = process.env, logger = console } = {}) {
+  return async function trackStartedCheckout({ session, cart, email, klaId, eventTime } = {}) {
+    if (!env.KLAVIYO_PRIVATE_KEY) return 'skipped';
+    const payload = buildStartedCheckoutEvent({ session, cart, email, klaId, eventTime });
+    if (!payload) {
+      (logger.info || logger.log || console.log)('Klaviyo Started Checkout skipped: no email or __kla_id');
+      return 'skipped';
+    }
+    const headers = {
+      Authorization: `Klaviyo-API-Key ${env.KLAVIYO_PRIVATE_KEY}`,
+      revision: KLAVIYO_REVISION,
+      'Content-Type': 'application/vnd.api+json',
+      accept: 'application/vnd.api+json',
+    };
+    try {
+      const response = await fetchImpl('https://a.klaviyo.com/api/events', {
+        method: 'POST',
+        signal: AbortSignal.timeout(5000),
+        headers,
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) {
+        logger.error('Klaviyo Started Checkout rejected:', response.status);
+        return 'failed';
+      }
+      return 'sent';
+    } catch (error) {
+      logger.error('Klaviyo Started Checkout failed:', error?.name || String(error));
+      return 'failed';
+    }
+  };
 }
 
 export function canRecoverSession(session) {
@@ -133,7 +234,8 @@ export function createKlaviyoOrderHook({ stripe, fetchImpl = fetch, env = proces
       const lines = await stripe.checkout.sessions.listLineItems(object.id, {
         limit: 100, expand: ['data.price.product']
       }).autoPagingToArray({ limit: 1000 });
-      const payloads = abandoned ? [buildAbandonedCheckoutEvent(session, lines)].filter(Boolean) : buildOrderEvents(session, lines);
+      const eventTime = Number.isFinite(event?.created) ? event.created : Math.floor(Date.now() / 1000);
+      const payloads = abandoned ? [buildAbandonedCheckoutEvent(session, lines)].filter(Boolean) : buildOrderEvents(session, lines, { eventTime });
       const headers = { Authorization: `Klaviyo-API-Key ${env.KLAVIYO_PRIVATE_KEY}`,
         revision: KLAVIYO_REVISION, 'Content-Type': 'application/vnd.api+json', accept: 'application/vnd.api+json' };
       const results = await Promise.all(payloads.map(async payload => {

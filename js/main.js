@@ -261,12 +261,15 @@
     track('checkout_start', { items: cart.map(function (l) { return { sku: l.sku, mode: l.mode, qty: l.qty }; }) });
     var items = cart.map(function (l) { return { sku: l.sku, mode: l.mode, qty: l.qty, ...(l.mix ? { mix: l.mix } : {}) }; });
     var checkoutBody = { items: items, attribution: attribution };
-    var requestKey = 'doco_checkout_request', body = JSON.stringify(checkoutBody), pending;
+    var requestKey = 'doco_checkout_request', bodyKey = JSON.stringify(checkoutBody), pending;
     try { pending = JSON.parse(sessionStorage.getItem(requestKey) || 'null'); } catch (_) {}
-    if (!pending || pending.body !== body) pending = { body: body, key: crypto.randomUUID() };
+    if (!pending || pending.body !== bodyKey) pending = { body: bodyKey, key: crypto.randomUUID() };
     try { sessionStorage.setItem(requestKey, JSON.stringify(pending)); } catch (_) {}
+    var payload = Object.assign({}, checkoutBody);
+    if (window.docoKlaviyo && typeof window.docoKlaviyo.context === 'function') payload.klaviyo = window.docoKlaviyo.context();
+    if (typeof window.docoMetaContext === 'function') payload.meta = window.docoMetaContext();
     checkoutBtn.disabled = true; var orig = checkoutBtn.innerHTML; checkoutBtn.innerHTML = 'Taking you to secure checkout\u2026';
-    return fetch(CFG.checkoutEndpoint, { method: 'POST', signal: AbortSignal.timeout(45000), headers: { 'Content-Type': 'application/json', 'Idempotency-Key': pending.key }, body: body })
+    return fetch(CFG.checkoutEndpoint, { method: 'POST', signal: AbortSignal.timeout(45000), headers: { 'Content-Type': 'application/json', 'Idempotency-Key': pending.key }, body: JSON.stringify(payload) })
       .then(async function (r) {
         var data = await r.json();
         if (!r.ok) {
@@ -277,7 +280,6 @@
       })
       .then(async function (d) { if (!d || !/^https:\/\/checkout\.stripe\.com\//.test(d.url)) throw new Error('Invalid checkout URL');
         if (window.docoMeta) window.docoMeta('InitiateCheckout', { content_ids: cart.map(function (l) { return l.sku; }), content_type: 'product', value: d.total, currency: 'USD', num_items: count() });
-        if (window.docoKlaviyo) await window.docoKlaviyo.started(klaviyoCart(), d.url, d.total, pending.key);
         location.href = d.url; })
       .catch(function (err) { checkoutBtn.disabled = false; checkoutBtn.innerHTML = orig; toast('<div><b>Checkout is unavailable right now</b><span>Please try again in a moment. (' + esc(err.message) + ')</span></div>'); });
   }
