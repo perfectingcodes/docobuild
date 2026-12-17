@@ -7,7 +7,7 @@
   function tag(href) { if (!href || href.charAt(0) === '#') return '/christmas?' + UTM + (href || ''); if (!/^\//.test(href)) return href; var h = href.split('#'); return h[0] + (h[0].indexOf('?') < 0 ? '?' : '&') + UTM + (h[1] ? '#' + h[1] : ''); }
   function left(ms) { ms = Math.max(0, ms); var h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000), s = Math.floor(ms % 60000 / 1000); return h + 'h ' + (m < 10 ? '0' : '') + m + 'm ' + (s < 10 ? '0' : '') + s + 's'; }
   function show(door) {
-    var d = door.deal, code = (/\bcode\s+([A-Z0-9]{3,20})\b/.exec(d.text || '') || [])[1] || '';
+    var d = door.deal, code = (/\b[Cc]ode:?\s+([A-Z0-9]{3,20})\b/.exec((d.text || '') + ' ' + (d.title || '')) || [])[1] || '';
     var href = esc(tag(d.link));
     box.innerHTML = '<div class="lk-deal__top' + (d.image ? '' : ' no-img') + '">' +
       (d.image ? '<a class="lk-deal__pic" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + esc(d.image) + '" alt="" width="880" height="1168"><span class="lk-deal__badge">Today only</span></a>' : '') +
