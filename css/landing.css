@@ -1,0 +1,546 @@
+/* =====================================================================
+   DOCO — Draft Listicle & /try Offer Pages
+   Scoped to .lp-page / .lp-* so existing pages stay completely untouched.
+   Reuses DOCO design tokens from css/style.css.
+   ===================================================================== */
+
+.lp-page .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.lp-page a:focus-visible,
+.lp-page button:focus-visible,
+.lp-page summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.lp-section {
+  padding: clamp(48px, 7vw, 88px) 0;
+}
+
+.lp-section--alt {
+  background: var(--paper-2, #f5f0e8);
+}
+
+.lp-section--dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.lp-head {
+  max-width: 680px;
+  margin-bottom: clamp(24px, 4vw, 44px);
+}
+
+.lp-head--center {
+  text-align: center;
+  margin-inline: auto;
+}
+
+.lp-heading {
+  font-family: var(--anton);
+  font-weight: var(--dw);
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: var(--dls);
+  color: var(--ink);
+}
+
+.lp-section--dark .lp-heading {
+  color: var(--paper);
+}
+
+.lp-lead {
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--ink-2);
+  margin-top: 14px;
+  max-width: 58ch;
+}
+
+.lp-section--dark .lp-lead {
+  color: rgba(255, 250, 242, 0.8);
+}
+
+/* ---------- Hero ---------- */
+.lp-hero {
+  position: relative;
+  padding-top: calc(var(--ticker-h) + var(--header-h) + clamp(28px, 4.5vw, 56px));
+  padding-bottom: clamp(40px, 6vw, 76px);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.lp-hero__grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(28px, 5vw, 60px);
+  align-items: center;
+}
+
+.lp-hero__title {
+  font-family: var(--anton);
+  font-weight: var(--dw);
+  font-size: clamp(2.15rem, 5vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: var(--dls);
+  color: var(--ink);
+  margin: 10px 0 18px;
+}
+
+.lp-hero__sub {
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.62;
+  color: var(--ink-2);
+  max-width: 50ch;
+  margin-bottom: 24px;
+}
+
+.lp-hero__facts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 24px;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lp-hero__facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-hero__facts li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.lp-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.lp-hero__note {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.lp-hero__media {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+
+.lp-hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ---------- Price strip on /try ---------- */
+.lp-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 16px;
+  margin: 0 0 18px;
+}
+
+.lp-price-row__price {
+  font-family: var(--anton);
+  font-weight: var(--dw);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.lp-price-row__meta {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* ---------- Numbered listicle items ---------- */
+.lp-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.lp-reason {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px 24px;
+  padding: clamp(20px, 3vw, 30px);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+}
+
+.lp-reason__num {
+  font-family: var(--anton);
+  font-weight: var(--dw);
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  line-height: 1;
+  color: var(--accent);
+  min-width: 2.2ch;
+}
+
+.lp-reason__body h3 {
+  font-family: var(--anton);
+  font-weight: var(--dw);
+  font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.lp-reason__body p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+  max-width: 64ch;
+}
+
+/* ---------- Four formulas grid ---------- */
+.lp-formulas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.lp-formula {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-formula__media {
+  background: var(--c-bg, #f7f3eb);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+}
+
+.lp-formula__media img {
+  max-height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.lp-formula__body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lp-formula__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+.lp-formula__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+  flex-shrink: 0;
+}
+
+.lp-formula__body h3 {
+  font-family: var(--anton);
+  font-weight: var(--dw);
+  font-size: 1.3rem;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 2px 0 0;
+}
+
+.lp-formula__body p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* ---------- Steps ---------- */
+.lp-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.lp-step {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 250, 242, 0.18);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.lp-step__media {
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.lp-step__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lp-step__num {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.lp-step h3 {
+  font-family: var(--anton);
+  font-weight: var(--dw);
+  font-size: 1.35rem;
+  color: var(--paper);
+  margin: 0 0 8px;
+}
+
+.lp-step p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: rgba(255, 250, 242, 0.82);
+}
+
+/* ---------- Text-only trust block ---------- */
+.lp-trust {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.lp-trust__item {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  padding: 22px 24px;
+}
+
+.lp-trust__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.lp-trust__item h3 {
+  font-family: var(--anton);
+  font-weight: var(--dw);
+  font-size: 1.3rem;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.lp-trust__item p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+/* ---------- Offer card ---------- */
+.lp-offer {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(24px, 4.5vw, 52px);
+  align-items: center;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  padding: clamp(24px, 4vw, 44px);
+}
+
+.lp-offer__media {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--paper-2, #f5f0e8);
+  padding: 16px;
+}
+
+.lp-offer__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.lp-offer__chips {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lp-offer__chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- FAQ ---------- */
+.lp-faq {
+  display: grid;
+  gap: 12px;
+  max-width: 780px;
+}
+
+.lp-faq details {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 16px 20px;
+}
+
+.lp-faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.lp-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.lp-faq details[open] summary::after {
+  content: "−";
+}
+
+.lp-faq details p {
+  margin: 12px 0 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+/* ---------- Closing CTA band ---------- */
+.lp-cta-band {
+  background: var(--accent);
+  color: var(--ink);
+  padding: clamp(44px, 6vw, 72px) 0;
+}
+
+.lp-cta-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.lp-cta-band h2 {
+  font-family: var(--anton);
+  font-weight: var(--dw);
+  font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+  line-height: 1.04;
+  color: var(--ink);
+  margin: 6px 0 8px;
+}
+
+.lp-cta-band p {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--ink);
+  max-width: 52ch;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .lp-hero__grid,
+  .lp-offer {
+    grid-template-columns: 1fr;
+  }
+  .lp-formulas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lp-steps {
+    grid-template-columns: 1fr;
+  }
+  .lp-trust {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .lp-formulas {
+    grid-template-columns: 1fr;
+  }
+  .lp-reason {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .lp-offer__chips {
+    grid-template-columns: 1fr;
+  }
+}
