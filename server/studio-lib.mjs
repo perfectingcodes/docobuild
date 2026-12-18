@@ -67,7 +67,9 @@ export const DEFAULT_SETTINGS = {
   // pinned: shows on the live page even if the studio has its own text saved for that day
   christmas: { deals: [{ title: '12% off everything', text: 'Day 1 only: 12% off every box and bundle.', link: '/shop', image: '/assets/home/xmas-tree-four.webp' },
     { title: '20% off Sports Energy', text: 'Today only: use code FUEL20 at checkout for 20% off Sports Energy strips. Ends when Day 3 opens at 9am ET.', link: '/product?sku=sport', cta: 'Shop Sports Energy', image: '/assets/home/xmas-reindeer-sport.webp' },
-    { pinned: true, title: 'Any 3 boxes, $26.21 each', text: 'Today only: use code STOCKING at checkout and get any 3 boxes for $78.63, just $26.21 a box. Ends when Day 4 opens at 9am ET.', link: '/product?sku=mix-match-3', cta: 'Pick your 3 boxes', image: '/assets/home/xmas-stocking-calm.webp' }] },
+    { pinned: true, title: 'Any 3 boxes, $26.21 each', text: 'Today only: use code STOCKING at checkout and get any 3 boxes for $78.63, just $26.21 a box. Ends when Day 4 opens at 9am ET.', link: '/product?sku=mix-match-3', cta: 'Pick your 3 boxes', image: '/assets/home/xmas-stocking-calm.webp' },
+    { title: '20% off Calm + Stress', text: '20% off Calm + Stress single boxes: $27.96 instead of $34.95. Code PAUSE20. Ends 9am tomorrow.', link: '/product?sku=calm', cta: 'Shop Calm + Stress', image: '/assets/home/xmas-stocking-calm.webp' },
+    { title: 'Mix & Match 4 + a free Sample Pack', text: '7 days left, and today is the last day to order for under the tree. All four formulas, 120 strips, $104.85. Use code GIFTSTACK and we’ll add a Sample Pack and write your gift note by hand. Ends 9am ET tomorrow.', link: '/product?sku=mix-match-4', cta: 'Get the Mix & Match 4', image: '/assets/home/xmas-tree-four.webp' }] },
 };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

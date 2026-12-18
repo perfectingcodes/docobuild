@@ -72,6 +72,14 @@ test('christmas doors open one a day at 9am ET and never leak future deals', () 
   assert.equal(pub.doors[0].deal.title, 'Free shipping'); assert.equal(pub.doors[1].deal, null); assert.equal(pub.doors[2].deal.title, 'Sleep day'); assert.equal(pub.doors[3].deal, null); assert.equal(pub.doors[3].hasDeal, undefined);
   assert.equal(publicChristmas(deals, day1).doors[0].state, 'today');
 });
+test('christmas day 5 (Dec 18) shows the GIFTSTACK Mix & Match 4 deal unless the studio saved its own', async () => {
+  const { DEFAULT_SETTINGS } = await import('../server/studio-lib.mjs');
+  const fb = DEFAULT_SETTINGS.christmas.deals, at = Date.UTC(2026, 11, 18, 15);
+  const d5 = publicChristmas(validateChristmasDeals([]), at, fb).doors[4];
+  assert.equal(d5.state, 'today'); assert.equal(d5.day, 5); assert.match(d5.deal.text, /GIFTSTACK/); assert.equal(d5.deal.link, '/product?sku=mix-match-4');
+  assert.equal(publicChristmas(validateChristmasDeals([{}, {}, {}, {}, { title: 'Studio day 5' }]), at, fb).doors[4].deal.title, 'Studio day 5');
+  assert.equal(publicChristmas(validateChristmasDeals([]), Date.UTC(2026, 11, 18, 13), fb).doors[4].deal, null);
+});
 test('christmas day 3 (Dec 16) shows the pinned STOCKING 3-box deal over saved studio text, and only once it opens', async () => {
   const { DEFAULT_SETTINGS } = await import('../server/studio-lib.mjs');
   const fb = DEFAULT_SETTINGS.christmas.deals, saved = validateChristmasDeals([{}, {}, { title: 'Saved day 3' }, { title: 'Saved day 4' }]);
