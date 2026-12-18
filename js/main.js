@@ -688,6 +688,8 @@
     var qo = e.target.closest('[data-quiz-open]');
     if (qo && quiz) { e.preventDefault(); closeDrawer(); qi = 0; answers = []; renderQ(); openModal(quiz); }
   });
+  // Links like /#quiz (from the link-in-bio page or the Christmas deal) open the quiz straight away.
+  if (quiz && location.hash === '#quiz') { qi = 0; answers = []; renderQ(); openModal(quiz); }
   var holidayPill = $('.holiday-pill');
   if (holidayPill) {
     fetch('/api/christmas', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
