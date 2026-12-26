@@ -42,7 +42,8 @@
     if (step === 2) return show(3);
     var pr = price(), name2 = form.name.value.trim();
     d.name = name2; d.city = form.city.value.trim(); d.specialties = specs.slice(); d.layout = layout; d.layoutPicked = true; d.theme = theme;
-    d.consult = form.consult.checked; d.sections = d.consult ? ['program', 'consult', 'about'] : ['program', 'about'];
+    d.consult = form.consult.checked; d.sections = ['program'].concat(form.inperson.checked ? ['inperson'] : [], d.consult ? ['consult'] : [], ['about']);
+    d.inperson = { on: form.inperson.checked, area: form.area.value.trim(), single: 75, monthly: 260, length: 60 };
     d.course.price = pr[0]; d.course.trial = pr[1]; d.cert = form.cert.value;
     d.code = name2.split(/\s+/)[0].toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10) + '15';
     T.save(d);
@@ -50,4 +51,5 @@
     show(4);
   });
   show(1);
+  form.inperson.addEventListener('change', function () { form.querySelector('.su-ip').hidden = !form.inperson.checked; });
 }());

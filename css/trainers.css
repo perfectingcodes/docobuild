@@ -767,3 +767,23 @@ button.tp-link{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .dir-empty{padding:24px;border:1.5px dashed var(--line);border-radius:18px}
 .dir-foot{margin-top:22px;font-size:.88rem;color:var(--ink-2)}.dir-foot a{font-weight:700;text-decoration:underline}
 @media(max-width:760px){.dir-row{grid-template-columns:52px minmax(0,1fr);gap:10px 14px}.dir-pic img,.dir-pic span{width:52px;height:52px}.dir-price,.dir-go{grid-column:2}.dir-go{justify-self:start}}
+
+/* in-person training block + member area preview */
+.tp-ip{padding:clamp(52px,7cqw,96px) 0;background:#fff;color:#111}
+.tp-ip__where{font-size:1.02rem;margin:0 0 20px;max-width:60ch}
+.tp-ip__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px}
+.tp-ip__card{position:relative;border:2px solid #111;border-radius:20px;padding:22px;display:grid;gap:6px;align-content:start}
+.tp-ip__card p{margin:0;font-size:.95rem;color:#444}
+.tp-ip__card .btn{margin-top:10px}
+.tp-ip__card.is-best{background:#111;color:#fff}.tp-ip__card.is-best p{color:rgba(255,255,255,.8)}
+.tp-ip__card.is-best .btn--ink{--bg:var(--accent);--fg:#111;background:var(--accent);color:#111;border-color:var(--accent)}
+.tp-ip__tag{position:absolute;top:-12px;right:18px;background:var(--accent);color:#111;font-weight:800;font-size:.74rem;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+.tp-ip__card p.tp-ip__name{font:italic 900 1.4rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:inherit}
+.tp-ip__card p.tp-ip__price{font-family:var(--anton);font-size:2rem;font-weight:800;color:inherit}.tp-ip__price small{font-family:inherit;font-size:.9rem;font-weight:600}
+.tp-ip__fine{font-size:.86rem;color:#555;margin:16px 0 0}
+.tp-inside{margin:-8px 0 20px}
+.tl__tour{margin:0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;padding:12px 20px;background:var(--accent);color:#111;font-size:.95rem;text-align:center}
+@container (max-width:640px){.tp-ip__grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.tp-ip__grid{grid-template-columns:minmax(0,1fr)}}
+.dir-price .dir-ip{font-family:inherit;font-size:.78rem;color:#111}
+.tp-ip .tr-h2{margin-bottom:14px}

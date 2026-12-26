@@ -21,7 +21,8 @@
       sample: true, slug: 'maya', name: 'Maya Reyes', headline: 'Strong in three sessions a week.', city: 'Miami, FL', theme: 'black', photo: 'assets/hero-lifestyle.webp',
       bio: 'I coach busy people who want to lift without living in the gym. Every plan I write fits in three sessions, uses equipment most gyms have, and tells you exactly what to do when you walk in.',
       specialties: ['Strength', 'Beginners', 'HIIT'], instagram: '@maya.sample', code: 'MAYA15',
-      layout: 'bold', consult: true, sections: ['program', 'consult', 'about'],
+      layout: 'bold', consult: true, sections: ['program', 'inperson', 'consult', 'about'],
+      inperson: { on: true, area: 'Brickell and Miami Beach. At my gym, your building gym, or outdoors.', single: 85, monthly: 280, length: 60 },
       course: { title: 'Three Day Strong', blurb: 'Three full body strength sessions a week, written for you every month. You get the lifts, the sets, and a short video for every movement.', level: 'Beginner', weeks: 6, price: 19, trial: 7,
         includes: ['A new month of sessions on the 1st', 'Video demo for every lift', 'Printable session sheets', 'Monthly check-in with Maya'],
         modules: [
@@ -35,7 +36,8 @@
       sample: true, slug: 'jordan', name: 'Jordan Cole', headline: 'Move better. Then move more.', city: 'Austin, TX', theme: 'gray', photo: 'assets/home/art-multi-portrait.webp',
       bio: 'I work with desk workers and weekend athletes on mobility that carries over to real training. Short sessions, no equipment, and a plan you can do on the living room floor.',
       specialties: ['Mobility', 'Yoga', 'Running'], instagram: '@jordan.sample', code: 'JORDAN15',
-      layout: 'split', consult: true, sections: ['program', 'about', 'consult'],
+      layout: 'split', consult: true, sections: ['program', 'about', 'inperson', 'consult'],
+      inperson: { on: true, area: 'Central Austin. In your home or at Zilker Park.', single: 70, monthly: 240, length: 45 },
       course: { title: 'The Fifteen Minute Reset', blurb: 'Daily mobility sessions, fifteen minutes each, with a new block every month. Follow along on your phone, no equipment needed.', level: 'All levels', weeks: 4, price: 12, trial: 14,
         includes: ['New follow-along sessions monthly', 'A desk break routine', 'Weekly calendar'],
         modules: [
@@ -50,6 +52,7 @@
       bio: 'I started coaching at fifty two. My clients are over forty five, want to stay strong, and would rather train smart than train sore.',
       specialties: ['Over 50', 'Strength', 'Mobility'], instagram: '@ray.sample', code: 'RAY15',
       layout: 'minimal', consult: false, sections: ['about', 'program'],
+      inperson: { on: false, area: '', single: 75, monthly: 260, length: 60 },
       course: { title: 'Strong After Fifty', blurb: 'Short strength sessions with options for every level, plus balance work. A fresh plan every month, built for over forty five.', level: 'Beginner', weeks: 2, price: 9, trial: 0,
         includes: ['Four guided sessions a month', 'Easier and harder options', 'Balance work'],
         modules: [
@@ -62,6 +65,7 @@
   var BLANK = {
     slug: 'me', name: '', headline: '', city: '', theme: 'black', photo: '', bio: '', specialties: [], instagram: '', code: '', published: false,
     layout: 'bold', consult: true, sections: ['program', 'consult', 'about'],
+    inperson: { on: false, area: '', single: 75, monthly: 260, length: 60 },
     course: { title: '', blurb: '', level: 'Beginner', weeks: 4, price: 15, trial: 7, includes: ['A new month of sessions', 'Video for every session'],
       modules: [{ title: 'Start here', lessons: [{ t: 'Welcome', m: 3 }, { t: 'How to use this course', m: 5 }] }, { title: 'Week 1', lessons: [{ t: 'Session one', m: 20 }, { t: 'Session two', m: 20 }] }] },
     picks: { sport: '' }
@@ -71,7 +75,7 @@
     split: { name: 'Split', note: 'Photo beside your story. Calm and clean.' },
     minimal: { name: 'Minimal', note: 'Text first, small photo. Lets your program lead.' }
   };
-  var SECTIONS = { program: 'Membership', consult: 'Free intro call', about: 'About me' };
+  var SECTIONS = { program: 'Membership', inperson: 'In-person training', consult: 'Free intro call', about: 'About me' };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   // Older drafts sold one-time or free access. Everything is monthly now.
   function upgrade(d) {
@@ -83,6 +87,7 @@
     if (!LAYOUTS[d.layout]) d.layout = 'bold';
     if (typeof d.consult !== 'boolean') d.consult = true;
     if (!Array.isArray(d.sections)) d.sections = ['program', 'consult', 'about'];
+    if (!d.inperson) d.inperson = { on: false, area: '', single: 75, monthly: 260, length: 60 };
     return d;
   }
   function read(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
@@ -106,7 +111,7 @@
     trialLabel: function (c) { return Number(c.trial) > 0 ? c.trial + ' days free, then ' + this.money(c.price) + ' a month' : this.money(c.price) + ' a month'; },
     layout: function (p) { return LAYOUTS[p.layout] ? p.layout : 'bold'; },
     // Sections in the trainer's order; the consult block only shows when they offer one.
-    order: function (p) { var o = (p.sections || []).filter(function (k) { return SECTIONS[k] && (k !== 'consult' || p.consult); }); return o.length ? o : ['program', 'about']; },
+    order: function (p) { var o = (p.sections || []).filter(function (k) { return SECTIONS[k] && (k !== 'consult' || p.consult) && (k !== 'inperson' || (p.inperson && p.inperson.on)); }); return o.length ? o : ['program', 'about']; },
     unlocked: function (slug) { return !!read(UNLOCK, {})[slug]; },
     setUnlocked: function (slug, v) { var u = read(UNLOCK, {}); if (v) u[slug] = 1; else delete u[slug]; write(UNLOCK, u); },
     done: function (slug) { return read(DONE, {})[slug] || []; },
