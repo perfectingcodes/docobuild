@@ -71,7 +71,7 @@
     split: { name: 'Split', note: 'Photo beside your story. Calm and clean.' },
     minimal: { name: 'Minimal', note: 'Text first, small photo. Lets your program lead.' }
   };
-  var SECTIONS = { program: 'Membership', consult: 'Free consult', about: 'About me' };
+  var SECTIONS = { program: 'Membership', consult: 'Free intro call', about: 'About me' };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   // Older drafts sold one-time or free access. Everything is monthly now.
   function upgrade(d) {

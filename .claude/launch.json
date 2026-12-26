@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "docobuild-preview",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "bash build.sh && node scripts/preview-server.mjs"],
+      "port": 8790
+    }
+  ]
+}

@@ -15,7 +15,7 @@
         '<div class="ot-card__body"><p class="ot-card__city">' + esc(p.city) + '</p><h3><a href="/trainer?t=' + k + '">' + esc(p.name) + '</a></h3><p class="ot-card__line">' + esc(p.headline) + '</p>' +
         '<ul class="ot-card__tags">' + p.specialties.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
         '<p class="ot-card__price"><b>' + T.money(c.price) + '</b>/month' + (Number(c.trial) > 0 ? ' · ' + c.trial + ' days free' : '') + '</p>' +
-        '<div class="ot-card__cta"><a class="btn btn--ink btn--sm" href="/trainer?t=' + k + '">See ' + esc(p.name.split(' ')[0]) + '’s program</a>' + (p.consult ? '<a class="tp-link" href="/consult?with=' + k + '">Free consult</a>' : '') + '</div></div></li>';
+        '<div class="ot-card__cta"><a class="btn btn--ink btn--sm" href="/trainer?t=' + k + '">See ' + esc(p.name.split(' ')[0]) + '’s program</a>' + (p.consult ? '<a class="tp-link" href="/trainer?t=' + k + '#consult">Free intro call</a>' : '') + '</div></div></li>';
     }).join('') || '<li class="ot-empty">No sample trainer for that yet.</li>';
   }
   bar.addEventListener('click', function (e) { var b = e.target.closest('[data-spec]'); if (!b) return; on = b.dataset.spec; paint(); bar.querySelector('[data-spec="' + on + '"]').focus(); });

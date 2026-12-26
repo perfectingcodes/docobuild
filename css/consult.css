@@ -129,3 +129,16 @@ a{color:inherit}
   .cs-days{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cs-maybe li{grid-template-columns:30px 1fr}.cs-maybe a{grid-column:2}
 }
+.cs-leave{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cs-leave li{background:#fff;border-radius:22px;padding:26px 24px;display:grid;gap:8px;align-content:start;border:1px solid var(--line)}
+.cs-leave__n{width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font:800 1.05rem var(--display)}
+.cs-leave b{font:800 1.3rem/1.15 var(--display);letter-spacing:-.01em}.cs-leave p{margin:0;color:var(--ink2);font-size:.95rem}
+.cs-leave__boxes{display:flex;gap:8px;margin-top:6px}.cs-leave__boxes img{width:30px;height:auto}
+.cs-leave .cs-link{justify-self:start;margin-top:4px}
+.cs-toggle{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:600;cursor:pointer}
+.cs-toggle input{width:20px;height:20px;accent-color:var(--ink)}
+.cs-match{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--cream)}
+.cs-match img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.cs-match b{display:block}.cs-match span{display:block;font-size:.84rem;color:var(--ink2)}.cs-match a{font-weight:700;font-size:.88rem}
+@media(max-width:860px){.cs-leave{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.cs-match{grid-template-columns:48px 1fr}.cs-match img{width:48px;height:48px}.cs-match a{grid-column:2}}

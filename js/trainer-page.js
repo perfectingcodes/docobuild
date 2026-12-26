@@ -12,7 +12,6 @@
   function member() { return T.unlocked(slug); }
   function join() { var c = p.course; return member() ? 'Open my program' : Number(c.trial) > 0 ? 'Start ' + c.trial + ' days free' : 'Join for ' + T.money(c.price) + '/mo'; }
   function photo(cls) { var s = T.photo(p.photo); return s ? '<img class="' + cls + '" src="' + esc(s) + '" alt="' + esc(p.name || 'Trainer') + '">' : '<span class="' + cls + ' tp-initials" aria-hidden="true">' + esc(T.initials(p.name)) + '</span>'; }
-  function consultHref() { return '/consult?with=' + encodeURIComponent(slug); }
   function paint() {
     var th = T.THEMES[T.theme(p)];
     root.dataset.theme = T.theme(p); root.dataset.layout = T.layout(p); delete root.dataset.word;
@@ -21,7 +20,7 @@
 
   /* ---- the trainer's own top bar: their name, their sections, their button ---- */
   function bar(order) {
-    var labels = { program: 'Program', consult: 'Free consult', about: 'About' };
+    var labels = { program: 'Program', consult: 'Intro call', about: 'About' };
     return '<header class="tp-bar"><div class="container tp-bar__in"><a class="tp-bar__name" href="#top">' + esc(p.name || 'Your name') + '</a>' +
       '<nav class="tp-bar__nav" aria-label="' + esc(first()) + '’s page">' + order.map(function (k) { return '<a href="#' + k + '">' + labels[k] + '</a>'; }).join('') + '</nav>' +
       '<button type="button" class="tp-bar__cta" data-access>' + (member() ? 'My program' : 'Join') + '</button></div></header>';
@@ -32,7 +31,7 @@
     var who = '<p class="tp-hero__who">DOCO Trainer' + (p.city ? ' / ' + esc(p.city) : '') + '</p>';
     var line = '<p class="tp-hero__line">' + esc(p.headline || 'Your one line promise goes here.') + '</p>';
     var cta = '<div class="tp-hero__cta"><button type="button" class="btn btn--lg tp-cta" data-access>' + join() + ' <span class="arr">→</span></button>' +
-      (p.consult ? '<a class="tp-link" href="' + consultHref() + '">Book a free consult</a>' : '<a class="tp-link" href="#program">See the program</a>') + '</div>' +
+      (p.consult ? '<button type="button" class="tp-link" data-call>Book a free intro call</button>' : '<a class="tp-link" href="#program">See the program</a>') + '</div>' +
       (Number(p.course.trial) > 0 && !member() ? '<p class="tp-hero__then">Then ' + T.money(p.course.price) + ' a month. Cancel anytime.</p>' : '');
     var tags = p.specialties.length ? '<ul class="tp-tags">' + p.specialties.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '';
     if (lay === 'split') return '<section class="tp-hero tp-hero--split" id="top"><div class="container tp-split"><div class="tp-split__pic">' + photo('tp-split__img') + '</div><div class="tp-split__text">' + who + '<h1 class="tp-split__name">' + esc(p.name || 'Your name') + '</h1>' + line + cta + tags + '</div></div></section>';
@@ -54,9 +53,9 @@
         '<button type="button" class="btn btn--ink btn--lg btn--block" data-access>' + join() + ' <span class="arr">→</span></button><ul>' + c.includes.filter(Boolean).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></aside></div></section>';
     },
     consult: function () {
-      return '<section class="tp-consult" id="consult"><div class="container tp-consult__grid"><div><p class="tp-kick">Free 20 minute call</p><h2 class="tr-h2">Not sure where to start? Talk to ' + esc(first()) + '.</h2>' +
+      return '<section class="tp-consult" id="consult"><div class="container tp-consult__grid"><div><p class="tp-kick">Free 20 minute intro call</p><h2 class="tr-h2">Not sure where to start? Talk to ' + esc(first()) + '.</h2>' +
         '<p>Book a short video call. You’ll talk through your week, your training and your sleep, and leave with a starting plan. If DOCO strips fit your routine, ' + esc(first()) + ' will tell you which ones and why.</p>' +
-        '<a class="btn btn--lg tp-cta" href="' + consultHref() + '">Pick a time <span class="arr">→</span></a></div>' +
+        '<button type="button" class="btn btn--lg tp-cta" data-call>Pick a time <span class="arr">→</span></button></div>' +
         '<ol class="tp-consult__steps"><li><b>Answer three questions</b><span>Your goal, your schedule, what you’ve tried.</span></li><li><b>Pick a time</b><span>Video call, about 20 minutes.</span></li><li><b>Leave with a plan</b><span>Your first week, written down.</span></li></ol></div></section>';
     },
     about: function () {
@@ -74,13 +73,12 @@
 
   /* ---- the DOCO sidebar: small, on the side, never above the trainer ---- */
   function railFill() {
-    var box = document.getElementById('tpRailPicks'), note = document.getElementById('tpRailNote'), cl = document.getElementById('tpRailConsult');
+    var box = document.getElementById('tpRailPicks'), note = document.getElementById('tpRailNote');
     var picks = Object.keys(T.PRODUCTS).filter(function (k) { return k in p.picks; });
     if (box) box.innerHTML = picks.length ? '<p class="tp-rail__k">' + esc(first()) + '’s DOCO picks</p><ul class="tp-rail__picks">' + picks.map(function (k) {
       var x = T.PRODUCTS[k]; return '<li style="--p:' + x.color + '"><img src="' + x.box + '" alt="" width="40" height="64"><div><b>' + x.name + '</b>' + (p.picks[k] ? '<span>“' + esc(p.picks[k]) + '”</span>' : '<span>' + x.fact + '</span>') + '</div><button type="button" data-add="' + k + '" data-mode="once" aria-label="Add ' + x.name + ' to bag, ' + T.money(x.price) + '">+ ' + T.money(x.price) + '</button></li>'; }).join('') + '</ul>' +
       (p.code ? '<p class="tp-rail__code">Use code <b>' + esc(p.code) + '</b> <small>Example code, not active in this mock-up.</small></p>' : '') : '<p class="tp-rail__k">DOCO strips</p>';
     if (note) note.textContent = picks.length ? first() + ' is a DOCO affiliate and may earn a commission on orders from this page.' : '';
-    if (cl) { cl.href = p.consult ? consultHref() : '/consult'; cl.querySelector('b').textContent = p.consult ? 'Book a free consult with ' + first() : 'Book a free consult'; }
   }
   function railOpen(on) {
     document.body.classList.toggle('rail-open', on); if (railBtn) railBtn.setAttribute('aria-expanded', on);
@@ -119,11 +117,34 @@
       '<label class="tr-field">Email<input type="email" name="email" placeholder="you@example.com" autocomplete="off"></label><button type="submit" class="btn btn--ink btn--lg btn--block">' + (trial ? 'Start my free days' : 'Join for ' + T.money(c.price) + '/mo') + ' <span class="arr">→</span></button><p class="tp-dlg__mock">This is a mock-up. Nothing is charged, sent or saved. Press the button to see the member area.</p></form>';
     dlg.showModal();
   }
-  dlg.addEventListener('submit', function (e) { e.preventDefault(); dlg.close(); T.setUnlocked(slug, true); lesson = 0; location.hash = '#learn'; });
+  dlg.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (e.target.hasAttribute('data-callform')) return callDone(e.target);
+    dlg.close(); T.setUnlocked(slug, true); lesson = 0; location.hash = '#learn';
+  });
+  // The trainer's own free intro call (separate from DOCO's specialist consult at /consult). Mock: nothing is booked.
+  var callDays = [];
+  for (var cd = 1; cd <= 5; cd++) callDays.push(new Date(Date.now() + cd * 86400000));
+  function dayName(dt, long) { return dt.toLocaleDateString('en-US', long ? { weekday: 'long', month: 'long', day: 'numeric' } : { weekday: 'short', day: 'numeric' }); }
+  function call() {
+    dlg.innerHTML = '<form class="tp-dlg tp-call" data-callform novalidate><button type="button" class="tp-dlg__x" data-close aria-label="Close">×</button><p class="tp-kick">Free 20 minute intro call</p><h2>Talk to ' + esc(first()) + '</h2><p>A short video call about your goals and your week, to see if the program fits you.</p>' +
+      '<fieldset><legend>Day</legend><div class="tp-call__opts">' + callDays.map(function (dt, i) { return '<label><input type="radio" name="day" value="' + i + '"' + (i ? '' : ' checked') + '><span>' + esc(dayName(dt)) + '</span></label>'; }).join('') + '</div></fieldset>' +
+      '<fieldset><legend>Time (Eastern)</legend><div class="tp-call__opts">' + ['7:00 am', '12:00 pm', '5:30 pm', '7:30 pm'].map(function (t, i) { return '<label><input type="radio" name="time" value="' + t + '"' + (i ? '' : ' checked') + '><span>' + t + '</span></label>'; }).join('') + '</div></fieldset>' +
+      '<label class="tr-field">Your first name<input name="nm" autocomplete="off"></label><p class="tp-call__err" role="alert" hidden>Add your first name.</p>' +
+      '<button type="submit" class="btn btn--ink btn--lg btn--block">Book my call <span class="arr">→</span></button><p class="tp-dlg__mock">Mock-up: nothing is booked or sent.</p></form>';
+    dlg.showModal();
+  }
+  function callDone(f) {
+    var nm = f.nm.value.trim();
+    if (!nm) { f.querySelector('.tp-call__err').hidden = false; f.nm.focus(); return; }
+    var when = dayName(callDays[+f.day.value], true) + ' at ' + f.time.value + ' ET';
+    dlg.innerHTML = '<div class="tp-dlg"><button type="button" class="tp-dlg__x" data-close aria-label="Close">×</button><p class="tp-kick">You’re booked, ' + esc(nm) + '</p><h2>' + esc(when) + '</h2><p>' + esc(first()) + ' would send you a video link by email.</p><p class="tp-dlg__mock">Mock-up: nothing was booked or sent.</p><button type="button" class="btn btn--ink btn--block" data-close>Done</button></div>';
+  }
   dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
   root.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.hasAttribute('data-access')) open();
+    else if (b.hasAttribute('data-call')) call();
     else if (b.hasAttribute('data-peek')) peek();
     else if (b.hasAttribute('data-play')) { playing = !playing; player(); root.querySelector('[data-play]').focus(); }
     else if (b.dataset.lesson) { lesson = +b.dataset.lesson; playing = false; player(); if (matchMedia('(max-width:900px)').matches) scrollTo(0, 0); }
