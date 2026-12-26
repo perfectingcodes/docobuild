@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Become a DOCO Trainer · Sign up</title>
+<meta name="description" content="Sign up as a DOCO Trainer: your page, your monthly membership, DOCO in the sidebar. Design mock-up.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Barlow+Condensed:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=75">
+<link rel="stylesheet" href="css/trainers.css?v=10">
+</head>
+<body class="tr-page ts-body su-body">
+<a class="skip" href="#suMain">Skip to content</a>
+<header class="ts-bar"><a href="/trainers" aria-label="DOCO Trainers"><img src="assets/logo-orange.png" alt="DOCO"></a><b>Become a DOCO Trainer</b><div class="ts-bar__r"><a class="tp-link" href="/trainer-studio">I already have a page</a></div></header>
+<main class="su" id="suMain">
+  <ol class="su-steps" aria-label="Sign-up steps"><li data-step="1">About you</li><li data-step="2">Your page</li><li data-step="3">Membership</li><li data-step="4">Done</li></ol>
+  <form class="su-card" id="suForm" novalidate>
+    <section data-pane="1">
+      <h1 class="su-h" tabindex="-1">Let’s set up your trainer page</h1>
+      <p class="su-sub">Three quick steps. You can change everything later in your studio.</p>
+      <div class="ts-two"><label class="tr-field">Your name<input name="name" required maxlength="40" autocomplete="name" placeholder="Maya Reyes"></label><label class="tr-field">City<input name="city" maxlength="40" autocomplete="address-level2" placeholder="Miami, FL"></label></div>
+      <label class="tr-field">Email<input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com"><small>Mock-up: not sent or saved anywhere.</small></label>
+      <label class="tr-field">Certification<select name="cert"><option value="">Choose one</option><option>NASM</option><option>ACE</option><option>ACSM</option><option>NSCA</option><option>ISSA</option><option>Other</option><option>Not certified yet</option></select></label>
+      <fieldset class="ts-set"><legend>What do you coach? Up to four</legend><div class="ts-chips" id="suSpecs"></div></fieldset>
+      <p class="su-err" id="suErr1" role="alert" hidden></p>
+    </section>
+    <section data-pane="2" hidden>
+      <h1 class="su-h" tabindex="-1">Pick your look</h1>
+      <p class="su-sub">Your page is yours. DOCO only shows up in a small sidebar.</p>
+      <fieldset class="ts-set"><legend>Layout</legend><div class="ts-layouts" id="suLayouts"></div></fieldset>
+      <fieldset class="ts-set"><legend>Page color</legend><div class="ts-colors" id="suColors"></div></fieldset>
+      <label class="ts-switch"><input type="checkbox" name="consult" checked>Let people book a free consult call with me</label>
+    </section>
+    <section data-pane="3" hidden>
+      <h1 class="su-h" tabindex="-1">Set your monthly price</h1>
+      <p class="su-sub">Every DOCO Trainer sells a monthly membership. Members pay each month and get your program, with new sessions as you add them.</p>
+      <label class="tr-range su-range"><span>Monthly price <b id="suPriceV">$15</b></span><input type="range" name="price" min="5" max="99" step="1" value="15" aria-describedby="suPriceHint"></label>
+      <p class="su-hint" id="suPriceHint">Most trainers start between $9 and $29.</p>
+      <label class="tr-field">Free trial<select name="trial"><option value="0">No free trial</option><option value="7" selected>7 days free</option><option value="14">14 days free</option><option value="30">30 days free</option></select></label>
+      <div class="su-calc" aria-live="polite"><span>If 25 people join</span><b id="suCalc">$375 a month</b><small>Example only, before card fees and DOCO’s share. Final terms are set in writing. Earnings may be zero.</small></div>
+    </section>
+    <section data-pane="4" hidden>
+      <h1 class="su-h" tabindex="-1">You’re in, <span id="suFirst">coach</span>.</h1>
+      <p class="su-sub">Your draft page is ready. Add your photo, your story and your first sessions in the studio.</p>
+      <div class="su-done"><a class="btn btn--solid btn--lg" href="/trainer-studio#profile">Open my studio <span class="arr">→</span></a><a class="btn btn--light btn--lg" href="/trainer?t=me" target="_blank" rel="noopener">See my page</a></div>
+      <ul class="su-next"><li><b>Add a photo and bio</b><span>Studio, Profile tab</span></li><li><b>Upload your first sessions</b><span>Studio, Membership tab</span></li><li><b>Pick your DOCO strips</b><span>They show in your sidebar</span></li></ul>
+      <p class="ts-note">Mock-up: no account was made. Your draft is saved in this browser only.</p>
+    </section>
+    <div class="su-nav" id="suNav"><button type="button" class="btn btn--light" id="suBack" hidden>Back</button><button type="submit" class="btn btn--ink btn--lg" id="suNext">Continue <span class="arr">→</span></button></div>
+  </form>
+</main>
+<p class="tr-mock">Mock-up with sample data</p>
+<script src="js/trainers-data.js?v=10"></script>
+<script src="js/trainer-signup.js?v=1"></script>
+</body>
+</html>

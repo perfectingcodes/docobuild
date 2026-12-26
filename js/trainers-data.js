@@ -1,4 +1,5 @@
-/* DOCO Trainers MOCK-UP: sample trainers, saved draft (this browser only) and shared helpers. No server calls. */
+/* DOCO Trainers MOCK-UP: sample trainers, saved draft (this browser only) and shared helpers. No server calls.
+   Every trainer sells one thing: a monthly membership to their program. */
 (function () {
   'use strict';
   var KEY = 'doco_trainer_mock', UNLOCK = 'doco_trainer_unlocked', DONE = 'doco_trainer_done';
@@ -20,8 +21,9 @@
       sample: true, slug: 'maya', name: 'Maya Reyes', headline: 'Strong in three sessions a week.', city: 'Miami, FL', theme: 'black', photo: 'assets/hero-lifestyle.webp',
       bio: 'I coach busy people who want to lift without living in the gym. Every plan I write fits in three sessions, uses equipment most gyms have, and tells you exactly what to do when you walk in.',
       specialties: ['Strength', 'Beginners', 'HIIT'], instagram: '@maya.sample', code: 'MAYA15',
-      course: { title: 'Three Day Strong', blurb: 'A six week strength plan built around three full body sessions. You get the lifts, the sets, and a short video for every movement.', level: 'Beginner', weeks: 6, access: 'paid', price: 79,
-        includes: ['Video demo for every lift', 'Printable session sheets', 'Warm-up and cool-down routines', 'Lifetime access'],
+      layout: 'bold', consult: true, sections: ['program', 'consult', 'about'],
+      course: { title: 'Three Day Strong', blurb: 'Three full body strength sessions a week, written for you every month. You get the lifts, the sets, and a short video for every movement.', level: 'Beginner', weeks: 6, price: 19, trial: 7,
+        includes: ['A new month of sessions on the 1st', 'Video demo for every lift', 'Printable session sheets', 'Monthly check-in with Maya'],
         modules: [
           { title: 'Start here', lessons: [{ t: 'How the plan works', m: 4 }, { t: 'What to bring to the gym', m: 3 }, { t: 'Finding your starting weights', m: 7 }] },
           { title: 'Weeks 1 and 2: Learn the lifts', lessons: [{ t: 'Session A: Squat and press', m: 18 }, { t: 'Session B: Hinge and row', m: 17 }, { t: 'Session C: Carry and core', m: 14 }] },
@@ -33,8 +35,9 @@
       sample: true, slug: 'jordan', name: 'Jordan Cole', headline: 'Move better. Then move more.', city: 'Austin, TX', theme: 'gray', photo: 'assets/home/art-multi-portrait.webp',
       bio: 'I work with desk workers and weekend athletes on mobility that carries over to real training. Short sessions, no equipment, and a plan you can do on the living room floor.',
       specialties: ['Mobility', 'Yoga', 'Running'], instagram: '@jordan.sample', code: 'JORDAN15',
-      course: { title: 'The Fifteen Minute Reset', blurb: 'Four weeks of daily mobility sessions, fifteen minutes each. Follow along on your phone, no equipment needed.', level: 'All levels', weeks: 4, access: 'box', price: 0,
-        includes: ['Follow-along sessions', 'A desk break routine', 'Weekly calendar'],
+      layout: 'split', consult: true, sections: ['program', 'about', 'consult'],
+      course: { title: 'The Fifteen Minute Reset', blurb: 'Daily mobility sessions, fifteen minutes each, with a new block every month. Follow along on your phone, no equipment needed.', level: 'All levels', weeks: 4, price: 12, trial: 14,
+        includes: ['New follow-along sessions monthly', 'A desk break routine', 'Weekly calendar'],
         modules: [
           { title: 'Week 1: Hips', lessons: [{ t: 'Morning hip flow', m: 15 }, { t: 'Desk break routine', m: 5 }, { t: 'Evening hip flow', m: 15 }] },
           { title: 'Week 2: Shoulders', lessons: [{ t: 'Open up the chest', m: 15 }, { t: 'Overhead reach', m: 14 }] },
@@ -46,8 +49,9 @@
       sample: true, slug: 'ray', name: 'Ray Alvarez', headline: 'Fit at fifty, and then some.', city: 'San Diego, CA', theme: 'white', photo: 'assets/lifestyle-desk.webp',
       bio: 'I started coaching at fifty two. My clients are over forty five, want to stay strong, and would rather train smart than train sore.',
       specialties: ['Over 50', 'Strength', 'Mobility'], instagram: '@ray.sample', code: 'RAY15',
-      course: { title: 'Strong After Fifty', blurb: 'A free two week starter. Four short strength sessions with options for every level, so you can see how I coach.', level: 'Beginner', weeks: 2, access: 'free', price: 0,
-        includes: ['Four guided sessions', 'Easier and harder options', 'Balance work'],
+      layout: 'minimal', consult: false, sections: ['about', 'program'],
+      course: { title: 'Strong After Fifty', blurb: 'Short strength sessions with options for every level, plus balance work. A fresh plan every month, built for over forty five.', level: 'Beginner', weeks: 2, price: 9, trial: 0,
+        includes: ['Four guided sessions a month', 'Easier and harder options', 'Balance work'],
         modules: [
           { title: 'Week 1', lessons: [{ t: 'Welcome and setup', m: 5 }, { t: 'Session one: Sit, stand, push', m: 16 }, { t: 'Session two: Pull and carry', m: 16 }] },
           { title: 'Week 2', lessons: [{ t: 'Session three: Add a set', m: 18 }, { t: 'Session four: Put it together', m: 20 }] }
@@ -57,15 +61,34 @@
   };
   var BLANK = {
     slug: 'me', name: '', headline: '', city: '', theme: 'black', photo: '', bio: '', specialties: [], instagram: '', code: '', published: false,
-    course: { title: '', blurb: '', level: 'Beginner', weeks: 4, access: 'paid', price: 49, includes: ['Video for every session'],
+    layout: 'bold', consult: true, sections: ['program', 'consult', 'about'],
+    course: { title: '', blurb: '', level: 'Beginner', weeks: 4, price: 15, trial: 7, includes: ['A new month of sessions', 'Video for every session'],
       modules: [{ title: 'Start here', lessons: [{ t: 'Welcome', m: 3 }, { t: 'How to use this course', m: 5 }] }, { title: 'Week 1', lessons: [{ t: 'Session one', m: 20 }, { t: 'Session two', m: 20 }] }] },
     picks: { sport: '' }
   };
+  var LAYOUTS = {
+    bold: { name: 'Bold', note: 'Big photo, huge name. Made for Instagram traffic.' },
+    split: { name: 'Split', note: 'Photo beside your story. Calm and clean.' },
+    minimal: { name: 'Minimal', note: 'Text first, small photo. Lets your program lead.' }
+  };
+  var SECTIONS = { program: 'Membership', consult: 'Free consult', about: 'About me' };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  // Older drafts sold one-time or free access. Everything is monthly now.
+  function upgrade(d) {
+    if (!d || !d.course) return d;
+    var c = d.course;
+    if (c.access || !(Number(c.price) >= 1)) { if (!(Number(c.price) >= 1) || Number(c.price) > 99) c.price = 15; delete c.access; }
+    if (c.trial == null) c.trial = 7;
+    c.includes = (c.includes || []).filter(function (x) { return !/lifetime/i.test(x); });
+    if (!LAYOUTS[d.layout]) d.layout = 'bold';
+    if (typeof d.consult !== 'boolean') d.consult = true;
+    if (!Array.isArray(d.sections)) d.sections = ['program', 'consult', 'about'];
+    return d;
+  }
   function read(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   window.DocoTrainers = {
-    KEY: KEY, PRODUCTS: PRODUCTS, THEMES: THEMES, SPECIALTIES: SPECIALTIES, SAMPLES: SAMPLES,
+    KEY: KEY, PRODUCTS: PRODUCTS, THEMES: THEMES, SPECIALTIES: SPECIALTIES, SAMPLES: SAMPLES, LAYOUTS: LAYOUTS, SECTIONS: SECTIONS,
     clone: clone,
     esc: function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); },
     money: function (n) { n = Number(n) || 0; return '$' + (n % 1 ? n.toFixed(2) : n.toLocaleString('en-US')); },
@@ -73,13 +96,17 @@
     photo: function (p) { return /^(assets\/|data:image\/)/.test(p || '') ? p : ''; },
     initials: function (n) { return (n || 'You').trim().split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase(); },
     slugify: function (n) { return (n || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'your-name'; },
-    draft: function () { var d = read(KEY, null); return d && d.course ? d : clone(BLANK); },
+    draft: function () { var d = read(KEY, null); return d && d.course ? upgrade(d) : clone(BLANK); },
     blank: function () { return clone(BLANK); },
     save: function (d) { return write(KEY, d); },
     get: function (slug) { return SAMPLES[slug] ? clone(SAMPLES[slug]) : this.draft(); },
     lessons: function (c) { return c.modules.reduce(function (a, m) { return a.concat(m.lessons); }, []); },
     minutes: function (c) { return this.lessons(c).reduce(function (a, l) { return a + (Number(l.m) || 0); }, 0); },
-    accessLabel: function (c) { return c.access === 'free' ? 'Free' : c.access === 'box' ? 'Free with any DOCO box' : this.money(c.price); },
+    accessLabel: function (c) { return this.money(c.price) + '/mo'; },
+    trialLabel: function (c) { return Number(c.trial) > 0 ? c.trial + ' days free, then ' + this.money(c.price) + ' a month' : this.money(c.price) + ' a month'; },
+    layout: function (p) { return LAYOUTS[p.layout] ? p.layout : 'bold'; },
+    // Sections in the trainer's order; the consult block only shows when they offer one.
+    order: function (p) { var o = (p.sections || []).filter(function (k) { return SECTIONS[k] && (k !== 'consult' || p.consult); }); return o.length ? o : ['program', 'about']; },
     unlocked: function (slug) { return !!read(UNLOCK, {})[slug]; },
     setUnlocked: function (slug, v) { var u = read(UNLOCK, {}); if (v) u[slug] = 1; else delete u[slug]; write(UNLOCK, u); },
     done: function (slug) { return read(DONE, {})[slug] || []; },

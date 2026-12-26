@@ -1,68 +1,122 @@
-/* DOCO Trainers MOCK-UP: one trainer's public page, course access and course player. */
+/* DOCO Trainers MOCK-UP: one trainer's own page (three layouts), monthly membership sign-up, member area, and the small DOCO sidebar. */
 (function () {
   'use strict';
   var T = window.DocoTrainers, root = document.getElementById('trainerRoot'), dlg = document.getElementById('accessDialog');
   if (!T || !root) return;
   var esc = T.esc, qs = new URLSearchParams(location.search), slug = T.SAMPLES[qs.get('t')] ? qs.get('t') : qs.get('t') === 'me' || qs.get('preview') ? 'me' : 'maya';
   var preview = qs.get('preview') === '1', p = T.get(slug), lesson = 0, playing = false;
+  var rail = document.getElementById('tpRail'), railBtn = document.getElementById('tpRailBtn');
   if (preview) document.body.classList.add('is-preview');
 
   function first() { return (p.name || 'Your name').split(' ')[0]; }
-  function ctaLabel() { return T.unlocked(slug) ? 'Open my course' : p.course.access === 'free' ? 'Start free' : p.course.access === 'box' ? 'Unlock with a box' : 'Get the course'; }
+  function member() { return T.unlocked(slug); }
+  function join() { var c = p.course; return member() ? 'Open my program' : Number(c.trial) > 0 ? 'Start ' + c.trial + ' days free' : 'Join for ' + T.money(c.price) + '/mo'; }
   function photo(cls) { var s = T.photo(p.photo); return s ? '<img class="' + cls + '" src="' + esc(s) + '" alt="' + esc(p.name || 'Trainer') + '">' : '<span class="' + cls + ' tp-initials" aria-hidden="true">' + esc(T.initials(p.name)) + '</span>'; }
-
-  function profile() {
-    var c = p.course, ls = T.lessons(c), n = 0, th = T.THEMES[T.theme(p)];
-    var picks = Object.keys(T.PRODUCTS).filter(function (k) { return k in p.picks; });
-    var words = (p.name || 'Your name').trim().split(/\s+/);
-    document.title = (p.name || 'Your name') + ' · DOCO Trainer';
-    root.dataset.theme = T.theme(p); if (p.course.access === 'box') root.dataset.word = '1'; else delete root.dataset.word; root.classList.toggle('is-mono', p.mono === true); root.style.setProperty('--c', th.bg); root.style.setProperty('--on', th.fg);
-    root.innerHTML =
-      '<section class="tp-hero"><div class="tp-hero__photo">' + photo('tp-hero__img') + '</div><div class="container"><div class="tp-hero__text">' +
-      '<p class="tp-hero__who">DOCO Trainer' + (p.city ? ' / ' + esc(p.city) : '') + '</p>' +
-      '<h1 class="tp-hero__name" style="--len:' + Math.max(4, Math.max.apply(null, words.map(function (w) { return w.length; }))) + '">' + words.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' ') + '</h1><p class="tp-hero__line">' + esc(p.headline || 'Your one line promise goes here.') + '</p>' +
-      '<div class="tp-hero__cta"><button type="button" class="btn btn--lg tp-cta" data-access>' + ctaLabel() + ' <span class="arr">→</span></button>' + (picks.length ? '<a class="tp-link" href="#picks">See my DOCO picks</a>' : '') + '</div>' +
-      (p.specialties.length ? '<ul class="tp-tags">' + p.specialties.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '') + '</div></div></section>' +
-      '<section class="tp-score" aria-label="Course at a glance"><dl class="container"><div><dd>' + esc(c.weeks) + '</dd><dt>' + (Number(c.weeks) === 1 ? 'Week' : 'Weeks') + '</dt></div><div><dd>' + ls.length + '</dd><dt>' + (ls.length === 1 ? 'Lesson' : 'Lessons') + '</dt></div><div><dd>' + T.minutes(c) + '</dd><dt>Minutes of video</dt></div><div class="tp-score__lvl"><dd>' + esc(c.level) + '</dd><dt>Level</dt></div></dl></section>' +
-
-      '<section class="tp-course" id="course"><div class="container tp-course__grid"><div class="tp-course__main"><h2 class="tr-h2">' + esc(c.title || 'Your course title') + '</h2>' +
-      '<p class="tp-course__blurb">' + esc(c.blurb || 'Describe who the course is for and what they will be able to do at the end.') + '</p>' +
-      '<div class="tp-mods">' + c.modules.map(function (m, i) {
-        return '<details' + (i === 0 ? ' open' : '') + '><summary><span>' + esc(m.title || 'Untitled section') + '</span><small>' + m.lessons.length + (m.lessons.length === 1 ? ' lesson' : ' lessons') + '</small></summary><ol>' + m.lessons.map(function (l) {
-          var free = n++ === 0; return '<li><span>' + esc(l.t || 'Untitled lesson') + '</span>' + (free ? '<button type="button" class="tp-peek" data-peek>Watch free</button>' : '<small>' + esc(l.m) + ' min</small>') + '</li>'; }).join('') + '</ol></details>'; }).join('') + '</div></div>' +
-      '<aside class="tp-buy"><div class="tp-buy__card"><p class="tp-buy__price">' + esc(T.accessLabel(c)) + '</p><p class="tp-buy__note">' + (c.access === 'paid' ? 'One payment. Keep it for good.' : c.access === 'box' ? 'Order any box from this page and the course opens.' : 'No payment needed.') + '</p>' +
-      '<button type="button" class="btn btn--ink btn--lg btn--block" data-access>' + ctaLabel() + ' <span class="arr">→</span></button><ul>' + c.includes.filter(Boolean).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></aside></div></section>' +
-
-      (picks.length ? '<section class="tp-picks" id="picks"><div class="container"><div class="tp-picks__head"><h2 class="tr-h2">What ' + esc(first()) + ' keeps in the bag</h2><p>Example code <b>' + esc(p.code || 'YOURCODE') + '</b> for 15% off. It is not active in this mock-up.</p></div><ul class="tp-picks__list">' + picks.map(function (k) {
-        var x = T.PRODUCTS[k]; return '<li style="--p:' + x.color + '"><a href="/product?sku=' + k + '" class="tp-pick__img"><img src="' + x.img + '" alt="DOCO ' + x.name + '" loading="lazy" width="900" height="884"></a><div class="tp-pick__body"><h3>' + x.name + '</h3><p class="tp-pick__fact">' + x.fact + '</p>' + (p.picks[k] ? '<p class="tp-pick__note">' + esc(p.picks[k]) + '</p>' : '') + '<div class="tp-pick__buy"><b>' + T.money(x.price) + '</b><button type="button" class="btn btn--ink btn--sm" data-add="' + k + '" data-mode="once">Add to bag</button></div></div></li>'; }).join('') +
-        '</ul><p class="tp-disclose">' + esc(first()) + ' is a DOCO affiliate and may earn a commission when you order through this page. These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</p></div></section>' : '') +
-
-      '<section class="tp-about"><div class="container tp-about__grid">' + photo('tp-about__img') + '<div><h2 class="tr-h2">About ' + esc(first()) + '</h2><p>' + esc(p.bio || 'Your story goes here. Who do you coach, how do you work, and what should a new client expect?') + '</p>' + (p.instagram ? '<p class="tp-about__ig">Instagram <b>' + esc(p.instagram) + '</b></p>' : '') + '</div></div></section>';
+  function consultHref() { return '/consult?with=' + encodeURIComponent(slug); }
+  function paint() {
+    var th = T.THEMES[T.theme(p)];
+    root.dataset.theme = T.theme(p); root.dataset.layout = T.layout(p); delete root.dataset.word;
+    root.classList.toggle('is-mono', p.mono === true); root.style.setProperty('--c', th.bg); root.style.setProperty('--on', th.fg);
   }
 
+  /* ---- the trainer's own top bar: their name, their sections, their button ---- */
+  function bar(order) {
+    var labels = { program: 'Program', consult: 'Free consult', about: 'About' };
+    return '<header class="tp-bar"><div class="container tp-bar__in"><a class="tp-bar__name" href="#top">' + esc(p.name || 'Your name') + '</a>' +
+      '<nav class="tp-bar__nav" aria-label="' + esc(first()) + '’s page">' + order.map(function (k) { return '<a href="#' + k + '">' + labels[k] + '</a>'; }).join('') + '</nav>' +
+      '<button type="button" class="tp-bar__cta" data-access>' + (member() ? 'My program' : 'Join') + '</button></div></header>';
+  }
+
+  function hero() {
+    var words = (p.name || 'Your name').trim().split(/\s+/), lay = T.layout(p);
+    var who = '<p class="tp-hero__who">DOCO Trainer' + (p.city ? ' / ' + esc(p.city) : '') + '</p>';
+    var line = '<p class="tp-hero__line">' + esc(p.headline || 'Your one line promise goes here.') + '</p>';
+    var cta = '<div class="tp-hero__cta"><button type="button" class="btn btn--lg tp-cta" data-access>' + join() + ' <span class="arr">→</span></button>' +
+      (p.consult ? '<a class="tp-link" href="' + consultHref() + '">Book a free consult</a>' : '<a class="tp-link" href="#program">See the program</a>') + '</div>' +
+      (Number(p.course.trial) > 0 && !member() ? '<p class="tp-hero__then">Then ' + T.money(p.course.price) + ' a month. Cancel anytime.</p>' : '');
+    var tags = p.specialties.length ? '<ul class="tp-tags">' + p.specialties.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '';
+    if (lay === 'split') return '<section class="tp-hero tp-hero--split" id="top"><div class="container tp-split"><div class="tp-split__pic">' + photo('tp-split__img') + '</div><div class="tp-split__text">' + who + '<h1 class="tp-split__name">' + esc(p.name || 'Your name') + '</h1>' + line + cta + tags + '</div></div></section>';
+    if (lay === 'minimal') return '<section class="tp-hero tp-hero--min" id="top"><div class="container tp-min">' + photo('tp-min__img') + who + '<h1 class="tp-min__line">' + esc(p.headline || 'Your one line promise goes here.') + '</h1><p class="tp-min__name">with ' + esc(p.name || 'Your name') + '</p>' + cta + tags + '</div></section>';
+    return '<section class="tp-hero" id="top"><div class="tp-hero__photo">' + photo('tp-hero__img') + '</div><div class="container"><div class="tp-hero__text">' + who +
+      '<h1 class="tp-hero__name" style="--len:' + Math.max(4, Math.max.apply(null, words.map(function (w) { return w.length; }))) + '">' + words.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' ') + '</h1>' + line + cta + tags + '</div></div></section>';
+  }
+
+  var BLOCKS = {
+    program: function () {
+      var c = p.course, ls = T.lessons(c), n = 0;
+      return '<section class="tp-score" aria-label="Program at a glance"><dl class="container"><div><dd>' + T.money(c.price) + '</dd><dt>A month</dt></div><div><dd>' + ls.length + '</dd><dt>' + (ls.length === 1 ? 'Session' : 'Sessions') + ' now</dt></div><div><dd>' + T.minutes(c) + '</dd><dt>Minutes of video</dt></div><div class="tp-score__lvl"><dd>' + esc(c.level) + '</dd><dt>Level</dt></div></dl></section>' +
+        '<section class="tp-course" id="program"><div class="container tp-course__grid"><div class="tp-course__main"><p class="tp-kick">The membership</p><h2 class="tr-h2">' + esc(c.title || 'Your program name') + '</h2>' +
+        '<p class="tp-course__blurb">' + esc(c.blurb || 'Say who it is for and what members get each month.') + '</p>' +
+        '<div class="tp-mods">' + c.modules.map(function (m, i) {
+          return '<details' + (i === 0 ? ' open' : '') + '><summary><span>' + esc(m.title || 'Untitled block') + '</span><small>' + m.lessons.length + (m.lessons.length === 1 ? ' session' : ' sessions') + '</small></summary><ol>' + m.lessons.map(function (l) {
+            var free = n++ === 0; return '<li><span>' + esc(l.t || 'Untitled session') + '</span>' + (free ? '<button type="button" class="tp-peek" data-peek>Watch free</button>' : '<small>' + esc(l.m) + ' min</small>') + '</li>'; }).join('') + '</ol></details>'; }).join('') + '</div></div>' +
+        '<aside class="tp-buy" aria-label="Membership price"><div class="tp-buy__card"><p class="tp-buy__price">' + T.money(c.price) + '<small>/month</small></p><p class="tp-buy__note">' + (Number(c.trial) > 0 ? 'First ' + c.trial + ' days free. ' : '') + 'Billed monthly. Cancel anytime.</p>' +
+        '<button type="button" class="btn btn--ink btn--lg btn--block" data-access>' + join() + ' <span class="arr">→</span></button><ul>' + c.includes.filter(Boolean).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></aside></div></section>';
+    },
+    consult: function () {
+      return '<section class="tp-consult" id="consult"><div class="container tp-consult__grid"><div><p class="tp-kick">Free 20 minute call</p><h2 class="tr-h2">Not sure where to start? Talk to ' + esc(first()) + '.</h2>' +
+        '<p>Book a short video call. You’ll talk through your week, your training and your sleep, and leave with a starting plan. If DOCO strips fit your routine, ' + esc(first()) + ' will tell you which ones and why.</p>' +
+        '<a class="btn btn--lg tp-cta" href="' + consultHref() + '">Pick a time <span class="arr">→</span></a></div>' +
+        '<ol class="tp-consult__steps"><li><b>Answer three questions</b><span>Your goal, your schedule, what you’ve tried.</span></li><li><b>Pick a time</b><span>Video call, about 20 minutes.</span></li><li><b>Leave with a plan</b><span>Your first week, written down.</span></li></ol></div></section>';
+    },
+    about: function () {
+      return '<section class="tp-about" id="about"><div class="container tp-about__grid">' + photo('tp-about__img') + '<div><p class="tp-kick">About</p><h2 class="tr-h2">Meet ' + esc(first()) + '</h2><p>' + esc(p.bio || 'Your story goes here. Who do you coach, how do you work, and what should a new member expect?') + '</p>' + (p.instagram ? '<p class="tp-about__ig">Instagram <b>' + esc(p.instagram) + '</b></p>' : '') + '</div></div></section>';
+    }
+  };
+
+  function profile() {
+    var order = T.order(p);
+    document.title = (p.name || 'Your name') + ' · DOCO Trainer';
+    paint();
+    root.innerHTML = bar(order) + hero() + order.map(function (k) { return BLOCKS[k](); }).join('');
+    railFill();
+  }
+
+  /* ---- the DOCO sidebar: small, on the side, never above the trainer ---- */
+  function railFill() {
+    var box = document.getElementById('tpRailPicks'), note = document.getElementById('tpRailNote'), cl = document.getElementById('tpRailConsult');
+    var picks = Object.keys(T.PRODUCTS).filter(function (k) { return k in p.picks; });
+    if (box) box.innerHTML = picks.length ? '<p class="tp-rail__k">' + esc(first()) + '’s DOCO picks</p><ul class="tp-rail__picks">' + picks.map(function (k) {
+      var x = T.PRODUCTS[k]; return '<li style="--p:' + x.color + '"><img src="' + x.box + '" alt="" width="40" height="64"><div><b>' + x.name + '</b>' + (p.picks[k] ? '<span>“' + esc(p.picks[k]) + '”</span>' : '<span>' + x.fact + '</span>') + '</div><button type="button" data-add="' + k + '" data-mode="once" aria-label="Add ' + x.name + ' to bag, ' + T.money(x.price) + '">+ ' + T.money(x.price) + '</button></li>'; }).join('') + '</ul>' +
+      (p.code ? '<p class="tp-rail__code">Use code <b>' + esc(p.code) + '</b> <small>Example code, not active in this mock-up.</small></p>' : '') : '<p class="tp-rail__k">DOCO strips</p>';
+    if (note) note.textContent = picks.length ? first() + ' is a DOCO affiliate and may earn a commission on orders from this page.' : '';
+    if (cl) { cl.href = p.consult ? consultHref() : '/consult'; cl.querySelector('b').textContent = p.consult ? 'Book a free consult with ' + first() : 'Book a free consult'; }
+  }
+  function railOpen(on) {
+    document.body.classList.toggle('rail-open', on); if (railBtn) railBtn.setAttribute('aria-expanded', on);
+    if (on) { var x = rail.querySelector('[data-rail-close]'); if (x) x.focus(); } else if (railBtn && matchMedia('(max-width:1100px)').matches) railBtn.focus();
+  }
+  if (railBtn) railBtn.addEventListener('click', function () { railOpen(!document.body.classList.contains('rail-open')); });
+  if (rail) rail.addEventListener('click', function (e) { if (e.target.closest('[data-rail-close]') || e.target.closest('a')) railOpen(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('rail-open')) railOpen(false); });
+
+  /* ---- member area ---- */
   function player() {
-    var c = p.course, ls = T.lessons(c), done = T.done(slug), th = T.THEMES[T.theme(p)];
+    var c = p.course, ls = T.lessons(c), done = T.done(slug);
     if (!ls.length) { location.hash = ''; return; }
     lesson = Math.min(lesson, ls.length - 1);
     var got = done.filter(function (i) { return i < ls.length; }).length, pct = Math.round(got / ls.length * 100), n = 0, pick = Object.keys(p.picks)[0], x = T.PRODUCTS[pick];
-    document.title = (c.title || 'Course') + ' · ' + (p.name || 'DOCO Trainer');
-    root.dataset.theme = T.theme(p); if (p.course.access === 'box') root.dataset.word = '1'; else delete root.dataset.word; root.classList.toggle('is-mono', p.mono === true); root.style.setProperty('--c', th.bg); root.style.setProperty('--on', th.fg);
-    root.innerHTML = '<section class="tl"><div class="container"><div class="tl__top"><a class="tp-link" href="#course">← ' + esc(first()) + '’s page</a><div class="tl__prog"><span>' + got + ' of ' + ls.length + ' lessons done</span><i role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><b style="width:' + pct + '%"></b></i></div></div>' +
-      '<div class="tl__grid"><div><div class="tl__screen' + (playing ? ' is-playing' : '') + '">' + (T.photo(p.photo) ? '<img src="' + esc(T.photo(p.photo)) + '" alt="">' : '') + '<button type="button" class="tl__play" data-play aria-label="' + (playing ? 'Pause' : 'Play') + ' lesson">' + (playing ? '<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M8 4.5v15l12-7.5z"/></svg>') + '</button><span class="tl__cap">' + (playing ? 'Playing sample. Your lesson video goes here.' : esc(ls[lesson].m) + ' min lesson') + '</span></div>' +
-      '<div class="tl__row"><h1 class="tl__title">' + esc(ls[lesson].t || 'Untitled lesson') + '</h1><button type="button" class="btn ' + (done.indexOf(lesson) > -1 ? 'btn--light' : 'btn--ink') + '" data-done>' + (done.indexOf(lesson) > -1 ? 'Done ✓' : lesson < ls.length - 1 ? 'Mark done, next lesson' : 'Finish the course') + '</button></div>' +
-      '<p class="tl__notes">Coach notes, session sheets and links for this lesson show up here.</p>' +
+    document.title = (c.title || 'Program') + ' · ' + (p.name || 'DOCO Trainer');
+    paint();
+    root.innerHTML = '<header class="tp-bar"><div class="container tp-bar__in"><a class="tp-bar__name" href="#program">← ' + esc(p.name || 'Your name') + '</a><span class="tp-bar__member">Member · ' + T.money(c.price) + '/mo</span></div></header>' +
+      '<section class="tl"><div class="container"><div class="tl__top"><p class="tp-kick">' + esc(c.title || 'Your program') + '</p><div class="tl__prog"><span>' + got + ' of ' + ls.length + ' sessions done this month</span><i role="progressbar" aria-label="Program progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><b style="width:' + pct + '%"></b></i></div></div>' +
+      '<div class="tl__grid"><div><div class="tl__screen' + (playing ? ' is-playing' : '') + '">' + (T.photo(p.photo) ? '<img src="' + esc(T.photo(p.photo)) + '" alt="">' : '') + '<button type="button" class="tl__play" data-play aria-label="' + (playing ? 'Pause' : 'Play') + ' session">' + (playing ? '<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M8 4.5v15l12-7.5z"/></svg>') + '</button><span class="tl__cap">' + (playing ? 'Playing sample. Your session video goes here.' : esc(ls[lesson].m) + ' min session') + '</span></div>' +
+      '<div class="tl__row"><h1 class="tl__title">' + esc(ls[lesson].t || 'Untitled session') + '</h1><button type="button" class="btn ' + (done.indexOf(lesson) > -1 ? 'btn--light' : 'btn--ink') + '" data-done>' + (done.indexOf(lesson) > -1 ? 'Done ✓' : lesson < ls.length - 1 ? 'Mark done, next session' : 'Finish this month') + '</button></div>' +
+      '<p class="tl__notes">Coach notes, session sheets and links for this session show up here.</p>' +
       (x ? '<div class="tl__pick" style="--p:' + x.color + '"><img src="' + x.box + '" alt="" width="60" height="96"><div><b>' + esc(first()) + '’s pick: ' + x.name + '</b><span>' + (p.picks[pick] ? esc(p.picks[pick]) : x.fact) + '</span></div><button type="button" class="btn btn--ink btn--sm" data-add="' + pick + '" data-mode="once">Add to bag</button></div>' : '') + '</div>' +
-      '<nav class="tl__list" aria-label="Lessons">' + c.modules.map(function (m) { return '<h2>' + esc(m.title || 'Untitled section') + '</h2><ol>' + m.lessons.map(function (l) { var i = n++, d = done.indexOf(i) > -1; return '<li><button type="button" data-lesson="' + i + '" class="' + (i === lesson ? 'is-on ' : '') + (d ? 'is-done' : '') + '"' + (i === lesson ? ' aria-current="true"' : '') + '><i aria-hidden="true">' + (d ? '✓' : i + 1) + '</i><span>' + esc(l.t || 'Untitled lesson') + (d ? '<em class="tr-sr"> done</em>' : '') + '</span><small>' + esc(l.m) + ' min</small></button></li>'; }).join('') + '</ol>'; }).join('') +
-      '<button type="button" class="tl__reset" data-lock>Reset this demo</button></nav></div></div></section>';
+      '<nav class="tl__list" aria-label="Sessions">' + c.modules.map(function (m) { return '<h2>' + esc(m.title || 'Untitled block') + '</h2><ol>' + m.lessons.map(function (l) { var i = n++, d = done.indexOf(i) > -1; return '<li><button type="button" data-lesson="' + i + '" class="' + (i === lesson ? 'is-on ' : '') + (d ? 'is-done' : '') + '"' + (i === lesson ? ' aria-current="true"' : '') + '><i aria-hidden="true">' + (d ? '✓' : i + 1) + '</i><span>' + esc(l.t || 'Untitled session') + (d ? '<em class="tr-sr"> done</em>' : '') + '</span><small>' + esc(l.m) + ' min</small></button></li>'; }).join('') + '</ol>'; }).join('') +
+      '<div class="tl__acct"><b>Your membership</b><span>' + T.money(c.price) + ' a month' + (Number(c.trial) > 0 ? ', after your free days' : '') + '. Cancel anytime.</span><button type="button" class="tl__reset" data-lock>Cancel membership (resets this demo)</button></div></nav></div></div></section>';
+    railFill();
   }
 
-  function render() { if (location.hash === '#learn' && T.unlocked(slug)) player(); else profile(); }
+  function render() { if (location.hash === '#learn' && member()) player(); else profile(); }
   function open() {
-    if (T.unlocked(slug)) { location.hash = '#learn'; return; }
-    var c = p.course, paid = c.access === 'paid', box = c.access === 'box';
-    dlg.innerHTML = '<form method="dialog" class="tp-dlg"><button type="button" class="tp-dlg__x" data-close aria-label="Close">×</button><h2>' + esc(c.title || 'Your course title') + '</h2><p>' + (paid ? 'One payment of <b>' + T.money(c.price) + '</b>, then every lesson opens.' : box ? 'Order any DOCO box and every lesson opens.' : 'Tell us where to send your access link.') + '</p>' +
-      (box ? '<div class="tp-dlg__boxes">' + Object.keys(T.PRODUCTS).map(function (k, i) { var x = T.PRODUCTS[k]; return '<label><input type="radio" name="box" value="' + k + '"' + (i === 0 ? ' checked' : '') + '><span><img src="' + x.box + '" alt="" width="60" height="96">' + x.name + '</span></label>'; }).join('') + '</div>' : '') +
-      '<label class="tr-field">Email<input type="email" name="email" placeholder="you@example.com" autocomplete="off"></label><button type="submit" class="btn btn--ink btn--lg btn--block">' + (paid ? 'Pay ' + T.money(c.price) + ' and start' : box ? 'Order and start' : 'Start the course') + ' <span class="arr">→</span></button><p class="tp-dlg__mock">This is a mock-up. Nothing is charged, ordered, sent or saved. Press the button to see the course.</p></form>';
+    if (member()) { location.hash = '#learn'; return; }
+    var c = p.course, trial = Number(c.trial) > 0;
+    dlg.innerHTML = '<form method="dialog" class="tp-dlg"><button type="button" class="tp-dlg__x" data-close aria-label="Close">×</button><p class="tp-kick">Monthly membership</p><h2>' + esc(c.title || 'Your program name') + '</h2>' +
+      '<p class="tp-dlg__price"><b>' + T.money(c.price) + '</b> a month' + (trial ? ', first ' + c.trial + ' days free' : '') + '</p>' +
+      '<ul class="tp-dlg__list"><li>' + (trial ? 'Nothing is charged until day ' + (Number(c.trial) + 1) + '.' : 'Billed today, then every month.') + '</li><li>New sessions every month.</li><li>Cancel anytime from your member page.</li></ul>' +
+      '<label class="tr-field">Email<input type="email" name="email" placeholder="you@example.com" autocomplete="off"></label><button type="submit" class="btn btn--ink btn--lg btn--block">' + (trial ? 'Start my free days' : 'Join for ' + T.money(c.price) + '/mo') + ' <span class="arr">→</span></button><p class="tp-dlg__mock">This is a mock-up. Nothing is charged, sent or saved. Press the button to see the member area.</p></form>';
     dlg.showModal();
   }
   dlg.addEventListener('submit', function (e) { e.preventDefault(); dlg.close(); T.setUnlocked(slug, true); lesson = 0; location.hash = '#learn'; });
@@ -77,11 +131,11 @@
       var d = T.done(slug), i = d.indexOf(lesson), total = T.lessons(p.course).length;
       if (i > -1) d.splice(i, 1); else { d.push(lesson); if (lesson < total - 1) lesson++; }
       playing = false; T.setDone(slug, d); player();
-    } else if (b.hasAttribute('data-lock')) { T.setUnlocked(slug, false); T.setDone(slug, []); location.hash = '#course'; }
+    } else if (b.hasAttribute('data-lock')) { T.setUnlocked(slug, false); T.setDone(slug, []); location.hash = '#program'; }
   });
   function peek() {
     var l = T.lessons(p.course)[0];
-    dlg.innerHTML = '<div class="tp-dlg"><button type="button" class="tp-dlg__x" data-close aria-label="Close">×</button><div class="tl__screen">' + (T.photo(p.photo) ? '<img src="' + esc(T.photo(p.photo)) + '" alt="">' : '') + '<span class="tl__cap">Your free preview video goes here</span></div><h2>' + esc(l.t) + '</h2><p>Anyone can watch the first lesson before they sign up.</p><button type="button" class="btn btn--ink btn--block" data-go>' + ctaLabel() + ' <span class="arr">→</span></button></div>';
+    dlg.innerHTML = '<div class="tp-dlg"><button type="button" class="tp-dlg__x" data-close aria-label="Close">×</button><div class="tl__screen">' + (T.photo(p.photo) ? '<img src="' + esc(T.photo(p.photo)) + '" alt="">' : '') + '<span class="tl__cap">Your free preview video goes here</span></div><h2>' + esc(l.t) + '</h2><p>Anyone can watch the first session before they join.</p><button type="button" class="btn btn--ink btn--block" data-go>' + join() + ' <span class="arr">→</span></button></div>';
     dlg.querySelector('[data-go]').addEventListener('click', function () { dlg.close(); open(); });
     dlg.showModal();
   }

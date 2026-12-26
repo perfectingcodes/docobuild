@@ -12,7 +12,7 @@
   function set(id, v) { document.getElementById(id).textContent = v; }
   function calc() {
     var course = a.value * b.value, boxes = c.value * BOX * RATE;
-    set('calcStudentsV', a.value); set('calcPriceV', T.money(b.value)); set('calcBoxesV', c.value);
+    set('calcStudentsV', a.value); set('calcPriceV', T.money(b.value) + '/mo'); set('calcBoxesV', c.value);
     set('calcCourse', T.money(Math.round(course))); set('calcDoco', T.money(Math.round(boxes))); set('calcTotal', T.money(Math.round(course) + Math.round(boxes)));
   }
   [a, b, c].forEach(function (i) { i.addEventListener('input', calc); }); calc();
