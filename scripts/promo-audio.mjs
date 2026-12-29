@@ -1,5 +1,5 @@
 // Builds the soundtrack for promo/trainers-promo.html: voice-over + an original music bed made here in code.
-// Usage: node scripts/promo-audio.mjs out.wav
+// Usage: node scripts/promo-audio.mjs out.wav [--music-only]
 // Voice: put recordings in promo/vo/ named like the lines in the film (0a.wav, 0b.wav, ... 8c.wav; 44.1 kHz 16-bit mono).
 // Any line without a recording uses a macOS system voice as a GUIDE ONLY; it is not for publishing.
 import { readFileSync, writeFileSync, existsSync, mkdtempSync } from 'node:fs';
@@ -21,7 +21,8 @@ function wav(file) {
 }
 const spoken = t => t.replaceAll('DOCO', 'doe-coe').replace('docostrips.com/trainers', 'doe-coe strips dot com, slash trainers').replaceAll('’', "'");
 const voice = new Float32Array(N); let guides = 0, room = Infinity;
-VO.forEach(([id, sc, off, text], n) => {
+const musicOnly = process.argv.includes('--music-only');
+(musicOnly ? [] : VO).forEach(([id, sc, off, text], n) => {
   let file = `promo/vo/${id}.wav`;
   if (!existsSync(file)) { guides++; file = join(tmp, id + '.wav'); execFileSync('say', ['-v', 'Samantha', '-r', '168', '--file-format=WAVE', '--data-format=LEI16@44100', '-o', file, spoken(text)]); }
   let x = wav(file), a = 0, z = x.length; while (a < z && Math.abs(x[a]) < .008) a++; while (z > a && Math.abs(x[z - 1]) < .008) z--; x = x.slice(a, z);
@@ -64,5 +65,6 @@ for (let i = 0; i < N; i++) {
 }
 out.write('RIFF', 0); out.writeUInt32LE(36 + N * 4, 4); out.write('WAVEfmt ', 8); out.writeUInt32LE(16, 16); out.writeUInt16LE(1, 20); out.writeUInt16LE(2, 22); out.writeUInt32LE(SR, 24); out.writeUInt32LE(SR * 4, 28); out.writeUInt16LE(4, 32); out.writeUInt16LE(16, 34); out.write('data', 36); out.writeUInt32LE(N * 4, 40);
 writeFileSync(process.argv[2] || 'promo/doco-trainers-audio.wav', out);
+if (musicOnly) { console.log(DUR + 's, music only, peak ' + peak.toFixed(2)); process.exit(0); }
 const rms = (x, on) => { let e = 0, c = 0; for (let i = 0; i < N; i += 3) if (on(i)) { e += x[i] ** 2; c++; } return (10 * Math.log10(e / c)).toFixed(1); };
 console.log(`${DUR}s, ${guides} of ${VO.length} lines use the guide voice. Peak ${peak.toFixed(2)}. Voice ${rms(voice, i => Math.abs(voice[i]) > .01)} dB, music ${rms(L, i => i > 5 * SR)} dB before ducking. Tightest gap between lines ${room.toFixed(2)}s.`);
