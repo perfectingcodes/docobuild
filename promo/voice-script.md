@@ -18,7 +18,7 @@ Quiet room, phone about a hand's width away. Leave a two-second pause between li
 11. DOCO reviews every page before it goes live.
 
 12. Your program becomes a monthly membership.
-13. Offer free days. Add new sessions each month.
+13. Offer free days, and add new sessions each month.
 14. It's your price, and your program.
 
 15. Inside, members get your video sessions, week by week.
