@@ -11,6 +11,7 @@ app.use(cleanUrls);
 app.get('/api/christmas', (_req, res) => res.json(publicChristmas([], Date.now(), DEFAULT_SETTINGS.christmas.deals)));
 app.get('/api/commerce', (_req, res) => res.json({ enabled: false }));
 app.all('/api/*splat', (_req, res) => res.status(503).json({ error: 'Not available in local preview.' }));
+app.use('/promo', express.static(join(process.cwd(), 'promo')));
 app.use(express.static(dist, { extensions: ['html'] }));
 app.use((req, res) => { const f = join(dist, '404.html'); res.status(404); existsSync(f) ? res.sendFile(f) : res.send('Not found'); });
 app.listen(port, () => console.log('DOCO preview on http://localhost:' + port + ' (start at /trainer-preview)'));
