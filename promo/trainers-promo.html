@@ -30,8 +30,8 @@ body{display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;-web
 .abs{position:absolute}
 .pat{position:absolute;inset:-300px;background:url(../assets/pattern-black.png) 0 0/1100px auto;opacity:.028}
 .dark .pat{background-image:url(../assets/pattern-white.png);opacity:.022}
-.grain{position:absolute;inset:-50%;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.vig{position:absolute;inset:0;z-index:89;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.28) 100%)}
+.grain{position:absolute;inset:-50%;pointer-events:none;z-index:90;opacity:.03;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;z-index:89;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0) 100%)}
 /* HUD */
 .hud{position:absolute;z-index:80;top:48px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 .hud img{height:44px;width:auto}
@@ -81,132 +81,141 @@ body{display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;-web
 .pl .tl s{position:absolute;top:5px;width:2px;height:16px;background:rgba(255,255,255,.5);text-decoration:none}
 .pl .tl u{position:absolute;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;text-decoration:none}
 .pl time{font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.slab{position:absolute;overflow:hidden}.slab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;z-index:80;left:0;right:0;bottom:40px;text-align:center;font:600 30px/1.3 Inter;letter-spacing:-.005em}
+.start{position:fixed;inset:0;z-index:998;border:0;background:rgba(11,11,11,.55);color:#fff;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:16px;font:700 18px Inter}
+.start i{width:96px;height:96px;border-radius:50%;background:#f7941d;color:#111;display:grid;place-items:center}
 </style>
 </head>
 <body>
 <div id="stage">
 
 <!-- S1 INTRO -->
-<section class="sc dark" data-s="0 5" data-hud="none">
-  <div class="cam" data-shake="2.25 .45">
-    <div class="abs" id="s1dot" style="left:960px;top:540px;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--o)"></div>
-    <div class="abs" style="left:0;right:0;top:120px;text-align:center"><img data-a="pop 1.25 .7" src="../assets/logo-stacked-black.png" style="height:150px" alt=""></div>
-    <div class="abs" style="left:0;right:0;top:330px;text-align:center"><span data-a="slam 1.7 .8" class="h" style="font-size:330px;color:var(--k);display:block">Trainers</span></div>
-    <i class="ring" data-ring=".3 1.1 900 960 540"></i><i class="ring" data-ring=".45 1.2 1500 960 540" style="border-color:#fff"></i><i class="ring" data-ring="2.15 .9 1600 960 470" style="border-color:#111"></i>
-    <div data-fl="sport:250,250,190,0,burst multi:1650,230,170,0,burst sleep:300,820,160,1,burst calm:1640,800,180,1,burst" data-fl-at="1.5"></div>
-    <div class="abs" style="left:0;right:0;top:700px;display:flex;justify-content:center;gap:46px">
-      <div class="mask"><span data-a="rise 2.6 .6" class="h" style="font-size:84px;color:var(--k)">Your members.</span></div>
-      <div class="mask"><span data-a="rise 2.85 .6" class="h" style="font-size:84px;color:#fff">Your page.</span></div>
-      <div class="mask"><span data-a="rise 3.1 .6" class="h" style="font-size:84px;color:var(--k)">Your cut.</span></div>
+<section class="sc dark" data-s="0 6.2" data-hud="none">
+  <div class="cam">
+    <div class="slab" data-slab=".15 .9 1" style="left:900px;top:0;width:620px;height:1080px;clip-path:polygon(28% 0,100% 0,72% 100%,0 100%)"><img src="../assets/hero-lifestyle.webp" data-zoom style="object-position:50% 20%" alt=""></div>
+    <div class="slab" data-slab=".35 .9 -1" style="left:1370px;top:0;width:620px;height:1080px;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%)"><img src="../assets/lifestyle-desk.webp" data-zoom style="object-position:50% 20%" alt=""></div>
+    <div class="abs" style="left:120px;top:370px">
+      <div class="mask"><span data-a="rise .6 .7" class="h" style="font-size:148px">Your members.</span></div>
+      <div class="mask"><span data-a="rise 1.8 .7" class="h" style="font-size:148px"><em>Your page.</em></span></div>
     </div>
-    <div class="abs" data-a="fade 3.5 .8" style="left:0;right:0;top:880px;text-align:center;font:600 22px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--k)">The trainer platform by DOCO</div>
+    <div class="abs" data-cover="3.05 .7" style="inset:0;background:var(--o);color:var(--k)">
+      <div class="abs" style="left:0;right:0;top:250px;text-align:center"><img data-a="up 3.4 .7" src="../assets/logo-stacked-black.png" style="height:190px" alt=""></div>
+      <div class="abs mask" style="left:0;right:0;top:480px;text-align:center"><span data-a="rise 3.55 .8" class="h" style="font-size:300px">Trainers</span></div>
+    </div>
   </div>
 </section>
 
 <!-- S2 PLATFORM -->
-<section class="sc cream" data-s="5 12.5" data-hud="dark" data-ix="01">
+<section class="sc cream" data-s="6.2 14.4" data-hud="dark" data-ix="01">
   <div class="cam"><div class="pat" data-drift></div>
     <div class="abs" style="left:120px;top:170px">
-      <div class="kick" data-a="left .2 .6"><b>01</b><i></i>Their platform</div>
-      <div class="mask" style="margin-top:26px"><span data-a="rise .35 .7" class="h">Every trainer</span></div>
+      <div class="mask"><span data-a="rise .35 .7" class="h">Every trainer</span></div>
       <div class="mask"><span data-a="rise .5 .7" class="h">gets their</span></div>
       <div class="mask"><span data-a="rise .65 .7" class="h"><em>own page.</em></span></div>
-      <p class="sub" data-a="up 1.1 .7" style="margin-top:30px;max-width:520px">Three layouts, their colors, their photo, their price. Built in minutes.</p>
+      <p class="sub" data-a="up 1.1 .7" style="margin-top:30px;max-width:520px">Three layouts. Their colors, their photo, their price.</p>
     </div>
+    <div class="abs" style="left:880px;top:200px;width:1320px;transform:scale(.745);transform-origin:0 0">
     <!-- bold -->
-    <div class="tp" data-a="card 1.0 1" data-float="0" style="left:880px;top:200px;width:440px;background:#0b0b0b;color:#fff;--r:-4deg">
+    <div class="tp" data-a="card 1.0 1" style="left:0;top:0;width:420px;height:760px;background:#0b0b0b;color:#fff;--r:0deg">
       <div class="bro" style="background:rgba(255,255,255,.08)"><i></i><i></i><i></i><u style="color:#fff">docostrips.com/trainer/maya</u><em class="tag">Bold</em></div>
-      <img src="../assets/hero-lifestyle.webp" style="width:100%;height:330px;object-fit:cover;object-position:50% 22%;display:block;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)" alt="">
+      <img src="../assets/hero-lifestyle.webp" style="width:100%;height:400px;object-fit:cover;object-position:50% 22%;display:block;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)" alt="">
       <div style="padding:6px 30px"><div style="font:italic 700 20px 'Barlow Condensed';letter-spacing:.06em;opacity:.8">DOCO TRAINER / MIAMI, FL</div><div class="tpn" style="margin:8px 0 18px">Maya<br>Reyes</div><div class="btn" style="background:#fff;color:#111;font-size:26px;padding:16px 26px"><span>Start 7 days free →</span></div></div>
     </div>
     <!-- split -->
-    <div class="tp" data-a="card 1.2 1" data-float="1.3" style="left:1190px;top:310px;background:#e9e9e7;color:#111;--r:3deg">
+    <div class="tp" data-a="card 1.2 1" style="left:445px;top:0;width:420px;height:760px;background:#e9e9e7;color:#111;--r:0deg">
       <div class="bro"><i></i><i></i><i></i><u>docostrips.com/trainer/jordan</u><em class="tag">Split</em></div>
-      <div style="display:grid;grid-template-columns:200px 1fr;gap:20px;padding:26px;align-items:center;height:330px">
-        <img src="../assets/home/art-multi-portrait.webp" style="width:200px;height:270px;object-fit:cover;object-position:50% 20%;border-radius:18px" alt="">
-        <div><div style="font:italic 700 16px 'Barlow Condensed';letter-spacing:.06em;opacity:.7">AUSTIN, TX</div><div class="tpn" style="font-size:62px;margin:6px 0 12px">Jordan Cole</div><div style="font:500 17px/1.35 Inter">Move better. Then move more.</div></div>
+      <div style="display:grid;grid-template-columns:180px 1fr;gap:18px;padding:26px;align-items:center;height:460px">
+        <img src="../assets/home/art-multi-portrait.webp" style="width:180px;height:270px;object-fit:cover;object-position:50% 20%;border-radius:18px" alt="">
+        <div><div style="font:italic 700 16px 'Barlow Condensed';letter-spacing:.06em;opacity:.7">AUSTIN, TX</div><div class="tpn" style="font-size:56px;margin:6px 0 12px">Jordan Cole</div><div style="font:500 17px/1.35 Inter">Move better. Then move more.</div></div>
       </div>
       <div style="padding:0 26px"><div class="btn" style="font-size:24px;padding:14px 24px"><span>Start 14 days free →</span></div><div style="display:flex;gap:10px;margin-top:22px"><span class="chip" style="font-size:15px;padding:8px 14px">Mobility</span><span class="chip" style="font-size:15px;padding:8px 14px">Yoga</span><span class="chip" style="font-size:15px;padding:8px 14px">Running</span></div></div>
     </div>
     <!-- minimal -->
-    <div class="tp" data-a="card 1.4 1" data-float="2.4" style="left:1470px;top:180px;width:360px;height:560px;background:#fff;color:#111;--r:5deg">
+    <div class="tp" data-a="card 1.4 1" style="left:890px;top:0;width:420px;height:760px;background:#fff;color:#111;--r:0deg">
       <div class="bro"><i></i><i></i><i></i><u>docostrips.com/trainer/ray</u><em class="tag">Minimal</em></div>
-      <div style="text-align:center;padding:40px 30px">
+      <div style="text-align:center;padding:90px 30px 0">
         <img src="../assets/lifestyle-desk.webp" style="width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:50% 15%" alt="">
         <div style="font:italic 900 58px/.9 'Barlow Condensed';text-transform:uppercase;margin:24px 0 12px">Fit at fifty, and then some.</div>
         <div style="font:italic 700 22px 'Barlow Condensed';opacity:.7">WITH RAY ALVAREZ</div>
         <div class="btn" style="font-size:24px;padding:14px 24px;margin-top:26px"><span>Join for $9/mo →</span></div>
       </div>
     </div>
-    <div class="abs" data-a="pop 3.0 .6" style="left:120px;top:830px;display:flex;gap:14px">
-      <span class="chip on">Their layout</span><span class="chip">Their colors</span><span class="chip">Their price</span>
+    </div>
+    <div class="abs" data-a="up 3.1 .6" style="left:120px;top:760px;display:flex;gap:14px">
+      <span class="chip on">Their layout</span><span class="chip">Their colors</span><span class="chip">Their order</span>
     </div>
   </div>
 </section>
 
 <!-- S3 SIGN UP -->
-<section class="sc dark" data-s="12.5 18.5" data-hud="light" data-ix="02">
+<section class="sc dark" data-s="14.4 24.8" data-hud="light" data-ix="02">
   <div class="cam"><div class="pat" data-drift></div>
     <div class="abs" style="left:120px;top:200px">
-      <div class="kick" data-a="left .2 .6"><b>02</b><i></i>Sign up</div>
-      <div class="mask" style="margin-top:26px"><span data-a="rise .35 .7" class="h">Live in</span></div>
+      <div class="mask"><span data-a="rise .35 .7" class="h">Live in</span></div>
       <div class="mask"><span data-a="rise .5 .7" class="h"><em>three steps.</em></span></div>
       <div style="margin-top:56px;display:grid;gap:26px">
-        <div class="s3n" data-hl="0.9 2.5" style="font:italic 900 52px/1 'Barlow Condensed';text-transform:uppercase;display:flex;gap:22px;align-items:center"><span class="num" style="font-size:40px;font-style:normal;width:56px">01</span>About you</div>
-        <div class="s3n" data-hl="2.5 4.1" style="font:italic 900 52px/1 'Barlow Condensed';text-transform:uppercase;display:flex;gap:22px;align-items:center"><span class="num" style="font-size:40px;font-style:normal;width:56px">02</span>Pick your look</div>
-        <div class="s3n" data-hl="4.1 9" style="font:italic 900 52px/1 'Barlow Condensed';text-transform:uppercase;display:flex;gap:22px;align-items:center"><span class="num" style="font-size:40px;font-style:normal;width:56px">03</span>Set a monthly price</div>
+        <div class="s3n" data-hl="2.0 3.7" style="font:italic 900 52px/1 'Barlow Condensed';text-transform:uppercase;display:flex;gap:22px;align-items:center"><span class="num" style="font-size:40px;font-style:normal;width:56px">01</span>About you</div>
+        <div class="s3n" data-hl="3.7 4.9" style="font:italic 900 52px/1 'Barlow Condensed';text-transform:uppercase;display:flex;gap:22px;align-items:center"><span class="num" style="font-size:40px;font-style:normal;width:56px">02</span>Pick your look</div>
+        <div class="s3n" data-hl="4.9 6.8" style="font:italic 900 52px/1 'Barlow Condensed';text-transform:uppercase;display:flex;gap:22px;align-items:center"><span class="num" style="font-size:40px;font-style:normal;width:56px">03</span>Set a monthly price</div>
       </div>
     </div>
-    <div class="card abs" data-a="card .6 1" style="left:960px;top:200px;width:820px;height:680px;padding:50px 56px;--r:2deg">
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px"><div class="seg"><i data-w="0.9 1.4 0 100"></i></div><div class="seg"><i data-w="2.5 1.4 0 100"></i></div><div class="seg"><i data-w="4.1 1.2 0 100"></i></div><div class="seg"><i data-w="5.3 .4 0 100"></i></div></div>
+    <div class="card abs" data-a="card .6 1" style="left:960px;top:200px;width:820px;height:600px;padding:50px 56px;--r:0deg">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px"><div class="seg"><i data-w="2.0 1.4 0 100"></i></div><div class="seg"><i data-w="3.7 1 0 100"></i></div><div class="seg"><i data-w="4.9 1.5 0 100"></i></div><div class="seg"><i data-w="6.8 1.4 0 100"></i></div></div>
       <!-- pane 1 -->
-      <div data-pane="0.6 2.5" style="position:absolute;left:56px;right:56px;top:110px">
+      <div data-pane="0.6 3.7" style="position:absolute;left:56px;right:56px;top:110px">
         <div style="font:italic 900 66px/.9 'Barlow Condensed';text-transform:uppercase">Let’s set up your page</div>
         <div style="font:700 20px Inter;margin:36px 0 10px">Your name</div>
-        <div class="field"><span data-type="1.0 .9" data-text="Tess Morgan"></span><i class="caret" data-blink></i></div>
+        <div class="field"><span data-type="1.2 .9" data-text="Tess Morgan"></span><i class="caret" data-blink></i></div>
         <div style="font:700 20px Inter;margin:26px 0 12px">What do you coach?</div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="chip" style="font-size:20px;border-color:#ddd">Strength</span><span class="chip" data-on="1.9" style="font-size:20px;border-color:#ddd">Running</span><span class="chip" style="font-size:20px;border-color:#ddd">Mobility</span><span class="chip" data-on="2.15" style="font-size:20px;border-color:#ddd">HIIT</span></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="chip" style="font-size:20px;border-color:#ddd">Strength</span><span class="chip" data-on="2.4" style="font-size:20px;border-color:#ddd">Running</span><span class="chip" style="font-size:20px;border-color:#ddd">Mobility</span><span class="chip" data-on="2.9" style="font-size:20px;border-color:#ddd">HIIT</span></div>
       </div>
       <!-- pane 2 -->
-      <div data-pane="2.5 4.1" style="position:absolute;left:56px;right:56px;top:110px">
+      <div data-pane="3.7 4.95" style="position:absolute;left:56px;right:56px;top:110px">
         <div style="font:italic 900 66px/.9 'Barlow Condensed';text-transform:uppercase">Pick your look</div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px">
-          <div class="lay" data-sel="2.7 3.3" style="border:3px solid #ddd;border-radius:18px;padding:14px"><div style="height:120px;border-radius:10px;background:#111;position:relative;overflow:hidden"><i style="position:absolute;right:0;top:0;bottom:0;width:50%;background:var(--o);clip-path:polygon(30% 0,100% 0,100% 100%,0 100%)"></i></div><b style="display:block;font:800 22px Inter;margin-top:12px">Bold</b></div>
-          <div class="lay" data-sel="3.3 9" style="border:3px solid #ddd;border-radius:18px;padding:14px"><div style="height:120px;border-radius:10px;background:#eee;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px"><i style="background:var(--o);border-radius:6px"></i><i style="background:#111;border-radius:6px;height:40%"></i></div><b style="display:block;font:800 22px Inter;margin-top:12px">Split</b></div>
+          <div class="lay" data-sel="3.8 4.1" style="border:3px solid #ddd;border-radius:18px;padding:14px"><div style="height:120px;border-radius:10px;background:#111;position:relative;overflow:hidden"><i style="position:absolute;right:0;top:0;bottom:0;width:50%;background:var(--o);clip-path:polygon(30% 0,100% 0,100% 100%,0 100%)"></i></div><b style="display:block;font:800 22px Inter;margin-top:12px">Bold</b></div>
+          <div class="lay" data-sel="4.1 9" style="border:3px solid #ddd;border-radius:18px;padding:14px"><div style="height:120px;border-radius:10px;background:#eee;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px"><i style="background:var(--o);border-radius:6px"></i><i style="background:#111;border-radius:6px;height:40%"></i></div><b style="display:block;font:800 22px Inter;margin-top:12px">Split</b></div>
           <div class="lay" style="border:3px solid #ddd;border-radius:18px;padding:14px"><div style="height:120px;border-radius:10px;background:#fafafa;display:grid;place-items:center"><i style="width:34px;height:34px;border-radius:50%;background:var(--o)"></i></div><b style="display:block;font:800 22px Inter;margin-top:12px">Minimal</b></div>
         </div>
         <div style="display:flex;gap:14px;margin-top:34px">
           <span class="chip" style="font-size:20px;border-color:#ddd"><i style="width:22px;height:22px;border-radius:50%;background:#111"></i>Black</span>
           <span class="chip" style="font-size:20px;border-color:#ddd"><i style="width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #ccc"></i>White</span>
-          <span class="chip" data-on="3.6" style="font-size:20px;border-color:#ddd"><i style="width:22px;height:22px;border-radius:50%;background:var(--o)"></i>DOCO orange</span>
+          <span class="chip" data-on="4.35" style="font-size:20px;border-color:#ddd"><i style="width:22px;height:22px;border-radius:50%;background:var(--o)"></i>DOCO orange</span>
         </div>
       </div>
       <!-- pane 3 -->
-      <div data-pane="4.1 9" style="position:absolute;left:56px;right:56px;top:110px">
+      <div data-pane="4.9 6.85" style="position:absolute;left:56px;right:56px;top:110px">
         <div style="font:italic 900 66px/.9 'Barlow Condensed';text-transform:uppercase">Set your monthly price</div>
-        <div style="display:flex;justify-content:space-between;align-items:end;margin-top:46px"><b style="font:700 24px Inter">Monthly price</b><span class="num" style="font-size:72px;line-height:1"><span data-count="4.3 1.3 5 24 $ /mo 0"></span></span></div>
-        <div style="position:relative;height:14px;border-radius:7px;background:#222;margin-top:26px"><i data-w="4.3 1.3 0 20" style="position:absolute;left:0;top:0;bottom:0;background:var(--o);border-radius:7px"></i><i data-x="4.3 1.3 0 142" style="position:absolute;left:-14px;top:-14px;width:42px;height:42px;border-radius:50%;background:#fff;border:4px solid var(--o)"></i></div>
-        <div style="margin-top:44px;background:#f3f3f1;border-radius:20px;padding:26px 30px"><div style="font:700 20px Inter;opacity:.7">If 25 people join</div><div class="num" style="font-size:64px;margin-top:6px"><span data-count="4.5 1.3 125 600 $ &#160;a&#160;month 0"></span></div><div style="font:500 16px Inter;opacity:.6;margin-top:6px">Example only, before fees and DOCO’s share.</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:end;margin-top:46px"><b style="font:700 24px Inter">Monthly price</b><span class="num" style="font-size:72px;line-height:1"><span data-count="5.0 1.2 5 24 $ /mo 0"></span></span></div>
+        <div style="position:relative;height:14px;border-radius:7px;background:#222;margin-top:26px"><i data-w="5.0 1.2 0 20" style="position:absolute;left:0;top:0;bottom:0;background:var(--o);border-radius:7px"></i><i data-x="5.0 1.2 0 142" style="position:absolute;left:-14px;top:-14px;width:42px;height:42px;border-radius:50%;background:#fff;border:4px solid var(--o)"></i></div>
+        <div style="margin-top:44px;background:#f3f3f1;border-radius:20px;padding:26px 30px"><div style="font:700 20px Inter;opacity:.7">If 25 people join</div><div class="num" style="font-size:64px;margin-top:6px"><span data-count="5.1 1.2 125 600 $ &#160;a&#160;month 0"></span></div><div style="font:500 16px Inter;opacity:.6;margin-top:6px">Example only, before fees and DOCO’s share.</div></div>
+      </div>
+      <!-- pane 4 -->
+      <div data-pane="6.8 99" style="position:absolute;left:56px;right:56px;top:110px">
+        <div style="font:italic 900 66px/.9 'Barlow Condensed';text-transform:uppercase">DOCO reads it first</div>
+        <div style="display:grid;gap:16px;margin-top:40px">
+          <div class="field" data-a="up 7.0 .5"><span class="check" style="margin-right:18px">✓</span>Photo, story and sessions</div>
+          <div class="field" data-a="up 7.3 .5"><span class="check" style="margin-right:18px">✓</span>Honest words, no health claims</div>
+          <div class="field" data-a="up 8.4 .5" style="background:#111;color:#fff;border-color:#111"><span class="check" style="margin-right:18px;background:var(--o);color:#111">→</span>docostrips.com/trainer/tess-morgan</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- S4 MEMBERSHIPS -->
-<section class="sc orange" data-s="18.5 24.5" data-hud="ink" data-ix="03">
+<section class="sc orange" data-s="24.8 34.2" data-hud="ink" data-ix="03">
   <div class="cam"><div class="pat" data-drift style="opacity:.035"></div>
-    <div data-fl="sport:330,800,170,0 calm:640,890,120,1 multi:810,90,100,1" data-fl-at=".8"></div>
-    <div class="abs" id="cf" style="left:1350px;top:380px"></div>
     <div class="abs" style="left:120px;top:180px">
-      <div class="kick" data-a="left .2 .6"><b>03</b><i></i>Memberships</div>
-      <div class="mask" style="margin-top:26px"><span data-a="rise .35 .7" class="h">Monthly.</span></div>
+      <div class="mask"><span data-a="rise .35 .7" class="h">Monthly.</span></div>
       <div class="mask"><span data-a="rise .5 .7" class="h">Recurring.</span></div>
       <div class="mask"><span data-a="rise .65 .7" class="h"><em>Theirs.</em></span></div>
-      <div style="display:flex;gap:14px;margin-top:44px" data-a="up 1.3 .6"><span class="chip">Free trial days</span><span class="chip">Cancel anytime</span><span class="chip">New sessions monthly</span></div>
+      <div style="display:flex;gap:14px;margin-top:44px" ><span class="chip" data-a="up 3.2 .5">Free days</span><span class="chip" data-a="up 4.3 .5">New sessions monthly</span></div>
     </div>
     <div class="abs" style="left:1000px;top:190px;width:800px">
-      <div data-a="up .8 .7" style="font:700 26px Inter;display:flex;gap:18px;align-items:center"><span class="num" style="font-size:56px"><span data-count=".9 2.2 0 47"></span></span> members <span style="opacity:.5">×</span> <span class="num" style="font-size:56px">$19</span><span style="opacity:.7">/mo</span></div>
-      <div class="num" data-a="up 1.0 .7" style="font-size:250px;line-height:.9;margin-top:10px;color:#111"><span data-count="1.0 2.4 0 893 $"></span><span style="font-size:80px;letter-spacing:-.02em">/mo</span></div>
+      <div data-a="up .8 .7" style="font:700 26px Inter;display:flex;gap:18px;align-items:center"><span class="num" style="font-size:56px"><span data-count=".9 3.4 0 47"></span></span> members <span style="opacity:.5">×</span> <span class="num" style="font-size:56px">$19</span><span style="opacity:.7">/mo</span></div>
+      <div class="num" data-a="up 1.0 .7" style="font-size:250px;line-height:.9;margin-top:10px;color:#111"><span data-count="1.0 3.6 0 893 $"></span><span style="font-size:80px;letter-spacing:-.02em">/mo</span></div>
       <div style="display:flex;align-items:end;gap:22px;height:250px;margin-top:40px;border-bottom:3px solid #111;padding:0 10px">
         <i data-h="1.4 .9 0 30" style="flex:1;background:#111;border-radius:12px 12px 0 0;display:block"></i>
         <i data-h="1.6 .9 0 44" style="flex:1;background:#111;border-radius:12px 12px 0 0;display:block"></i>
@@ -215,26 +224,25 @@ body{display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;-web
         <i data-h="2.2 .9 0 81" style="flex:1;background:#111;border-radius:12px 12px 0 0;display:block"></i>
         <i data-h="2.4 .9 0 100" style="flex:1;background:#fff;border-radius:12px 12px 0 0;display:block"></i>
       </div>
-      <div data-a="fade 3 .6" style="font:600 18px Inter;margin-top:16px;opacity:.7">Example figures for illustration. Earnings vary and may be zero.</div>
+      <div data-a="fade 3 .6" style="font:600 18px Inter;margin-top:16px;opacity:.7">Example figures, before fees and DOCO’s share. Earnings vary and may be zero. Paid memberships open soon.</div>
     </div>
   </div>
 </section>
 
 <!-- S5 INSIDE PROGRAM -->
-<section class="sc dark" data-s="24.5 31" data-hud="light" data-ix="04">
+<section class="sc dark" data-s="34.2 41.8" data-hud="light" data-ix="04">
   <div class="cam"><div class="pat" data-drift></div>
     <div class="abs" style="left:120px;top:180px">
-      <div class="kick" data-a="left .2 .6"><b>04</b><i></i>The program</div>
-      <div class="mask" style="margin-top:26px"><span data-a="rise .35 .7" class="h">Look</span></div>
+      <div class="mask"><span data-a="rise .35 .7" class="h">Look</span></div>
       <div class="mask"><span data-a="rise .5 .7" class="h"><em>inside.</em></span></div>
       <p class="sub" data-a="up 1 .7" style="margin-top:30px;max-width:460px">Video sessions, progress, and the trainer’s DOCO pick. Anyone can preview it before they join.</p>
     </div>
-    <div class="card abs" data-a="card .5 1" style="left:760px;top:200px;width:1040px;height:640px;--r:-2deg;background:#fff">
+    <div class="card abs" data-a="card .5 1" style="left:760px;top:200px;width:1040px;height:640px;--r:0deg;background:#fff">
       <div style="height:62px;background:#0b0b0b;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px"><b style="font:italic 900 28px 'Barlow Condensed'">← MAYA REYES</b><span style="font:600 16px Inter;opacity:.8">Member · $19/mo</span></div>
       <div style="display:grid;grid-template-columns:620px 1fr;gap:28px;padding:28px 30px">
         <div>
           <div style="font:italic 700 20px 'Barlow Condensed';letter-spacing:.06em;color:#888">THREE DAY STRONG</div>
-          <div style="display:flex;align-items:center;gap:14px;margin:8px 0 16px"><span style="font:600 16px Inter;white-space:nowrap"><span data-count="2.0 2.6 0 4"></span> of 10 sessions done</span><div class="seg" style="flex:1;height:10px"><i data-w="2.0 2.6 0 40"></i></div></div>
+          <div style="display:flex;align-items:center;gap:14px;margin:8px 0 16px"><span style="font:600 16px Inter;white-space:nowrap"><span data-count="1.6 3.6 0 4"></span> of 10 sessions done</span><div class="seg" style="flex:1;height:10px"><i data-w="1.6 3.6 0 40"></i></div></div>
           <div style="position:relative;height:350px;border-radius:18px;overflow:hidden;background:#111">
             <img src="../assets/hero-lifestyle.webp" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.8" data-zoom alt="">
             <div data-pulse style="position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;background:#fff;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="44" height="44"><path d="M8 4.5v15l12-7.5z" fill="#111"/></svg></div>
@@ -244,36 +252,34 @@ body{display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;-web
         </div>
         <div style="display:grid;gap:12px;align-content:start">
           <div style="font:italic 900 26px 'Barlow Condensed';text-transform:uppercase">Weeks 1 and 2</div>
-          <div class="les" data-on="2.2" style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#f3f3f1;font:600 18px Inter"><i class="lck" style="width:36px;height:36px;border-radius:50%;background:#ddd;display:grid;place-items:center;font:800 16px Inter;font-style:normal">1</i>How the plan works</div>
-          <div class="les" data-on="2.8" style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#f3f3f1;font:600 18px Inter"><i class="lck" style="width:36px;height:36px;border-radius:50%;background:#ddd;display:grid;place-items:center;font:800 16px Inter;font-style:normal">2</i>What to bring</div>
-          <div class="les" data-on="3.4" style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#f3f3f1;font:600 18px Inter"><i class="lck" style="width:36px;height:36px;border-radius:50%;background:#ddd;display:grid;place-items:center;font:800 16px Inter;font-style:normal">3</i>Starting weights</div>
-          <div class="les" data-on="4.0" style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#f3f3f1;font:600 18px Inter"><i class="lck" style="width:36px;height:36px;border-radius:50%;background:#ddd;display:grid;place-items:center;font:800 16px Inter;font-style:normal">4</i>Session A: Squat</div>
+          <div class="les" data-on="1.6" style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#f3f3f1;font:600 18px Inter"><i class="lck" style="width:36px;height:36px;border-radius:50%;background:#ddd;display:grid;place-items:center;font:800 16px Inter;font-style:normal">1</i>How the plan works</div>
+          <div class="les" data-on="2.4" style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#f3f3f1;font:600 18px Inter"><i class="lck" style="width:36px;height:36px;border-radius:50%;background:#ddd;display:grid;place-items:center;font:800 16px Inter;font-style:normal">2</i>What to bring</div>
+          <div class="les" data-on="3.2" style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#f3f3f1;font:600 18px Inter"><i class="lck" style="width:36px;height:36px;border-radius:50%;background:#ddd;display:grid;place-items:center;font:800 16px Inter;font-style:normal">3</i>Starting weights</div>
+          <div class="les" data-on="4.9" style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:#f3f3f1;font:600 18px Inter"><i class="lck" style="width:36px;height:36px;border-radius:50%;background:#ddd;display:grid;place-items:center;font:800 16px Inter;font-style:normal">4</i>Session A: Squat</div>
           <div style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;border:2px solid #eee;font:600 18px Inter"><i style="width:36px;height:36px;border-radius:50%;background:#eee;display:grid;place-items:center;font:800 16px Inter;font-style:normal">5</i>Session B: Hinge</div>
           <div data-a="up 3.6 .6" style="margin-top:10px;display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:#fde8e6"><img src="../assets/pouch-sport.webp" style="height:70px" alt=""><div style="font:500 15px/1.35 Inter"><b style="display:block;font-size:17px">Maya’s pick: Sports Energy</b>In my gym bag for early sessions.</div></div>
         </div>
       </div>
     </div>
-    <div class="abs" data-a="pop 1.2 .6" style="left:1440px;top:870px;background:var(--o);color:#111;padding:14px 22px;border-radius:999px;font:800 20px Inter;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)">Preview mode · no sign-up</div>
+    <div class="abs" data-a="up 1.4 .6" style="left:120px;top:800px;background:var(--o);color:#111;padding:14px 22px;border-radius:999px;font:800 20px Inter;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)">Preview mode · no sign-up</div>
   </div>
 </section>
 
 <!-- S6 IN PERSON -->
-<section class="sc cream" data-s="31 37" data-hud="dark" data-ix="05">
+<section class="sc cream" data-s="41.8 49.7" data-hud="dark" data-ix="05">
   <div class="cam"><div class="pat" data-drift></div>
-    <div data-fl="sleep:470,850,150,0 sport:140,900,110,1" data-fl-at="1.4"></div>
     <div class="abs" style="left:120px;top:180px">
-      <div class="kick" data-a="left .2 .6"><b>05</b><i></i>In person</div>
-      <div class="mask" style="margin-top:26px"><span data-a="rise .35 .7" class="h">Train face</span></div>
+      <div class="mask"><span data-a="rise .35 .7" class="h">Train face</span></div>
       <div class="mask"><span data-a="rise .5 .7" class="h">to face,</span></div>
       <div class="mask"><span data-a="rise .65 .7" class="h"><em>too.</em></span></div>
-      <p class="sub" data-a="up 1.1 .7" style="margin-top:30px;max-width:520px">Single sessions or a monthly in-person plan. Booked and paid through DOCO.</p>
+      <p class="sub" data-a="up 1.1 .7" style="margin-top:30px;max-width:520px">Single sessions or a monthly in-person plan. Clients ask for a time right from the page.</p>
     </div>
-    <div class="abs card" data-a="card .7 .9" style="left:860px;top:220px;width:430px;height:430px;padding:40px;border:3px solid #111;--r:-3deg">
+    <div class="abs card" data-a="card .7 .9" style="left:840px;top:190px;width:450px;height:500px;padding:40px;border:3px solid #111;--r:0deg">
       <div style="font:italic 900 40px 'Barlow Condensed';text-transform:uppercase">Single session</div>
       <div class="num" style="font-size:110px;line-height:1;margin:16px 0">$85</div>
       <div style="font:500 22px/1.4 Inter;color:#555">60 minutes, one on one. Great for a first session or a form check.</div>
     </div>
-    <div class="abs card" data-a="card .9 .9" style="left:1330px;top:180px;width:470px;height:500px;padding:44px;background:#0b0b0b;color:#fff;overflow:visible;--r:3deg">
+    <div class="abs card" data-a="card .9 .9" style="left:1330px;top:190px;width:470px;height:500px;padding:44px;background:#0b0b0b;color:#fff;overflow:visible;--r:0deg">
       <div data-a="pop 1.8 .5" style="position:absolute;top:-22px;right:30px;background:var(--o);color:#111;font:800 20px Inter;letter-spacing:.06em;padding:10px 18px;border-radius:999px">BEST VALUE</div>
       <div style="font:italic 900 40px 'Barlow Condensed';text-transform:uppercase">In person monthly</div>
       <div class="num" style="font-size:110px;line-height:1;margin:16px 0">$280<span style="font-size:36px">/mo</span></div>
@@ -281,23 +287,22 @@ body{display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;-web
       <div class="btn" style="background:var(--o);color:#111;margin-top:30px;font-size:28px;padding:18px 28px"><span>Start in person →</span></div>
     </div>
     <div class="abs" style="left:860px;top:745px;display:flex;gap:14px;align-items:center">
-      <span class="chip" data-a="up 2.2 .5" data-on="2.6">At Maya’s gym</span>
-      <span class="chip" data-a="up 2.35 .5" data-on="3.0">Sun 27</span>
-      <span class="chip" data-a="up 2.5 .5" data-on="3.4">6:00 am</span>
-      <span data-a="pop 3.9 .6" style="display:inline-flex;align-items:center;gap:12px;font:800 24px Inter;background:#2f9e5b;color:#fff;padding:14px 24px;border-radius:999px">✓ Request sent</span>
+      <span class="chip" data-a="up 2.6 .5" data-on="4.4">At Maya’s gym</span>
+      <span class="chip" data-a="up 2.75 .5" data-on="4.8">Sunday</span>
+      <span class="chip" data-a="up 2.9 .5" data-on="5.2">6:00 am</span>
+      <span data-a="up 5.8 .5" style="display:inline-flex;align-items:center;gap:12px;font:800 24px Inter;background:#2f9e5b;color:#fff;padding:14px 24px;border-radius:999px">✓ Request sent</span>
     </div>
   </div>
 </section>
 
 <!-- S7 DOCO SIDEBAR -->
-<section class="sc white" data-s="37 42.5" data-hud="dark" data-ix="06">
+<section class="sc white" data-s="49.7 56.4" data-hud="dark" data-ix="06">
   <div class="cam"><div class="pat" data-drift></div>
     <div class="abs" style="left:120px;top:180px">
-      <div class="kick" data-a="left .2 .6"><b>06</b><i></i>DOCO built in</div>
-      <div class="mask" style="margin-top:26px"><span data-a="rise .35 .7" class="h">DOCO rides</span></div>
-      <div class="mask"><span data-a="rise .5 .7" class="h">along in the</span></div>
-      <div class="mask"><span data-a="rise .65 .7" class="h"><em>sidebar.</em></span></div>
-      <p class="sub" data-a="up 1.1 .7" style="margin-top:30px;max-width:560px">Trainers pick the strips they actually use. Clients order with the trainer’s code, and the trainer earns a commission.</p>
+      <div class="mask"><span data-a="rise .35 .7" class="h">DOCO sits</span></div>
+      <div class="mask"><span data-a="rise .5 .7" class="h">right</span></div>
+      <div class="mask"><span data-a="rise .65 .7" class="h"><em>beside you.</em></span></div>
+      <p class="sub" data-a="up 1.1 .7" style="margin-top:30px;max-width:560px">Trainers pick the strips they actually use. Their picks and their code stay beside the program.</p>
     </div>
     <div class="abs" data-a="right .5 1" style="left:1300px;top:150px;width:500px;height:800px;background:#fff;border-radius:28px;box-shadow:0 50px 100px -30px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);padding:34px">
       <img src="../assets/logo-orange.png" style="height:40px" alt="">
@@ -305,24 +310,22 @@ body{display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;-web
       <div data-a="right .9 .6" style="display:flex;gap:16px;align-items:center;padding:16px;border-radius:18px;background:#fde8e6;margin-bottom:12px"><img src="../assets/pouch-sport.webp" style="height:84px" alt=""><div style="flex:1"><b style="font:800 20px Inter;display:block">Sports Energy</b><span style="font:500 15px Inter;color:#555">In my gym bag for early sessions.</span></div><span data-pulse2 style="background:#111;color:#fff;font:800 16px Inter;padding:10px 14px;border-radius:999px">+ $34.95</span></div>
       <div data-a="right 1.05 .6" style="display:flex;gap:16px;align-items:center;padding:16px;border-radius:18px;background:#fdeedd;margin-bottom:12px"><img src="../assets/pouch-multi.webp" style="height:84px" alt=""><div style="flex:1"><b style="font:800 20px Inter;display:block">Multivitamin</b><span style="font:500 15px Inter;color:#555">My first strip of the day.</span></div><span style="background:#111;color:#fff;font:800 16px Inter;padding:10px 14px;border-radius:999px">+ $34.95</span></div>
       <div data-a="right 1.2 .6" style="display:flex;gap:16px;align-items:center;padding:16px;border-radius:18px;background:#ebe6f8;margin-bottom:12px"><img src="../assets/pouch-sleep.webp" style="height:84px" alt=""><div style="flex:1"><b style="font:800 20px Inter;display:block">Sleep</b><span style="font:500 15px Inter;color:#555">Part of my wind-down.</span></div><span style="background:#111;color:#fff;font:800 16px Inter;padding:10px 14px;border-radius:999px">+ $34.95</span></div>
-      <div data-a="up 1.6 .6" style="margin-top:22px;border:3px dashed var(--o);border-radius:18px;padding:20px;text-align:center"><div style="font:600 16px Inter;color:#888">Use code</div><div class="num" style="font-size:54px;color:var(--o)">MAYA15</div></div>
+      <div data-a="up 3.9 .6" style="margin-top:22px;border:3px dashed var(--o);border-radius:18px;padding:20px;text-align:center"><div style="font:600 16px Inter;color:#888">Use code</div><div class="num" style="font-size:54px;color:var(--o)">MAYA15</div></div>
       <div data-a="up 1.8 .6" style="margin-top:22px;border:2.5px solid #111;border-radius:999px;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;font:800 20px Inter">Your bag<span id="s7bag" style="width:40px;height:40px;border-radius:50%;background:var(--o);display:grid;place-items:center">0</span></div>
     </div>
-    <div class="abs" data-fly="2.6 .9" style="left:1640px;top:300px;width:60px;height:60px;border-radius:50%;background:var(--o);box-shadow:0 10px 30px rgba(247,148,29,.6)"></div>
-    <div class="abs" data-a="pop 3.4 .6" style="left:900px;top:760px;background:#111;color:#fff;padding:20px 28px;border-radius:20px;font:700 22px/1.3 Inter;max-width:360px;transform-origin:right center">Order placed with MAYA15<br><span style="color:var(--o)">Commission → Maya</span></div>
+    <div class="abs" data-a="up 4.5 .6" style="left:900px;top:760px;background:#111;color:#fff;padding:20px 28px;border-radius:20px;font:700 22px/1.3 Inter;max-width:360px;transform-origin:right center">Ordered with MAYA15.<br><span style="color:var(--o)">Counted as Maya’s.</span></div>
   </div>
 </section>
 
 <!-- S8 CONSULT -->
-<section class="sc dark" data-s="42.5 48.5" data-hud="light" data-ix="07">
+<section class="sc dark" data-s="56.4 62.6" data-hud="light" data-ix="07">
   <div class="cam"><div class="pat" data-drift></div>
     <div class="abs" style="left:120px;top:180px">
-      <div class="kick" data-a="left .2 .6"><b>07</b><i></i>Wellness consults</div>
-      <div class="mask" style="margin-top:26px"><span data-a="rise .35 .7" class="h">New clients,</span></div>
+      <div class="mask"><span data-a="rise .35 .7" class="h">New clients,</span></div>
       <div class="mask"><span data-a="rise .5 .7" class="h"><em>matched.</em></span></div>
       <p class="sub" data-a="up 1.1 .7" style="margin-top:30px;max-width:520px">DOCO runs free wellness consults. People find what their routine is missing, and can be matched with a trainer.</p>
     </div>
-    <div class="abs" data-a="card .5 1" style="left:860px;top:170px;width:400px;height:740px;border-radius:56px;background:#111;padding:16px;box-shadow:0 50px 100px -20px rgba(0,0,0,.8),0 0 0 2px #333;--r:-4deg">
+    <div class="abs" data-a="card .5 1" style="left:860px;top:170px;width:400px;height:760px;border-radius:56px;background:#111;padding:16px;box-shadow:0 50px 100px -20px rgba(0,0,0,.8),0 0 0 2px #333;--r:0deg">
       <div style="width:100%;height:100%;border-radius:42px;background:#f8f5ef;overflow:hidden;color:#111;padding:70px 30px 30px">
         <div style="font:800 14px Inter;letter-spacing:.14em;color:var(--o)">FREE 20-MINUTE CONSULT</div>
         <div style="font:800 40px/1.02 'Bricolage Grotesque';letter-spacing:-.03em;margin:14px 0 24px">Find out what your routine is <span style="color:var(--o)">missing.</span></div>
@@ -336,12 +339,12 @@ body{display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;-web
         <div style="margin-top:22px;background:#111;color:#fff;text-align:center;border-radius:999px;padding:18px;font:800 18px Inter">Book my free consult →</div>
       </div>
     </div>
-    <svg class="abs" style="left:1240px;top:300px" width="200" height="500" viewBox="0 0 200 500" fill="none"><path data-draw="2.7 .8" d="M10 120 C 120 120, 80 60, 190 60" stroke="#f7941d" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path data-draw="3.1 .8" d="M10 160 C 120 160, 80 380, 190 380" stroke="#f7941d" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
-    <div class="abs card" data-a="right 3.2 .7" style="left:1440px;top:260px;width:380px;padding:26px;--r:2deg">
+    <svg class="abs" style="left:1240px;top:300px" width="200" height="500" viewBox="0 0 200 500" fill="none"><path data-draw="2.1 .7" d="M10 120 C 120 120, 80 60, 190 60" stroke="#f7941d" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path data-draw="2.9 .7" d="M10 160 C 120 160, 80 380, 190 380" stroke="#f7941d" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div class="abs card" data-a="right 2.5 .7" style="left:1440px;top:260px;width:380px;padding:26px;--r:0deg">
       <div style="font:800 14px Inter;letter-spacing:.12em;color:#888">RECOMMENDED STRIPS</div>
       <div style="display:flex;gap:16px;margin-top:16px;align-items:end"><img src="../assets/pouch-sleep.webp" style="height:110px" alt=""><img src="../assets/pouch-sport.webp" style="height:110px" alt=""><div style="font:600 16px/1.4 Inter">Sleep at wind-down.<br>Sports Energy before training.</div></div>
     </div>
-    <div class="abs card" data-a="right 3.6 .7" style="left:1440px;top:600px;width:380px;padding:22px;display:flex;gap:18px;align-items:center;--r:-2deg">
+    <div class="abs card" data-a="right 3.3 .7" style="left:1440px;top:600px;width:380px;padding:22px;display:flex;gap:18px;align-items:center;--r:0deg">
       <img src="../assets/hero-lifestyle.webp" style="width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 20%" alt="">
       <div><div style="font:800 14px Inter;letter-spacing:.12em;color:#888">YOUR TRAINER MATCH</div><div style="font:italic 900 40px/1 'Barlow Condensed';text-transform:uppercase;margin-top:6px">Maya Reyes</div><div style="font:600 15px Inter;color:#555">Strength · $19/mo · Miami</div></div>
     </div>
@@ -349,32 +352,27 @@ body{display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;-web
 </section>
 
 <!-- S9 END -->
-<section class="sc orange" data-s="48.5 55" data-hud="none">
-  <div class="cam"><div class="pat" data-drift style="opacity:.05"></div>
-    <div class="band" data-band="-1 .1" style="top:-6px;transform:rotate(-3deg);background:#111;color:var(--o)"></div>
-    <div class="band" data-band="1 .25" style="top:990px;transform:rotate(2.5deg);background:#fff;color:#111"></div>
-    <div data-fl="sport:150,330,190,0 multi:1600,300,170,0 sleep:240,720,150,1 calm:1580,700,160,1" data-fl-at=".9"></div>
-    <i class="ring" data-ring=".55 1 700 960 200" style="border-color:#111"></i><i class="ring" data-ring=".7 1.1 1200 960 200" style="border-color:#fff"></i>
-    <div class="abs" style="left:0;right:0;top:130px;text-align:center"><img data-a="pop .3 .7" src="../assets/logo-stacked-black.png" style="height:130px" alt=""></div>
-    <div class="abs" style="left:0;right:0;top:330px;text-align:center">
-      <div class="mask"><span data-a="rise .6 .8" class="h" style="font-size:200px">Become a</span></div>
-      <div class="mask"><span data-a="rise .8 .8" class="h" style="font-size:200px;color:#fff">DOCO Trainer</span></div>
+<section class="sc orange" data-s="62.6 72.2" data-hud="none">
+  <div class="cam">
+    <div class="slab" data-slab=".2 1 1" style="left:1130px;top:0;width:860px;height:1080px;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%)"><img src="../assets/home/art-multi-woman.webp" data-zoom style="object-position:50% 30%" alt=""></div>
+    <div class="abs" style="left:120px;top:190px"><img data-a="up .5 .7" src="../assets/logo-stacked-black.png" style="height:130px;display:block" alt="">
+      <div class="mask" style="margin-top:54px"><span data-a="rise .8 .8" class="h" style="font-size:190px">Become a</span></div>
+      <div class="mask"><span data-a="rise .95 .8" class="h" style="font-size:190px;color:#fff">DOCO Trainer</span></div>
+      <div data-a="up 3.8 .7" style="display:inline-block;margin-top:44px;background:#111;color:#fff;border-radius:999px;padding:26px 44px;font:800 40px 'Bricolage Grotesque';letter-spacing:-.02em">docostrips.com/trainers</div>
+      <div data-a="fade 5 .8" style="font:500 18px Inter;margin-top:26px;opacity:.75">Trainers and prices shown are samples.</div>
     </div>
-    <div class="abs" data-a="pop 1.6 .7" style="left:50%;top:760px;transform-origin:center;margin-left:-330px;width:660px;text-align:center;background:#111;color:#fff;border-radius:999px;padding:28px 0;font:800 38px 'Bricolage Grotesque';letter-spacing:-.02em">docostrips.com/trainers</div>
-    <div class="abs" data-a="fade 2.2 .8" style="left:0;right:0;top:900px;text-align:center;font:700 22px Inter;letter-spacing:.2em;text-transform:uppercase">Your page &#183; Monthly memberships &#183; In-person training &#183; Free consults</div>
   </div>
 </section>
 
 <div id="iris"></div><div class="wipe" id="w1"></div><div class="wipe" id="w2"></div>
-<div class="hud" id="hud"><img id="hudLogo" src="../assets/logo-orange.png" alt=""><div class="ix" id="hudIx"><b>01</b> / 07</div></div>
-<div class="foot" id="foot">DOCO Trainers</div>
-<div class="bar" id="bar"><i></i></div>
+<div class="hud" id="hud"><img id="hudLogo" src="../assets/logo-orange.png" alt=""></div>
+<div class="cap" id="cap"></div>
 <div class="vig"></div><div class="grain" id="grain"></div>
 </div>
 
 <script>
 (function () {
-  var DUR = 55, stage = document.getElementById('stage');
+  var DUR = 72.2, stage = document.getElementById('stage');
   var E = {
     o3: function (t) { return 1 - Math.pow(1 - t, 3); },
     o5: function (t) { return 1 - Math.pow(1 - t, 5); },
@@ -396,60 +394,48 @@ body{display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;-web
       n.parentNode.replaceChild(f, n); }); }(el));
     el._ch = [].slice.call(el.querySelectorAll('.ch'));
   }
-  [].forEach.call(document.querySelectorAll('[data-a^="rise"],[data-a^="slam"]'), splitChars);
-  var POUCH = { sport: 'pouch-sport', multi: 'pouch-multi', sleep: 'pouch-sleep', calm: 'pouch-calm' };
-  [].forEach.call(document.querySelectorAll('[data-fl]'), function (box) {
-    box.dataset.fl.split(' ').forEach(function (spec, i) { var q = spec.split(':'), v = q[1].split(',');
-      var d = document.createElement('div'); d.className = 'fl' + (v[3] === '1' ? ' b' : ''); d.style.left = v[0] + 'px'; d.style.top = v[1] + 'px'; d.style.width = v[2] + 'px'; d.style.marginLeft = (-v[2] / 2) + 'px'; d.style.marginTop = (-v[2] * .8) + 'px';
-      d.dataset.i = i; d.dataset.at = +box.dataset.flAt + i * .12; if (v[4] === 'burst') d.dataset.burst = '1';
-      d.innerHTML = '<img src="../assets/' + POUCH[q[0]] + '.webp" alt="">'; box.parentNode.insertBefore(d, box); });
-    box.remove();
-  });
-  [].forEach.call(document.querySelectorAll('[data-band]'), function (b) { var t = ''; for (var i = 0; i < 14; i++) t += 'DOCO Trainers \u2726 Your page \u2726 Your members \u2726 '; b.textContent = t; });
-  var cfBox = document.getElementById('cf'), CFC = ['#111', '#fff', '#d63a30', '#6a4fc4', '#1f82b8', '#fff'];
-  if (cfBox) for (var ci = 0; ci < 44; ci++) { var c = document.createElement('i'); c.className = 'cf'; c.style.background = CFC[ci % CFC.length]; cfBox.appendChild(c); }
   var scenes = [].map.call(document.querySelectorAll('.sc'), function (el) {
     var r = nums(el.dataset.s).map(Number);
     return { el: el, a: r[0], b: r[1], cam: el.querySelector('.cam'), hud: el.dataset.hud, ix: el.dataset.ix,
       anims: [].slice.call(el.querySelectorAll('[data-a]')), q: function (s) { return [].slice.call(el.querySelectorAll(s)); } };
   });
+  // Voice-over lines: [recording, scene, seconds into the scene, caption, length]. scripts/promo-audio.mjs reads the same list.
+  var VO = /*VO*/[
+    ["0a", 0, 0.7, "Your members.", 0.72], ["0b", 0, 1.9, "Your page.", 0.69], ["0c", 0, 3.5, "This is DOCO Trainers.", 1.44],
+    ["1a", 1, 0.6, "Every trainer gets a page of their own.", 2.06], ["1b", 1, 2.95, "Choose the layout, the colors, and the order.", 2.56], ["1c", 1, 5.9, "Your name comes first.", 1.21],
+    ["2a", 2, 0.6, "Setting up is simple.", 1.14], ["2b", 2, 2.05, "Tell us what you coach.", 1.28], ["2c", 2, 3.75, "Pick your look.", 0.75], ["2d", 2, 4.95, "Set your monthly price.", 1.45], ["2e", 2, 6.85, "DOCO reviews every page before it goes live.", 2.55],
+    ["3a", 3, 0.6, "Your program becomes a monthly membership.", 2.28], ["3b", 3, 3.25, "Offer free days. Add new sessions each month.", 2.82], ["3c", 3, 6.5, "It’s your price, and your program.", 2.04],
+    ["4a", 4, 0.6, "Inside, members get your video sessions, week by week.", 3.67], ["4b", 4, 4.7, "And they can see how far they’ve come.", 1.89],
+    ["5a", 5, 0.5, "Coach face to face?", 1.3], ["5b", 5, 2.1, "Take requests for single sessions, or a monthly plan, right from your page.", 4.61],
+    ["6a", 6, 0.5, "The DOCO strips you actually use sit beside your program,", 3.31], ["6b", 6, 4.1, "with your own code.", 1.02],
+    ["7a", 7, 0.5, "And DOCO’s free wellness consults", 2.06], ["7b", 7, 2.85, "can point new people to the right trainer.", 2.03],
+    ["8a", 8, 0.7, "DOCO Trainers.", 1.05], ["8b", 8, 2.1, "Do more. Be more.", 1.22], ["8c", 8, 3.9, "Start your page at docostrips.com/trainers.", 3.76]
+  ]/*END*/;
+  var CUES = VO.map(function (v) { return { at: scenes[v[1]].a + v[2], end: scenes[v[1]].a + v[2] + v[4] + .35, text: v[3] }; });
   var bounds = scenes.slice(1).map(function (s) { return s.a; });
-  var WIPES = [['#f7941d', '#0b0b0b'], ['#0b0b0b', '#f7941d'], ['#fff', '#0b0b0b'], ['#f7941d', '#fff'], ['#0b0b0b', '#f7941d'], ['#f7941d', '#0b0b0b'], ['#0b0b0b', '#fff'], ['#0b0b0b', '#f7941d']];
 
   function fx(el, lt) {
     var p = nums(el.dataset.a), type = p[0], a = +p[1], d = +p[2], v, r = el.style.getPropertyValue('--r') || '0deg';
     switch (type) {
-      case 'rise': if (el._ch) { var n = el._ch.length, st = Math.min(.035, .55 / n); el._ch.forEach(function (c, i) { var w = k(lt, a + i * st, d, E.o5); c.style.transform = 'translateY(' + L(118, 0, w) + '%) rotate(' + L(14, 0, w) + 'deg)'; }); break; }
+      case 'rise':
         v = k(lt, a, d, E.o5); el.style.transform = 'translateY(' + L(110, 0, v) + '%)'; break;
-      case 'slam': el._ch.forEach(function (c, i) { var w = k(lt, a + i * .065, .55, E.back), o = k(lt, a + i * .065, .12, E.o3);
-          c.style.transform = 'translateY(' + L(-150, 0, w) + '%) scale(' + L(1.8, 1, Math.min(1, w)) + ') rotate(' + L(-14 + (i % 2) * 28, 0, Math.min(1, w)) + 'deg)'; c.style.opacity = o; }); break;
       case 'up': v = k(lt, a, d, E.o5); el.style.transform = 'translateY(' + L(60, 0, v) + 'px)'; el.style.opacity = v; break;
       case 'left': v = k(lt, a, d, E.o5); el.style.transform = 'translateX(' + L(-80, 0, v) + 'px)'; el.style.opacity = v; break;
       case 'right': v = k(lt, a, d, E.o5); el.style.transform = 'translateX(' + L(140, 0, v) + 'px)'; el.style.opacity = v; break;
       case 'fade': v = k(lt, a, d, E.o3); el.style.opacity = v; break;
-      case 'pop': v = k(lt, a, d, E.back); el.style.transform = 'scale(' + Math.max(0, v) + ')'; el.style.opacity = Math.min(1, k(lt, a, d * .4, E.o3)); break;
+      case 'pop': v = k(lt, a, d, E.o5); el.style.transform = 'scale(' + L(.94, 1, v) + ')'; el.style.opacity = Math.min(1, k(lt, a, d * .4, E.o3)); break;
       case 'card': v = k(lt, a, d, E.expo);
         var f = el.dataset.float != null ? Math.sin((lt + +el.dataset.float) * 1.1) * 10 : 0;
-        el.style.transform = 'perspective(2000px) translateY(' + (L(420, 0, v) + f) + 'px) rotateX(' + L(28, 0, v) + 'deg) rotate(' + r + ')';
+        el.style.transform = 'perspective(2000px) translateY(' + (L(160, 0, v) + f) + 'px) rotateX(' + L(8, 0, v) + 'deg) rotate(' + r + ')';
         el.style.opacity = k(lt, a, d * .35, E.o3); break;
     }
   }
   function scene(s, t) {
     var lt = t - s.a, len = s.b - s.a, sh = 0, shx = 0;
     if (s.cam.dataset.shake) { var sp = nums(s.cam.dataset.shake).map(Number), dec = Math.max(0, 1 - (lt - sp[0]) / sp[1]); if (lt > sp[0] && dec > 0) { sh = Math.sin(lt * 70) * 16 * dec; shx = Math.cos(lt * 55) * 10 * dec; } }
-    s.cam.style.transform = 'translate(' + shx + 'px,' + sh + 'px) scale(' + L(1, 1.045, E.io(Math.min(1, lt / len))) + ')';
-    s.q('.fl').forEach(function (el) { var i = +el.dataset.i, at = +el.dataset.at, v = k(lt, at, .9, E.back), bob = Math.sin(lt * 1.3 + i * 1.7) * 18, rot = (i % 2 ? 9 : -11) + Math.sin(lt * .9 + i) * 7;
-      if (el.dataset.burst) { var bv = k(lt, at, 1.1, E.expo), cx = 960 - parseFloat(el.style.left), cy = 540 - parseFloat(el.style.top);
-        el.style.transform = 'translate(' + L(cx, 0, bv) + 'px,' + (L(cy, 0, bv) + bob * bv) + 'px) rotate(' + L(rot - 540, rot, bv) + 'deg) scale(' + L(.1, 1, bv) + ')'; el.style.opacity = lt > at ? 1 : 0; }
-      else { el.style.transform = 'translateY(' + bob + 'px) rotate(' + rot + 'deg) scale(' + Math.max(0, v) + ')'; el.style.opacity = Math.min(1, k(lt, at, .3)); } });
-    s.q('[data-ring]').forEach(function (el) { var p = nums(el.dataset.ring).map(Number), v = k(lt, p[0], p[1], E.o3), sz = p[2] * v;
-      el.style.width = el.style.height = sz + 'px'; el.style.left = (p[3] - sz / 2) + 'px'; el.style.top = (p[4] - sz / 2) + 'px'; el.style.borderWidth = L(14, 0, v) + 'px'; el.style.opacity = lt > p[0] && v < 1 ? 1 - v * .6 : 0; });
-    s.q('[data-band]').forEach(function (el) { var p = nums(el.dataset.band).map(Number), v = k(lt, p[1], .9, E.expo), base = el.style.transform.replace(/translateX\([^)]*\)\s*/, '');
-      el.style.transform = 'translateX(' + (p[0] * (L(1400, 0, v) + lt * 90) - (p[0] > 0 ? 600 : 0)) + 'px) ' + base; });
-    s.q('.cf').forEach(function (el, i) { var tau = lt - 3.3; if (tau <= 0) { el.style.opacity = 0; return; }
-      var ang = rnd(i) * Math.PI * 2, spd = 600 + rnd(i + 9) * 900, vx = Math.cos(ang) * spd, vy = Math.sin(ang) * spd - 500;
-      el.style.transform = 'translate(' + (vx * tau) + 'px,' + (vy * tau + 900 * tau * tau) + 'px) rotate(' + ((rnd(i + 3) - .5) * 1400 * tau) + 'deg) rotateX(' + (tau * 720 * rnd(i + 5)) + 'deg)';
-      el.style.opacity = Math.max(0, 1 - Math.max(0, tau - 1.3) / .6); });
+    s.cam.style.transform = 'translate(' + shx + 'px,' + sh + 'px) scale(' + L(1, 1.025, E.io(Math.min(1, lt / len))) + ')';
+    s.q('[data-slab]').forEach(function (el) { var p = nums(el.dataset.slab).map(Number), v = k(lt, p[0], p[1], E.expo); el.style.transform = 'translate(' + (L(-290, 0, v) * p[2]) + 'px,' + (L(1120, 0, v) * p[2]) + 'px)'; });
+    s.q('[data-cover]').forEach(function (el) { var p = nums(el.dataset.cover).map(Number), v = L(-45, 100, k(lt, p[0], p[1], E.io)); el.style.clipPath = 'polygon(0 0,' + (v + 45) + '% 0,' + v + '% 100%,0 100%)'; });
     s.anims.forEach(function (el) { fx(el, lt); });
     s.q('[data-drift]').forEach(function (el) { el.style.transform = 'translate(' + (-lt * 22) + 'px,' + (-lt * 10) + 'px)'; });
     s.q('[data-w]').forEach(function (el) { var p = nums(el.dataset.w).map(Number); el.style.width = L(p[2], p[3], k(lt, p[0], p[1], E.io)) + '%'; });
@@ -472,51 +458,34 @@ body{display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;-web
       el.style.opacity = vin * (1 - vout); el.style.transform = 'translateX(' + (L(60, 0, vin) - vout * 60) + 'px)'; });
     s.q('[data-hl]').forEach(function (el) { var p = nums(el.dataset.hl).map(Number), on = lt >= p[0] && lt < p[1]; el.style.color = on ? '#f7941d' : 'rgba(255,255,255,.35)'; el.style.transform = 'translateX(' + (on ? 18 : 0) + 'px)'; el.style.transition = 'none'; });
     s.q('[data-pulse]').forEach(function (el) { var on = lt > 1.6; el.style.transform = 'scale(' + (on ? L(1, .0, k(lt, 1.6, .4, E.o3)) : 1 + Math.sin(lt * 5) * .05) + ')'; });
-    s.q('[data-pulse2]').forEach(function (el) { var v = k(lt, 2.4, .3, E.o3), w = k(lt, 2.7, .3, E.o3); el.style.transform = 'scale(' + (1 + v * .15 - w * .15) + ')'; el.style.background = lt > 2.4 ? '#f7941d' : '#111'; el.style.color = lt > 2.4 ? '#111' : '#fff'; });
-    s.q('[data-zoom]').forEach(function (el) { el.style.transform = 'scale(' + L(1.15, 1, k(lt, 0, 5, E.o3)) + ')'; });
+    s.q('[data-pulse2]').forEach(function (el) { var v = k(lt, 4.2, .3, E.o3), w = k(lt, 4.5, .3, E.o3); el.style.transform = 'scale(' + (1 + v * .15 - w * .15) + ')'; el.style.background = lt > 4.2 ? '#f7941d' : '#111'; el.style.color = lt > 4.2 ? '#111' : '#fff'; });
+    s.q('[data-zoom]').forEach(function (el) { el.style.transform = 'scale(' + L(1.1, 1, k(lt, 0, 7, E.o3)) + ')'; });
     s.q('[data-draw]').forEach(function (el) { var p = nums(el.dataset.draw).map(Number); el.setAttribute('stroke-dashoffset', 1 - k(lt, p[0], p[1], E.io)); });
     s.q('[data-fly]').forEach(function (el) { var p = nums(el.dataset.fly).map(Number), v = k(lt, p[0], p[1], E.io);
       el.style.opacity = lt > p[0] && v < 1 ? 1 : 0; el.style.transform = 'translate(' + L(0, -80, v) + 'px,' + (L(0, 520, v) - Math.sin(v * Math.PI) * 160) + 'px) scale(' + L(1, .5, v) + ')'; });
-    var bag = document.getElementById('s7bag'); if (s.el.contains(bag)) { bag.textContent = lt > 3.5 ? '1' : '0'; bag.style.transform = 'scale(' + (1 + Math.sin(k(lt, 3.5, .4, E.o3) * Math.PI) * .35) + ')'; }
-    // intro dot to full bleed
-    var dot = document.getElementById('s1dot'); if (s.el.contains(dot)) {
-      var g = k(lt, .25, .5, E.back), x = k(lt, .9, .75, E.io);
-      var sz = L(40 * g, 4600, x); dot.style.width = dot.style.height = sz + 'px'; dot.style.margin = (-sz / 2) + 'px 0 0 ' + (-sz / 2) + 'px';
-    }
+    var bag = document.getElementById('s7bag'); if (s.el.contains(bag)) { bag.textContent = lt > 4.6 ? '1' : '0'; bag.style.transform = 'scale(' + (1 + Math.sin(k(lt, 4.6, .4, E.o3) * Math.PI) * .35) + ')'; }
   }
-  var IRIS = [[1500, 300], [420, 760], [1600, 820], [960, 540]];
   function wipes(t) {
-    var w1 = document.getElementById('w1'), w2 = document.getElementById('w2'), iris = document.getElementById('iris'), act = -1;
-    bounds.forEach(function (b, i) { if (t > b - .5 && t < b + .55) act = i; });
-    iris.style.visibility = 'hidden';
+    var w1 = document.getElementById('w1'), w2 = document.getElementById('w2'), act = -1;
+    bounds.forEach(function (b, i) { if (t > b - .5 && t < b + .6) act = i; });
     if (act < 0) { w1.style.transform = w2.style.transform = 'translateX(-200%) skewX(-14deg)'; return; }
-    if (act % 2 === 1) {
-      w1.style.transform = w2.style.transform = 'translateX(-200%) skewX(-14deg)';
-      var bb = bounds[act], pt = IRIS[(act >> 1) % IRIS.length], col = bb > 48 ? '#0b0b0b' : '#f7941d';
-      iris.style.visibility = 'visible'; iris.style.background = col;
-      if (t < bb) { var r = L(0, 2300, k(t, bb - .5, .5, E.io)); iris.style.webkitMaskImage = iris.style.maskImage = 'none'; iris.style.clipPath = 'circle(' + r + 'px at ' + pt[0] + 'px ' + pt[1] + 'px)'; }
-      else { var h = L(0, 2300, k(t, bb, .55, E.io)); iris.style.clipPath = 'none'; iris.style.webkitMaskImage = iris.style.maskImage = 'radial-gradient(circle at ' + (1920 - pt[0]) + 'px ' + (1080 - pt[1]) + 'px, transparent ' + h + 'px, #000 ' + (h + 1) + 'px)'; }
-      return;
-    }
-    var b = bounds[act], c = WIPES[act % WIPES.length];
-    w1.style.background = c[0]; w2.style.background = c[1];
-    var p1 = k(t, b - .45, .9, E.io), p2 = k(t, b - .38, .9, E.io);
-    w1.style.transform = 'translateX(' + L(-160, 110, p1) + '%) skewX(-14deg)';
-    w2.style.transform = 'translateX(' + L(-160, 110, p2) + '%) skewX(-14deg)';
+    var b = bounds[act], toOrange = scenes[act + 1].el.classList.contains('orange') || scenes[act].el.classList.contains('orange');
+    w1.style.background = toOrange ? '#0b0b0b' : '#f7941d'; w2.style.background = toOrange ? '#fff' : '#0b0b0b';
+    w1.style.transform = 'translateX(' + L(-160, 110, k(t, b - .45, .9, E.io)) + '%) skewX(-14deg)';
+    w2.style.transform = 'translateX(' + L(-160, 110, k(t, b - .39, .9, E.io)) + '%) skewX(-14deg)';
   }
   window.render = function (t) {
     var cur = null;
     scenes.forEach(function (s) { var on = t >= s.a && t < s.b; s.el.classList.toggle('on', on); if (on) { cur = s; scene(s, t); } });
     if (!cur) cur = scenes[scenes.length - 1];
     wipes(t);
-    var hud = document.getElementById('hud'), foot = document.getElementById('foot'), bar = document.getElementById('bar');
+    var hud = document.getElementById('hud'), cap = document.getElementById('cap');
     var show = cur.hud !== 'none', hv = show ? k(t - cur.a, .3, .6, E.o3) : 0;
-    hud.style.opacity = foot.style.opacity = bar.style.opacity = hv;
+    hud.style.opacity = hv;
     document.getElementById('hudLogo').src = cur.hud === 'light' ? '../assets/logo-stacked-white.png' : cur.hud === 'ink' ? '../assets/logo-stacked-black.png' : '../assets/logo-orange.png';
     document.getElementById('hudLogo').style.height = cur.hud === 'dark' ? '44px' : '64px';
-    hud.style.color = foot.style.color = cur.hud === 'light' ? '#fff' : '#111';
-    if (cur.ix) document.getElementById('hudIx').innerHTML = '<b>' + cur.ix + '</b> / 07';
-    bar.firstChild.style.width = (t / DUR * 100) + '%'; bar.firstChild.style.background = cur.hud === 'ink' ? '#111' : '#f7941d';
+    var cue = null; CUES.forEach(function (c) { if (t >= c.at - .1) cue = c; });
+    cap.textContent = cue && t < cue.end ? cue.text : ''; cap.style.visibility = cur.hud === 'none' ? 'hidden' : 'visible'; cap.style.color = cur.hud === 'light' ? '#fff' : '#111';
     var fr = Math.floor(t * 24); document.getElementById('grain').style.transform = 'translate(' + ((fr * 37) % 200 - 100) + 'px,' + ((fr * 53) % 200 - 100) + 'px)';
   };
   window.DURATION = DUR;
@@ -532,20 +501,24 @@ body{display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;-web
   pl.innerHTML = '<button type="button" id="plPlay" aria-label="Pause"></button><div class="tl" id="plTl" role="slider" aria-label="Seek" tabindex="0"><i></i><b></b><u></u></div><time id="plTime"></time><button type="button" class="gh" id="plFs" aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
   document.body.appendChild(pl);
   var tl = document.getElementById('plTl'); scenes.forEach(function (sc) { if (sc.a > 0) { var m = document.createElement('s'); m.style.left = (sc.a / DUR * 100) + '%'; tl.appendChild(m); } });
-  var cur = 0, playing = true, last = null, idle;
+  var cur = 0, playing = false, last = null, idle;
   var PLAY = '<svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>', PAUSE = '<svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>';
   function fmt(x) { x = Math.floor(x); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
   function ui() { var pc = cur / DUR * 100; tl.querySelector('b').style.width = pc + '%'; tl.querySelector('u').style.left = pc + '%'; document.getElementById('plTime').textContent = fmt(cur) + ' / ' + fmt(DUR); var b = document.getElementById('plPlay'); b.innerHTML = playing ? PAUSE : PLAY; b.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
-  function toggle() { playing = !playing; if (playing && cur >= DUR - .05) cur = 0; last = null; ui(); }
-  function seek(e) { var r = tl.getBoundingClientRect(); cur = Math.max(0, Math.min(DUR - .01, (e.clientX - r.left) / r.width * DUR)); render(cur); ui(); }
+  // Browsers only allow sound after a click, so the film waits for one. Without the sound file it plays silent.
+  var aud = new Audio('doco-trainers-audio.m4a'), sound = true; aud.preload = 'auto'; aud.addEventListener('error', function () { sound = false; });
+  var start = document.createElement('button'); start.type = 'button'; start.className = 'start'; start.innerHTML = '<i>' + PLAY.replace(/16/g, '34') + '</i>Play with sound'; document.body.appendChild(start); start.onclick = toggle;
+  function sync() { if (sound) aud.currentTime = cur; }
+  function toggle() { playing = !playing; start.hidden = true; start.style.display = 'none'; if (playing && cur >= DUR - .05) cur = 0; last = null; if (sound) { if (playing) { sync(); aud.play().catch(function () { sound = false; }); } else aud.pause(); } ui(); }
+  function seek(e) { var r = tl.getBoundingClientRect(); cur = Math.max(0, Math.min(DUR - .01, (e.clientX - r.left) / r.width * DUR)); sync(); render(cur); ui(); }
   document.getElementById('plPlay').onclick = toggle;
   var drag = false; tl.addEventListener('pointerdown', function (e) { drag = true; tl.setPointerCapture(e.pointerId); seek(e); }); tl.addEventListener('pointermove', function (e) { if (drag) seek(e); }); tl.addEventListener('pointerup', function () { drag = false; });
   document.getElementById('plFs').onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); };
-  addEventListener('keydown', function (e) { if (e.code === 'Space') { e.preventDefault(); toggle(); } else if (e.code === 'ArrowRight') { cur = Math.min(DUR - .01, cur + 5); render(cur); ui(); } else if (e.code === 'ArrowLeft') { cur = Math.max(0, cur - 5); render(cur); ui(); } });
+  addEventListener('keydown', function (e) { if (e.code === 'Space') { e.preventDefault(); toggle(); } else if (e.code === 'ArrowRight') { cur = Math.min(DUR - .01, cur + 5); sync(); render(cur); ui(); } else if (e.code === 'ArrowLeft') { cur = Math.max(0, cur - 5); sync(); render(cur); ui(); } });
   function wake() { pl.classList.remove('idle'); document.body.style.cursor = ''; clearTimeout(idle); idle = setTimeout(function () { if (playing) { pl.classList.add('idle'); document.body.style.cursor = 'none'; } }, 2500); }
   addEventListener('pointermove', wake); wake();
-  function loop(ts) { if (playing && !drag) { if (last != null) cur += (ts - last) / 1000; if (cur >= DUR) cur = 0; render(cur); ui(); } last = ts; requestAnimationFrame(loop); }
-  document.fonts.ready.then(function () { ui(); requestAnimationFrame(loop); });
+  function loop(ts) { if (playing && !drag) { if (sound && !aud.paused) cur = aud.currentTime; else if (last != null) cur += (ts - last) / 1000; if (cur >= DUR - .03 || aud.ended) { cur = DUR - .03; playing = false; aud.pause(); } render(cur); ui(); } last = ts; requestAnimationFrame(loop); }
+  document.fonts.ready.then(function () { render(1.6); ui(); requestAnimationFrame(loop); });
 }());
 </script>
 </body>
