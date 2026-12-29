@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>DOCO Trainers · Partner film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,900&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root{--o:#f7941d;--k:#0b0b0b;--c:#f3f0ea;--w:#fff;--g:#e9e9e7;--red:#d63a30;--purple:#6a4fc4;--blue:#1f82b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden;height:100%}
+body{display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;margin:-540px 0 0 -960px;overflow:hidden;background:var(--k);transform-origin:center;flex:none}
+.sc{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.sc.on{visibility:visible}
+.cam{position:absolute;inset:0}
+.dark{background:var(--k);color:#fff}.cream{background:var(--c);color:var(--k)}.orange{background:var(--o);color:var(--k)}.white{background:#fff;color:var(--k)}
+.mask{overflow:hidden;display:block;padding-bottom:.04em}
+.mask>span{display:block}
+.h{font:italic 900 132px/.86 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.h em{font-style:italic;color:var(--o)}
+.orange .h em{color:#fff}
+.kick{font:700 22px/1 Inter;letter-spacing:.22em;text-transform:uppercase;display:flex;gap:14px;align-items:center}
+.kick b{font:italic 900 30px/1 'Barlow Condensed';letter-spacing:0;color:var(--o)}
+.orange .kick b{color:#fff}
+.kick i{display:block;width:60px;height:3px;background:currentColor}
+.sub{font:500 30px/1.35 Inter;max-width:640px;opacity:.82}
+.num{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.04em}
+.abs{position:absolute}
+.pat{position:absolute;inset:-300px;background:url(../assets/pattern-black.png) 0 0/1100px auto;opacity:.028}
+.dark .pat{background-image:url(../assets/pattern-white.png);opacity:.022}
+.grain{position:absolute;inset:-50%;pointer-events:none;z-index:90;opacity:.03;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;z-index:89;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0) 100%)}
+/* HUD */
+.hud{position:absolute;z-index:80;top:48px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.hud img{height:44px;width:auto}
+.hud .ix{font:700 20px/1 Inter;letter-spacing:.2em}
+.hud .ix b{font:italic 900 30px/1 'Barlow Condensed';letter-spacing:0}
+.bar{position:absolute;z-index:80;left:64px;right:64px;bottom:44px;height:3px;background:rgba(127,127,127,.25)}
+.bar i{display:block;height:100%;background:var(--o);width:0}
+.foot{position:absolute;z-index:80;bottom:62px;left:64px;font:600 15px/1 Inter;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+/* wipes */
+.wipe{position:absolute;z-index:85;top:-20%;bottom:-20%;width:150%;left:0;transform:translateX(-140%) skewX(-14deg)}
+/* UI pieces */
+.card{background:#fff;border-radius:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;color:var(--k)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;border:2.5px solid currentColor;font:700 24px/1 Inter;white-space:nowrap}
+.chip.on{background:var(--k);color:#fff;border-color:var(--k)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font:italic 900 34px/1 'Barlow Condensed';text-transform:uppercase;padding:22px 38px;transform:skewX(-8deg);background:var(--k);color:#fff}
+.btn span{display:inline-block;transform:skewX(8deg)}
+/* trainer page minis */
+.tp{position:absolute;width:470px;height:640px;border-radius:26px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.55)}
+.tp .bro{height:44px;display:flex;align-items:center;gap:8px;padding:0 18px;background:rgba(0,0,0,.06)}
+.tp .bro i{width:12px;height:12px;border-radius:50%;background:rgba(127,127,127,.45)}
+.tp .bro u{margin-left:14px;flex:1;height:22px;border-radius:11px;background:rgba(127,127,127,.18);text-decoration:none;font:600 12px/22px Inter;padding-left:12px;opacity:.8}
+.tpn{font:italic 900 86px/.84 'Barlow Condensed';text-transform:uppercase}
+.tag{font:italic 900 20px/1 'Barlow Condensed';text-transform:uppercase;background:var(--o);color:#111;padding:6px 12px;border-radius:999px;letter-spacing:.04em}
+.lbl{position:absolute;font:italic 900 40px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.02em}
+.lbl small{display:block;font:600 18px/1.3 Inter;letter-spacing:0;text-transform:none;opacity:.7;margin-top:6px;font-style:normal}
+/* misc */
+.field{border:2.5px solid #ddd;border-radius:16px;height:76px;display:flex;align-items:center;padding:0 24px;font:500 30px Inter}
+.caret{display:inline-block;width:3px;height:36px;background:var(--o);margin-left:3px}
+.seg{height:8px;border-radius:4px;background:#e5e5e5;overflow:hidden}.seg i{display:block;height:100%;width:0;background:var(--o)}
+.pouch{width:auto;display:block}
+.check{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 24px Inter;background:#2f9e5b;color:#fff}
+.ch{display:inline-block;font-style:inherit;will-change:transform}
+.fl{position:absolute;pointer-events:none}.fl img{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
+.fl.b img{filter:blur(3px) drop-shadow(0 20px 20px rgba(0,0,0,.25));opacity:.85}
+.ring{position:absolute;border-radius:50%;border:10px solid var(--o);pointer-events:none}
+.cf{position:absolute;left:0;top:0;width:14px;height:34px;border-radius:4px}
+.band{position:absolute;left:-400px;width:3000px;height:96px;display:flex;align-items:center;white-space:nowrap;font:italic 900 60px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.02em}
+#iris{position:absolute;inset:0;z-index:86;visibility:hidden}
+/* player */
+.pl{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(920px,92vw);z-index:999;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:999px;background:rgba(15,15,15,.82);backdrop-filter:blur(12px);color:#fff;font:600 13px Inter;transition:opacity .4s}
+.pl.idle{opacity:0}
+.pl button{border:0;background:#f7941d;color:#111;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}
+.pl button.gh{background:transparent;color:#fff}
+.pl .tl{position:relative;flex:1;height:26px;display:flex;align-items:center;cursor:pointer}
+.pl .tl i{position:absolute;left:0;right:0;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.pl .tl b{position:absolute;left:0;height:4px;border-radius:2px;background:#f7941d}
+.pl .tl s{position:absolute;top:5px;width:2px;height:16px;background:rgba(255,255,255,.5);text-decoration:none}
+.pl .tl u{position:absolute;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;text-decoration:none}
+.pl time{font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.slab{position:absolute;overflow:hidden}.slab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;z-index:80;left:0;right:0;bottom:40px;text-align:center;font:600 30px/1.3 Inter;letter-spacing:-.005em}
+.start{position:fixed;inset:0;z-index:998;border:0;background:rgba(11,11,11,.55);color:#fff;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:16px;font:700 18px Inter}
+.start i{width:96px;height:96px;border-radius:50%;background:#f7941d;color:#111;display:grid;place-items:center}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- P1 INTRO -->
+<section class="sc dark" data-s="0 4.96" data-hud="none">
+  <div class="cam">
+    <div class="slab" data-slab=".15 .9 1" style="left:830px;top:0;width:1140px;height:1080px;clip-path:polygon(25% 0,100% 0,100% 100%,0 100%)"><img src="../assets/hero.jpg" data-zoom style="object-position:30% 40%" alt=""></div>
+    <div class="abs" style="left:120px;top:350px">
+      <div class="mask"><span data-a="rise 0.6 .7" class="h" style="font-size:170px;">Don’t use</span></div><div class="mask"><span data-a="rise 0.8 .7" class="h" style="font-size:220px;"><em>DOCO?</em></span></div>
+    </div>
+    <div class="abs" data-cover="2.05 .7" style="inset:0;background:var(--o);color:var(--k)">
+      <div class="abs" style="left:0;right:0;top:215px;text-align:center"><img data-a="up 2.5 .7" src="../assets/logo-stacked-black.png" style="height:170px" alt=""></div>
+      <div class="abs mask" style="left:0;right:0;top:450px;text-align:center"><span data-a="rise 2.6 .8" class="h" style="font-size:250px">Partner with us</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- P2 YOUR COACHING STAYS YOURS -->
+<section class="sc cream" data-s="4.96 14.11" data-hud="dark">
+  <div class="cam"><div class="pat" data-drift></div>
+    <div class="abs" style="left:120px;top:250px"><div class="mask"><span data-a="rise 0.35 .7" class="h" style="">Your coaching</span></div><div class="mask"><span data-a="rise 0.5 .7" class="h" style="">stays</span></div><div class="mask"><span data-a="rise 0.65 .7" class="h" style=""><em>yours.</em></span></div>
+      <p class="sub" data-a="up 1.1 .7" style="margin-top:30px;max-width:600px">Same clients. Same style. Same program.</p></div>
+    <div class="abs card" data-a="card .8 .9" style="left:1060px;top:215px;width:740px;padding:52px 56px;--r:0deg">
+      <div style="font:800 19px Inter;letter-spacing:.1em;text-transform:uppercase;color:#777">What you keep</div>
+      <div style="display:grid;gap:30px;margin-top:32px"><div class="les" data-on="3.23" style="display:flex;align-items:center;gap:20px;font:700 40px/1.2 Inter"><i class="lck" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 24px Inter;background:#ddd;flex:none"></i>Your clients</div><div class="les" data-on="3.93" style="display:flex;align-items:center;gap:20px;font:700 40px/1.2 Inter"><i class="lck" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 24px Inter;background:#ddd;flex:none"></i>Your style</div><div class="les" data-on="4.58" style="display:flex;align-items:center;gap:20px;font:700 40px/1.2 Inter"><i class="lck" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 24px Inter;background:#ddd;flex:none"></i>Your program</div></div>
+      <div data-a="up 5.73 .6" style="margin-top:44px;border-top:3px solid #eee;padding-top:36px"><div style="font:800 19px Inter;letter-spacing:.1em;text-transform:uppercase;color:#777">Not required</div>
+        <div style="font:800 38px/1.05 'Bricolage Grotesque';letter-spacing:-.03em;font-size:44px;margin-top:14px">Taking the strips yourself.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- P3 CRITERIA -->
+<section class="sc dark" data-s="14.11 22.46" data-hud="light">
+  <div class="cam"><div class="pat" data-drift></div>
+    <div class="abs" style="left:120px;top:270px"><div class="mask"><span data-a="rise 0.35 .7" class="h" style="">Who do you</span></div><div class="mask"><span data-a="rise 0.5 .7" class="h" style="">want to</span></div><div class="mask"><span data-a="rise 0.65 .7" class="h" style=""><em>coach?</em></span></div>
+      <p class="sub" data-a="up 1.1 .7" style="margin-top:30px">Set your criteria once.<br>Change them any time.</p></div>
+    <div class="abs card" data-a="card .8 .9" style="left:1000px;top:180px;width:800px;padding:50px 54px;--r:0deg">
+      <div style="font:800 19px Inter;letter-spacing:.1em;text-transform:uppercase;color:#777">What you coach</div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin:20px 0 34px"><span class="chip" data-on="3.4" style="border-color:#ddd;font-size:26px">Strength</span><span class="chip" style="border-color:#ddd;color:#777;font-size:26px">Yoga</span><span class="chip" data-on="3.65" style="border-color:#ddd;font-size:26px">Beginners</span><span class="chip" style="border-color:#ddd;color:#777;font-size:26px">HIIT</span><span class="chip" data-on="3.9" style="border-color:#ddd;font-size:26px">Over 50</span><span class="chip" style="border-color:#ddd;color:#777;font-size:26px">Running</span></div>
+      <div style="font:800 19px Inter;letter-spacing:.1em;text-transform:uppercase;color:#777">Your city</div>
+      <div class="field" style="margin:16px 0 34px;font-size:32px"><span data-type="4.3 .6" data-text="Austin, TX"></span><i class="caret" data-blink></i></div>
+      <div style="display:flex;justify-content:space-between;align-items:end"><div style="font:800 19px Inter;letter-spacing:.1em;text-transform:uppercase;color:#777">Your monthly price</div><div class="num" style="font-size:58px;line-height:1"><span data-count="4.9 .7 5 24 $"></span>/mo</div></div>
+      <div style="height:12px;border-radius:6px;background:#e5e5e5;margin-top:20px;overflow:hidden"><i style="display:block;height:100%;background:var(--o);width:0" data-w="4.9 .7 2 24"></i></div>
+      <div data-a="up 6.02 .5" style="margin-top:36px;background:#111;color:#fff;border-radius:18px;padding:22px 28px;display:flex;align-items:center;gap:18px;font:800 30px Inter"><i class="check" style="font-style:normal">✓</i>Your criteria are set</div>
+    </div>
+  </div>
+</section>
+
+<!-- P4 CLIENTS WHO FIT -->
+<section class="sc white" data-s="22.46 32.6" data-hud="dark">
+  <div class="cam"><div class="pat" data-drift></div>
+    <div class="abs" style="left:120px;top:250px"><div class="mask"><span data-a="rise 0.35 .7" class="h" style="font-size:132px;">Clients</span></div><div class="mask"><span data-a="rise 0.5 .7" class="h" style="font-size:132px;">who fit.</span></div><div class="mask"><span data-a="rise 0.65 .7" class="h" style="font-size:112px;"><em>Sent to you.</em></span></div>
+      <p class="sub" data-a="up 1.1 .7" style="margin-top:30px;max-width:480px">They ask us for a trainer. We match them by what they need.</p></div>
+    <div class="abs card" data-a="card .8 .8" style="left:720px;top:215px;width:340px;height:620px;padding:32px 28px;--r:0deg">
+      <div style="font:800 19px Inter;letter-spacing:.1em;text-transform:uppercase;color:#777;color:#b35f00">1. Free consult</div><div style="font:800 38px/1.05 'Bricolage Grotesque';letter-spacing:-.03em;font-size:33px;margin:12px 0 22px">They ask for a trainer</div>
+      <div style="display:grid;gap:14px"><div class=""  style="border:3px solid #ddd;border-radius:18px;padding:16px 20px"><b style="font:800 26px Inter">Priya</b><div style="font:500 22px/1.3 Inter;color:#555;margin-top:4px">Running<br>Denver</div></div><div class="opt" data-on=4.95 style="border:3px solid #ddd;border-radius:18px;padding:16px 20px"><b style="font:800 26px Inter">Sam</b><div style="font:500 22px/1.3 Inter;color:#555;margin-top:4px">Strength, beginner<br>Austin</div></div><div class=""  style="border:3px solid #ddd;border-radius:18px;padding:16px 20px"><b style="font:800 26px Inter">Lee</b><div style="font:500 22px/1.3 Inter;color:#555;margin-top:4px">Yoga<br>Miami</div></div></div></div>
+    <svg class="abs" style="left:1069px;top:500px" width="60" height="40" viewBox="0 0 60 40" fill="none"><path data-draw="4.15 .4" d="M4 20 H54 M38 6 L54 20 L38 34" stroke="#f7941d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div class="abs card" data-a="card 3.85 .7" style="left:1140px;top:215px;width:320px;height:620px;padding:32px 28px;--r:0deg">
+      <div style="font:800 19px Inter;letter-spacing:.1em;text-transform:uppercase;color:#777;color:#b35f00">2. DOCO checks</div><div style="font:800 38px/1.05 'Bricolage Grotesque';letter-spacing:-.03em;font-size:33px;margin:12px 0 30px">Your criteria</div>
+      <div style="display:grid;gap:28px"><div class="les" data-on="5.35" style="display:flex;align-items:center;gap:20px;font:700 30px/1.2 Inter"><i class="lck" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 24px Inter;background:#ddd;flex:none"></i>Strength</div><div class="les" data-on="5.7" style="display:flex;align-items:center;gap:20px;font:700 30px/1.2 Inter"><i class="lck" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 24px Inter;background:#ddd;flex:none"></i>Beginners</div><div class="les" data-on="6.05" style="display:flex;align-items:center;gap:20px;font:700 30px/1.2 Inter"><i class="lck" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 24px Inter;background:#ddd;flex:none"></i>Austin</div><div class="les" data-on="6.4" style="display:flex;align-items:center;gap:20px;font:700 30px/1.2 Inter"><i class="lck" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 24px Inter;background:#ddd;flex:none"></i>$24/mo</div></div>
+      <div data-a="up 6.65 .5" style="margin-top:44px;background:#e6f5eb;color:#17663a;border-radius:16px;padding:20px;text-align:center;font:800 28px Inter">Sam fits</div></div>
+    <svg class="abs" style="left:1469px;top:500px" width="60" height="40" viewBox="0 0 60 40" fill="none"><path data-draw="7.22 .4" d="M4 20 H54 M38 6 L54 20 L38 34" stroke="#f7941d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div class="abs" data-a="right 7.22 .7" style="left:1540px;top:215px;width:320px;height:620px;padding:32px 28px;border-radius:28px;background:#0b0b0b;color:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)">
+      <div style="font:800 19px Inter;letter-spacing:.1em;text-transform:uppercase;color:#777;color:var(--o)">3. Your page</div><div style="font:800 38px/1.05 'Bricolage Grotesque';letter-spacing:-.03em;font-size:33px;margin:12px 0 30px">New request</div>
+      <div style="width:120px;height:120px;border-radius:50%;background:var(--o);color:#111;display:grid;place-items:center;font:italic 900 76px/1 'Barlow Condensed'">S</div>
+      <div style="font:italic 900 74px/1 'Barlow Condensed';text-transform:uppercase;margin-top:22px">Sam</div>
+      <div style="font:500 26px/1.45 Inter;margin-top:12px">Strength, beginner<br>Austin</div>
+      <div style="margin-top:36px;background:#fff;color:#111;border-radius:999px;padding:18px;text-align:center;font:800 25px Inter">Free intro call</div></div>
+  </div>
+</section>
+
+<!-- P5 YOU DECIDE -->
+<section class="sc dark" data-s="32.6 38.89" data-hud="light">
+  <div class="cam"><div class="pat" data-drift></div>
+    <div class="abs" style="left:120px;top:290px"><div class="mask"><span data-a="rise 0.3 .7" class="h" style="">You decide</span></div><div class="mask"><span data-a="rise 0.45 .7" class="h" style="">who you</span></div><div class="mask"><span data-a="rise 0.6 .7" class="h" style=""><em>take on.</em></span></div>
+      <p class="sub" data-a="up 1 .7" style="margin-top:30px">Every request waits for your yes.</p></div>
+    <div class="abs card" data-a="card .5 .8" style="left:1000px;top:235px;width:800px;padding:50px 54px;--r:0deg">
+      <div style="display:flex;gap:28px;align-items:center"><div style="width:110px;height:110px;border-radius:50%;background:var(--o);display:grid;place-items:center;font:italic 900 70px/1 'Barlow Condensed'">S</div><div><div style="font:800 19px Inter;letter-spacing:.1em;text-transform:uppercase;color:#777">Intro call request</div><div style="font:800 38px/1.05 'Bricolage Grotesque';letter-spacing:-.03em;font-size:50px;margin-top:8px">Sam, Austin</div></div></div>
+      <div style="display:grid;gap:20px;margin:38px 0 42px;font:500 30px/1.35 Inter"><div data-a="up 1.0 .5"><b>Goal:</b> get stronger</div><div data-a="up 1.3 .5"><b>Level:</b> new to lifting</div><div data-a="up 1.6 .5"><b>Note:</b> “Mornings work best for me.”</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1.35fr .8fr;gap:16px">
+        <div class="chip" data-on="5.3" data-sel="2.9 3.5" style="border-color:#ddd;justify-content:center;font-size:28px;padding:24px 10px">Accept</div>
+        <div class="chip" data-sel="3.5 4.5" style="border-color:#ddd;justify-content:center;font-size:28px;padding:24px 10px">Ask a question</div>
+        <div class="chip" data-sel="4.5 5.3" style="border-color:#ddd;justify-content:center;font-size:28px;padding:24px 10px">Pass</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- P6 YOUR CUT -->
+<section class="sc orange" data-s="38.89 48.19" data-hud="ink">
+  <div class="cam"><div class="pat" data-drift></div>
+    <div class="abs" style="left:120px;top:270px"><div class="mask"><span data-a="rise 0.3 .7" class="h" style="font-size:170px;">You get</span></div><div class="mask"><span data-a="rise 0.45 .7" class="h" style="font-size:170px;"><em>your cut.</em></span></div>
+      <p class="sub" data-a="up 1 .7" style="margin-top:34px;max-width:560px;opacity:1;font-weight:600">You earn when your coaching sells, and when your clients shop.</p></div>
+    <div class="abs card" data-a="card 2.39 .8" style="left:860px;top:215px;width:460px;height:560px;padding:44px;--r:0deg">
+      <div style="font:800 19px Inter;letter-spacing:.1em;text-transform:uppercase;color:#777">Memberships</div><div class="h" style="font-size:104px;margin-top:20px">Your<br>share</div>
+      <div style="font:500 28px/1.4 Inter;margin-top:22px">Of every membership you sell.</div>
+      <div style="display:flex;margin-top:40px"><i data-a="pop 2.99 .4" style="width:84px;height:84px;border-radius:50%;margin-right:-16px;border:5px solid #fff;background:#f7941d;color:#111;display:grid;place-items:center;font:italic 900 46px/1 Barlow Condensed">S</i><i data-a="pop 3.17 .4" style="width:84px;height:84px;border-radius:50%;margin-right:-16px;border:5px solid #fff;background:#111;color:#fff;display:grid;place-items:center;font:italic 900 46px/1 Barlow Condensed">A</i><i data-a="pop 3.35 .4" style="width:84px;height:84px;border-radius:50%;margin-right:-16px;border:5px solid #fff;background:#d63a30;color:#fff;display:grid;place-items:center;font:italic 900 46px/1 Barlow Condensed">J</i><i data-a="pop 3.53 .4" style="width:84px;height:84px;border-radius:50%;margin-right:-16px;border:5px solid #fff;background:#6a4fc4;color:#fff;display:grid;place-items:center;font:italic 900 46px/1 Barlow Condensed">M</i><i data-a="pop 3.71 .4" style="width:84px;height:84px;border-radius:50%;margin-right:-16px;border:5px solid #fff;background:#e9e9e7;color:#111;display:grid;place-items:center;font:italic 900 46px/1 Barlow Condensed">+</i></div></div>
+    <div class="abs" data-a="card 4.95 .8" style="left:1350px;top:215px;width:460px;height:560px;padding:44px;border-radius:28px;background:#0b0b0b;color:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);--r:0deg">
+      <div style="font:800 19px Inter;letter-spacing:.1em;text-transform:uppercase;color:#777;color:#bbb">Strip orders</div><div class="h" style="font-size:104px;margin-top:20px">Your<br><span style="font-size:88px">commission</span></div>
+      <div style="font:500 28px/1.4 Inter;margin-top:22px">When clients order with your code.</div>
+      <div style="display:flex;gap:18px;margin-top:26px;align-items:end"><img data-a="up 5.75 .5" src="../assets/pouch-sport.webp" style="height:120px" alt=""><img data-a="up 5.9 .5" src="../assets/pouch-multi.webp" style="height:120px" alt=""><img data-a="up 6.05 .5" src="../assets/pouch-sleep.webp" style="height:120px" alt=""></div></div>
+    <div class="abs" data-a="fade 1.6 .8" style="left:860px;top:815px;width:950px;font:600 23px/1.45 Inter">Rates are agreed in writing before you start. Earnings vary and may be zero. Paid memberships open soon. Trainers tell clients they earn a commission.</div>
+  </div>
+</section>
+
+<!-- P7 END -->
+<section class="sc dark" data-s="48.19 57.56" data-hud="none">
+  <div class="cam">
+    <div class="slab" data-slab=".2 1 1" style="left:1010px;top:0;width:980px;height:1080px;clip-path:polygon(26% 0,100% 0,100% 100%,0 100%)"><img src="../assets/hero.jpg" data-zoom style="object-position:30% 40%" alt=""></div>
+    <div class="abs" style="left:120px;top:170px"><img data-a="up .4 .7" src="../assets/logo-stacked-white.png" style="height:120px;display:block" alt="">
+      <div style="margin-top:50px"><div class="mask"><span data-a="rise 0.7 .7" class="h" style="font-size:104px;">You bring the coaching.</span></div><div class="mask"><span data-a="rise 2.17 .7" class="h" style="font-size:150px;"><em>We help bring</em></span></div><div class="mask"><span data-a="rise 2.29 .7" class="h" style="font-size:150px;"><em>the clients.</em></span></div></div>
+      <div data-a="up 3.91 .7" style="display:inline-block;margin-top:44px;background:#fff;color:#111;border-radius:999px;padding:26px 44px;font:800 40px 'Bricolage Grotesque';letter-spacing:-.02em">docostrips.com/trainers</div>
+      <div data-a="fade 5.21 .8" style="font:500 22px/1.45 Inter;margin-top:28px;opacity:.85">People and prices shown are samples.<br>How many clients we send depends on who asks.</div>
+    </div>
+  </div>
+</section>
+
+<div id="iris"></div><div class="wipe" id="w1"></div><div class="wipe" id="w2"></div>
+<div class="hud" id="hud"><img id="hudLogo" src="../assets/logo-orange.png" alt=""></div>
+<div class="cap" id="cap"></div>
+<div class="vig"></div><div class="grain" id="grain"></div>
+</div>
+
+<script>
+(function () {
+  var DUR = 57.56, stage = document.getElementById('stage');
+  var E = {
+    o3: function (t) { return 1 - Math.pow(1 - t, 3); },
+    o5: function (t) { return 1 - Math.pow(1 - t, 5); },
+    io: function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; },
+    back: function (t) { var c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+    expo: function (t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+  };
+  function k(t, a, d, e) { var x = Math.min(1, Math.max(0, (t - a) / d)); return (e || E.o5)(x); }
+  function L(a, b, p) { return a + (b - a) * p; }
+  function nums(s) { return s.split(/\s+/); }
+  function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function splitChars(el) {
+    (function walk(node) { [].slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) return walk(n);
+      var f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function (w) { if (!w) return; if (/^\s+$/.test(w)) return f.appendChild(document.createTextNode(' '));
+        var word = document.createElement('span'); word.style.cssText = 'display:inline-block;white-space:nowrap';
+        w.split('').forEach(function (c) { var ch = document.createElement('i'); ch.className = 'ch'; ch.textContent = c; word.appendChild(ch); }); f.appendChild(word); });
+      n.parentNode.replaceChild(f, n); }); }(el));
+    el._ch = [].slice.call(el.querySelectorAll('.ch'));
+  }
+  var scenes = [].map.call(document.querySelectorAll('.sc'), function (el) {
+    var r = nums(el.dataset.s).map(Number);
+    return { el: el, a: r[0], b: r[1], cam: el.querySelector('.cam'), hud: el.dataset.hud, ix: el.dataset.ix,
+      anims: [].slice.call(el.querySelectorAll('[data-a]')), q: function (s) { return [].slice.call(el.querySelectorAll(s)); } };
+  });
+  // Voice-over lines: [recording, scene, seconds into the scene, caption, length]. scripts/promo-audio.mjs reads the same list.
+  var VO = /*VO*/[
+    ["0a", 0, 0.7, "Don’t use DOCO yourself?", 1.4],
+    ["0b", 0, 2.5, "You can still partner with us.", 1.46],
+    ["1a", 1, 0.6, "Keep your coaching exactly as it is.", 2.18],
+    ["1b", 1, 3.23, "Your clients, your style, your program.", 2.05],
+    ["1c", 1, 5.73, "You never have to take a strip, or say that you do.", 2.52],
+    ["2a", 2, 0.6, "Start by telling us who you want to coach.", 2.05],
+    ["2b", 2, 3.1, "Pick your specialties, your city, and your price.", 2.47],
+    ["2c", 2, 6.02, "Those are your criteria.", 1.38],
+    ["3a", 3, 0.6, "People come to DOCO for a free wellness consult.", 2.8],
+    ["3b", 3, 3.85, "When they ask for a trainer, we look for the one who fits.", 2.92],
+    ["3c", 3, 7.22, "If that’s you, we send them your way.", 1.92],
+    ["4a", 4, 0.5, "You see what they need before you say yes.", 1.95],
+    ["4b", 4, 2.9, "Accept, ask a question, or pass.", 2.29],
+    ["5a", 5, 0.5, "And you get a cut of what comes in.", 1.64],
+    ["5b", 5, 2.59, "A share of every membership you sell.", 2.01],
+    ["5c", 5, 5.05, "And a commission when your clients order strips with your code.", 2.75],
+    ["6a", 6, 0.7, "You bring the coaching.", 1.02],
+    ["6b", 6, 2.17, "We help bring the clients.", 1.19],
+    ["6c", 6, 3.81, "Get started at docostrips.com/trainers.", 3.26]
+  ]/*END*/;
+  var CUES = VO.map(function (v) { return { at: scenes[v[1]].a + v[2], end: scenes[v[1]].a + v[2] + v[4] + .35, text: v[3] }; });
+  var bounds = scenes.slice(1).map(function (s) { return s.a; });
+
+  function fx(el, lt) {
+    var p = nums(el.dataset.a), type = p[0], a = +p[1], d = +p[2], v, r = el.style.getPropertyValue('--r') || '0deg';
+    switch (type) {
+      case 'rise':
+        v = k(lt, a, d, E.o5); el.style.transform = 'translateY(' + L(110, 0, v) + '%)'; break;
+      case 'up': v = k(lt, a, d, E.o5); el.style.transform = 'translateY(' + L(60, 0, v) + 'px)'; el.style.opacity = v; break;
+      case 'left': v = k(lt, a, d, E.o5); el.style.transform = 'translateX(' + L(-80, 0, v) + 'px)'; el.style.opacity = v; break;
+      case 'right': v = k(lt, a, d, E.o5); el.style.transform = 'translateX(' + L(140, 0, v) + 'px)'; el.style.opacity = v; break;
+      case 'fade': v = k(lt, a, d, E.o3); el.style.opacity = v; break;
+      case 'pop': v = k(lt, a, d, E.o5); el.style.transform = 'scale(' + L(.94, 1, v) + ')'; el.style.opacity = Math.min(1, k(lt, a, d * .4, E.o3)); break;
+      case 'card': v = k(lt, a, d, E.expo);
+        var f = el.dataset.float != null ? Math.sin((lt + +el.dataset.float) * 1.1) * 10 : 0;
+        el.style.transform = 'perspective(2000px) translateY(' + (L(160, 0, v) + f) + 'px) rotateX(' + L(8, 0, v) + 'deg) rotate(' + r + ')';
+        el.style.opacity = k(lt, a, d * .35, E.o3); break;
+    }
+  }
+  function scene(s, t) {
+    var lt = t - s.a, len = s.b - s.a, sh = 0, shx = 0;
+    if (s.cam.dataset.shake) { var sp = nums(s.cam.dataset.shake).map(Number), dec = Math.max(0, 1 - (lt - sp[0]) / sp[1]); if (lt > sp[0] && dec > 0) { sh = Math.sin(lt * 70) * 16 * dec; shx = Math.cos(lt * 55) * 10 * dec; } }
+    s.cam.style.transform = 'translate(' + shx + 'px,' + sh + 'px) scale(' + L(1, 1.025, E.io(Math.min(1, lt / len))) + ')';
+    s.q('[data-slab]').forEach(function (el) { var p = nums(el.dataset.slab).map(Number), v = k(lt, p[0], p[1], E.expo); el.style.transform = 'translate(' + (L(-290, 0, v) * p[2]) + 'px,' + (L(1120, 0, v) * p[2]) + 'px)'; });
+    s.q('[data-cover]').forEach(function (el) { var p = nums(el.dataset.cover).map(Number), v = L(-45, 100, k(lt, p[0], p[1], E.io)); el.style.clipPath = 'polygon(0 0,' + (v + 45) + '% 0,' + v + '% 100%,0 100%)'; });
+    s.anims.forEach(function (el) { fx(el, lt); });
+    s.q('[data-drift]').forEach(function (el) { el.style.transform = 'translate(' + (-lt * 22) + 'px,' + (-lt * 10) + 'px)'; });
+    s.q('[data-w]').forEach(function (el) { var p = nums(el.dataset.w).map(Number); el.style.width = L(p[2], p[3], k(lt, p[0], p[1], E.io)) + '%'; });
+    s.q('[data-h]').forEach(function (el) { var p = nums(el.dataset.h).map(Number); el.style.height = L(p[2], p[3], k(lt, p[0], p[1], E.o5)) + '%'; });
+    s.q('[data-x]').forEach(function (el) { var p = nums(el.dataset.x).map(Number); el.style.transform = 'translateX(' + L(p[2], p[3], k(lt, p[0], p[1], E.io)) + 'px)'; });
+    s.q('[data-count]').forEach(function (el) {
+      var p = el.dataset.count.split(' '), v = L(+p[2], +p[3], k(lt, +p[0], +p[1], E.o3));
+      el.textContent = (p[4] || '') + Math.round(v).toLocaleString('en-US') + (p[5] ? p[5].replace(/\u00a0/g, ' ') : '');
+    });
+    s.q('[data-type]').forEach(function (el) { var p = nums(el.dataset.type).map(Number), tx = el.dataset.text; el.textContent = tx.slice(0, Math.round(tx.length * k(lt, p[0], p[1], function (x) { return x; }))); });
+    s.q('[data-blink]').forEach(function (el) { el.style.opacity = Math.floor(lt * 2.2) % 2 ? 0 : 1; });
+    s.q('[data-on]').forEach(function (el) { var on = lt >= +el.dataset.on; el.classList.toggle('on', on);
+      if (el.classList.contains('les')) { var i = el.querySelector('.lck'); i.textContent = on ? '✓' : i.dataset.n || (i.dataset.n = i.textContent); i.style.background = on ? '#2f9e5b' : '#ddd'; i.style.color = on ? '#fff' : '#111'; }
+      if (el.classList.contains('opt')) { el.style.borderColor = on ? '#f7941d' : '#ddd'; el.style.background = on ? '#fff3e3' : 'transparent'; }
+      if (el.classList.contains('chip') && el.style.borderColor) { el.style.background = on ? '#111' : 'transparent'; el.style.color = on ? '#fff' : '#111'; }
+      var pp = k(lt, +el.dataset.on, .35, E.back); if (lt >= +el.dataset.on && pp < 1) el.style.scale = 1 + Math.sin(pp * Math.PI) * .08; else el.style.scale = 1;
+    });
+    s.q('[data-sel]').forEach(function (el) { var p = nums(el.dataset.sel).map(Number), on = lt >= p[0] && lt < p[1]; el.style.borderColor = on ? '#f7941d' : '#ddd'; el.style.boxShadow = on ? '0 0 0 5px rgba(247,148,29,.25)' : 'none'; });
+    s.q('[data-pane]').forEach(function (el) { var p = nums(el.dataset.pane).map(Number), vin = k(lt, p[0], .5, E.o5), vout = k(lt, p[1] - .25, .25, E.o3);
+      el.style.opacity = vin * (1 - vout); el.style.transform = 'translateX(' + (L(60, 0, vin) - vout * 60) + 'px)'; });
+    s.q('[data-hl]').forEach(function (el) { var p = nums(el.dataset.hl).map(Number), on = lt >= p[0] && lt < p[1]; el.style.color = on ? '#f7941d' : 'rgba(255,255,255,.35)'; el.style.transform = 'translateX(' + (on ? 18 : 0) + 'px)'; el.style.transition = 'none'; });
+    s.q('[data-pulse]').forEach(function (el) { var on = lt > 1.6; el.style.transform = 'scale(' + (on ? L(1, .0, k(lt, 1.6, .4, E.o3)) : 1 + Math.sin(lt * 5) * .05) + ')'; });
+    s.q('[data-pulse2]').forEach(function (el) { var v = k(lt, 3.7, .3, E.o3), w = k(lt, 4.0, .3, E.o3); el.style.transform = 'scale(' + (1 + v * .15 - w * .15) + ')'; el.style.background = lt > 3.7 ? '#f7941d' : '#111'; el.style.color = lt > 3.7 ? '#111' : '#fff'; });
+    s.q('[data-zoom]').forEach(function (el) { el.style.transform = 'scale(' + L(1.1, 1, k(lt, 0, 7, E.o3)) + ')'; });
+    s.q('[data-draw]').forEach(function (el) { var p = nums(el.dataset.draw).map(Number); el.setAttribute('stroke-dashoffset', 1 - k(lt, p[0], p[1], E.io)); });
+    s.q('[data-fly]').forEach(function (el) { var p = nums(el.dataset.fly).map(Number), v = k(lt, p[0], p[1], E.io);
+      el.style.opacity = lt > p[0] && v < 1 ? 1 : 0; el.style.transform = 'translate(' + L(0, -80, v) + 'px,' + (L(0, 520, v) - Math.sin(v * Math.PI) * 160) + 'px) scale(' + L(1, .5, v) + ')'; });
+    var bag = document.getElementById('s7bag'); if (s.el.contains(bag)) { bag.textContent = lt > 4.1 ? '1' : '0'; bag.style.transform = 'scale(' + (1 + Math.sin(k(lt, 4.1, .4, E.o3) * Math.PI) * .35) + ')'; }
+  }
+  function wipes(t) {
+    var w1 = document.getElementById('w1'), w2 = document.getElementById('w2'), act = -1;
+    bounds.forEach(function (b, i) { if (t > b - .5 && t < b + .6) act = i; });
+    if (act < 0) { w1.style.transform = w2.style.transform = 'translateX(-200%) skewX(-14deg)'; return; }
+    var b = bounds[act], toOrange = scenes[act + 1].el.classList.contains('orange') || scenes[act].el.classList.contains('orange');
+    w1.style.background = toOrange ? '#0b0b0b' : '#f7941d'; w2.style.background = toOrange ? '#fff' : '#0b0b0b';
+    w1.style.transform = 'translateX(' + L(-160, 110, k(t, b - .45, .9, E.io)) + '%) skewX(-14deg)';
+    w2.style.transform = 'translateX(' + L(-160, 110, k(t, b - .39, .9, E.io)) + '%) skewX(-14deg)';
+  }
+  window.render = function (t) {
+    var cur = null;
+    scenes.forEach(function (s) { var on = t >= s.a && t < s.b; s.el.classList.toggle('on', on); if (on) { cur = s; scene(s, t); } });
+    if (!cur) cur = scenes[scenes.length - 1];
+    wipes(t);
+    var hud = document.getElementById('hud'), cap = document.getElementById('cap');
+    var show = cur.hud !== 'none', hv = show ? k(t - cur.a, .3, .6, E.o3) : 0;
+    hud.style.opacity = hv;
+    document.getElementById('hudLogo').src = cur.hud === 'light' ? '../assets/logo-stacked-white.png' : cur.hud === 'ink' ? '../assets/logo-stacked-black.png' : '../assets/logo-orange.png';
+    document.getElementById('hudLogo').style.height = cur.hud === 'dark' ? '44px' : '64px';
+    var cue = null; CUES.forEach(function (c) { if (t >= c.at - .1) cue = c; });
+    cap.textContent = cue && t < cue.end ? cue.text : ''; cap.style.visibility = cur.hud === 'none' ? 'hidden' : 'visible'; cap.style.color = cur.hud === 'light' ? '#fff' : '#111';
+    var fr = Math.floor(t * 24); document.getElementById('grain').style.transform = 'translate(' + ((fr * 37) % 200 - 100) + 'px,' + ((fr * 53) % 200 - 100) + 'px)';
+  };
+  window.DURATION = DUR;
+  // preload the swapped HUD logo
+  new Image().src = '../assets/logo-stacked-white.png'; new Image().src = '../assets/logo-stacked-black.png';
+  var qs = new URLSearchParams(location.search);
+  function fit() { if (qs.get('capture')) return; var s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = 'scale(' + s + ')'; }
+  fit(); addEventListener('resize', fit);
+  if (qs.get('capture')) { document.body.style.display = 'block'; render(0); return; }
+  if (qs.get('t')) { render(+qs.get('t')); return; }
+  // Player: play/pause, scrub, chapters, fullscreen, keyboard.
+  var pl = document.createElement('div'); pl.className = 'pl';
+  pl.innerHTML = '<button type="button" id="plPlay" aria-label="Pause"></button><div class="tl" id="plTl" role="slider" aria-label="Seek" tabindex="0"><i></i><b></b><u></u></div><time id="plTime"></time><button type="button" class="gh" id="plFs" aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
+  document.body.appendChild(pl);
+  var tl = document.getElementById('plTl'); scenes.forEach(function (sc) { if (sc.a > 0) { var m = document.createElement('s'); m.style.left = (sc.a / DUR * 100) + '%'; tl.appendChild(m); } });
+  var cur = 0, playing = false, last = null, idle;
+  var PLAY = '<svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>', PAUSE = '<svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>';
+  function fmt(x) { x = Math.floor(x); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
+  function ui() { var pc = cur / DUR * 100; tl.querySelector('b').style.width = pc + '%'; tl.querySelector('u').style.left = pc + '%'; document.getElementById('plTime').textContent = fmt(cur) + ' / ' + fmt(DUR); var b = document.getElementById('plPlay'); b.innerHTML = playing ? PAUSE : PLAY; b.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
+  // Browsers only allow sound after a click, so the film waits for one. Without the sound file it plays silent.
+  var aud = new Audio('doco-partners-audio.m4a?v=1'), sound = true; aud.preload = 'auto'; aud.addEventListener('error', function () { sound = false; });
+  var start = document.createElement('button'); start.type = 'button'; start.className = 'start'; start.innerHTML = '<i>' + PLAY.replace(/16/g, '34') + '</i>Play with sound'; document.body.appendChild(start); start.onclick = toggle;
+  function sync() { if (sound) aud.currentTime = cur; }
+  function toggle() { playing = !playing; start.hidden = true; start.style.display = 'none'; if (playing && cur >= DUR - .05) cur = 0; last = null; if (sound) { if (playing) { sync(); aud.play().catch(function () { sound = false; }); } else aud.pause(); } ui(); }
+  function seek(e) { var r = tl.getBoundingClientRect(); cur = Math.max(0, Math.min(DUR - .01, (e.clientX - r.left) / r.width * DUR)); sync(); render(cur); ui(); }
+  document.getElementById('plPlay').onclick = toggle;
+  var drag = false; tl.addEventListener('pointerdown', function (e) { drag = true; tl.setPointerCapture(e.pointerId); seek(e); }); tl.addEventListener('pointermove', function (e) { if (drag) seek(e); }); tl.addEventListener('pointerup', function () { drag = false; });
+  document.getElementById('plFs').onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); };
+  addEventListener('keydown', function (e) { if (e.code === 'Space') { e.preventDefault(); toggle(); } else if (e.code === 'ArrowRight') { cur = Math.min(DUR - .01, cur + 5); sync(); render(cur); ui(); } else if (e.code === 'ArrowLeft') { cur = Math.max(0, cur - 5); sync(); render(cur); ui(); } });
+  function wake() { pl.classList.remove('idle'); document.body.style.cursor = ''; clearTimeout(idle); idle = setTimeout(function () { if (playing) { pl.classList.add('idle'); document.body.style.cursor = 'none'; } }, 2500); }
+  addEventListener('pointermove', wake); wake();
+  function loop(ts) { if (playing && !drag) { if (sound && !aud.paused) cur = aud.currentTime; else if (last != null) cur += (ts - last) / 1000; if (cur >= DUR - .03 || aud.ended) { cur = DUR - .03; playing = false; aud.pause(); } render(cur); ui(); } last = ts; requestAnimationFrame(loop); }
+  document.fonts.ready.then(function () { render(1.6); ui(); requestAnimationFrame(loop); });
+}());
+</script>
+</body>
+</html>

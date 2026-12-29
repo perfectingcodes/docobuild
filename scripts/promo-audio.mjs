@@ -1,5 +1,5 @@
 // Builds the soundtrack for promo/trainers-promo.html: voice-over + an original music bed made here in code.
-// Usage: node scripts/promo-audio.mjs out.wav [--music-only]
+// Usage: node scripts/promo-audio.mjs out.wav [--film=partners] [--music-only]
 // Voice: put recordings in promo/vo/ named like the lines in the film (0a.wav ... 8c.wav; 44.1 kHz 16-bit mono). The current ones are
 // the open Kokoro-82M voice "af_heart" (Apache 2.0).
 // Any line without a recording uses a macOS system voice as a GUIDE ONLY; it is not for publishing.
@@ -7,7 +7,9 @@ import { readFileSync, writeFileSync, existsSync, mkdtempSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-const SR = 44100, html = readFileSync('promo/trainers-promo.html', 'utf8');
+// --film=partners builds the film for trainers who don't use DOCO; its recordings are in promo/vo-partners/.
+const FILM = (process.argv.find(a => a.startsWith('--film=')) || '--film=trainers').slice(7), VOX = FILM === 'trainers' ? 'promo/vo' : `promo/vo-${FILM}`;
+const SR = 44100, html = readFileSync(`promo/${FILM}-promo.html`, 'utf8');
 const VO = JSON.parse(html.match(/\/\*VO\*\/([\s\S]*?)\/\*END\*\//)[1]);
 const starts = [...html.matchAll(/class="sc [^"]*" data-s="([\d.]+) ([\d.]+)"/g)].map(m => [+m[1], +m[2]]);
 const DUR = starts.at(-1)[1], N = Math.round(DUR * SR), tmp = mkdtempSync(join(tmpdir(), 'doco-vo-'));
@@ -24,7 +26,7 @@ const spoken = t => t.replaceAll('DOCO', 'doo-co').replace('docostrips.com/train
 const voice = new Float32Array(N); let guides = 0, room = Infinity;
 const musicOnly = process.argv.includes('--music-only');
 (musicOnly ? [] : VO).forEach(([id, sc, off, text], n) => {
-  let file = `promo/vo/${id}.wav`;
+  let file = `${VOX}/${id}.wav`;
   if (!existsSync(file)) { guides++; file = join(tmp, id + '.wav'); execFileSync('say', ['-v', 'Samantha', '-r', '168', '--file-format=WAVE', '--data-format=LEI16@44100', '-o', file, spoken(text)]); }
   let x = wav(file), a = 0, z = x.length; while (a < z && Math.abs(x[a]) < .008) a++; while (z > a && Math.abs(x[z - 1]) < .008) z--; x = x.slice(a, z);
   // High-pass, then level every line to the same loudness.
