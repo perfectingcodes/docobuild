@@ -1,4 +1,4 @@
-/* Link list for the DOCO Trainers mock-up: one button to clear the demo state in this browser. */
+/* Link list for DOCO Trainers: one button to clear the sample-page state in this browser. */
 (function () {
   var b = document.getElementById('lkReset'), m = document.getElementById('lkResetMsg');
   if (!b) return;

@@ -787,3 +787,27 @@ button.tp-link{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 @media(max-width:640px){.tp-ip__grid{grid-template-columns:minmax(0,1fr)}}
 .dir-price .dir-ip{font-family:inherit;font-size:.78rem;color:#111}
 .tp-ip .tr-h2{margin-bottom:14px}
+
+/* ---- live program: sign-in, requests, video links, missing page ---- */
+.is-out .ts-side,.is-out .ts-prev,.is-out .ts-bar__r .btn{display:none}
+.is-out .ts{display:block}
+.ts-in{max-width:440px;margin:8vh auto;display:grid;gap:14px}
+.ts-in h1{font-size:2rem;line-height:1.1}
+.ts-mine{width:96px;height:120px;object-fit:cover;border-radius:12px}
+.ts-les{flex-wrap:wrap}
+.ts-les>.ts-les__url{flex:1 0 100%;font-size:.88rem}
+.ts-reqs{margin-top:28px}
+.ts-reqs ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.ts-reqs li{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;padding:16px;border:1px solid #e2e2df;border-radius:14px;background:#fff}
+.ts-reqs li>div{min-width:0;overflow-wrap:anywhere}
+.ts-reqs li p{margin:4px 0 0}
+.ts-reqs__d{white-space:pre-line;color:#555;font-size:.92rem}
+.tp-gone{padding:18vh 20px;text-align:center}
+.tp-gone p{margin:12px 0 22px}
+.tp-review{margin:0;padding:14px 20px;background:#fff6e9;color:#111;border-bottom:1px solid #f0d9b5;overflow-wrap:anywhere}
+.tp-review summary{font-weight:700;cursor:pointer}
+@media (max-width:600px){.ts-reqs li{flex-direction:column}.ts-reqs li .tr-field{width:100%}}
+.tp-hero button.tp-link{color:inherit}
+.ts-les .ts-les__m input{width:64px;padding:11px 6px;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.ts-les__m input::-webkit-inner-spin-button{display:none}
+.tp-review ol{margin:8px 0 0;padding-left:22px}

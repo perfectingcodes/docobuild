@@ -23,6 +23,8 @@ export function cleanRedirect(url) {
     parsed.searchParams.set('sku', 'mix-match-4');
     return '/product?' + parsed.searchParams.toString();
   }
+  const trainer = /^\/trainer\/([a-z0-9-]{1,60})\/?$/.exec(parsed.pathname);
+  if (trainer) { parsed.searchParams.set('t', trainer[1]); return '/trainer?' + parsed.searchParams.toString(); }
   const q = url.indexOf('?');
   const path = q === -1 ? url : url.slice(0, q);
   const query = q === -1 ? '' : url.slice(q);

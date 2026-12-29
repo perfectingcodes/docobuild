@@ -11,7 +11,7 @@
   var login = $('#admLogin'), app = $('#admApp'), form = $('#loginForm'), err = $('#loginErr'), daysSel = $('#admDays');
   var TITLES = { overview: 'Overview', orders: 'Orders', carts: 'Carts', analytics: 'Insights', people: 'People', social: 'Social', email: 'Email', design: 'Design', influencers: 'Influencers' };
   var STUDIO = { social: 1, email: 1, design: 1, influencers: 1 };
-  var state = { tab: 'overview', sub: { orders: 'orders', people: 'creators', email: 'automations' }, days: 30, filter: 'all', open: null, orders: null, subs: null, creators: null, emails: null, carts: null, testMode: false,
+  var state = { tab: 'overview', sub: { orders: 'orders', people: 'creators', email: 'automations' }, days: 30, filter: 'all', open: null, orders: null, subs: null, creators: null, trainers: [], requests: [], reqStatuses: [], emails: null, carts: null, testMode: false,
     social: { posts: [], filter: 'upcoming', platforms: [], statuses: [], editing: null }, email: null, settings: null, inf: { list: [], filter: 'best', statuses: [], platforms: [], editing: null } };
 
   function api(path, opts) {
@@ -71,6 +71,7 @@
       api('carts').then(function (c) { state.carts = c; renderCarts(c); }).catch(note('#cartsList')),
       api('analytics?days=' + d).then(renderAnalytics).catch(note('#pagesList')),
       api('creators').then(function (r) { state.creators = r.applications || []; renderCreators(); }).catch(note('#creatorsList')),
+      loadTrainers().catch(function (ex) { note('#trainersList')(ex); note('#requestsList')(ex); }),
       api('emails').then(function (r) { state.emails = r.emails || []; state.code = r.code; renderEmails(); }).catch(note('#emailsList')),
       api('social').then(function (r) { state.social.posts = r.posts || []; state.social.platforms = r.platforms || []; state.social.statuses = r.statuses || []; state.social.planDays = r.planDays || 0; renderSocial(); if (!state.social.posts.length && !state.social.planDays && !state.social.autoPlanned) { state.social.autoPlanned = true; var d = new Date(); d.setDate(d.getDate() + 1); d.setHours(12, 0, 0, 0); return api('social/plan', { method: 'POST', body: JSON.stringify({ start: d.toISOString(), days: 60, platform: 'Instagram' }) }).then(function () { return reloadSocial('60-day schedule created — starts tomorrow at noon'); }).catch(function () {}); } }).catch(note('#socialList')),
       api('email').then(function (r) { state.email = r; renderEmailPortal(); }).catch(note('#autoList')),
@@ -99,7 +100,7 @@
     var fresh = (state.creators || []).filter(function (c) { return c.status === 'new'; }).length;
     var carts = state.carts ? state.carts.sessions : 0;
     $('#today').innerHTML = tile('Today’s sales', money(rev), orders.length + (orders.length === 1 ? ' order' : ' orders'), true) + tile('Open carts', carts, state.carts ? money(state.carts.value) + ' parked' : '') + tile('New emails today', emails, (state.emails || []).length + ' total') + tile('Creator applications', fresh, fresh ? 'waiting for a reply' : 'all replied');
-    badge('orders', orders.length); badge('people', fresh);
+    badge('orders', orders.length); badge('people', fresh + trainerTodo() + newRequests());
     var dueToday = state.social.posts.filter(function (p) { var t = new Date(p.scheduledAt).getTime(); return t >= dayStart() && t < dayStart() + 86400000 && p.status !== 'posted' && p.status !== 'skipped'; }).length;
     badge('social', dueToday);
     badge('email', state.email && !state.email.connected ? '!' : 0);
@@ -109,6 +110,9 @@
   function renderAttention() {
     var items = [], fresh = (state.creators || []).filter(function (c) { return c.status === 'new'; }).length, cancel = (state.subs || []).filter(function (s) { return s.cancelAtPeriodEnd; }).length, past = (state.subs || []).filter(function (s) { return s.status === 'past_due' || s.status === 'unpaid'; }).length;
     var due = state.social.posts.filter(function (p) { var t = new Date(p.scheduledAt).getTime(); return t < dayStart() + 86400000 && p.status !== 'posted' && p.status !== 'skipped'; }).length;
+    var tr = trainerTodo(), rq = newRequests();
+    if (tr) items.push(['#c46a00', tr + ' trainer page' + (tr > 1 ? 's' : '') + ' waiting for review', 'people', 'trainers']);
+    if (rq) items.push(['#c46a00', rq + ' new consult or trainer request' + (rq > 1 ? 's' : ''), 'people', 'requests']);
     if (fresh) items.push(['#c46a00', fresh + ' creator application' + (fresh > 1 ? 's' : '') + ' waiting for a reply', 'people', 'creators']);
     if (past) items.push(['#d63a30', past + ' subscription' + (past > 1 ? 's' : '') + ' with a failed payment', 'orders', 'subs']);
     if (cancel) items.push(['#6a4fc9', cancel + ' subscription' + (cancel > 1 ? 's' : '') + ' set to cancel at period end', 'orders', 'subs']);
@@ -182,6 +186,35 @@
     var b = e.target.closest('[data-todeal]'); if (!b) return; var id = b.closest('[data-id]').dataset.id; var x = (state.creators || []).filter(function (c) { return c.id === id; })[0]; if (!x) return;
     var existing = state.inf.list.filter(function (i) { return i.applicationId === id; })[0];
     go('influencers'); openInfForm(existing || { name: x.name, handle: x.handle, platform: state.inf.platforms.indexOf(x.platform) > -1 ? x.platform : 'Other', email: x.email, link: x.website ? (/^https?:/.test(x.website) ? x.website : 'https://' + x.website) : '', niche: '', notes: (x.audience ? 'Audience: ' + x.audience + '\n' : '') + (x.message || ''), status: x.status === 'approved' ? 'active' : 'contacted', source: 'application', applicationId: id, lastContactAt: x.ts ? x.ts.slice(0, 10) : '' });
+  });
+  /* ---------- DOCO Trainers ---------- */
+  function trainerTodo() { return state.trainers.filter(function (t) { return t.inReview; }).length; }
+  function newRequests() { return state.requests.filter(function (r) { return r.status === 'new'; }).length; }
+  function loadTrainers() { return api('trainers').then(function (r) { state.trainers = r.trainers || []; state.requests = r.requests || []; state.reqStatuses = r.statuses || []; renderTrainers(); }); }
+  function renderTrainers() {
+    var L = state.trainers, R = state.requests, btn = function (a, label, main) { return '<button type="button" class="adm__btn' + (main ? ' adm__btn--accent' : '') + '" data-tr="' + a + '">' + label + '</button> '; };
+    $('#trainersNote').textContent = L.length + ' trainer' + (L.length === 1 ? '' : 's') + ' · ' + trainerTodo() + ' waiting for review';
+    $('#trainersList').innerHTML = L.length ? L.slice().sort(function (a, b) { return b.inReview - a.inReview; }).map(function (t) {
+      var st = t.inReview ? (t.hasLive ? 'changes to review' : 'page to review') : t.status === 'draft' ? (t.note ? 'changes asked for' : 'building page') : t.status;
+      return '<div class="adm__row adm__creator" data-id="' + esc(t.id) + '"><div><div class="who"><b>' + esc(t.name) + '</b><small>' + [t.city, t.cert || 'no certification given', '$' + Number(t.price) + '/mo'].filter(Boolean).map(esc).join(' · ') + '</small></div><small><a href="mailto:' + esc(t.email) + '">' + esc(t.email) + '</a> · ' + (t.verified ? 'email confirmed' : 'email not confirmed') + ' · signed up ' + whenIso(t.createdAt) + '</small></div><span class="adm__tag">' + esc(st) + '</span><p class="adm__msg">' +
+        '<a class="adm__btn" href="/trainer?t=' + esc(t.slug) + '&review=1" target="_blank" rel="noopener">Read page</a> ' + (t.inReview ? btn('approve', 'Approve and go live', true) + btn('changes', 'Ask for changes') : '') + (t.status === 'live' ? btn('pause', 'Pause') : t.status === 'paused' && t.hasLive ? btn('resume', 'Resume') : '') +
+        (t.hasLive ? btn('code', (t.codeActive ? 'Hide code ' : 'Show code ') + esc(t.code)) : '') + btn('link', 'Copy sign-in link') + '</p></div>'; }).join('') : '<p class="adm__empty">No trainers yet. They sign up at /trainer-signup.</p>';
+    $('#requestsNote').textContent = R.length + ' request' + (R.length === 1 ? '' : 's') + ' · ' + newRequests() + ' new';
+    $('#requestsList').innerHTML = R.length ? R.map(function (r) { return '<div class="adm__row adm__creator" data-id="' + esc(r.id) + '"><div><div class="who"><b>' + esc(r.name) + '</b><small>' + esc(r.label) + (r.trainer ? ' · ' + esc(r.trainer) : '') + '</small></div><small><a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a> · ' + whenIso(r.ts) + '</small></div><select class="adm__status" data-reqstatus aria-label="Status">' + state.reqStatuses.map(function (s) { return '<option' + (s === r.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select><p class="adm__msg" style="white-space:pre-line">' + esc(r.details) + '</p></div>'; }).join('') : '<p class="adm__empty">No requests yet. Wellness consults and trainer requests show up here.</p>';
+  }
+  $('#trainersList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tr]'); if (!b) return; var a = b.dataset.tr, id = b.closest('[data-id]').dataset.id, t = state.trainers.filter(function (x) { return x.id === id; })[0], body = { action: a };
+    if (a === 'link') { api('trainers/' + id + '/link', { method: 'POST' }).then(function (r) { return navigator.clipboard.writeText(r.link).then(function () { toast('Sign-in link copied. It works for 7 days. Send it only to ' + t.name + '.'); }, function () { prompt('Copy this sign-in link', r.link); }); }).catch(function (ex) { toast(ex.message, true); }); return; }
+    if (a === 'approve') { if (!confirm('Approve ' + t.name + '’s page and make it public?' + (t.verified ? '' : ' Their email is not confirmed yet.'))) return; body.submittedAt = t.submittedAt; }
+    if (a === 'changes') { body.note = prompt('What should ' + t.name + ' change? They will see this note.'); if (!body.note) return; }
+    if (a === 'pause' && !confirm('Hide ' + t.name + '’s page from visitors?')) return;
+    if (a === 'code') { body.on = !t.codeActive; if (body.on && !confirm('Show code ' + t.code + ' on the page? Create it in Stripe first, or customers will get an error at checkout.')) return; }
+    b.disabled = true;
+    api('trainers/' + id, { method: 'POST', body: JSON.stringify(body) }).then(function () { return loadTrainers(); }).then(function () { renderToday(); renderAttention(); toast({ approve: 'Approved. The page is live.', changes: 'Sent back with your note.', pause: 'Page hidden.', resume: 'Page is live again.', code: 'Saved.' }[a]); }).catch(function (ex) { b.disabled = false; toast(ex.message, true); });
+  });
+  $('#requestsList').addEventListener('change', function (e) {
+    var s = e.target.closest('[data-reqstatus]'); if (!s) return; var id = s.closest('[data-id]').dataset.id;
+    api('trainer-requests/' + id, { method: 'POST', body: JSON.stringify({ status: s.value }) }).then(function () { state.requests.forEach(function (r) { if (r.id === id) r.status = s.value; }); renderTrainers(); renderToday(); renderAttention(); toast('Saved'); }).catch(function (ex) { toast(ex.message, true); });
   });
   function renderEmails() {
     var l = state.emails || []; $('#emailsNote').textContent = l.length + ' signup' + (l.length === 1 ? '' : 's') + (state.code ? ' · code ' + state.code : '');

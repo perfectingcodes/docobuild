@@ -1,4 +1,4 @@
-/* DOCO Trainers MOCK-UP: landing page (sample trainers and earnings example). */
+/* DOCO Trainers: landing page (sample trainers and earnings example). */
 (function () {
   'use strict';
   var T = window.DocoTrainers, list = document.getElementById('trList'); if (!T) return;

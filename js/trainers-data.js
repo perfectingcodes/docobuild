@@ -1,4 +1,5 @@
-/* DOCO Trainers MOCK-UP: sample trainers, saved draft (this browser only) and shared helpers. No server calls.
+/* DOCO Trainers: the three labelled sample pages, the working draft kept in this browser, and shared helpers.
+   The server (/api/trainers) holds the real pages; the studio keeps this copy so the live preview can follow along.
    Every trainer sells one thing: a monthly membership to their program. */
 (function () {
   'use strict';
@@ -94,11 +95,16 @@
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   window.DocoTrainers = {
     KEY: KEY, PRODUCTS: PRODUCTS, THEMES: THEMES, SPECIALTIES: SPECIALTIES, SAMPLES: SAMPLES, LAYOUTS: LAYOUTS, SECTIONS: SECTIONS,
-    clone: clone,
+    clone: clone, upgrade: upgrade,
+    api: function (path, body, method) {
+      return fetch('/api/trainers' + path, { method: method || (body ? 'POST' : 'GET'), credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.error || 'Something went wrong. Please try again.'); e.status = r.status; throw e; } return d; }); }, function () { throw new Error('No connection. Check your internet and try again.'); });
+    },
+    isoDay: function (dt) { return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); },
     esc: function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); },
     money: function (n) { n = Number(n) || 0; return '$' + (n % 1 ? n.toFixed(2) : n.toLocaleString('en-US')); },
     theme: function (p) { return THEMES[p.theme] ? p.theme : 'black'; },
-    photo: function (p) { return /^(assets\/|data:image\/)/.test(p || '') ? p : ''; },
+    photo: function (p) { return /^(assets\/|data:image\/|\/api\/(admin\/)?trainers\/photo\/)/.test(p || '') ? p : ''; },
     initials: function (n) { return (n || 'You').trim().split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase(); },
     slugify: function (n) { return (n || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'your-name'; },
     draft: function () { var d = read(KEY, null); return d && d.course ? upgrade(d) : clone(BLANK); },

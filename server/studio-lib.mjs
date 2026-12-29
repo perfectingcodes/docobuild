@@ -11,6 +11,12 @@ export const EMAIL_KINDS = {
   creator_received: { name: 'Creator application received', trigger: 'Sent when a creator submits the application form.', vars: ['name'] },
   creator_approved: { name: 'Creator approved', trigger: 'Sent when you mark a creator application as approved.', vars: ['name', 'handle'] },
   renewal_reminder: { name: 'Subscription renewal reminder', trigger: 'Sent a few days before a subscription renews (checked every few hours).', vars: ['name', 'items', 'renews_on', 'amount'] },
+  trainer_link: { name: 'Trainer sign-in link', trigger: 'Sent when a trainer signs up or asks to sign in. Turning this off locks trainers out.', vars: ['name', 'link'] },
+  trainer_live: { name: 'Trainer page approved', trigger: 'Sent when you approve a trainer page.', vars: ['name', 'link'] },
+  trainer_changes: { name: 'Trainer page needs changes', trigger: 'Sent when you send a trainer page back with a note.', vars: ['name', 'note', 'link'] },
+  trainer_request: { name: 'New request for a trainer', trigger: 'Sent to a trainer when someone asks for a call, a session or their membership.', vars: ['name', 'summary', 'link'] },
+  trainer_owner: { name: 'Trainer program — owner notification', trigger: 'Sent to joyce@docostrips.com for sign-ups, pages to review, consults and requests.', vars: ['subject', 'summary'] },
+  request_received: { name: 'Consult or trainer request received', trigger: 'Sent to the person who asked for a consult, call, session or membership.', vars: ['name', 'request', 'next'] },
   reorder: { name: 'Time to restock', trigger: 'Sent to one-time buyers about three weeks after their order.', vars: ['name', 'items', 'reference'] },
 };
 
@@ -27,6 +33,18 @@ export const DEFAULT_TEMPLATES = {
     body: 'Hi {{name}},\n\nGood news: you are approved. We will follow up shortly with your personal code, tracked link and your first box.\n\nQuestions in the meantime? Reply to this email.\n\nDo more. Be more.\nThe DOCO team' },
   renewal_reminder: { enabled: true, subject: 'Your DOCO strips renew on {{renews_on}}',
     body: 'Hi {{name}},\n\nA quick heads-up: your subscription renews on {{renews_on}} for {{amount}}.\n\n{{items}}\n\nWant to change or pause it? Reply to this email and we will sort it out.\n\nDo more. Be more.\nThe DOCO team' },
+  trainer_link: { enabled: true, subject: 'Your DOCO Trainer studio link',
+    body: 'Hi {{name}},\n\nOpen your trainer studio with this link:\n{{link}}\n\nIt works for 24 hours. If you did not ask for this, you can ignore this email.\n\nThe DOCO team' },
+  trainer_live: { enabled: true, subject: 'Your DOCO Trainer page is live',
+    body: 'Hi {{name}},\n\nYour page is approved and live:\n{{link}}\n\nShare it with your clients. Requests for calls and sessions show up in your studio and by email.\n\nWhen you post about DOCO, say that you may earn a commission.\n\nThe DOCO team' },
+  trainer_changes: { enabled: true, subject: 'A few changes before your page goes live',
+    body: 'Hi {{name}},\n\nWe read your page. Please change this and send it again:\n\n{{note}}\n\nOpen your studio: {{link}}\n\nThe DOCO team' },
+  trainer_request: { enabled: true, subject: 'New request from your DOCO Trainer page',
+    body: 'Hi {{name}},\n\nYou have a new request:\n\n{{summary}}\n\nReply to them directly within one business day, then update it in your studio: {{link}}\n\nThe DOCO team' },
+  trainer_owner: { enabled: true, subject: 'DOCO Trainers: {{subject}}',
+    body: '{{summary}}\n\nSee everything under People in your DOCO admin.' },
+  request_received: { enabled: true, subject: 'We got your request',
+    body: 'Hi {{name}},\n\nWe got your request: {{request}}\n\n{{next}}\n\nQuestions? Reply to this email.\n\nThe DOCO team' },
   reorder: { enabled: true, subject: 'Running low? Restock your DOCO strips',
     body: 'Hi {{name}},\n\nIt has been about three weeks since your order #{{reference}}, so your box is probably getting light.\n\n{{items}}\n\nRestock here: ' + SITE + '/shop\nOr subscribe and save 15% every month.\n\nDo more. Be more.\nThe DOCO team\n\nReply to this email if you would rather not get restock reminders.' },
 };
@@ -145,6 +163,7 @@ export const SAMPLE_VARS = {
   customer_name: 'Jordan Lee', customer_email: 'customer@example.com',
   name: 'Jordan', reference: 'A1B2C3D4', items: '1 × Multivitamin DOCO Strips — $29.99\n1 × Sleep DOCO Strips — $29.99', total: '$59.98', mode: 'one-time',
   ship_to: 'Jordan Lee\n1 Main St\nProvidence RI 02903', code: 'LETSGO10', handle: '@jordan', renews_on: 'Nov 28', amount: '$29.71',
+  link: 'https://docostrips.com/trainer-studio', note: 'Please add a recent photo.', summary: 'Trainer intro call\nFrom: Jordan Lee (customer@example.com)', subject: 'New request', request: 'Wellness consult', next: 'We will confirm the time by email.',
 };
 
 export function validateTemplate(input) {

@@ -3,6 +3,7 @@ import { app, studio } from './app.mjs';
 import { synchronizeCheckoutCatalog } from './catalog-resolution.mjs';
 import { ensureAdminTables } from './admin.mjs';
 import { ensureStudioTables } from './studio.mjs';
+import { ensureTrainerTables } from './trainers.mjs';
 import { pool } from './stripe.mjs';
 import { initializeMailer } from './mailer.mjs';
 
@@ -14,6 +15,8 @@ try {
   });
   await ensureAdminTables(pool);
   await ensureStudioTables(pool);
+  // The trainer program must never stop the store from starting.
+  try { await ensureTrainerTables(pool); } catch (error) { console.error('Trainer tables not ready:', error.code || error.name); }
   try {
     console.log(await initializeMailer() ? 'Resend integration connected' : 'Resend not configured; email sending disabled');
   } catch {

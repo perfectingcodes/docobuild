@@ -110,10 +110,18 @@
     </section>
 
     <section class="adm__panel" data-panel="people" hidden>
-      <div class="adm__seg" role="tablist"><button type="button" class="is-on" data-sub="creators">Creators</button><button type="button" data-sub="emails">Emails</button></div>
+      <div class="adm__seg" role="tablist"><button type="button" class="is-on" data-sub="creators">Creators</button><button type="button" data-sub="trainers">Trainers</button><button type="button" data-sub="requests">Requests</button><button type="button" data-sub="emails">Emails</button></div>
       <div data-subpanel="creators">
         <p class="adm__note" id="creatorsNote"></p>
         <div id="creatorsList" class="adm__list"></div>
+      </div>
+      <div data-subpanel="trainers" hidden>
+        <p class="adm__note" id="trainersNote"></p>
+        <div id="trainersList" class="adm__list"></div>
+      </div>
+      <div data-subpanel="requests" hidden>
+        <p class="adm__note" id="requestsNote"></p>
+        <div id="requestsList" class="adm__list"></div>
       </div>
       <div data-subpanel="emails" hidden>
         <div class="adm__filters"><p class="adm__note" id="emailsNote"></p><a class="adm__btn" href="/api/admin/emails.csv">CSV</a></div>
@@ -284,6 +292,6 @@
   </div>
   <div class="adm__toast" id="admToast" hidden></div>
 </div>
-<script src="js/admin.js?v=74"></script>
+<script src="js/admin.js?v=75"></script>
 </body>
 </html>

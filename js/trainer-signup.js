@@ -1,4 +1,4 @@
-/* DOCO Trainers MOCK-UP: three-step trainer sign-up. Writes the draft page in this browser only; nothing is sent. */
+/* DOCO Trainers: three-step trainer sign-up. Creates the trainer's draft page on the server and signs them in. */
 (function () {
   'use strict';
   var T = window.DocoTrainers, form = document.getElementById('suForm');
@@ -44,11 +44,20 @@
     d.name = name2; d.city = form.city.value.trim(); d.specialties = specs.slice(); d.layout = layout; d.layoutPicked = true; d.theme = theme;
     d.consult = form.consult.checked; d.sections = ['program'].concat(form.inperson.checked ? ['inperson'] : [], d.consult ? ['consult'] : [], ['about']);
     d.inperson = { on: form.inperson.checked, area: form.area.value.trim(), single: 75, monthly: 260, length: 60 };
-    d.course.price = pr[0]; d.course.trial = pr[1]; d.cert = form.cert.value;
+    d.course.price = pr[0]; d.course.trial = pr[1]; 
     d.code = name2.split(/\s+/)[0].toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10) + '15';
-    T.save(d);
-    $('suFirst').textContent = name2.split(/\s+/)[0];
-    show(4);
+    var btn = $('suNext'), err3 = $('suErr3'); btn.disabled = true; err3.hidden = true;
+    T.api('/signup', { email: form.email.value.trim(), cert: form.cert.value, page: d }).then(function (r) {
+      if (r.existing) {
+        $('suDoneH').textContent = 'You already have a page.';
+        $('suDoneP').textContent = 'We emailed a sign-in link to ' + form.email.value.trim() + '. Open it to get back to your studio. What you just entered was not saved over your page.';
+        $('suDoneBtns').hidden = $('suDoneList').hidden = $('suDoneNote').hidden = true;
+      } else {
+        T.save(d); $('suFirst').textContent = name2.split(/\s+/)[0];
+        if (!r.emailed) $('suDoneNote').textContent = 'You are signed in on this device. To come back later, use “Sign in” on the studio page with the same email.';
+      }
+      btn.disabled = false; show(4);
+    }).catch(function (ex) { btn.disabled = false; err3.textContent = ex.message; err3.hidden = false; err3.scrollIntoView({ block: 'center' }); });
   });
   show(1);
   form.inperson.addEventListener('change', function () { form.querySelector('.su-ip').hidden = !form.inperson.checked; });

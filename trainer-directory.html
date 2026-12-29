@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>DOCO Trainer directory</title>
-<meta name="description" content="Find a DOCO Trainer: search by name, city or what they coach. Design mock-up with sample data.">
+<meta name="description" content="Find a DOCO Trainer: search by name, city or what they coach.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Barlow+Condensed:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=75">
-<link rel="stylesheet" href="css/trainers.css?v=12">
+<link rel="stylesheet" href="css/trainers.css?v=14">
 </head>
 <body class="tr-page doc-body dir-body">
 <a class="skip" href="#dirMain">Skip to content</a>
@@ -19,7 +19,7 @@
 <main class="dir" id="dirMain">
 <h1>Find a DOCO Trainer</h1>
 <p class="doc-lead">Every DOCO Trainer in one place. Search, then open their page.</p>
-<form class="dir-tools" role="search" onsubmit="return false">
+<form class="dir-tools" role="search">
   <label class="dir-search"><span class="sr-only">Search trainers</span><input type="search" id="dirQ" placeholder="Search name, city or what they coach" autocomplete="off"></label>
   <label class="dir-sel">Coaches<select id="dirSpec"><option value="">Anything</option></select></label>
   <label class="dir-sel">Price<select id="dirPrice"><option value="">Any price</option><option value="10">Up to $10/mo</option><option value="20">Up to $20/mo</option></select></label>
@@ -28,10 +28,9 @@
 </form>
 <p class="dir-count" id="dirCount" role="status"></p>
 <ul class="dir-list" id="dirList"></ul>
-<p class="dir-foot">Sample trainers for this mock-up. Only Maya, Jordan and Ray have sample pages; the rest show “Page coming soon.” <a href="/trainer-signup">Are you a trainer? Sign up</a></p>
+<p class="dir-foot"><a href="/trainer-signup">Are you a trainer? Sign up</a></p>
 </main>
-<p class="tr-mock">Mock-up with sample data</p>
-<script src="js/trainers-data.js?v=12"></script>
-<script src="js/trainer-directory.js?v=2"></script>
+<script src="js/trainers-data.js?v=13"></script>
+<script src="js/trainer-directory.js?v=3"></script>
 </body>
 </html>
